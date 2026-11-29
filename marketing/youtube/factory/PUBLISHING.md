@@ -334,3 +334,20 @@ Review notes: script 095 and its description were reworded so the narrator voice
 | TP09 | The 50-Year Puzzle That AlphaFold Took On (5:58) | https://www.youtube.com/watch?v=RNH8XxOh7yU |
 
 066 and TP09 arrived with no tags; they were re-added.
+
+### 29 Nov 2026, 08:05 UTC run: batches 06–08 day 2 (public)
+
+| # | Title | YouTube |
+|---|---|---|
+| 069 | What is quantization? | https://www.youtube.com/watch?v=81hryGUS-FQ |
+| 070 | What is model distillation? | https://www.youtube.com/watch?v=3mRImA1eXp0 |
+| 071 | What is mixture of experts? | https://www.youtube.com/watch?v=KjFv2OAj0ko |
+| 072 | Do chatbots search the web, or just remember? | https://www.youtube.com/watch?v=Olx76c1MKqM |
+| 073 | Your spam filter is AI | https://www.youtube.com/watch?v=3BWuhCtiFJc |
+| 074 | How phone autocomplete works | https://www.youtube.com/watch?v=AlO6Ir6kQ5U |
+| 075 | How does face unlock work? | https://www.youtube.com/watch?v=TnBFntwYZao |
+| 076 | How video apps decide what to show you next | https://www.youtube.com/watch?v=Te4AwVhGhXs |
+| 077 | How AI noise cancellation works | https://www.youtube.com/watch?v=AOCsKOdInhg |
+| LF04 | 10 Places You Already Use AI Every Day (8:13) | https://www.youtube.com/watch?v=8-bR2bS3ny4 |
+
+069 and 072 arrived with no tags; they were re-added.
