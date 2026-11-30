@@ -351,3 +351,20 @@ Review notes: script 095 and its description were reworded so the narrator voice
 | LF04 | 10 Places You Already Use AI Every Day (8:13) | https://www.youtube.com/watch?v=8-bR2bS3ny4 |
 
 069 and 072 arrived with no tags; they were re-added.
+
+### 30 Nov 2026, 08:06 UTC run: batches 06–08 day 3 (public)
+
+| # | Title | YouTube |
+|---|---|---|
+| 078 | How do self-driving cars see the road? | https://www.youtube.com/watch?v=rOnDkOU9q7o |
+| 079 | Can AI predict the weather better than supercomputers? | https://www.youtube.com/watch?v=FRi_HtVsmts |
+| 080 | 3 checks before you trust an AI summary | https://www.youtube.com/watch?v=dftDma9zx0c |
+| 081 | AI makes scam emails look real | https://www.youtube.com/watch?v=1NdB-kMIUiI |
+| 082 | Use AI to plan a budget without risking your money | https://www.youtube.com/watch?v=e2-cGuZdtCc |
+| 083 | Custom AI assistants explained | https://www.youtube.com/watch?v=IR-0uXbnrRM |
+| 084 | What is AI slop? | https://www.youtube.com/watch?v=11IEaREe_jc |
+| 085 | Who coined the term artificial intelligence? | https://www.youtube.com/watch?v=17gbTcalRwQ |
+| 086 | What was the perceptron? | https://www.youtube.com/watch?v=mp74odx4ODY |
+| LF05 | How to Use AI Safely (8:41) | https://www.youtube.com/watch?v=jLKk4KHiisE |
+
+079 and 081 arrived with no tags; they were re-added.
