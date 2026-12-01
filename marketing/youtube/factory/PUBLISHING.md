@@ -368,3 +368,20 @@ Review notes: script 095 and its description were reworded so the narrator voice
 | LF05 | How to Use AI Safely (8:41) | https://www.youtube.com/watch?v=jLKk4KHiisE |
 
 079 and 081 arrived with no tags; they were re-added.
+
+### 1 Dec 2026, 08:05 UTC run: batches 06–08 day 4 (public)
+
+| # | Title | YouTube |
+|---|---|---|
+| 087 | When IBM Watson won Jeopardy! | https://www.youtube.com/watch?v=-sWNzNlnxG0 |
+| 088 | Who is Geoffrey Hinton? | https://www.youtube.com/watch?v=m3I_xgXNZAE |
+| 089 | The Chinese Room argument | https://www.youtube.com/watch?v=4_x2FYQmBYY |
+| 090 | What is backpropagation? | https://www.youtube.com/watch?v=qjytB2Czh2s |
+| 091 | What is AI alignment? | https://www.youtube.com/watch?v=A2qPAlC4iJc |
+| 092 | Where does AI bias come from? | https://www.youtube.com/watch?v=mmCsFHkkjPc |
+| 093 | What is the EU AI Act? | https://www.youtube.com/watch?v=Fz_IsdUgCTg |
+| 094 | Voice cloning: what's OK, and what's not? | https://www.youtube.com/watch?v=lp_mvHRpml4 |
+| 095 | How AI text-to-speech works | https://www.youtube.com/watch?v=65xJWui-Xtk |
+| LF06 | 25 AI Terms Everyone Should Know (9:19) | https://www.youtube.com/watch?v=BdqZ2qWGJq8 |
+
+091, 092, 094 and 095 arrived with no tags; they were re-added.
