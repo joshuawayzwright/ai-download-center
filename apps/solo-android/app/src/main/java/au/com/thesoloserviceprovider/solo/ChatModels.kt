@@ -94,6 +94,9 @@ data class ChatThread(
 
 data class ThreadSummary(val id: String, val title: String, val updatedAt: Long)
 
+/** Hands-free voice chat. OFF shows the normal message box. */
+enum class VoicePhase { OFF, LISTENING, THINKING, SPEAKING, PAUSED }
+
 data class UiState(
   val service: ServiceState = ServiceState.CHECKING,
   val statusMessage: String? = null,
@@ -117,6 +120,12 @@ data class UiState(
   val streamingText: String = "",
   val speakingMessageId: String? = null,
   val voiceAvailable: Boolean = false,
+  /** Hands-free voice chat: what it is doing right now. */
+  val voice: VoicePhase = VoicePhase.OFF,
+  /** Words heard so far while listening. */
+  val voiceHeard: String = "",
+  /** Why voice chat paused, shown in the voice bar. */
+  val voiceNote: String? = null,
   /** True when the server offers connected apps to this signed-in account. */
   val connectorsAvailable: Boolean = false,
   /** SOLO AI Pro (or a tester during the closed test): may connect apps. */

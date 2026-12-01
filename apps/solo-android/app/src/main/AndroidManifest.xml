@@ -2,11 +2,16 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Hands-free voice chat: the phone's own speech service listens inside the app and turns
+         speech into words. The app never stores or uploads audio; SOLO only receives the words. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Voice chat is optional: phones and Chromebooks without a microphone can still install SOLO. -->
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
 
-    <!-- Voice input and read aloud use the device's own speech services; the app never records audio. -->
     <queries>
+        <!-- Android 11+ only lets the app find the phone's speech service when it declares this. -->
         <intent>
-            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+            <action android:name="android.speech.RecognitionService" />
         </intent>
         <!-- Read aloud: Android 11+ only lets the app reach the phone's text-to-speech
              engine when it declares this. -->

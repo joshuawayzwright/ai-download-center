@@ -6,7 +6,8 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
-import android.speech.RecognizerIntent
+import android.Manifest
+import android.content.pm.PackageManager
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -43,6 +44,8 @@ import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.Menu
+import androidx.compose.material.icons.outlined.Mic
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.WifiOff
 import androidx.compose.material.icons.rounded.Add
@@ -70,6 +73,12 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberDrawerState
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -79,6 +88,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -100,6 +112,7 @@ import au.com.thesoloserviceprovider.solo.MarkdownText
 import au.com.thesoloserviceprovider.solo.Role
 import au.com.thesoloserviceprovider.solo.ServiceState
 import au.com.thesoloserviceprovider.solo.UiState
+import au.com.thesoloserviceprovider.solo.VoicePhase
 import kotlinx.coroutines.launch
 import java.text.DateFormat
 import java.util.Calendar
@@ -161,6 +174,9 @@ fun SoloApp(vm: ChatViewModel) {
         onRetry = vm::retry,
         onRegenerate = vm::regenerate,
         onSpeak = vm::toggleSpeak,
+        onVoiceStart = vm::startVoice,
+        onVoiceResume = vm::resumeVoice,
+        onVoiceStop = vm::stopVoice,
         onReport = { reportTarget = it },
         onSignIn = { openAccount(AccountMode.SIGN_IN) },
         onCreateAccount = { openAccount(AccountMode.CREATE) },
@@ -201,6 +217,9 @@ private fun ChatScaffold(
   onRetry: (ChatMessage) -> Unit,
   onRegenerate: () -> Unit,
   onSpeak: (ChatMessage) -> Unit,
+  onVoiceStart: () -> Unit = {},
+  onVoiceResume: () -> Unit = {},
+  onVoiceStop: () -> Unit = {},
   onReport: (ChatMessage) -> Unit,
   onSignIn: () -> Unit,
   onCreateAccount: () -> Unit,
@@ -213,10 +232,16 @@ private fun ChatScaffold(
   val haptics = LocalHapticFeedback.current
   var draft by rememberSaveable { mutableStateOf("") }
   val listState = rememberLazyListState()
-  val voice = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-    val spoken = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()?.trim()
-    if (!spoken.isNullOrEmpty()) draft = Conversation.truncate((draft.trim() + " " + spoken).trim(), Conversation.MAX_CHARS)
+  val scope = rememberCoroutineScope()
+  // Hands-free voice chat listens inside the app, so it needs the microphone permission.
+  val micPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+    if (granted) onVoiceStart()
+    else scope.launch {
+      snackbar.showSnackbar("Voice chat needs the microphone. Allow it in Settings › Apps › SOLO AI › Permissions.")
+    }
   }
+  // Leaving the app ends voice chat, so it never listens in the background.
+  LifecycleEventEffect(Lifecycle.Event.ON_STOP) { onVoiceStop() }
   val itemCount = state.messages.size + if (state.sending) 1 else 0
   LaunchedEffect(itemCount, state.streamingText.length / 120) {
     if (itemCount > 0) listState.animateScrollToItem(itemCount - 1)
@@ -249,7 +274,9 @@ private fun ChatScaffold(
       )
     },
     bottomBar = {
-      Composer(
+      if (state.voice != VoicePhase.OFF) {
+        VoiceBar(state, onTalk = onVoiceResume, onEnd = onVoiceStop)
+      } else Composer(
         state = state,
         draft = draft,
         onDraft = { draft = it },
@@ -259,10 +286,11 @@ private fun ChatScaffold(
         },
         onStop = onStop,
         onMic = {
-          voice.launch(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
-            .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            .putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-AU")
-            .putExtra(RecognizerIntent.EXTRA_PROMPT, "Ask SOLO AI"))
+          if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+            onVoiceStart()
+          } else {
+            micPermission.launch(Manifest.permission.RECORD_AUDIO)
+          }
         },
       )
     },
@@ -430,6 +458,45 @@ fun StatusCard(state: UiState, onSignIn: () -> Unit, onCreateAccount: () -> Unit
         Text("I already have an account. Sign in", color = Solo.Gold)
       }
     }
+  }
+}
+
+/** Shown instead of the message box during hands-free voice chat. */
+@Composable
+private fun VoiceBar(state: UiState, onTalk: () -> Unit, onEnd: () -> Unit) {
+  val pulse = rememberInfiniteTransition(label = "voice")
+  val glow by pulse.animateFloat(0.35f, 1f, infiniteRepeatable(tween(900, easing = LinearEasing), RepeatMode.Reverse), label = "glow")
+  val (title, detail) = when (state.voice) {
+    VoicePhase.LISTENING -> "Listening…" to state.voiceHeard.ifBlank { "Ask SOLO anything. Say \"stop\" to finish." }
+    VoicePhase.THINKING -> "SOLO is thinking…" to state.voiceHeard
+    VoicePhase.SPEAKING -> "SOLO is speaking" to "Tap Skip to talk now."
+    VoicePhase.PAUSED -> "Voice chat paused" to (state.voiceNote ?: "Tap Talk when you're ready.")
+    VoicePhase.OFF -> "" to ""
+  }
+  Column(Modifier.fillMaxWidth().background(Solo.Night).navigationBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp).testTag("voiceBar")) {
+    Row(
+      Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(Solo.Surface)
+        .border(1.dp, Solo.Gold.copy(alpha = if (state.voice == VoicePhase.LISTENING) glow else 0.4f), RoundedCornerShape(28.dp))
+        .padding(horizontal = 14.dp, vertical = 10.dp),
+      verticalAlignment = Alignment.CenterVertically,
+    ) {
+      Icon(Icons.Outlined.Mic, contentDescription = null,
+        tint = Solo.Gold.copy(alpha = if (state.voice == VoicePhase.LISTENING) glow else 0.6f), modifier = Modifier.size(28.dp))
+      Spacer(Modifier.width(12.dp))
+      Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}) {
+        Text(title, style = MaterialTheme.typography.titleSmall, color = Solo.Text)
+        if (detail.isNotBlank()) Text(detail, style = MaterialTheme.typography.bodySmall, color = Solo.TextMuted, maxLines = 3)
+      }
+      when (state.voice) {
+        VoicePhase.SPEAKING -> TextButton(onClick = onTalk) { Text("Skip", color = Solo.Gold) }
+        VoicePhase.PAUSED -> TextButton(onClick = onTalk) { Text("Talk", color = Solo.Gold) }
+        else -> {}
+      }
+      IconButton(onClick = onEnd) { Icon(Icons.Rounded.Close, contentDescription = "End voice chat", tint = Solo.Text) }
+    }
+    Text("Voice chat never taps Confirm for you. Say \"stop\" or tap × to end.",
+      style = MaterialTheme.typography.labelSmall, color = Solo.Steel, textAlign = TextAlign.Center,
+      modifier = Modifier.fillMaxWidth().padding(top = 6.dp))
   }
 }
 
