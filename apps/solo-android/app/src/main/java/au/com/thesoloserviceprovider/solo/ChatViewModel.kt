@@ -1,8 +1,6 @@
 package au.com.thesoloserviceprovider.solo
 
 import android.app.Application
-import android.content.Intent
-import android.speech.RecognizerIntent
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import androidx.lifecycle.AndroidViewModel
@@ -62,8 +60,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
   init {
     viewModelScope.launch(Dispatchers.IO) {
       threads = store.load().sortedByDescending { it.updatedAt }.toMutableList()
-      val voice = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
-        .resolveActivity(app.packageManager) != null
+      val voice = VoiceListener.isAvailable(app)
       _state.update { it.copy(threads = summaries(), voiceAvailable = voice) }
     }
     checkService()
@@ -364,6 +361,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
   private fun summaries() = threads.map { ThreadSummary(it.id, it.title, it.updatedAt) }
 
   fun newChat() {
+    stopVoice()
     stopGenerating()
     generation++
     conversation = Conversation().apply { setStream(true) }
@@ -371,6 +369,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
   }
 
   fun openThread(id: String) {
+    stopVoice()
     val t = threads.firstOrNull { it.id == id } ?: return
     stopGenerating()
     generation++
@@ -487,6 +486,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
           remainingDaily = r.remainingDaily ?: it.remainingDaily)
       }
       saveCurrent(messages)
+      afterVoiceReply(reply)
       return
     }
     if (r.code == "cancelled") {
@@ -507,6 +507,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
     }
     val failed = user.copy(status = MessageStatus.FAILED, error = r.error)
     _state.update { it.copy(messages = current.dropLast(1) + failed, sending = false, streamingText = "", toolNote = null) }
+    pauseVoice(r.error ?: "SOLO couldn't answer that. Tap Talk to try again.")
     when {
       signedIn && r.status == 401 -> {
         session.clear()
@@ -540,6 +541,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
   }
 
   fun stopGenerating() {
+    stopVoice()
     if (!_state.value.sending) return
     // Disconnecting can touch the network, so never on the main thread.
     viewModelScope.launch(Dispatchers.IO) { api.cancel() }
@@ -593,7 +595,10 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
     }
     engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
       override fun onStart(id: String?) {}
-      override fun onDone(id: String?) { _state.update { if (it.speakingMessageId == id) it.copy(speakingMessageId = null) else it } }
+      override fun onDone(id: String?) {
+        _state.update { if (it.speakingMessageId == id) it.copy(speakingMessageId = null) else it }
+        if (id != null && id == voiceUtterance) viewModelScope.launch(Dispatchers.Main) { onVoiceSpoken(id) }
+      }
       @Deprecated("Deprecated in Java") override fun onError(id: String?) { onDone(id) }
       override fun onError(id: String?, errorCode: Int) {
         onDone(id)
@@ -614,6 +619,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
   }
 
   fun toggleSpeak(message: ChatMessage) {
+    stopVoice()
     if (_state.value.speakingMessageId == message.id) {
       pendingSpeech = null
       tts?.stop()
@@ -646,6 +652,111 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
     }
   }
 
+  // ---- Hands-free voice chat ------------------------------------------------------
+  // Listen, send what was heard, read the reply aloud, then listen again, until the user
+  // ends it. Main thread only. Voice chat never taps Confirm: a reply with a Confirm card
+  // pauses until the user acts on the card.
+
+  private var voiceListener: VoiceListener? = null
+  private var voiceSilences = 0
+  /** Utterance id of the reply voice chat is reading aloud. */
+  private var voiceUtterance: String? = null
+
+  private val voiceEvents = object : VoiceListener.Events {
+    override fun onPartial(text: String) {
+      _state.update { if (it.voice == VoicePhase.LISTENING) it.copy(voiceHeard = text) else it }
+    }
+
+    override fun onHeard(text: String) {
+      if (_state.value.voice != VoicePhase.LISTENING) return
+      voiceSilences = 0
+      if (VoicePolicy.isStopCommand(text)) { stopVoice(); return }
+      val message = Conversation.truncate(text, Conversation.MAX_CHARS)
+      _state.update { it.copy(voice = VoicePhase.THINKING, voiceHeard = message, voiceNote = null) }
+      send(message)
+      // send() can refuse (for example the daily limit was reached): don't sit "thinking".
+      if (!_state.value.sending) pauseVoice("SOLO couldn't take that message. Tap Talk to try again.")
+    }
+
+    override fun onNothingHeard() {
+      if (_state.value.voice != VoicePhase.LISTENING) return
+      voiceSilences++
+      if (VoicePolicy.listenAgainAfterSilence(voiceSilences)) listen()
+      else pauseVoice("Paused because I didn't hear anything. Tap Talk when you're ready.")
+    }
+
+    override fun onVoiceError(message: String) { pauseVoice(message) }
+  }
+
+  /** Starts hands-free voice chat. The microphone permission is already granted. */
+  fun startVoice() {
+    val s = _state.value
+    if (!s.canChat || s.sending) return
+    tts?.stop()
+    pendingSpeech = null
+    voiceSilences = 0
+    _state.update { it.copy(speakingMessageId = null, voice = VoicePhase.LISTENING, voiceHeard = "", voiceNote = null) }
+    listen()
+  }
+
+  /** Talk again after a pause, or skip the rest of a reply being read aloud. */
+  fun resumeVoice() {
+    if (_state.value.voice == VoicePhase.OFF || _state.value.sending) return
+    voiceUtterance = null
+    tts?.stop()
+    voiceSilences = 0
+    _state.update { it.copy(speakingMessageId = null, voice = VoicePhase.LISTENING, voiceHeard = "", voiceNote = null) }
+    listen()
+  }
+
+  fun stopVoice() {
+    if (_state.value.voice == VoicePhase.OFF) return
+    voiceListener?.cancel()
+    if (voiceUtterance != null) { voiceUtterance = null; tts?.stop() }
+    _state.update { it.copy(voice = VoicePhase.OFF, voiceHeard = "", voiceNote = null, speakingMessageId = null) }
+  }
+
+  private fun listen() {
+    val listener = voiceListener ?: VoiceListener(getApplication(), voiceEvents).also { voiceListener = it }
+    _state.update { it.copy(voice = VoicePhase.LISTENING, voiceHeard = "") }
+    listener.start()
+  }
+
+  private fun pauseVoice(note: String) {
+    if (_state.value.voice == VoicePhase.OFF) return
+    voiceListener?.cancel()
+    voiceUtterance = null
+    _state.update { it.copy(voice = VoicePhase.PAUSED, voiceNote = note, voiceHeard = "") }
+  }
+
+  private fun afterVoiceReply(reply: ChatMessage) {
+    if (_state.value.voice != VoicePhase.THINKING) return
+    val spoken = MarkdownText.plain(reply.text)
+    when (VoicePolicy.afterReply(reply.actions.isNotEmpty(), spoken)) {
+      VoicePolicy.AfterReply.PAUSE_FOR_CONFIRM ->
+        pauseVoice("Nothing changes until you tap Confirm on the card. Then tap Talk to keep going.")
+      VoicePolicy.AfterReply.LISTEN -> listen()
+      VoicePolicy.AfterReply.SPEAK -> {
+        val engine = tts
+        if (engine == null || ttsStatus != Tts.READY) {
+          pauseVoice(NO_VOICE)
+          return
+        }
+        voiceUtterance = reply.id
+        _state.update { it.copy(voice = VoicePhase.SPEAKING) }
+        if (mediaVolumeOff()) notify("Your media volume is off. Turn it up to hear SOLO.")
+        speakNow(engine, reply.id, spoken)
+        if (_state.value.speakingMessageId != reply.id) pauseVoice(NO_VOICE)
+      }
+    }
+  }
+
+  private fun onVoiceSpoken(id: String) {
+    if (id != voiceUtterance || _state.value.voice != VoicePhase.SPEAKING) return
+    voiceUtterance = null
+    listen()
+  }
+
   private fun notify(text: String) {
     _notices.trySend(text)
   }
@@ -653,6 +764,8 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
   override fun onCleared() {
     generation++
     if (_state.value.sending) Thread { api.cancel() }.start()
+    voiceListener?.release()
+    voiceListener = null
     tts?.shutdown()
     super.onCleared()
   }
