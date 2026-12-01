@@ -287,7 +287,7 @@ fun SoloMessage(
 
 /** The icon for a connected app. */
 fun connectorIcon(provider: String?): androidx.compose.ui.graphics.vector.ImageVector = when (provider) {
-  "google_contacts" -> Icons.Outlined.Contacts
+  "google_contacts", "microsoft_contacts" -> Icons.Outlined.Contacts
   "google_tasks" -> Icons.Outlined.TaskAlt
   "google_drive" -> Icons.Outlined.Folder
   "google_maps" -> Icons.Outlined.Map

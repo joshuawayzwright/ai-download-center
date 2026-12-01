@@ -126,6 +126,10 @@ data class UiState(
   val voiceHeard: String = "",
   /** Why voice chat paused, shown in the voice bar. */
   val voiceNote: String? = null,
+  /** English read-aloud voices on this phone, male ones first. */
+  val voiceOptions: List<VoiceOption> = emptyList(),
+  /** The voice SOLO reads aloud with (a VoiceOption name). */
+  val selectedVoice: String? = null,
   /** True when the server offers connected apps to this signed-in account. */
   val connectorsAvailable: Boolean = false,
   /** SOLO AI Pro (or a tester during the closed test): may connect apps. */

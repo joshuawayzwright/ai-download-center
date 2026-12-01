@@ -150,6 +150,8 @@ fun SoloApp(vm: ChatViewModel) {
       onConnect = vm::connect,
       onDisconnect = vm::disconnect,
       onPickFiles = vm::pickDriveFiles,
+      onSelectVoice = vm::selectVoice,
+      onPreviewVoice = vm::previewVoice,
     )
   } else {
     ModalNavigationDrawer(

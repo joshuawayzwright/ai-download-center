@@ -26,12 +26,15 @@ import androidx.compose.material.icons.outlined.Mail
 import androidx.compose.material.icons.outlined.PersonAdd
 import androidx.compose.material.icons.outlined.PersonRemove
 import androidx.compose.material.icons.outlined.Policy
+import androidx.compose.material.icons.outlined.RecordVoiceOver
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -68,6 +71,8 @@ fun SettingsScreen(
   onConnect: suspend (String) -> String? = { null },
   onDisconnect: (String) -> Unit = {},
   onPickFiles: suspend () -> String? = { null },
+  onSelectVoice: (String) -> Unit = {},
+  onPreviewVoice: () -> Unit = {},
 ) {
   val context = LocalContext.current
   val scope = rememberCoroutineScope()
@@ -76,6 +81,7 @@ fun SettingsScreen(
   var deleting by remember { mutableStateOf(false) }
   var deleteError by remember { mutableStateOf<String?>(null) }
   var showLicences by remember { mutableStateOf(false) }
+  var showAllVoices by remember { mutableStateOf(false) }
   var confirmDisconnect by remember { mutableStateOf<au.com.thesoloserviceprovider.solo.ConnectedApp?>(null) }
   fun open(url: String) = context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
 
@@ -101,7 +107,7 @@ fun SettingsScreen(
                 state.signedIn && state.remainingDaily != null ->
                   "${plan(state.tier)}${state.remainingDaily} messages left today"
                 state.signedIn && state.tier == "free" -> "Free account"
-                state.signedIn -> "Early access member"
+                state.signedIn -> "SOLO AI Pro"
                 state.signupEnabled -> "Create a free account or sign in"
                 else -> "Sign in with your invited account"
               },
@@ -146,6 +152,34 @@ fun SettingsScreen(
             }
           }
           Text("SOLO AI never changes anything without your tap on Confirm. Disconnect at any time.",
+            style = MaterialTheme.typography.bodySmall, color = Solo.TextMuted,
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 14.dp))
+        }
+      }
+      if (state.voiceOptions.isNotEmpty()) {
+        Section("Voice") {
+          val current = state.voiceOptions.firstOrNull { it.name == state.selectedVoice }
+          Item(Icons.Outlined.RecordVoiceOver, "Play a sample", current?.label ?: "Your phone's default voice",
+            tag = "voice-preview", onClick = onPreviewVoice)
+          val shown = if (showAllVoices) state.voiceOptions else state.voiceOptions.take(6)
+          for (option in shown) {
+            Row(
+              Modifier.testTag("voice-${option.name}").fillMaxWidth().heightIn(min = 48.dp)
+                .clickable { onSelectVoice(option.name) }.padding(horizontal = 16.dp, vertical = 4.dp),
+              verticalAlignment = Alignment.CenterVertically,
+            ) {
+              RadioButton(selected = option.name == state.selectedVoice, onClick = { onSelectVoice(option.name) },
+                colors = RadioButtonDefaults.colors(selectedColor = Solo.Gold, unselectedColor = Solo.TextMuted))
+              Spacer(Modifier.width(8.dp))
+              Text(option.label, style = MaterialTheme.typography.bodyLarge, color = Solo.Text)
+            }
+          }
+          if (!showAllVoices && state.voiceOptions.size > 6) {
+            TextButton(onClick = { showAllVoices = true }, modifier = Modifier.padding(start = 8.dp)) {
+              Text("Show all ${state.voiceOptions.size} voices", color = Solo.Gold)
+            }
+          }
+          Text("Voices come from your phone's text-to-speech app. For more, open your phone's Settings and search \"Text-to-speech\".",
             style = MaterialTheme.typography.bodySmall, color = Solo.TextMuted,
             modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 14.dp))
         }
@@ -250,7 +284,7 @@ private fun Section(title: String, content: @Composable () -> Unit) {
 
 private fun plan(tier: String?) = when (tier) {
   "free" -> "Free account · "
-  "member" -> "Early access · "
+  "member" -> "SOLO AI Pro · "
   else -> ""
 }
 

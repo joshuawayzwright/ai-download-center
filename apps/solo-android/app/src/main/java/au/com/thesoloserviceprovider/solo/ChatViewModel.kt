@@ -605,8 +605,42 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
         notify("Read aloud stopped. Check your phone's text-to-speech voice and media volume.")
       }
     })
+    applyVoice(engine)
     ttsStatus = Tts.READY
     pendingSpeech?.let { (id, text) -> pendingSpeech = null; speakNow(engine, id, text) }
+  }
+
+  private val voicePrefs by lazy { getApplication<Application>().getSharedPreferences("solo_voice", android.content.Context.MODE_PRIVATE) }
+
+  /** Uses the chosen voice (a male one by default), slightly deeper, and lists the choices. */
+  private fun applyVoice(engine: TextToSpeech) {
+    val installed = try {
+      engine.voices.orEmpty().filterNot { TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED in it.features.orEmpty() }
+    } catch (e: Exception) { emptyList() }
+    val options = VoiceCatalog.options(installed.map { Triple(it.name, it.locale, it.isNetworkConnectionRequired) })
+    val chosen = VoiceCatalog.choose(options, voicePrefs.getString("voice", null))
+    chosen?.let { option -> installed.firstOrNull { it.name == option.name }?.let { v -> try { engine.voice = v } catch (e: Exception) {} } }
+    try { engine.setPitch(VoiceCatalog.PITCH); engine.setSpeechRate(VoiceCatalog.RATE) } catch (e: Exception) {}
+    _state.update { it.copy(voiceOptions = options, selectedVoice = chosen?.name) }
+  }
+
+  /** Switches SOLO's read-aloud voice and plays a short sample. */
+  fun selectVoice(name: String) {
+    val engine = tts ?: return
+    if (ttsStatus != Tts.READY) return
+    val voice = try { engine.voices.orEmpty().firstOrNull { it.name == name } } catch (e: Exception) { null } ?: return
+    try { engine.voice = voice } catch (e: Exception) { notify("That voice isn't available right now."); return }
+    voicePrefs.edit().putString("voice", name).apply()
+    _state.update { it.copy(selectedVoice = name) }
+    previewVoice()
+  }
+
+  fun previewVoice() {
+    val engine = tts ?: return
+    if (ttsStatus != Tts.READY) { notify(NO_VOICE); return }
+    stopVoice()
+    if (mediaVolumeOff()) notify("Your media volume is off. Turn it up to hear SOLO.")
+    engine.speak(VoiceCatalog.PREVIEW, TextToSpeech.QUEUE_FLUSH, null, "voice-preview")
   }
 
   /** Australian English if the phone has it, otherwise any English voice. */
