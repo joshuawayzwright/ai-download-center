@@ -56,6 +56,13 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
   private var serviceGeneration = 0
   private var sendJob: Job? = null
   private var tts: TextToSpeech? = null
+  private val reviewStore = ReviewStore(app)
+  /** No rating request in a session where the user reported a reply. */
+  private var reportedThisSession = false
+
+  private val _reviewRequests = Channel<Unit>(Channel.CONFLATED)
+  /** Ask Google Play to show its rating dialog (the activity launches it). */
+  val reviewRequests = _reviewRequests.receiveAsFlow()
 
   init {
     viewModelScope.launch(Dispatchers.IO) {
@@ -199,7 +206,10 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
         it.copy(state = if (result.ok) ActionState.DONE else if (access == null) ActionState.PENDING else ActionState.FAILED,
           result = result.message, url = result.url)
       }
-      withContext(Dispatchers.Main) { saveCurrent(_state.value.messages) }
+      withContext(Dispatchers.Main) {
+        saveCurrent(_state.value.messages)
+        if (result.ok) goodMoment()
+      }
     }
   }
 
@@ -487,6 +497,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
       }
       saveCurrent(messages)
       afterVoiceReply(reply)
+      goodMoment()
       return
     }
     if (r.code == "cancelled") {
@@ -552,6 +563,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
   fun report(message: ChatMessage, reasonIndex: Int, note: String) {
     val requestId = message.requestId ?: return
     val reason = REPORT_REASONS.getOrElse(reasonIndex) { "other" }
+    reportedThisSession = true
     val reported = Conversation.truncate(message.text, Conversation.MAX_ASSISTANT_CHARS)
     viewModelScope.launch(Dispatchers.IO) {
       val token = currentAccessToken()
@@ -789,6 +801,25 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
     if (id != voiceUtterance || _state.value.voice != VoicePhase.SPEAKING) return
     voiceUtterance = null
     listen()
+  }
+
+  // ---- Rating request ----------------------------------------------------------------
+  // A reply finished or a confirmed change went through. Counts towards asking for a
+  // Google Play rating (ReviewPolicy), but never mid voice chat, while SOLO is writing,
+  // or while a Confirm card is still waiting for the user. Main thread only.
+  private fun goodMoment() {
+    val now = System.currentTimeMillis()
+    val record = ReviewPolicy.afterGoodMoment(reviewStore.load(), now)
+    val s = _state.value
+    val waiting = s.messages.lastOrNull()?.actions.orEmpty()
+      .any { it.state == ActionState.PENDING || it.state == ActionState.RUNNING }
+    val busy = s.voice != VoicePhase.OFF || s.sending || waiting
+    if (ReviewPolicy.shouldAsk(record, now, reportedThisSession, busy)) {
+      reviewStore.save(record.copy(lastAskedMs = now))
+      _reviewRequests.trySend(Unit)
+    } else {
+      reviewStore.save(record)
+    }
   }
 
   private fun notify(text: String) {
