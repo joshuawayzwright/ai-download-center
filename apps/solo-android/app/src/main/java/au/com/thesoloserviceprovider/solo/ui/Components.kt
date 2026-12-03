@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -40,6 +41,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Map
+import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.TaskAlt
 import androidx.compose.material.icons.outlined.Contacts
@@ -287,9 +289,10 @@ fun SoloMessage(
 
 /** The icon for a connected app. */
 fun connectorIcon(provider: String?): androidx.compose.ui.graphics.vector.ImageVector = when (provider) {
-  "google_contacts" -> Icons.Outlined.Contacts
+  "google_contacts", "microsoft_contacts" -> Icons.Outlined.Contacts
   "google_tasks" -> Icons.Outlined.TaskAlt
   "google_drive" -> Icons.Outlined.Folder
+  "google_gmail_send", "google_gmail_read" -> Icons.Outlined.Email
   "google_maps" -> Icons.Outlined.Map
   else -> Icons.Outlined.CalendarMonth
 }
@@ -315,6 +318,14 @@ fun ActionCardView(card: au.com.thesoloserviceprovider.solo.ActionCard, onConfir
     for ((i, line) in card.lines.withIndex()) {
       Text(line, style = if (i == 0) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium,
         color = if (i == 0) Solo.Text else Solo.TextMuted, modifier = Modifier.padding(top = if (i == 0) 8.dp else 2.dp))
+    }
+    // An email is shown in full, scrollable, so the user reads exactly what will be sent.
+    card.body?.let { body ->
+      Box(
+        Modifier.padding(top = 8.dp).fillMaxWidth().heightIn(max = 260.dp).clip(RoundedCornerShape(10.dp))
+          .background(Solo.Night).verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(10.dp)
+          .testTag("action-email-body"),
+      ) { Text(body, style = MaterialTheme.typography.bodyMedium, color = Solo.Text) }
     }
     when (state) {
       au.com.thesoloserviceprovider.solo.ActionState.PENDING -> Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {

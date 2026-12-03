@@ -45,6 +45,8 @@ data class ActionCard(
   val result: String? = null,
   /** An https link to what was made, e.g. the new Google Doc. */
   val url: String? = null,
+  /** The whole email a send card will send, shown in full before Confirm. */
+  val body: String? = null,
 )
 
 /** An app the account can connect in Settings → Connected apps. [builtin] apps need no sign-in. */
@@ -126,6 +128,10 @@ data class UiState(
   val voiceHeard: String = "",
   /** Why voice chat paused, shown in the voice bar. */
   val voiceNote: String? = null,
+  /** English read-aloud voices on this phone, male ones first. */
+  val voiceOptions: List<VoiceOption> = emptyList(),
+  /** The voice SOLO reads aloud with (a VoiceOption name). */
+  val selectedVoice: String? = null,
   /** True when the server offers connected apps to this signed-in account. */
   val connectorsAvailable: Boolean = false,
   /** SOLO AI Pro (or a tester during the closed test): may connect apps. */

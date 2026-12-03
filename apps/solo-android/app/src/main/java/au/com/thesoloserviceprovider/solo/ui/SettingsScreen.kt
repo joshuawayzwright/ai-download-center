@@ -26,12 +26,17 @@ import androidx.compose.material.icons.outlined.Mail
 import androidx.compose.material.icons.outlined.PersonAdd
 import androidx.compose.material.icons.outlined.PersonRemove
 import androidx.compose.material.icons.outlined.Policy
+import androidx.compose.material.icons.outlined.RecordVoiceOver
+import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.outlined.StarRate
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -68,6 +73,8 @@ fun SettingsScreen(
   onConnect: suspend (String) -> String? = { null },
   onDisconnect: (String) -> Unit = {},
   onPickFiles: suspend () -> String? = { null },
+  onSelectVoice: (String) -> Unit = {},
+  onPreviewVoice: () -> Unit = {},
 ) {
   val context = LocalContext.current
   val scope = rememberCoroutineScope()
@@ -76,6 +83,9 @@ fun SettingsScreen(
   var deleting by remember { mutableStateOf(false) }
   var deleteError by remember { mutableStateOf<String?>(null) }
   var showLicences by remember { mutableStateOf(false) }
+  var showAllVoices by remember { mutableStateOf(false) }
+  var page by remember { mutableStateOf<InAppLink?>(null) }
+  page?.let { link -> InAppPage(link, onBack = { page = null }); return }
   var confirmDisconnect by remember { mutableStateOf<au.com.thesoloserviceprovider.solo.ConnectedApp?>(null) }
   fun open(url: String) = context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
 
@@ -101,7 +111,7 @@ fun SettingsScreen(
                 state.signedIn && state.remainingDaily != null ->
                   "${plan(state.tier)}${state.remainingDaily} messages left today"
                 state.signedIn && state.tier == "free" -> "Free account"
-                state.signedIn -> "Early access member"
+                state.signedIn -> "SOLO AI Pro"
                 state.signupEnabled -> "Create a free account or sign in"
                 else -> "Sign in with your invited account"
               },
@@ -150,6 +160,34 @@ fun SettingsScreen(
             modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 14.dp))
         }
       }
+      if (state.voiceOptions.isNotEmpty()) {
+        Section("Voice") {
+          val current = state.voiceOptions.firstOrNull { it.name == state.selectedVoice }
+          Item(Icons.Outlined.RecordVoiceOver, "Play a sample", current?.label ?: "Your phone's default voice",
+            tag = "voice-preview", onClick = onPreviewVoice)
+          val shown = if (showAllVoices) state.voiceOptions else state.voiceOptions.take(6)
+          for (option in shown) {
+            Row(
+              Modifier.testTag("voice-${option.name}").fillMaxWidth().heightIn(min = 48.dp)
+                .clickable { onSelectVoice(option.name) }.padding(horizontal = 16.dp, vertical = 4.dp),
+              verticalAlignment = Alignment.CenterVertically,
+            ) {
+              RadioButton(selected = option.name == state.selectedVoice, onClick = { onSelectVoice(option.name) },
+                colors = RadioButtonDefaults.colors(selectedColor = Solo.Gold, unselectedColor = Solo.TextMuted))
+              Spacer(Modifier.width(8.dp))
+              Text(option.label, style = MaterialTheme.typography.bodyLarge, color = Solo.Text)
+            }
+          }
+          if (!showAllVoices && state.voiceOptions.size > 6) {
+            TextButton(onClick = { showAllVoices = true }, modifier = Modifier.padding(start = 8.dp)) {
+              Text("Show all ${state.voiceOptions.size} voices", color = Solo.Gold)
+            }
+          }
+          Text("Voices come from your phone's text-to-speech app. For more, open your phone's Settings and search \"Text-to-speech\".",
+            style = MaterialTheme.typography.bodySmall, color = Solo.TextMuted,
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 14.dp))
+        }
+      }
       Section("Your data") {
         Item(Icons.Outlined.DeleteSweep, "Delete all conversations", "They're stored only on this phone") { confirmClear = true }
         if (state.signedIn) {
@@ -163,8 +201,10 @@ fun SettingsScreen(
         }
       }
       Section("About") {
-        Item(Icons.Outlined.Policy, "Privacy notice") { open("$SITE/privacy.html#solo-ai") }
-        Item(Icons.Outlined.Policy, "Terms") { open("$SITE/terms.html") }
+        Item(Icons.Outlined.Policy, "Privacy notice", tag = "privacy") { page = InAppLink("Privacy notice", "$SITE/privacy.html#solo-ai") }
+        Item(Icons.Outlined.Policy, "Terms", tag = "terms") { page = InAppLink("Terms", "$SITE/terms.html") }
+        Item(Icons.Outlined.StarRate, "Rate SOLO AI", "Tell us what you think on Google Play", tag = "rate") { rate(context) }
+        Item(Icons.Outlined.Share, "Share SOLO AI", "Send a friend the link", tag = "share-app") { shareApp(context) }
         Item(Icons.AutoMirrored.Outlined.OpenInNew, "Contact and support") { open("$SITE/contact.html") }
         Item(Icons.AutoMirrored.Outlined.OpenInNew, "AI Download Centre") { open("https://joshuawayzwright.github.io/ai-download-center/") }
         Item(Icons.Outlined.Policy, "Open-source licences", "Inter typeface (SIL Open Font License)") { showLicences = true }
@@ -250,7 +290,7 @@ private fun Section(title: String, content: @Composable () -> Unit) {
 
 private fun plan(tier: String?) = when (tier) {
   "free" -> "Free account · "
-  "member" -> "Early access · "
+  "member" -> "SOLO AI Pro · "
   else -> ""
 }
 
@@ -293,4 +333,22 @@ private fun ConnectorRow(name: String, icon: androidx.compose.ui.graphics.vector
       }
     }
   }
+}
+
+const val PLAY_LINK = "https://play.google.com/store/apps/details?id=au.com.thesoloserviceprovider.solo"
+
+/** Opens SOLO AI in the Play Store app (to rate it), or on the Play website if the store app is missing. */
+private fun rate(context: android.content.Context) {
+  try {
+    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=au.com.thesoloserviceprovider.solo"))
+      .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+  } catch (e: Exception) {
+    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PLAY_LINK)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+  }
+}
+
+private fun shareApp(context: android.content.Context) {
+  val send = Intent(Intent.ACTION_SEND).setType("text/plain")
+    .putExtra(Intent.EXTRA_TEXT, "I'm using SOLO AI, an AI business assistant for solo operators: $PLAY_LINK")
+  context.startActivity(Intent.createChooser(send, "Share SOLO AI").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
 }

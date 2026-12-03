@@ -244,6 +244,38 @@ public class SoloApiTest {
     assertEquals("Add task", actions.get(0).confirmLabel);
   }
 
+  @Test public void emailCardsShowEveryRecipientAndTheWholeBody() throws Exception {
+    StringBuilder longBody = new StringBuilder("Hi Dave,\n\n");
+    for (int i = 0; i < 400; i++) longBody.append("Line ").append(i).append(" of the quote.\n");
+    String bigToken = "v1." + new String(new char[20000]).replace('\0', 'A');
+    JSONObject card = new JSONObject().put("token", bigToken).put("provider", "google_gmail_send")
+        .put("title", "Send email from Gmail").put("confirmLabel", "Send email")
+        .put("lines", new org.json.JSONArray().put("To: dave@example.com").put("Subject: Quote").put("Hi Dave, cut short"))
+        .put("email", new JSONObject().put("to", new org.json.JSONArray().put("dave@example.com").put("sam@example.com"))
+            .put("cc", new org.json.JSONArray()).put("subject", "Quote for Smith St").put("body", longBody.toString()));
+    java.util.List<SoloApi.Action> actions = SoloApi.parseActions(new JSONObject().put("actions", new org.json.JSONArray().put(card)));
+    assertEquals(1, actions.size());
+    assertEquals(java.util.Arrays.asList("To: dave@example.com, sam@example.com", "Subject: Quote for Smith St"), actions.get(0).lines);
+    // The full body, line breaks included, not the 200-character card line.
+    assertEquals(longBody.toString().trim(), actions.get(0).body);
+  }
+
+  @Test public void emailCardsWithNoRecipientOrBodyAreDropped() throws Exception {
+    String token = "v1.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+    org.json.JSONArray cards = new org.json.JSONArray()
+        .put(new JSONObject().put("token", token).put("provider", "google_gmail_send").put("title", "Send email")
+            .put("email", new JSONObject().put("to", new org.json.JSONArray()).put("subject", "x").put("body", "Hello")))
+        .put(new JSONObject().put("token", token).put("provider", "google_gmail_send").put("title", "Send email")
+            .put("email", new JSONObject().put("to", new org.json.JSONArray().put("a@example.com")).put("subject", "x").put("body", " ")));
+    assertTrue(SoloApi.parseActions(new JSONObject().put("actions", cards)).isEmpty());
+  }
+
+  @Test public void outlookAndGmailAreKnownConnectors() {
+    for (String p : new String[] {"google_gmail_send", "google_gmail_read", "microsoft_calendar", "microsoft_contacts"}) {
+      assertTrue(p, SoloApi.KNOWN_CONNECTORS.contains(p));
+    }
+  }
+
   @Test public void streamedDoneCarriesConfirmCards() throws Exception {
     StringBuilder deltas = new StringBuilder();
     SoloApi.Result r = stream(sse(

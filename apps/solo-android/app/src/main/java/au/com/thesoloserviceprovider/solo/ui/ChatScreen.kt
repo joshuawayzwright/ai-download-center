@@ -113,6 +113,7 @@ import au.com.thesoloserviceprovider.solo.Role
 import au.com.thesoloserviceprovider.solo.ServiceState
 import au.com.thesoloserviceprovider.solo.UiState
 import au.com.thesoloserviceprovider.solo.VoicePhase
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.text.DateFormat
 import java.util.Calendar
@@ -150,8 +151,18 @@ fun SoloApp(vm: ChatViewModel) {
       onConnect = vm::connect,
       onDisconnect = vm::disconnect,
       onPickFiles = vm::pickDriveFiles,
+      onSelectVoice = vm::selectVoice,
+      onPreviewVoice = vm::previewVoice,
     )
   } else {
+    // Back on the chat screen asks once before closing the app (tester feedback): a second
+    // press within a few seconds closes it.
+    var exitArmed by remember { mutableStateOf(false) }
+    BackHandler(enabled = !exitArmed && drawer.isClosed) {
+      exitArmed = true
+      scope.launch { snackbar.showSnackbar("Press back again to close SOLO AI") }
+      scope.launch { delay(2500); exitArmed = false }
+    }
     ModalNavigationDrawer(
       drawerState = drawer,
       drawerContent = {
