@@ -40,6 +40,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Map
+import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.TaskAlt
 import androidx.compose.material.icons.outlined.Contacts
@@ -290,6 +291,7 @@ fun connectorIcon(provider: String?): androidx.compose.ui.graphics.vector.ImageV
   "google_contacts", "microsoft_contacts" -> Icons.Outlined.Contacts
   "google_tasks" -> Icons.Outlined.TaskAlt
   "google_drive" -> Icons.Outlined.Folder
+  "google_gmail_send", "google_gmail_read" -> Icons.Outlined.Email
   "google_maps" -> Icons.Outlined.Map
   else -> Icons.Outlined.CalendarMonth
 }
