@@ -56,6 +56,13 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
   private var serviceGeneration = 0
   private var sendJob: Job? = null
   private var tts: TextToSpeech? = null
+  private val reviewStore = ReviewStore(app)
+  /** No rating request in a session where the user reported a reply. */
+  private var reportedThisSession = false
+
+  private val _reviewRequests = Channel<Unit>(Channel.CONFLATED)
+  /** Ask Google Play to show its rating dialog (the activity launches it). */
+  val reviewRequests = _reviewRequests.receiveAsFlow()
 
   init {
     viewModelScope.launch(Dispatchers.IO) {
@@ -190,6 +197,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
   fun confirmAction(messageId: String, token: String) {
     val card = _state.value.messages.firstOrNull { it.id == messageId }?.actions?.firstOrNull { it.token == token } ?: return
     if (card.state != ActionState.PENDING) return
+    if (card.provider == "phone_sms") { openMessage(messageId, card); return }
     updateAction(messageId, token) { it.copy(state = ActionState.RUNNING) }
     viewModelScope.launch(Dispatchers.IO) {
       val access = currentAccessToken()
@@ -199,8 +207,34 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
         it.copy(state = if (result.ok) ActionState.DONE else if (access == null) ActionState.PENDING else ActionState.FAILED,
           result = result.message, url = result.url)
       }
-      withContext(Dispatchers.Main) { saveCurrent(_state.value.messages) }
+      withContext(Dispatchers.Main) {
+        saveCurrent(_state.value.messages)
+        if (result.ok) goodMoment()
+      }
     }
+  }
+
+  /**
+   * A text message card never goes through the server: Confirm opens the phone's messages app
+   * (or WhatsApp) with the number and text filled in, and the user presses send there.
+   */
+  private fun openMessage(messageId: String, card: ActionCard) {
+    val to = card.messageTo
+    val body = card.body
+    val intent = if (to == null || body == null) null else MessageIntents.build(to, body, card.messageChannel)
+    val opened = intent != null && try {
+      getApplication<Application>().startActivity(intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+      true
+    } catch (_: android.content.ActivityNotFoundException) {
+      false
+    }
+    val app = if (card.messageChannel == "whatsapp") "WhatsApp" else "your messages app"
+    updateAction(messageId, card.token) {
+      if (opened) it.copy(state = ActionState.DONE, result = "Opened $app. Check the message, then press send.")
+      else it.copy(state = ActionState.FAILED, result = "Couldn't open $app on this phone.")
+    }
+    saveCurrent(_state.value.messages)
+    if (opened) goodMoment()
   }
 
   fun cancelAction(messageId: String, token: String) {
@@ -479,7 +513,8 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
       val reply = ChatMessage(UUID.randomUUID().toString(), Role.SOLO, r.reply,
         requestId = if (signedIn) sent.requestId else null, truncated = r.truncated,
         sources = r.sources.map { Source(it.title, it.url) }, connectors = r.connectors.toList(),
-        actions = r.actions.map { ActionCard(it.token, it.provider, it.title, it.lines.toList(), it.confirmLabel, body = it.body) })
+        actions = r.actions.map { ActionCard(it.token, it.provider, it.title, it.lines.toList(), it.confirmLabel, body = it.body,
+          messageTo = it.messageTo, messageChannel = it.messageChannel) })
       val messages = current + reply
       _state.update {
         it.copy(messages = messages, sending = false, streamingText = "", toolNote = null,
@@ -487,6 +522,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
       }
       saveCurrent(messages)
       afterVoiceReply(reply)
+      goodMoment()
       return
     }
     if (r.code == "cancelled") {
@@ -552,6 +588,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
   fun report(message: ChatMessage, reasonIndex: Int, note: String) {
     val requestId = message.requestId ?: return
     val reason = REPORT_REASONS.getOrElse(reasonIndex) { "other" }
+    reportedThisSession = true
     val reported = Conversation.truncate(message.text, Conversation.MAX_ASSISTANT_CHARS)
     viewModelScope.launch(Dispatchers.IO) {
       val token = currentAccessToken()
@@ -789,6 +826,25 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
     if (id != voiceUtterance || _state.value.voice != VoicePhase.SPEAKING) return
     voiceUtterance = null
     listen()
+  }
+
+  // ---- Rating request ----------------------------------------------------------------
+  // A reply finished or a confirmed change went through. Counts towards asking for a
+  // Google Play rating (ReviewPolicy), but never mid voice chat, while SOLO is writing,
+  // or while a Confirm card is still waiting for the user. Main thread only.
+  private fun goodMoment() {
+    val now = System.currentTimeMillis()
+    val record = ReviewPolicy.afterGoodMoment(reviewStore.load(), now)
+    val s = _state.value
+    val waiting = s.messages.lastOrNull()?.actions.orEmpty()
+      .any { it.state == ActionState.PENDING || it.state == ActionState.RUNNING }
+    val busy = s.voice != VoicePhase.OFF || s.sending || waiting
+    if (ReviewPolicy.shouldAsk(record, now, reportedThisSession, busy)) {
+      reviewStore.save(record.copy(lastAskedMs = now))
+      _reviewRequests.trySend(Unit)
+    } else {
+      reviewStore.save(record)
+    }
   }
 
   private fun notify(text: String) {

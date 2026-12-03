@@ -30,6 +30,19 @@ class HistoryStoreTest {
     assertEquals("assistant", loaded[0].history[1].role)
   }
 
+  @Test fun roundTripsTextMessageCards() {
+    val store = HistoryStore(File(Files.createTempDirectory("solo").toFile(), "c.json"))
+    val card = ActionCard("v1.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "phone_sms", "Text Sam",
+      listOf("To: Sam (+61412345678)", "By: Text message"), "Open messages", body = "On my way.",
+      messageTo = "+61412345678", messageChannel = "sms")
+    store.save(listOf(ChatThread("t", "Text", 1, listOf(ChatMessage("m", Role.SOLO, "Here it is", actions = listOf(card))), emptyList())))
+    val loaded = store.load()[0].messages[0].actions.single()
+    assertEquals(card.lines, loaded.lines)
+    assertEquals("On my way.", loaded.body)
+    assertEquals("+61412345678", loaded.messageTo)
+    assertEquals("sms", loaded.messageChannel)
+  }
+
   @Test fun keepsOnlyTheNewestFiftyThreads() {
     val store = HistoryStore(File(Files.createTempDirectory("solo").toFile(), "c.json"))
     store.save((1..60).map { thread("t$it", it.toLong()) })

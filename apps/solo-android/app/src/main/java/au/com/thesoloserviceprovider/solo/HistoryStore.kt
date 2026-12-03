@@ -63,7 +63,13 @@ class HistoryStore(private val file: File) {
               .apply {
                 a.result?.let { put("result", it) }; a.url?.let { put("url", it) }
                 // Saved in the server's email shape so it is re-checked on load like a fresh card.
-                a.body?.let { body ->
+                if (a.messageTo != null && a.body != null) {
+                  // Saved in the server's message shape, re-checked on load like a fresh card.
+                  val name = a.lines.firstOrNull { it.startsWith("To: ") && it.endsWith(")") }
+                    ?.removePrefix("To: ")?.substringBeforeLast(" (").orEmpty()
+                  put("message", JSONObject().put("to", a.messageTo).put("channel", a.messageChannel ?: "sms")
+                    .put("body", a.body).put("name", name))
+                } else a.body?.let { body ->
                   fun field(prefix: String) = a.lines.firstOrNull { it.startsWith(prefix) }?.removePrefix(prefix)
                   val to = JSONArray(field("To: ")?.split(", ").orEmpty())
                   val cc = JSONArray(field("Cc: ")?.split(", ").orEmpty())
@@ -91,7 +97,8 @@ class HistoryStore(private val file: File) {
       val state = runCatching { ActionState.valueOf(raw?.optString("state", "PENDING") ?: "PENDING") }.getOrDefault(ActionState.PENDING)
       val url = raw?.optString("url")?.takeIf { SoloApi.isSafeSourceUrl(it) }
       ActionCard(a.token, a.provider, a.title, a.lines, a.confirmLabel, state,
-        raw?.optString("result")?.ifEmpty { null }?.let { SoloApi.cleanLine(it, 300) }, url, body = a.body)
+        raw?.optString("result")?.ifEmpty { null }?.let { SoloApi.cleanLine(it, 300) }, url, body = a.body,
+        messageTo = a.messageTo, messageChannel = a.messageChannel)
     }
   }
 
