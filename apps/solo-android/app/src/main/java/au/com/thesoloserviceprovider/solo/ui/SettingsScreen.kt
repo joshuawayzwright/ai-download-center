@@ -27,6 +27,8 @@ import androidx.compose.material.icons.outlined.PersonAdd
 import androidx.compose.material.icons.outlined.PersonRemove
 import androidx.compose.material.icons.outlined.Policy
 import androidx.compose.material.icons.outlined.RecordVoiceOver
+import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.outlined.StarRate
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.CircularProgressIndicator
@@ -82,6 +84,8 @@ fun SettingsScreen(
   var deleteError by remember { mutableStateOf<String?>(null) }
   var showLicences by remember { mutableStateOf(false) }
   var showAllVoices by remember { mutableStateOf(false) }
+  var page by remember { mutableStateOf<InAppLink?>(null) }
+  page?.let { link -> InAppPage(link, onBack = { page = null }); return }
   var confirmDisconnect by remember { mutableStateOf<au.com.thesoloserviceprovider.solo.ConnectedApp?>(null) }
   fun open(url: String) = context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
 
@@ -197,8 +201,10 @@ fun SettingsScreen(
         }
       }
       Section("About") {
-        Item(Icons.Outlined.Policy, "Privacy notice") { open("$SITE/privacy.html#solo-ai") }
-        Item(Icons.Outlined.Policy, "Terms") { open("$SITE/terms.html") }
+        Item(Icons.Outlined.Policy, "Privacy notice", tag = "privacy") { page = InAppLink("Privacy notice", "$SITE/privacy.html#solo-ai") }
+        Item(Icons.Outlined.Policy, "Terms", tag = "terms") { page = InAppLink("Terms", "$SITE/terms.html") }
+        Item(Icons.Outlined.StarRate, "Rate SOLO AI", "Tell us what you think on Google Play", tag = "rate") { rate(context) }
+        Item(Icons.Outlined.Share, "Share SOLO AI", "Send a friend the link", tag = "share-app") { shareApp(context) }
         Item(Icons.AutoMirrored.Outlined.OpenInNew, "Contact and support") { open("$SITE/contact.html") }
         Item(Icons.AutoMirrored.Outlined.OpenInNew, "AI Download Centre") { open("https://joshuawayzwright.github.io/ai-download-center/") }
         Item(Icons.Outlined.Policy, "Open-source licences", "Inter typeface (SIL Open Font License)") { showLicences = true }
@@ -327,4 +333,22 @@ private fun ConnectorRow(name: String, icon: androidx.compose.ui.graphics.vector
       }
     }
   }
+}
+
+const val PLAY_LINK = "https://play.google.com/store/apps/details?id=au.com.thesoloserviceprovider.solo"
+
+/** Opens SOLO AI in the Play Store app (to rate it), or on the Play website if the store app is missing. */
+private fun rate(context: android.content.Context) {
+  try {
+    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=au.com.thesoloserviceprovider.solo"))
+      .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+  } catch (e: Exception) {
+    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PLAY_LINK)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+  }
+}
+
+private fun shareApp(context: android.content.Context) {
+  val send = Intent(Intent.ACTION_SEND).setType("text/plain")
+    .putExtra(Intent.EXTRA_TEXT, "I'm using SOLO AI, an AI business assistant for solo operators: $PLAY_LINK")
+  context.startActivity(Intent.createChooser(send, "Share SOLO AI").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
 }
