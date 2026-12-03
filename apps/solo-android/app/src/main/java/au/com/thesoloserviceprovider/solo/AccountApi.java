@@ -483,7 +483,7 @@ public final class AccountApi {
     java.util.List<App> apps = new java.util.ArrayList<>();
     if (r.status == 200 && r.json != null && r.json.optJSONArray("apps") != null) {
       org.json.JSONArray array = r.json.optJSONArray("apps");
-      for (int i = 0; i < array.length() && i < 16; i++) {
+      for (int i = 0; i < array.length() && i < 40; i++) {
         JSONObject a = array.optJSONObject(i);
         if (a == null) continue;
         String provider = a.optString("provider", "");

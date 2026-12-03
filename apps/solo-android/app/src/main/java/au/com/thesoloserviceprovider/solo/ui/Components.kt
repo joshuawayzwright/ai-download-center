@@ -41,6 +41,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Map
+import androidx.compose.material.icons.outlined.Apps
+import androidx.compose.material.icons.outlined.Campaign
+import androidx.compose.material.icons.outlined.Payments
+import androidx.compose.material.icons.outlined.Sms
 import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.TaskAlt
@@ -289,12 +293,16 @@ fun SoloMessage(
 
 /** The icon for a connected app. */
 fun connectorIcon(provider: String?): androidx.compose.ui.graphics.vector.ImageVector = when (provider) {
-  "google_contacts", "microsoft_contacts" -> Icons.Outlined.Contacts
-  "google_tasks" -> Icons.Outlined.TaskAlt
-  "google_drive" -> Icons.Outlined.Folder
-  "google_gmail_send", "google_gmail_read" -> Icons.Outlined.Email
-  "google_maps" -> Icons.Outlined.Map
-  else -> Icons.Outlined.CalendarMonth
+  "google_calendar", "microsoft_calendar", "calendly" -> Icons.Outlined.CalendarMonth
+  "google_contacts", "microsoft_contacts", "hubspot", "servicem8" -> Icons.Outlined.Contacts
+  "google_tasks", "notion" -> Icons.Outlined.TaskAlt
+  "google_drive", "microsoft_onedrive", "dropbox", "google_docs", "google_sheets" -> Icons.Outlined.Folder
+  "google_gmail_send", "google_gmail_read", "microsoft_mail_send", "microsoft_mail_read", "mailchimp" -> Icons.Outlined.Email
+  "google_maps", "google_business" -> Icons.Outlined.Map
+  "phone_sms", "slack" -> Icons.Outlined.Sms
+  "xero", "myob", "quickbooks", "stripe", "square" -> Icons.Outlined.Payments
+  "canva", "meta_pages" -> Icons.Outlined.Campaign
+  else -> Icons.Outlined.Apps
 }
 
 /**

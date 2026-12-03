@@ -67,9 +67,15 @@ public final class SoloApi {
   }
 
   /** Connected apps this client knows how to show. */
+  // Every connector the server may offer. Planned ones are listed ahead of time so the
+  // server can switch them on without a new app release; until it does, none of them appear.
   static final java.util.List<String> KNOWN_CONNECTORS = java.util.Collections.unmodifiableList(java.util.Arrays.asList(
       "google_calendar", "google_contacts", "google_tasks", "google_drive", "google_maps",
-      "google_gmail_send", "google_gmail_read", "microsoft_calendar", "microsoft_contacts"));
+      "google_gmail_send", "google_gmail_read", "microsoft_calendar", "microsoft_contacts",
+      // Planned (1.5.0 onwards).
+      "microsoft_mail_send", "microsoft_mail_read", "microsoft_onedrive", "google_sheets", "google_docs",
+      "google_business", "phone_sms", "xero", "myob", "quickbooks", "stripe", "square", "hubspot",
+      "calendly", "notion", "slack", "dropbox", "mailchimp", "servicem8", "canva", "meta_pages"));
 
   /** Longest email body a Confirm card carries (the server refuses longer emails). */
   static final int MAX_EMAIL_BODY = 20000;

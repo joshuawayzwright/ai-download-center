@@ -270,6 +270,15 @@ public class SoloApiTest {
     assertTrue(SoloApi.parseActions(new JSONObject().put("actions", cards)).isEmpty());
   }
 
+  @Test public void plannedConnectorsAreKnownAheadOfTime() {
+    for (String p : new String[] {"microsoft_mail_send", "microsoft_onedrive", "google_sheets", "xero", "myob",
+        "quickbooks", "stripe", "square", "hubspot", "calendly", "notion", "slack", "dropbox", "mailchimp",
+        "servicem8", "canva", "meta_pages", "google_business", "phone_sms"}) {
+      assertTrue(p, SoloApi.KNOWN_CONNECTORS.contains(p));
+    }
+    assertFalse(SoloApi.KNOWN_CONNECTORS.contains("unknown"));
+  }
+
   @Test public void outlookAndGmailAreKnownConnectors() {
     for (String p : new String[] {"google_gmail_send", "google_gmail_read", "microsoft_calendar", "microsoft_contacts"}) {
       assertTrue(p, SoloApi.KNOWN_CONNECTORS.contains(p));
