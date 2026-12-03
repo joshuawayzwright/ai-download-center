@@ -479,7 +479,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
       val reply = ChatMessage(UUID.randomUUID().toString(), Role.SOLO, r.reply,
         requestId = if (signedIn) sent.requestId else null, truncated = r.truncated,
         sources = r.sources.map { Source(it.title, it.url) }, connectors = r.connectors.toList(),
-        actions = r.actions.map { ActionCard(it.token, it.provider, it.title, it.lines.toList(), it.confirmLabel) })
+        actions = r.actions.map { ActionCard(it.token, it.provider, it.title, it.lines.toList(), it.confirmLabel, body = it.body) })
       val messages = current + reply
       _state.update {
         it.copy(messages = messages, sending = false, streamingText = "", toolNote = null,

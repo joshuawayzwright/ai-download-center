@@ -45,6 +45,8 @@ data class ActionCard(
   val result: String? = null,
   /** An https link to what was made, e.g. the new Google Doc. */
   val url: String? = null,
+  /** The whole email a send card will send, shown in full before Confirm. */
+  val body: String? = null,
 )
 
 /** An app the account can connect in Settings → Connected apps. [builtin] apps need no sign-in. */

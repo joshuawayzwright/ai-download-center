@@ -68,7 +68,11 @@ public final class SoloApi {
 
   /** Connected apps this client knows how to show. */
   static final java.util.List<String> KNOWN_CONNECTORS = java.util.Collections.unmodifiableList(java.util.Arrays.asList(
-      "google_calendar", "google_contacts", "google_tasks", "google_drive", "google_maps"));
+      "google_calendar", "google_contacts", "google_tasks", "google_drive", "google_maps",
+      "google_gmail_send", "google_gmail_read", "microsoft_calendar", "microsoft_contacts"));
+
+  /** Longest email body a Confirm card carries (the server refuses longer emails). */
+  static final int MAX_EMAIL_BODY = 20000;
 
   /** A change SOLO proposed that waits for the user's Confirm (an opaque, single-use server token). */
   public static final class Action {
@@ -77,13 +81,20 @@ public final class SoloApi {
     public final String title;
     public final java.util.List<String> lines;
     public final String confirmLabel;
+    /** The full text of an email the card will send, shown in full before Confirm; null for other cards. */
+    public final String body;
 
     public Action(String token, String provider, String title, java.util.List<String> lines, String confirmLabel) {
+      this(token, provider, title, lines, confirmLabel, null);
+    }
+
+    public Action(String token, String provider, String title, java.util.List<String> lines, String confirmLabel, String body) {
       this.token = token;
       this.provider = provider;
       this.title = title;
       this.lines = java.util.Collections.unmodifiableList(lines);
       this.confirmLabel = confirmLabel;
+      this.body = body;
     }
   }
 
@@ -94,7 +105,17 @@ public final class SoloApi {
     return text.length() > max ? text.substring(0, max) : text;
   }
 
-  /** Reads {@code actions: [{token, provider, title, lines, confirmLabel}]}; malformed cards are dropped. */
+  /** Keeps line breaks and tabs but drops other control characters. */
+  static String cleanBody(String value, int max) {
+    String text = value == null ? "" : value.replace("\r\n", "\n").replaceAll("[\\x00-\\x08\\x0b-\\x1f\\x7f]", "").trim();
+    return text.length() > max ? text.substring(0, max) : text;
+  }
+
+  /**
+   * Reads {@code actions: [{token, provider, title, lines, confirmLabel, email?}]}; malformed cards are dropped.
+   * An email card ({@code email: {to, cc, subject, body}}) shows To, Cc and Subject as lines and the whole body,
+   * so the user sees exactly what will be sent before tapping Confirm.
+   */
   static java.util.List<Action> parseActions(JSONObject json) {
     java.util.List<Action> out = new java.util.ArrayList<>();
     org.json.JSONArray array = json == null ? null : json.optJSONArray("actions");
@@ -106,16 +127,41 @@ public final class SoloApi {
       String provider = a.optString("provider", "");
       String title = cleanLine(a.optString("title", ""), 80);
       String label = cleanLine(a.optString("confirmLabel", "Confirm"), 30);
-      if (!token.matches("v1\\.[A-Za-z0-9_-]{20,8000}") || !KNOWN_CONNECTORS.contains(provider) || title.isEmpty()) continue;
+      if (token.length() > 120002 || !token.matches("v1\\.[A-Za-z0-9_-]{20,}") || !KNOWN_CONNECTORS.contains(provider) || title.isEmpty()) continue;
       java.util.List<String> lines = new java.util.ArrayList<>();
-      org.json.JSONArray l = a.optJSONArray("lines");
-      for (int j = 0; l != null && j < l.length() && lines.size() < 6; j++) {
-        String line = cleanLine(l.optString(j, ""), 200);
-        if (!line.isEmpty()) lines.add(line);
+      String body = null;
+      JSONObject email = a.optJSONObject("email");
+      if (email != null) {
+        String to = joinAddresses(email.optJSONArray("to"));
+        String cc = joinAddresses(email.optJSONArray("cc"));
+        String subject = cleanLine(email.optString("subject", ""), 300);
+        body = cleanBody(email.optString("body", ""), MAX_EMAIL_BODY);
+        // An email card with no recipient or nothing to send can't be shown honestly: drop it.
+        if (to.isEmpty() || body.isEmpty()) continue;
+        lines.add("To: " + to);
+        if (!cc.isEmpty()) lines.add("Cc: " + cc);
+        lines.add("Subject: " + (subject.isEmpty() ? "(no subject)" : subject));
+      } else {
+        org.json.JSONArray l = a.optJSONArray("lines");
+        for (int j = 0; l != null && j < l.length() && lines.size() < 6; j++) {
+          String line = cleanLine(l.optString(j, ""), 200);
+          if (!line.isEmpty()) lines.add(line);
+        }
       }
-      out.add(new Action(token, provider, title, lines, label.isEmpty() ? "Confirm" : label));
+      out.add(new Action(token, provider, title, lines, label.isEmpty() ? "Confirm" : label, body));
     }
     return out;
+  }
+
+  private static String joinAddresses(org.json.JSONArray array) {
+    StringBuilder out = new StringBuilder();
+    for (int i = 0; array != null && i < array.length() && i < 10; i++) {
+      String address = cleanLine(array.optString(i, ""), 254);
+      if (address.isEmpty()) continue;
+      if (out.length() > 0) out.append(", ");
+      out.append(address);
+    }
+    return out.toString();
   }
 
   /** Reads {@code connectors: ["google_calendar"]}, keeping only known names. */

@@ -60,7 +60,16 @@ class HistoryStore(private val file: File) {
               .put("title", a.title).put("lines", JSONArray(a.lines)).put("confirmLabel", a.confirmLabel)
               // A card that was mid-run when the app closed is shown as pending again; the server runs it once.
               .put("state", (if (a.state == ActionState.RUNNING) ActionState.PENDING else a.state).name)
-              .apply { a.result?.let { put("result", it) }; a.url?.let { put("url", it) } })
+              .apply {
+                a.result?.let { put("result", it) }; a.url?.let { put("url", it) }
+                // Saved in the server's email shape so it is re-checked on load like a fresh card.
+                a.body?.let { body ->
+                  fun field(prefix: String) = a.lines.firstOrNull { it.startsWith(prefix) }?.removePrefix(prefix)
+                  val to = JSONArray(field("To: ")?.split(", ").orEmpty())
+                  val cc = JSONArray(field("Cc: ")?.split(", ").orEmpty())
+                  put("email", JSONObject().put("to", to).put("cc", cc).put("subject", field("Subject: ").orEmpty()).put("body", body))
+                }
+              })
             put("actions", actions)
           }
         })
@@ -82,7 +91,7 @@ class HistoryStore(private val file: File) {
       val state = runCatching { ActionState.valueOf(raw?.optString("state", "PENDING") ?: "PENDING") }.getOrDefault(ActionState.PENDING)
       val url = raw?.optString("url")?.takeIf { SoloApi.isSafeSourceUrl(it) }
       ActionCard(a.token, a.provider, a.title, a.lines, a.confirmLabel, state,
-        raw?.optString("result")?.ifEmpty { null }?.let { SoloApi.cleanLine(it, 300) }, url)
+        raw?.optString("result")?.ifEmpty { null }?.let { SoloApi.cleanLine(it, 300) }, url, body = a.body)
     }
   }
 

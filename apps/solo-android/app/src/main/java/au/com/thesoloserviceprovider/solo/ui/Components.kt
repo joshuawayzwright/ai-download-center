@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -317,6 +318,14 @@ fun ActionCardView(card: au.com.thesoloserviceprovider.solo.ActionCard, onConfir
     for ((i, line) in card.lines.withIndex()) {
       Text(line, style = if (i == 0) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium,
         color = if (i == 0) Solo.Text else Solo.TextMuted, modifier = Modifier.padding(top = if (i == 0) 8.dp else 2.dp))
+    }
+    // An email is shown in full, scrollable, so the user reads exactly what will be sent.
+    card.body?.let { body ->
+      Box(
+        Modifier.padding(top = 8.dp).fillMaxWidth().heightIn(max = 260.dp).clip(RoundedCornerShape(10.dp))
+          .background(Solo.Night).verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(10.dp)
+          .testTag("action-email-body"),
+      ) { Text(body, style = MaterialTheme.typography.bodyMedium, color = Solo.Text) }
     }
     when (state) {
       au.com.thesoloserviceprovider.solo.ActionState.PENDING -> Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
