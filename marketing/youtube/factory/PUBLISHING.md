@@ -385,3 +385,12 @@ Review notes: script 095 and its description were reworded so the narrator voice
 | LF06 | 25 AI Terms Everyone Should Know (9:19) | https://www.youtube.com/watch?v=BdqZ2qWGJq8 |
 
 091, 092, 094 and 095 arrived with no tags; they were re-added.
+
+### 2 Dec 2026, 08:06 UTC run: batches 06–08 day 5 (public), approved queue empty
+
+| # | Title | YouTube |
+|---|---|---|
+| 096 | What is synthetic data? | https://www.youtube.com/watch?v=tyas_6Zwmm4 |
+| TP10 | The Computer That Beat Jeopardy!'s Greatest Champions (5:30) | https://www.youtube.com/watch?v=6UyZ1VN7gE4 |
+
+Both arrived with tags intact. All 42 videos from batches 06–08 are now public. Further YouTube uploads need batch 09 written and approved.
