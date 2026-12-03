@@ -87,14 +87,24 @@ public final class SoloApi {
     public final String title;
     public final java.util.List<String> lines;
     public final String confirmLabel;
-    /** The full text of an email the card will send, shown in full before Confirm; null for other cards. */
+    /** The full text of an email or text message the card will send, shown in full before Confirm; null for other cards. */
     public final String body;
+    /** A text message card: the number, and "sms" or "whatsapp". Null for other cards. */
+    public final String messageTo;
+    public final String messageChannel;
 
     public Action(String token, String provider, String title, java.util.List<String> lines, String confirmLabel) {
       this(token, provider, title, lines, confirmLabel, null);
     }
 
     public Action(String token, String provider, String title, java.util.List<String> lines, String confirmLabel, String body) {
+      this(token, provider, title, lines, confirmLabel, body, null, null);
+    }
+
+    public Action(String token, String provider, String title, java.util.List<String> lines, String confirmLabel, String body,
+        String messageTo, String messageChannel) {
+      this.messageTo = messageTo;
+      this.messageChannel = messageChannel;
       this.token = token;
       this.provider = provider;
       this.title = title;
@@ -105,6 +115,18 @@ public final class SoloApi {
   }
 
   static final int MAX_ACTIONS = 3;
+
+  /** Longest text message a card carries. */
+  static final int MAX_MESSAGE_BODY = 2000;
+
+  /** A phone number for a text message: digits, spaces and an optional leading +; null when unusable. */
+  static String cleanPhone(String value) {
+    String text = value == null ? "" : value.trim();
+    if (!text.matches("\\+?[0-9][0-9 ()-]{5,24}")) return null;
+    String digits = text.replaceAll("[^0-9]", "");
+    if (digits.length() < 6 || digits.length() > 15) return null;
+    return (text.startsWith("+") ? "+" : "") + digits;
+  }
 
   static String cleanLine(String value, int max) {
     String text = value == null ? "" : value.replaceAll("[\\x00-\\x1f\\x7f]", " ").trim();
@@ -136,8 +158,22 @@ public final class SoloApi {
       if (token.length() > 120002 || !token.matches("v1\\.[A-Za-z0-9_-]{20,}") || !KNOWN_CONNECTORS.contains(provider) || title.isEmpty()) continue;
       java.util.List<String> lines = new java.util.ArrayList<>();
       String body = null;
+      String messageTo = null;
+      String messageChannel = null;
       JSONObject email = a.optJSONObject("email");
-      if (email != null) {
+      JSONObject message = a.optJSONObject("message");
+      if ("phone_sms".equals(provider)) {
+        // A text message opens the phone's own messages app (or WhatsApp) ready to send; the
+        // user presses send there. Without a usable number and text the card is dropped.
+        if (message == null) continue;
+        messageTo = cleanPhone(message.optString("to", ""));
+        messageChannel = "whatsapp".equals(message.optString("channel", "sms")) ? "whatsapp" : "sms";
+        body = cleanBody(message.optString("body", ""), MAX_MESSAGE_BODY);
+        if (messageTo == null || body.isEmpty()) continue;
+        String name = cleanLine(message.optString("name", ""), 80);
+        lines.add("To: " + (name.isEmpty() ? messageTo : name + " (" + messageTo + ")"));
+        lines.add("By: " + ("whatsapp".equals(messageChannel) ? "WhatsApp" : "Text message"));
+      } else if (email != null) {
         String to = joinAddresses(email.optJSONArray("to"));
         String cc = joinAddresses(email.optJSONArray("cc"));
         String subject = cleanLine(email.optString("subject", ""), 300);
@@ -154,7 +190,7 @@ public final class SoloApi {
           if (!line.isEmpty()) lines.add(line);
         }
       }
-      out.add(new Action(token, provider, title, lines, label.isEmpty() ? "Confirm" : label, body));
+      out.add(new Action(token, provider, title, lines, label.isEmpty() ? "Confirm" : label, body, messageTo, messageChannel));
     }
     return out;
   }

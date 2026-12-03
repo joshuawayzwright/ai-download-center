@@ -270,6 +270,40 @@ public class SoloApiTest {
     assertTrue(SoloApi.parseActions(new JSONObject().put("actions", cards)).isEmpty());
   }
 
+  @Test public void textMessageCardShowsNumberChannelAndWholeText() throws Exception {
+    String token = "v1.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+    JSONObject card = new JSONObject().put("token", token).put("provider", "phone_sms").put("title", "Text Sam")
+        .put("message", new JSONObject().put("to", "+61 412 345 678").put("channel", "whatsapp")
+            .put("name", "Sam").put("body", "Running 10 minutes late.\nSee you soon."));
+    java.util.List<SoloApi.Action> out = SoloApi.parseActions(new JSONObject().put("actions", new org.json.JSONArray().put(card)));
+    assertEquals(1, out.size());
+    SoloApi.Action a = out.get(0);
+    assertEquals("+61412345678", a.messageTo);
+    assertEquals("whatsapp", a.messageChannel);
+    assertEquals("Running 10 minutes late.\nSee you soon.", a.body);
+    assertEquals(java.util.Arrays.asList("To: Sam (+61412345678)", "By: WhatsApp"), a.lines);
+  }
+
+  @Test public void textMessageCardWithoutANumberOrTextIsDropped() throws Exception {
+    String token = "v1.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+    org.json.JSONArray cards = new org.json.JSONArray()
+        .put(new JSONObject().put("token", token).put("provider", "phone_sms").put("title", "Text")
+            .put("message", new JSONObject().put("to", "call me").put("body", "Hi")))
+        .put(new JSONObject().put("token", token).put("provider", "phone_sms").put("title", "Text")
+            .put("message", new JSONObject().put("to", "0412345678").put("body", "  ")))
+        .put(new JSONObject().put("token", token).put("provider", "phone_sms").put("title", "Text").put("lines", new org.json.JSONArray().put("x")));
+    assertTrue(SoloApi.parseActions(new JSONObject().put("actions", cards)).isEmpty());
+  }
+
+  @Test public void phoneNumbersAreCleaned() {
+    assertEquals("0412345678", SoloApi.cleanPhone("0412 345 678"));
+    assertEquals("+61755551234", SoloApi.cleanPhone("+61 (7) 5555-1234"));
+    assertNull(SoloApi.cleanPhone("12345"));
+    assertNull(SoloApi.cleanPhone("+1234567890123456"));
+    assertNull(SoloApi.cleanPhone("tel:0412345678"));
+    assertNull(SoloApi.cleanPhone(null));
+  }
+
   @Test public void plannedConnectorsAreKnownAheadOfTime() {
     for (String p : new String[] {"microsoft_mail_send", "microsoft_onedrive", "google_sheets", "xero", "myob",
         "quickbooks", "stripe", "square", "hubspot", "calendly", "notion", "slack", "dropbox", "mailchimp",

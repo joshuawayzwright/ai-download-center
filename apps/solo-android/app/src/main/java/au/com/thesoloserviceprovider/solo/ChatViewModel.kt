@@ -197,6 +197,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
   fun confirmAction(messageId: String, token: String) {
     val card = _state.value.messages.firstOrNull { it.id == messageId }?.actions?.firstOrNull { it.token == token } ?: return
     if (card.state != ActionState.PENDING) return
+    if (card.provider == "phone_sms") { openMessage(messageId, card); return }
     updateAction(messageId, token) { it.copy(state = ActionState.RUNNING) }
     viewModelScope.launch(Dispatchers.IO) {
       val access = currentAccessToken()
@@ -211,6 +212,29 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
         if (result.ok) goodMoment()
       }
     }
+  }
+
+  /**
+   * A text message card never goes through the server: Confirm opens the phone's messages app
+   * (or WhatsApp) with the number and text filled in, and the user presses send there.
+   */
+  private fun openMessage(messageId: String, card: ActionCard) {
+    val to = card.messageTo
+    val body = card.body
+    val intent = if (to == null || body == null) null else MessageIntents.build(to, body, card.messageChannel)
+    val opened = intent != null && try {
+      getApplication<Application>().startActivity(intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+      true
+    } catch (_: android.content.ActivityNotFoundException) {
+      false
+    }
+    val app = if (card.messageChannel == "whatsapp") "WhatsApp" else "your messages app"
+    updateAction(messageId, card.token) {
+      if (opened) it.copy(state = ActionState.DONE, result = "Opened $app. Check the message, then press send.")
+      else it.copy(state = ActionState.FAILED, result = "Couldn't open $app on this phone.")
+    }
+    saveCurrent(_state.value.messages)
+    if (opened) goodMoment()
   }
 
   fun cancelAction(messageId: String, token: String) {
@@ -489,7 +513,8 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
       val reply = ChatMessage(UUID.randomUUID().toString(), Role.SOLO, r.reply,
         requestId = if (signedIn) sent.requestId else null, truncated = r.truncated,
         sources = r.sources.map { Source(it.title, it.url) }, connectors = r.connectors.toList(),
-        actions = r.actions.map { ActionCard(it.token, it.provider, it.title, it.lines.toList(), it.confirmLabel, body = it.body) })
+        actions = r.actions.map { ActionCard(it.token, it.provider, it.title, it.lines.toList(), it.confirmLabel, body = it.body,
+          messageTo = it.messageTo, messageChannel = it.messageChannel) })
       val messages = current + reply
       _state.update {
         it.copy(messages = messages, sending = false, streamingText = "", toolNote = null,
