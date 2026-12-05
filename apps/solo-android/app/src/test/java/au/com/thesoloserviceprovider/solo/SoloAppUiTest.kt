@@ -73,12 +73,12 @@ class SoloAppUiTest {
 
   /** Google Play, scripted: two plans (monthly with a free week), and a purchase that goes through. */
   private class FakeBilling : BillingGateway {
-    var listener: ((PurchaseEvent) -> Unit)? = null
+    private var onEvent: ((PurchaseEvent) -> Unit)? = null
     @Volatile var available = true
     @Volatile var launchedOffer: String? = null
     @Volatile var launchedAccount: String? = null
     val owned: MutableList<OwnedPurchase> = java.util.Collections.synchronizedList(mutableListOf())
-    override fun setListener(listener: (PurchaseEvent) -> Unit) { this.listener = listener }
+    override fun setListener(listener: (PurchaseEvent) -> Unit) { onEvent = listener }
     override suspend fun loadPlans(): List<PlanOffer>? = if (!available) null else listOf(
       PlanOffer("monthly", null, "tok-monthly", listOf(PlanPhase("A$19.00", 19_000_000, "P1M", 0, PlanPhase.INFINITE))),
       PlanOffer("monthly", "free-week", "tok-monthly-trial", listOf(
@@ -91,7 +91,7 @@ class SoloAppUiTest {
       launchedAccount = accountId
       val bought = OwnedPurchase("purchase-token-1", listOf(ProProduct.ID), OwnedPurchase.State.PURCHASED, acknowledged = false)
       owned.add(bought)
-      listener?.invoke(PurchaseEvent.Updated(listOf(bought)))
+      onEvent?.invoke(PurchaseEvent.Updated(listOf(bought)))
       return null
     }
     override fun end() {}
