@@ -23,6 +23,8 @@ data class ChatMessage(
   val truncated: Boolean = false,
   /** For FAILED user messages: the server's error text. */
   val error: String? = null,
+  /** For FAILED user messages: the server's error code, e.g. "user_daily_limit". Not saved. */
+  val errorCode: String? = null,
   /** Web pages a reply drew on (Google Search). HTTPS only. */
   val sources: List<Source> = emptyList(),
   /** Connected apps read for this reply, e.g. "google_calendar". */
@@ -50,6 +52,8 @@ data class ActionCard(
   /** A text message card: the number, and "sms" or "whatsapp". */
   val messageTo: String? = null,
   val messageChannel: String? = null,
+  /** The server's error code after a failed Confirm, e.g. "pro_required". */
+  val code: String? = null,
 )
 
 /** An app the account can connect in Settings → Connected apps. [builtin] apps need no sign-in. */
@@ -144,7 +148,23 @@ data class UiState(
   val connectorBusy: String? = null,
   /** Shown while a reply is being written, e.g. "Checked your Google Calendar". */
   val toolNote: String? = null,
+  /** SOLO AI Pro from the server; null until it has been checked for this account. */
+  val pro: ProInfo? = null,
+  /** The Pro sheet is open. */
+  val proSheet: Boolean = false,
+  /** Google Play's side of the Pro sheet. */
+  val store: StoreState = StoreState.IDLE,
+  /** The monthly and yearly plans Google Play offers this user. */
+  val plans: List<PlanChoice> = emptyList(),
+  /** A purchase is being made or checked right now. */
+  val billingBusy: Boolean = false,
+  /** A Google Play payment is waiting (for example cash at a shop). Pro starts once it's paid. */
+  val paymentPending: Boolean = false,
+  /** A short note in the Pro sheet, e.g. why a purchase didn't go through. */
+  val billingNote: String? = null,
 ) {
+  /** Pro from the billing server, or (before it answers) the existing account and connector flags. */
+  val isPro: Boolean get() = pro?.pro ?: (tier == "member" || connectorsPro)
   val canChat: Boolean get() = service == ServiceState.READY
   val lastSoloMessageId: String? get() = messages.lastOrNull { it.role == Role.SOLO && it.status == MessageStatus.DONE }?.id
 }
@@ -165,6 +185,8 @@ object ServicePolicy {
 /** Test hooks; always null in the shipped app. */
 object SoloConfig {
   @JvmStatic @Volatile var endpointOverride: String? = null
+  /** Replaces Google Play in tests. */
+  @Volatile var billingOverride: BillingGateway? = null
 }
 
 /**

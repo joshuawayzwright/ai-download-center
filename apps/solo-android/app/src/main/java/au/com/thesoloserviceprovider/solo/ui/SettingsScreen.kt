@@ -29,6 +29,7 @@ import androidx.compose.material.icons.outlined.Policy
 import androidx.compose.material.icons.outlined.RecordVoiceOver
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.StarRate
+import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.CircularProgressIndicator
@@ -75,6 +76,7 @@ fun SettingsScreen(
   onPickFiles: suspend () -> String? = { null },
   onSelectVoice: (String) -> Unit = {},
   onPreviewVoice: () -> Unit = {},
+  onOpenPro: () -> Unit = {},
 ) {
   val context = LocalContext.current
   val scope = rememberCoroutineScope()
@@ -119,6 +121,11 @@ fun SettingsScreen(
             )
           }
         }
+        if (state.signedIn || state.accountsEnabled) {
+          Item(Icons.Outlined.WorkspacePremium, "SOLO AI Pro",
+            au.com.thesoloserviceprovider.solo.ProText.settingsLine(state.pro, state.signedIn && state.isPro),
+            tag = "pro-row", onClick = onOpenPro)
+        }
         if (state.signedIn) Item(Icons.AutoMirrored.Outlined.Logout, "Sign out", onClick = onSignOut)
         else if (state.accountsEnabled) {
           if (state.signupEnabled) Item(Icons.Outlined.PersonAdd, "Create a free account", onClick = onCreateAccount)
@@ -153,6 +160,13 @@ fun SettingsScreen(
             ) {
               if (app.connected) confirmDisconnect = app
               else scope.launch { onConnect(app.provider)?.let(::openUrl) }
+            }
+          }
+          if (!state.connectorsPro) {
+            Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+              Text("Connected apps are part of SOLO AI Pro.", style = MaterialTheme.typography.bodySmall, color = Solo.TextMuted,
+                modifier = Modifier.weight(1f))
+              TextButton(onClick = onOpenPro, modifier = Modifier.testTag("connectors-upgrade")) { Text("Upgrade to Pro", color = Solo.Gold) }
             }
           }
           Text("SOLO AI never changes anything without your tap on Confirm. Disconnect at any time.",

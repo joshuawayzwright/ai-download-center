@@ -34,6 +34,28 @@ fun isOwnSite(url: String): Boolean = try {
   uri.scheme == "https" && uri.host == Uri.parse(SITE).host
 } catch (e: Exception) { false }
 
+/** The policy pages the in-app viewer may show. Other pages on the website are not opened. */
+private val IN_APP_PAGES = setOf("/privacy.html", "/terms.html", "/refunds.html")
+
+/** What a tapped link inside the privacy notice or terms does. */
+enum class PageLink { SHOW, IGNORE, OPEN_OUTSIDE }
+
+/**
+ * The privacy notice and terms stay in the app, and so do links between them. Other pages on
+ * SOLO's website (and payment sites) aren't opened from the app, so the app never leads to
+ * buying anywhere but Google Play. Email links and other websites open outside the app.
+ */
+fun pageLink(url: String): PageLink = try {
+  val uri = Uri.parse(url)
+  val host = uri.host.orEmpty().lowercase()
+  when {
+    isOwnSite(url) -> if ((uri.path ?: "") in IN_APP_PAGES) PageLink.SHOW else PageLink.IGNORE
+    host == Uri.parse(SITE).host || host.endsWith(".thesoloserviceprovider.com.au") -> PageLink.IGNORE
+    host == "stripe.com" || host.endsWith(".stripe.com") -> PageLink.IGNORE
+    else -> PageLink.OPEN_OUTSIDE
+  }
+} catch (e: Exception) { PageLink.IGNORE }
+
 @SuppressLint("SetJavaScriptEnabled")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -61,10 +83,13 @@ fun InAppPage(link: InAppLink, onBack: () -> Unit) {
             settings.domStorageEnabled = false
             webViewClient = object : WebViewClient() {
               override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
-                val url = request.url.toString()
-                if (isOwnSite(url)) return false
-                // Anything else (email links, other websites) opens outside the app.
-                try { context.startActivity(Intent(Intent.ACTION_VIEW, request.url).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) {}
+                when (pageLink(request.url.toString())) {
+                  PageLink.SHOW -> return false
+                  PageLink.IGNORE -> return true
+                  // Email links and other websites open outside the app.
+                  PageLink.OPEN_OUTSIDE ->
+                    try { context.startActivity(Intent(Intent.ACTION_VIEW, request.url).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) {}
+                }
                 return true
               }
             }

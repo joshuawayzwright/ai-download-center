@@ -217,7 +217,7 @@ private fun CodeBlock(block: MarkdownText.Block.Code, onCopy: (String) -> Unit) 
 // ---- Message rows -----------------------------------------------------------------
 
 @Composable
-fun UserMessage(message: ChatMessage, onRetry: () -> Unit, onCopy: () -> Unit) {
+fun UserMessage(message: ChatMessage, onRetry: () -> Unit, onCopy: () -> Unit, onUpgrade: (() -> Unit)? = null) {
   val failed = message.status == MessageStatus.FAILED
   Column(Modifier.fillMaxWidth().padding(start = 56.dp), horizontalAlignment = Alignment.End) {
     SelectionContainer {
@@ -238,7 +238,9 @@ fun UserMessage(message: ChatMessage, onRetry: () -> Unit, onCopy: () -> Unit) {
         modifier = Modifier.padding(top = 6.dp, end = 4.dp))
       Row {
         TextButton(onClick = onCopy) { Text("Copy", color = Solo.Steel) }
-        TextButton(onClick = onRetry) { Text("Retry", color = Solo.Gold) }
+        if (onUpgrade != null) {
+          TextButton(onClick = onUpgrade, modifier = Modifier.testTag("upgrade-pro")) { Text("Upgrade to Pro", color = Solo.Gold) }
+        } else TextButton(onClick = onRetry) { Text("Retry", color = Solo.Gold) }
       }
     }
   }
@@ -259,6 +261,7 @@ fun SoloMessage(
   onOpenSource: (String) -> Unit = {},
   onConfirmAction: (String) -> Unit = {},
   onCancelAction: (String) -> Unit = {},
+  onUpgrade: (() -> Unit)? = null,
 ) {
   Row(Modifier.fillMaxWidth()) {
     SoloAvatar(30.dp)
@@ -278,7 +281,7 @@ fun SoloMessage(
       if (message.sources.isNotEmpty()) SourcesRow(message.sources, onOpenSource)
       for (provider in message.connectors) ConnectorNote(au.com.thesoloserviceprovider.solo.Connectors.label(provider), top = 10.dp, provider = provider)
       for (action in message.actions) ActionCardView(action, onConfirm = { onConfirmAction(action.token) },
-        onCancel = { onCancelAction(action.token) }, onOpen = onOpenSource)
+        onCancel = { onCancelAction(action.token) }, onOpen = onOpenSource, onUpgrade = onUpgrade)
       Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
         ActionIcon(Icons.Outlined.ContentCopy, "Copy reply", onCopy)
         ActionIcon(if (speaking) Icons.Outlined.StopCircle else Icons.AutoMirrored.Outlined.VolumeUp,
@@ -311,7 +314,7 @@ fun connectorIcon(provider: String?): androidx.compose.ui.graphics.vector.ImageV
  */
 @Composable
 fun ActionCardView(card: au.com.thesoloserviceprovider.solo.ActionCard, onConfirm: () -> Unit, onCancel: () -> Unit,
-  onOpen: (String) -> Unit) {
+  onOpen: (String) -> Unit, onUpgrade: (() -> Unit)? = null) {
   val state = card.state
   Column(
     Modifier.padding(top = 12.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Solo.Surface)
@@ -363,6 +366,10 @@ fun ActionCardView(card: au.com.thesoloserviceprovider.solo.ActionCard, onConfir
           androidx.compose.material3.TextButton(onClick = { onOpen(url) }, contentPadding = PaddingValues(0.dp)) {
             Text("Open", color = Solo.Gold)
           }
+        }
+        if (onUpgrade != null && state == au.com.thesoloserviceprovider.solo.ActionState.FAILED && card.code == "pro_required") {
+          androidx.compose.material3.TextButton(onClick = onUpgrade, contentPadding = PaddingValues(0.dp),
+            modifier = Modifier.testTag("upgrade-pro")) { Text("Upgrade to Pro", color = Solo.Gold) }
         }
       }
     }

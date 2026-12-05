@@ -109,6 +109,8 @@ import au.com.thesoloserviceprovider.solo.ChatMessage
 import au.com.thesoloserviceprovider.solo.ChatViewModel
 import au.com.thesoloserviceprovider.solo.Conversation
 import au.com.thesoloserviceprovider.solo.MarkdownText
+import au.com.thesoloserviceprovider.solo.ProText
+import androidx.activity.compose.LocalActivity
 import au.com.thesoloserviceprovider.solo.Role
 import au.com.thesoloserviceprovider.solo.ServiceState
 import au.com.thesoloserviceprovider.solo.UiState
@@ -135,8 +137,13 @@ fun SoloApp(vm: ChatViewModel) {
   var accountMode by rememberSaveable { mutableStateOf(AccountMode.SIGN_IN) }
   fun openAccount(mode: AccountMode) { accountMode = mode; showSignIn = true }
   var reportTarget by remember { mutableStateOf<ChatMessage?>(null) }
+  val activity = LocalActivity.current
+  // The Terms or Privacy notice opened from the Pro sheet; the sheet comes back after.
+  var proPage by remember { mutableStateOf<InAppLink?>(null) }
 
   LaunchedEffect(Unit) { vm.notices.collect { snackbar.showSnackbar(it) } }
+
+  proPage?.let { link -> InAppPage(link, onBack = { proPage = null }); return }
 
   if (showSettings) {
     BackHandler { showSettings = false }
@@ -153,6 +160,7 @@ fun SoloApp(vm: ChatViewModel) {
       onPickFiles = vm::pickDriveFiles,
       onSelectVoice = vm::selectVoice,
       onPreviewVoice = vm::previewVoice,
+      onOpenPro = vm::openPro,
     )
   } else {
     // Back on the chat screen asks once before closing the app (tester feedback): a second
@@ -195,6 +203,7 @@ fun SoloApp(vm: ChatViewModel) {
         onCopied = { copy(context, it); if (Build.VERSION.SDK_INT < 33) scope.launch { snackbar.showSnackbar("Copied") } },
         onConfirmAction = vm::confirmAction,
         onCancelAction = vm::cancelAction,
+        onUpgrade = vm::openPro,
       )
     }
   }
@@ -210,6 +219,15 @@ fun SoloApp(vm: ChatViewModel) {
     onResendCode = vm::resendCode,
     onRequestReset = vm::requestReset,
     onResetPassword = vm::resetPassword,
+  )
+  if (state.proSheet) ProSheet(
+    state = state,
+    onDismiss = vm::closePro,
+    onBuy = { choice -> activity?.let { vm.buy(it, choice) } },
+    onRestore = vm::restorePurchases,
+    onManage = { openLink(context, au.com.thesoloserviceprovider.solo.ProProduct.MANAGE_URL) },
+    onSignIn = { vm.closePro(); openAccount(AccountMode.SIGN_IN) },
+    onOpenPage = { proPage = it },
   )
   reportTarget?.let { target ->
     ReportSheet(onDismiss = { reportTarget = null }, onSend = { reason, note -> vm.report(target, reason, note); reportTarget = null })
@@ -238,6 +256,7 @@ private fun ChatScaffold(
   onCopied: (String) -> Unit,
   onConfirmAction: (String, String) -> Unit = { _, _ -> },
   onCancelAction: (String, String) -> Unit = { _, _ -> },
+  onUpgrade: () -> Unit = {},
 ) {
   val context = LocalContext.current
   val haptics = LocalHapticFeedback.current
@@ -318,7 +337,8 @@ private fun ChatScaffold(
         ) {
           items(state.messages, key = { it.id }) { m ->
             if (m.role == Role.USER) {
-              UserMessage(m, onRetry = { onRetry(m) }, onCopy = { onCopied(m.text) })
+              UserMessage(m, onRetry = { onRetry(m) }, onCopy = { onCopied(m.text) },
+                onUpgrade = if (!state.isPro && ProText.needsPro(m.errorCode)) onUpgrade else null)
             } else {
               SoloMessage(
                 message = m,
@@ -334,6 +354,7 @@ private fun ChatScaffold(
                 onReport = { onReport(m) },
                 onConfirmAction = { token -> onConfirmAction(m.id, token) },
                 onCancelAction = { token -> onCancelAction(m.id, token) },
+                onUpgrade = if (state.isPro) null else onUpgrade,
               )
             }
           }
