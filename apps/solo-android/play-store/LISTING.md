@@ -88,6 +88,34 @@ unfinished features as live.
 an account deletion URL as well as the in-app option, for example
 https://thesoloserviceprovider.com.au/privacy.html#solo-ai with the deletion steps.
 
+## Release notes: 1.6.0
+
+Paste into "What's new" for the 1.6.0 release (en-AU, under 500 characters):
+
+```
+SOLO AI Pro is here. Subscribe in the app through Google Play for 100 chats a day, connected apps (Gmail, Google Calendar, Contacts, Tasks, Drive & Sheets) and text message and WhatsApp drafts. New subscribers can start with a free week. Find it in Settings.
+```
+
+Play Console, before 1.6.0 goes to any track:
+
+- **Subscription.** Create the subscription `solo_ai_pro` with base plans `monthly`
+  (A$19, auto-renewing every month) and `yearly` (A$190, auto-renewing every year). Add a
+  free-trial offer (7 days, eligibility "new customer acquisition: never had this
+  subscription") to each base plan. The app reads prices and offers from Google Play, so
+  nothing in the app changes when prices do.
+- **Real-time developer notifications** for the subscription, sent to the server's
+  Pub/Sub topic, and the server's service account given access to the Play Developer API
+  (view financial data, manage orders and subscriptions). The server acknowledges each
+  purchase; an unacknowledged one is refunded by Google after three days.
+- **Licence testing.** Add the testers' Google accounts under Setup → License testing so
+  they can buy without being charged.
+- **Data safety.** Add "Purchase history" (collected, for app functionality and account
+  management, not shared). Google Play processes the payment; the app never sees card
+  details.
+- **Full description.** Only once Pro is live on production, add a short "SOLO AI PRO"
+  section with what it includes and that it's a subscription through Google Play. Don't
+  mention buying anywhere else, and don't link to the website shop.
+
 ## Release notes: 1.3.0
 
 Paste into "What's new" for the 1.3.0 release (en-AU, under 500 characters):

@@ -15,6 +15,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.Locale
@@ -30,6 +32,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
   companion object {
     val REPORT_REASONS = listOf("harmful", "hateful", "sexual", "misleading", "other")
     private const val STREAM_FRAME_MS = 50L
+    private const val SYNC_INTERVAL_MS = 30_000L
     const val NO_VOICE = "Read aloud needs a voice on your phone. Open Settings, search for \"Text-to-speech\", " +
       "choose Speech Recognition and Synthesis from Google, and install English (Australia)."
   }
@@ -117,7 +120,11 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
           dailyLimit = (if (st?.authenticated == true) st.dailyLimit else null) ?: it.dailyLimit.takeIf { session.hasSession() },
         )
       }
-      if (st?.authenticated == true) loadConnections() else clearConnections()
+      if (st?.authenticated == true) {
+        loadConnections()
+        loadPro()
+        withContext(Dispatchers.Main) { syncPurchases(force = true) }
+      } else clearConnections()
     }
   }
 
@@ -205,7 +212,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
         else account.execute(access, token)
       updateAction(messageId, token) {
         it.copy(state = if (result.ok) ActionState.DONE else if (access == null) ActionState.PENDING else ActionState.FAILED,
-          result = result.message, url = result.url)
+          result = result.message, url = result.url, code = result.code)
       }
       withContext(Dispatchers.Main) {
         saveCurrent(_state.value.messages)
@@ -371,6 +378,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
       _state.update { it.copy(threads = emptyList(), signedIn = false, email = null, tier = null,
         remainingDaily = null, dailyLimit = null) }
       clearConnections()
+      clearPro()
       notify("Your SOLO AI account was deleted")
       checkService()
     }
@@ -385,6 +393,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
     stopGenerating()
     _state.update { it.copy(signedIn = false, email = null, tier = null, remainingDaily = null, dailyLimit = null) }
     clearConnections()
+    clearPro()
     viewModelScope.launch(Dispatchers.IO) { account.logout(access, refresh) }
     notify("Signed out")
     checkService()
@@ -541,7 +550,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
       send(text)
       return
     }
-    val failed = user.copy(status = MessageStatus.FAILED, error = r.error)
+    val failed = user.copy(status = MessageStatus.FAILED, error = r.error, errorCode = r.code)
     _state.update { it.copy(messages = current.dropLast(1) + failed, sending = false, streamingText = "", toolNote = null) }
     pauseVoice(r.error ?: "SOLO couldn't answer that. Tap Talk to try again.")
     when {
@@ -828,6 +837,211 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
     listen()
   }
 
+  // ---- SOLO AI Pro (Google Play) ------------------------------------------------------
+  // Google Play takes the payment; the SOLO server checks each purchase with Google, records
+  // it against the account and acknowledges it. The app never grants Pro by itself, never
+  // acknowledges or consumes, and keeps an unchecked purchase until the server has seen it.
+
+  private var billing: BillingGateway? = null
+  /** One purchase check at a time. */
+  private val billingSync = Mutex()
+  private var lastSyncMs = 0L
+  /** Purchases the server refused in this session: not sent again until the next launch. */
+  private val rejectedTokens: MutableSet<String> = java.util.Collections.synchronizedSet(mutableSetOf())
+  /** Google Play's purchase sheet is open. */
+  @Volatile private var purchaseFlowOpen = false
+
+  /** No rating request while the Pro sheet or Google Play's purchase sheet is open. */
+  val reviewBlocked: Boolean get() = _state.value.proSheet || _state.value.billingBusy || purchaseFlowOpen
+
+  private fun gateway(): BillingGateway = billing ?: (SoloConfig.billingOverride ?: PlayBilling(getApplication()))
+    .also { g ->
+      billing = g
+      g.setListener { event -> viewModelScope.launch(Dispatchers.Main) { onPurchaseEvent(event) } }
+    }
+
+  private fun clearPro() {
+    rejectedTokens.clear()
+    _state.update { it.copy(pro = null, paymentPending = false, billingNote = null, billingBusy = false) }
+  }
+
+  /** Reads Pro status from the server. IO thread only. A failure keeps what is shown. */
+  private fun loadPro(): ProInfo? {
+    val token = currentAccessToken() ?: return _state.value.pro
+    val b = account.billingStatus(token)
+    if (!b.ok) return _state.value.pro
+    val info = ProInfo(b.pro, b.source, b.plan, b.expiresAtMs, b.autoRenew, b.accountId)
+    _state.update { it.copy(pro = info, paymentPending = if (info.pro) false else it.paymentPending) }
+    return info
+  }
+
+  /** Re-reads the daily allowance after Pro starts. IO thread only. */
+  private fun refreshUsage() {
+    val token = currentAccessToken() ?: return
+    val st = account.status(token)
+    if (st.httpStatus != 200 || !st.authenticated) return
+    _state.update { it.copy(tier = st.tier ?: it.tier, remainingDaily = st.remainingDaily ?: it.remainingDaily,
+      dailyLimit = st.dailyLimit ?: it.dailyLimit) }
+  }
+
+  /** Opens the Pro sheet and asks Google Play for the plans. */
+  fun openPro() {
+    stopVoice()
+    _state.update { it.copy(proSheet = true, billingNote = null) }
+    loadPlans()
+    if (session.hasSession()) viewModelScope.launch(Dispatchers.IO) { loadPro() }
+  }
+
+  fun closePro() {
+    _state.update { it.copy(proSheet = false, billingNote = null) }
+  }
+
+  private fun loadPlans() {
+    if (_state.value.store == StoreState.LOADING) return
+    _state.update { it.copy(store = StoreState.LOADING) }
+    viewModelScope.launch {
+      val offers = try { gateway().loadPlans() } catch (e: RuntimeException) { null }
+      val choices = ProPlans.choices(offers.orEmpty())
+      _state.update { it.copy(plans = choices, store = if (choices.isEmpty()) StoreState.UNAVAILABLE else StoreState.READY) }
+    }
+  }
+
+  /** The user tapped Start free trial or Subscribe. */
+  fun buy(activity: android.app.Activity, choice: PlanChoice) {
+    val s = _state.value
+    if (s.billingBusy || purchaseFlowOpen) return
+    if (!session.hasSession()) { note("Sign in first, so SOLO AI Pro is linked to your account."); return }
+    if (s.paymentPending) { note(BillingMessages.PENDING); return }
+    _state.update { it.copy(billingBusy = true, billingNote = null) }
+    viewModelScope.launch {
+      // Pro must be known to be off for this account first, so nobody pays twice.
+      val info = withContext(Dispatchers.IO) { loadPro() }
+      when {
+        info == null -> { done("Couldn't check your SOLO AI Pro status. Check your connection and try again."); return@launch }
+        info.pro -> { done(null); return@launch }
+      }
+      purchaseFlowOpen = true
+      val event = try { gateway().launch(activity, choice.offer, info.accountId) }
+        catch (e: RuntimeException) { PurchaseEvent.Failed(BillingMessages.UNAVAILABLE) }
+      // Null: Google Play's sheet is open, and its result arrives through the listener.
+      if (event != null) onPurchaseEvent(event)
+    }
+  }
+
+  private fun note(text: String?) { _state.update { it.copy(billingNote = text) } }
+
+  private fun done(text: String?) {
+    purchaseFlowOpen = false
+    _state.update { it.copy(billingBusy = false, billingNote = text) }
+  }
+
+  /** A result from Google Play's purchase sheet. Main thread. */
+  private fun onPurchaseEvent(event: PurchaseEvent) {
+    when (event) {
+      is PurchaseEvent.Updated -> {
+        purchaseFlowOpen = false
+        val mine = event.purchases.filter { it.isPro }
+        if (BillingPolicy.hasPending(mine)) {
+          _state.update { it.copy(paymentPending = true) }
+          done(BillingMessages.PENDING)
+        }
+        if (mine.any { BillingPolicy.needsVerify(it, userRestore = true) }) verify(mine, userRestore = true, announce = true)
+        else if (!BillingPolicy.hasPending(mine)) done(null)
+      }
+      PurchaseEvent.Cancelled -> done(null)
+      // Google Play already has a subscription for this Google account: link it.
+      PurchaseEvent.AlreadyOwned -> { purchaseFlowOpen = false; restorePurchases() }
+      is PurchaseEvent.Failed -> done(event.message)
+    }
+  }
+
+  /** Restore purchases: sends every paid SOLO AI Pro purchase on this Google account to the server. */
+  fun restorePurchases() {
+    if (purchaseFlowOpen) return
+    if (!session.hasSession()) { note("Sign in first, so SOLO AI Pro is linked to your account."); return }
+    _state.update { it.copy(billingBusy = true, billingNote = null) }
+    viewModelScope.launch {
+      val purchases = try { gateway().purchases() } catch (e: RuntimeException) { null }
+      if (purchases == null) { done("Couldn't reach Google Play. Please try again."); return@launch }
+      val mine = purchases.filter { it.isPro }
+      _state.update { it.copy(paymentPending = BillingPolicy.hasPending(mine)) }
+      when {
+        mine.any { BillingPolicy.needsVerify(it, userRestore = true) } -> verify(mine, userRestore = true, announce = true)
+        BillingPolicy.hasPending(mine) -> done(BillingMessages.PENDING)
+        else -> done("No SOLO AI Pro subscription was found on this Google account.")
+      }
+    }
+  }
+
+  /** The app came to the front: pick up purchases the server hasn't seen yet. */
+  fun onAppResumed() {
+    syncPurchases(force = false)
+  }
+
+  /**
+   * Checks Google Play for SOLO AI Pro purchases the server hasn't acknowledged (for example
+   * the app closed, or the phone went offline, before the check finished) and sends them.
+   * Quietly does nothing when Play or the server can't be reached: it tries again later.
+   */
+  private fun syncPurchases(force: Boolean) {
+    if (!session.hasSession() || purchaseFlowOpen || _state.value.billingBusy) return
+    val now = System.currentTimeMillis()
+    if (!force && now - lastSyncMs < SYNC_INTERVAL_MS) return
+    lastSyncMs = now
+    viewModelScope.launch {
+      val purchases = try { gateway().purchases() } catch (e: RuntimeException) { null } ?: return@launch
+      val mine = purchases.filter { it.isPro }
+      val pending = BillingPolicy.hasPending(mine)
+      _state.update { it.copy(paymentPending = pending) }
+      if (mine.any { BillingPolicy.needsVerify(it, userRestore = false) && it.token !in rejectedTokens }) {
+        verify(mine, userRestore = false, announce = false)
+      }
+    }
+  }
+
+  /** Sends purchases to the server to check. [announce]: the user is waiting, so say how it went. */
+  private fun verify(purchases: List<OwnedPurchase>, userRestore: Boolean, announce: Boolean) {
+    if (announce) _state.update { it.copy(billingBusy = true, billingNote = null) }
+    viewModelScope.launch(Dispatchers.IO) {
+      billingSync.withLock {
+        val wasPro = _state.value.pro?.pro == true
+        var outcome: VerifyOutcome? = null
+        var message: String? = null
+        for (p in purchases) {
+          if (!BillingPolicy.needsVerify(p, userRestore) || p.token in rejectedTokens) continue
+          val token = currentAccessToken()
+          if (token == null) { outcome = VerifyOutcome.RETRY_LATER; break }
+          val r = account.playVerify(token, ProProduct.ID, p.token)
+          val o = BillingPolicy.outcome(r.httpStatus, r.ok, r.pro, r.code)
+          if (o == VerifyOutcome.REJECTED) { rejectedTokens.add(p.token); message = r.error }
+          val best = outcome
+          if (best == null || o.ordinal < best.ordinal) outcome = o
+          if (o == VerifyOutcome.GRANTED) break
+        }
+        val result = outcome
+        if (result == VerifyOutcome.GRANTED) {
+          loadPro()
+          loadConnections()
+          refreshUsage()
+          _state.update { it.copy(paymentPending = false) }
+        }
+        val text = when (result) {
+          VerifyOutcome.GRANTED -> BillingMessages.WELCOME
+          null -> null
+          VerifyOutcome.NOT_ACTIVE -> if (_state.value.paymentPending) BillingMessages.PENDING
+            else "Google Play hasn't confirmed this subscription yet. Please try Restore purchases again soon."
+          VerifyOutcome.RETRY_LATER -> "Couldn't finish setting up SOLO AI Pro just now. Your purchase is safe, " +
+            "and SOLO will try again next time you open the app."
+          VerifyOutcome.REJECTED -> message ?: "This purchase couldn't be linked to your SOLO AI account."
+        }
+        withContext(Dispatchers.Main) {
+          if (announce) done(text) else if (_state.value.proSheet && text != null && result != VerifyOutcome.RETRY_LATER) note(text)
+          if (result == VerifyOutcome.GRANTED && (announce || !wasPro)) notify(BillingMessages.WELCOME)
+        }
+      }
+    }
+  }
+
   // ---- Rating request ----------------------------------------------------------------
   // A reply finished or a confirmed change went through. Counts towards asking for a
   // Google Play rating (ReviewPolicy), but never mid voice chat, while SOLO is writing,
@@ -838,7 +1052,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
     val s = _state.value
     val waiting = s.messages.lastOrNull()?.actions.orEmpty()
       .any { it.state == ActionState.PENDING || it.state == ActionState.RUNNING }
-    val busy = s.voice != VoicePhase.OFF || s.sending || waiting
+    val busy = s.voice != VoicePhase.OFF || s.sending || waiting || reviewBlocked
     if (ReviewPolicy.shouldAsk(record, now, reportedThisSession, busy)) {
       reviewStore.save(record.copy(lastAskedMs = now))
       _reviewRequests.trySend(Unit)
@@ -857,6 +1071,8 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
     voiceListener?.release()
     voiceListener = null
     tts?.shutdown()
+    billing?.end()
+    billing = null
     super.onCleared()
   }
 }

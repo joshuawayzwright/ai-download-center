@@ -66,6 +66,39 @@ class SoloAppUiTest {
 
   private val app: Context get() = RuntimeEnvironment.getApplication()
 
+  /** SOLO AI Pro on the scripted server (404 while off, as before the endpoint is live). */
+  private val billingOn = AtomicBoolean(false)
+  private val proOn = AtomicBoolean(false)
+  @Volatile private var proSource = "play"
+
+  /** Google Play, scripted: two plans (monthly with a free week), and a purchase that goes through. */
+  private class FakeBilling : BillingGateway {
+    var listener: ((PurchaseEvent) -> Unit)? = null
+    @Volatile var available = true
+    @Volatile var launchedOffer: String? = null
+    @Volatile var launchedAccount: String? = null
+    val owned: MutableList<OwnedPurchase> = java.util.Collections.synchronizedList(mutableListOf())
+    override fun setListener(listener: (PurchaseEvent) -> Unit) { this.listener = listener }
+    override suspend fun loadPlans(): List<PlanOffer>? = if (!available) null else listOf(
+      PlanOffer("monthly", null, "tok-monthly", listOf(PlanPhase("A$19.00", 19_000_000, "P1M", 0, PlanPhase.INFINITE))),
+      PlanOffer("monthly", "free-week", "tok-monthly-trial", listOf(
+        PlanPhase("Free", 0, "P1W", 1, PlanPhase.FINITE), PlanPhase("A$19.00", 19_000_000, "P1M", 0, PlanPhase.INFINITE))),
+      PlanOffer("yearly", null, "tok-yearly", listOf(PlanPhase("A$190.00", 190_000_000, "P1Y", 0, PlanPhase.INFINITE))),
+    )
+    override suspend fun purchases(): List<OwnedPurchase>? = if (!available) null else synchronized(owned) { owned.toList() }
+    override suspend fun launch(activity: android.app.Activity, offer: PlanOffer, accountId: String?): PurchaseEvent? {
+      launchedOffer = offer.offerToken
+      launchedAccount = accountId
+      val bought = OwnedPurchase("purchase-token-1", listOf(ProProduct.ID), OwnedPurchase.State.PURCHASED, acknowledged = false)
+      owned.add(bought)
+      listener?.invoke(PurchaseEvent.Updated(listOf(bought)))
+      return null
+    }
+    override fun end() {}
+  }
+
+  private val billing = FakeBilling()
+
   private val prefsName = "solo_session_test_" + java.util.UUID.randomUUID()
   /** The running activity, captured once (onActivity can't be nested inside waitUntil). */
   private fun activity(): MainActivity {
@@ -82,6 +115,7 @@ class SoloAppUiTest {
   private var currentActivity: MainActivity? = null
 
   @Before fun setUp() {
+    SoloConfig.billingOverride = billing
     SessionStore.prefsNameOverride = prefsName
     File(app.filesDir, "conversations.json").delete()
     SessionStore.cryptoOverride = object : SessionStore.Crypto {
@@ -95,6 +129,7 @@ class SoloAppUiTest {
     scenario?.close()
     server?.close()
     SoloConfig.endpointOverride = null
+    SoloConfig.billingOverride = null
     SessionStore.cryptoOverride = null
     SessionStore.prefsNameOverride = null
     File(app.filesDir, "conversations.json").delete()
@@ -146,6 +181,14 @@ class SoloAppUiTest {
           }
         }
         path == "/api/solo-report" -> json(200, """{"ok":true,"code":"reported"}""")
+        path == "/api/solo-billing" && !billingOn.get() -> arrayOf("404", "text/plain", "not found")
+        path == "/api/solo-billing" -> when (JSONObject(body).optString("action")) {
+          "status" -> json(200, """{"ok":true,"pro":${proOn.get()},"tier":"${if (proOn.get()) "pro" else "free"}",""" +
+            """"source":${if (proOn.get()) "\"$proSource\"" else "null"},"plan":"monthly","status":"active",""" +
+            """"expiresAt":"2027-01-05T12:00:00Z","autoRenew":true,"accountId":"acct-1"}""")
+          "play_verify" -> { proOn.set(true); proSource = "play"; json(200, """{"ok":true,"pro":true,"expiresAt":"2027-01-05T12:00:00Z"}""") }
+          else -> json(400, """{"error":"Unsupported action.","code":"invalid_action"}""")
+        }
         path == "/api/solo-connect" && !connectorsOn.get() ->
           json(503, """{"error":"Connected apps are not available yet.","code":"connectors_disabled"}""")
         path == "/api/solo-connect" && method == "GET" -> apps()
@@ -219,6 +262,74 @@ class SoloAppUiTest {
       val dir = File("build/play-screenshots").apply { mkdirs() }
       FileOutputStream(File(dir, "$name.png")).use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
+  }
+
+  @Test fun proIsBoughtThroughGooglePlayAndCheckedByTheServer() {
+    accountsOn.set(true)
+    billingOn.set(true)
+    start()
+    waitForText("Sign in to chat with SOLO AI")
+    compose.onNodeWithText("Sign in").performClick()
+    signIn()
+    waitForText("Plan my week")
+    compose.onNodeWithContentDescription("Conversations and settings").performClick()
+    waitForText("Settings and account")
+    compose.onNodeWithText("Settings and account").performClick()
+    compose.waitUntil(20000) { compose.onAllNodes(androidx.compose.ui.test.hasTestTag("pro-row")).fetchSemanticsNodes().isNotEmpty() }
+    compose.onNodeWithTag("pro-row").performClick()
+    waitForText("7 days free, then A$19.00/month")
+    waitForText("A$190.00/year")
+    waitForText("Cancel anytime in Google Play")
+    compose.onNodeWithText("Start free trial").assertExists()
+    compose.onNodeWithTag("pro-buy").performClick()
+    waitForText("Welcome to SOLO AI Pro")
+    waitForText("You're on SOLO AI Pro")
+    compose.onNodeWithTag("manage-subscription").assertExists()
+    assertEquals("tok-monthly-trial", billing.launchedOffer)
+    assertEquals("acct-1", billing.launchedAccount)
+    val verify = lastAction("play_verify", "/api/solo-billing")!!
+    assertEquals("Bearer access-1", verify.headers["authorization"])
+    assertEquals("android", verify.headers["x-solo-client"])
+    assertEquals(ProProduct.ID, JSONObject(verify.body).getString("productId"))
+    assertEquals("purchase-token-1", JSONObject(verify.body).getString("purchaseToken"))
+  }
+
+  @Test fun proBoughtElsewhereIsShownWithoutAnyLink() {
+    accountsOn.set(true)
+    billingOn.set(true)
+    proOn.set(true)
+    proSource = "stripe"
+    start()
+    waitForText("Sign in to chat with SOLO AI")
+    compose.onNodeWithText("Sign in").performClick()
+    signIn()
+    waitForText("Plan my week")
+    compose.onNodeWithContentDescription("Conversations and settings").performClick()
+    waitForText("Settings and account")
+    compose.onNodeWithText("Settings and account").performClick()
+    waitForText("Pro · ")
+    compose.onNodeWithTag("pro-row").performClick()
+    waitForText("Your Pro subscription is managed where you subscribed.")
+    compose.onNodeWithTag("manage-subscription").assertDoesNotExist()
+    compose.onNodeWithTag("pro-buy").assertDoesNotExist()
+  }
+
+  @Test fun subscriptionsUnavailableHidesTheBuyButton() {
+    accountsOn.set(true)
+    billingOn.set(true)
+    billing.available = false
+    start()
+    waitForText("Sign in to chat with SOLO AI")
+    compose.onNodeWithText("Sign in").performClick()
+    signIn()
+    waitForText("Plan my week")
+    compose.onNodeWithContentDescription("Conversations and settings").performClick()
+    waitForText("Settings and account")
+    compose.onNodeWithText("Settings and account").performClick()
+    compose.waitUntil(20000) { compose.onAllNodes(androidx.compose.ui.test.hasTestTag("pro-row")).fetchSemanticsNodes().isNotEmpty() }
+    compose.onNodeWithTag("pro-row").performClick()
+    waitForText("Subscriptions aren't available right now")
+    compose.onNodeWithTag("pro-buy").assertDoesNotExist()
   }
 
   @Test fun notDeployedShowsAnHonestClosedState() {
