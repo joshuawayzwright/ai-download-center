@@ -20,8 +20,8 @@ android {
         applicationId = "au.com.thesoloserviceprovider.solo"
         minSdk = 26
         targetSdk = 36
-        versionCode = (signingValue("SOLO_VERSION_CODE") ?: "8").toInt()
-        versionName = "1.5.0"
+        versionCode = (signingValue("SOLO_VERSION_CODE") ?: "9").toInt()
+        versionName = "1.6.0"
         // Shared SOLO API (docs/SOLO-SHARED-API-CONTRACT.md). Override with
         // -PSOLO_API_URL=https://... for testing; it must be HTTPS.
         val apiUrl = signingValue("SOLO_API_URL") ?: "https://thesoloserviceprovider.com.au/api/solo-chat"
@@ -85,6 +85,8 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.9.4")
     // Google Play in-app rating dialog (Play In-App Review).
     implementation("com.google.android.play:review:2.0.2")
+    // Google Play Billing for SOLO AI Pro subscriptions (adds the BILLING permission).
+    implementation("com.android.billingclient:billing-ktx:9.1.0")
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.compose.material3:material3")

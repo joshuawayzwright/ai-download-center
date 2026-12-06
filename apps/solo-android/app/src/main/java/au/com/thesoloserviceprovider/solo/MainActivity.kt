@@ -38,7 +38,8 @@ class MainActivity : ComponentActivity() {
     // Google Play's rating dialog, at the moments ReviewPolicy allows, while SOLO is on screen.
     lifecycleScope.launch {
       repeatOnLifecycle(Lifecycle.State.RESUMED) {
-        vm.reviewRequests.collect { ReviewLauncher.launch(this@MainActivity) }
+        // Never over the Pro sheet or Google Play's purchase sheet.
+        vm.reviewRequests.collect { if (!vm.reviewBlocked) ReviewLauncher.launch(this@MainActivity) }
       }
     }
   }
@@ -48,6 +49,13 @@ class MainActivity : ComponentActivity() {
   override fun onNewIntent(intent: Intent) {
     super.onNewIntent(intent)
     if (intent.data?.scheme == "soloai") vm.refreshConnections(announce = true)
+  }
+
+  // Back in the app (including from Google Play's purchase sheet): pick up any SOLO AI Pro
+  // purchase the server hasn't checked yet.
+  override fun onResume() {
+    super.onResume()
+    vm.onAppResumed()
   }
 
   override fun onRestart() {

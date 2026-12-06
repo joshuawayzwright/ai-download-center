@@ -119,6 +119,7 @@ public final class AccountApi {
   private final String onboardingUrl;
   private final String reportUrl;
   private final String connectUrl;
+  private final String billingUrl;
   private final String userAgent;
 
   public AccountApi(String chatEndpoint, String userAgent) {
@@ -126,6 +127,7 @@ public final class AccountApi {
     this.onboardingUrl = sibling(chatEndpoint, "solo-onboarding");
     this.reportUrl = sibling(chatEndpoint, "solo-report");
     this.connectUrl = sibling(chatEndpoint, "solo-connect");
+    this.billingUrl = sibling(chatEndpoint, "solo-billing");
     this.userAgent = userAgent;
   }
 
@@ -361,11 +363,18 @@ public final class AccountApi {
     public final boolean ok;
     public final String message;
     public final String url;
+    /** The server's error code, e.g. "pro_required"; null on success. */
+    public final String code;
 
     ActionResult(boolean ok, String message, String url) {
+      this(ok, message, url, null);
+    }
+
+    ActionResult(boolean ok, String message, String url, String code) {
       this.ok = ok;
       this.message = message;
       this.url = url;
+      this.code = code;
     }
   }
 
@@ -387,7 +396,8 @@ public final class AccountApi {
     }
     String url = r.json == null ? "" : r.json.optString("url", "");
     boolean ok = r.status == 200 && r.json != null && r.json.optBoolean("ok", false);
-    return new ActionResult(ok, message, SoloApi.isSafeSourceUrl(url) ? url : null);
+    String code = ok || r.json == null ? null : cleanCode(r.json.optString("code", ""));
+    return new ActionResult(ok, message, SoloApi.isSafeSourceUrl(url) ? url : null, code);
   }
 
   /** The browser link to Google's file picker for Drive, or the error to show. */
@@ -501,6 +511,159 @@ public final class AccountApi {
     if (r.status == 0) error = "Can't reach SOLO AI. Check your connection and try again.";
     if (error == null || error.trim().isEmpty()) error = "Connected apps are unavailable (HTTP " + r.status + ").";
     return new Connections(!off, false, apps, r.status, error.trim(), code);
+  }
+
+  // ---- SOLO AI Pro ({@code /api/solo-billing}) ------------------------------------
+
+  /** The account's SOLO AI Pro status. {@code ok} is false when the server couldn't be asked. */
+  public static final class BillingStatus {
+    public final boolean ok;
+    public final boolean pro;
+    public final String tier;
+    /** "play", "stripe", "manual" or null. */
+    public final String source;
+    public final String plan;
+    public final String status;
+    /** When Pro renews or ends, in epoch milliseconds; null when unknown. */
+    public final Long expiresAtMs;
+    public final boolean autoRenew;
+    /** The server's opaque account ID, passed to Google Play as the obfuscated account ID. */
+    public final String accountId;
+    public final int httpStatus;
+    public final String error;
+    public final String code;
+
+    BillingStatus(boolean ok, boolean pro, String tier, String source, String plan, String status, Long expiresAtMs,
+        boolean autoRenew, String accountId, int httpStatus, String error, String code) {
+      this.ok = ok;
+      this.pro = pro;
+      this.tier = tier;
+      this.source = source;
+      this.plan = plan;
+      this.status = status;
+      this.expiresAtMs = expiresAtMs;
+      this.autoRenew = autoRenew;
+      this.accountId = accountId;
+      this.httpStatus = httpStatus;
+      this.error = error;
+      this.code = code;
+    }
+  }
+
+  /** The server's answer to a Google Play purchase it was asked to check. */
+  public static final class VerifyResult {
+    public final boolean ok;
+    public final boolean pro;
+    public final Long expiresAtMs;
+    public final int httpStatus;
+    public final String code;
+    public final String error;
+
+    VerifyResult(boolean ok, boolean pro, Long expiresAtMs, int httpStatus, String code, String error) {
+      this.ok = ok;
+      this.pro = pro;
+      this.expiresAtMs = expiresAtMs;
+      this.httpStatus = httpStatus;
+      this.code = code;
+      this.error = error;
+    }
+  }
+
+  public BillingStatus billingStatus(String accessToken) {
+    try {
+      return toBillingStatus(call("POST", billingUrl, new JSONObject().put("action", "status"), accessToken));
+    } catch (JSONException e) {
+      return new BillingStatus(false, false, null, null, null, null, null, false, null, 0, "Couldn't prepare the request.", "client_error");
+    }
+  }
+
+  /** Asks the server to check, record and acknowledge a Google Play subscription purchase. */
+  public VerifyResult playVerify(String accessToken, String productId, String purchaseToken) {
+    try {
+      return toVerifyResult(call("POST", billingUrl, new JSONObject().put("action", "play_verify")
+          .put("productId", productId).put("purchaseToken", purchaseToken), accessToken));
+    } catch (JSONException e) {
+      return new VerifyResult(false, false, null, 0, "client_error", "Couldn't prepare the request.");
+    }
+  }
+
+  /** Package-private for tests. */
+  static BillingStatus toBillingStatus(Response r) {
+    if (r.status == 200 && r.json != null && r.json.optBoolean("ok", false)) {
+      JSONObject j = r.json;
+      String source = j.isNull("source") ? null : j.optString("source", null);
+      if (source != null && !source.equals("play") && !source.equals("stripe") && !source.equals("manual")) source = null;
+      String accountId = j.isNull("accountId") ? null : j.optString("accountId", null);
+      if (accountId != null) {
+        accountId = accountId.trim();
+        if (accountId.isEmpty() || accountId.length() > 64) accountId = null;
+      }
+      return new BillingStatus(true, j.optBoolean("pro", false), shortText(j, "tier"), source, shortText(j, "plan"),
+          shortText(j, "status"), parseTime(j.opt("expiresAt")), j.optBoolean("autoRenew", false), accountId, 200, null, null);
+    }
+    String code = r.json == null ? null : cleanCode(r.json.optString("code", ""));
+    String error = r.json == null ? null : r.json.optString("error", null);
+    if (r.status == 0) error = "Can't reach SOLO AI. Check your connection and try again.";
+    if (r.status == 200) error = "SOLO AI returned an unexpected response.";
+    if (error == null || error.trim().isEmpty()) error = "Couldn't check SOLO AI Pro (HTTP " + r.status + ").";
+    return new BillingStatus(false, false, null, null, null, null, null, false, null, r.status, error.trim(), code);
+  }
+
+  /** Package-private for tests. */
+  static VerifyResult toVerifyResult(Response r) {
+    if (r.status == 200 && r.json != null && r.json.optBoolean("ok", false)) {
+      return new VerifyResult(true, r.json.optBoolean("pro", false), parseTime(r.json.opt("expiresAt")), 200, null, null);
+    }
+    String code = r.json == null ? null : cleanCode(r.json.optString("code", ""));
+    String error = r.json == null ? null : SoloApi.cleanLine(r.json.optString("error", ""), 300);
+    if (r.status == 0) error = "Can't reach SOLO AI. Check your connection and try again.";
+    if (r.status == 200) error = "SOLO AI returned an unexpected response.";
+    if (error == null || error.isEmpty()) error = "Couldn't check the purchase (HTTP " + r.status + ").";
+    return new VerifyResult(false, false, null, r.status, code, error);
+  }
+
+  private static String shortText(JSONObject j, String key) {
+    if (j.isNull(key)) return null;
+    String v = j.optString(key, "").replaceAll("[\\x00-\\x1f\\x7f]", " ").trim();
+    return v.isEmpty() || v.length() > 40 ? null : v;
+  }
+
+  /** Error codes are short snake_case words; anything else is dropped. */
+  static String cleanCode(String code) {
+    return code != null && code.matches("[a-z0-9_]{1,64}") ? code : null;
+  }
+
+  /**
+   * A time from the server: epoch seconds or milliseconds (number or digits), or ISO 8601.
+   * Package-private for tests.
+   */
+  static Long parseTime(Object value) {
+    if (value == null || value == JSONObject.NULL) return null;
+    if (value instanceof Number) return epoch(((Number) value).doubleValue());
+    String text = value.toString().trim();
+    if (text.isEmpty()) return null;
+    if (text.matches("\\d{1,16}(\\.\\d+)?")) {
+      try {
+        return epoch(Double.parseDouble(text));
+      } catch (NumberFormatException e) {
+        return null;
+      }
+    }
+    try {
+      return java.time.Instant.parse(text).toEpochMilli();
+    } catch (Exception ignored) {
+      // Not plain UTC; try with an offset.
+    }
+    try {
+      return java.time.OffsetDateTime.parse(text).toInstant().toEpochMilli();
+    } catch (Exception e) {
+      return null;
+    }
+  }
+
+  private static Long epoch(double n) {
+    if (!(n > 0) || Double.isInfinite(n)) return null;
+    return n < 1e12 ? Math.round(n * 1000) : Math.round(n);
   }
 
   static final class Response {
