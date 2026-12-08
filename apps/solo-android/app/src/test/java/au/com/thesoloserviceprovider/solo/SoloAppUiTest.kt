@@ -12,6 +12,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.assertIsEnabled
@@ -250,7 +251,7 @@ class SoloAppUiTest {
   }
 
   /** Draws the real window at Play's 1080 x 2160 phone size (Robolectric native graphics). */
-  private fun shot(name: String) {
+  private fun shot(name: String, folder: String = "build/play-screenshots") {
     compose.waitForIdle()
     scenario!!.onActivity { activity ->
       val root = activity.window.decorView
@@ -259,7 +260,7 @@ class SoloAppUiTest {
       root.layout(0, 0, 1080, 2160)
       val bitmap = Bitmap.createBitmap(1080, 2160, Bitmap.Config.ARGB_8888)
       root.draw(Canvas(bitmap))
-      val dir = File("build/play-screenshots").apply { mkdirs() }
+      val dir = File(folder).apply { mkdirs() }
       FileOutputStream(File(dir, "$name.png")).use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
   }
@@ -276,7 +277,7 @@ class SoloAppUiTest {
     waitForText("Settings and account")
     compose.onNodeWithText("Settings and account").performClick()
     compose.waitUntil(20000) { compose.onAllNodes(androidx.compose.ui.test.hasTestTag("pro-row")).fetchSemanticsNodes().isNotEmpty() }
-    compose.onNodeWithTag("pro-row").performClick()
+    compose.onNodeWithTag("pro-row").performScrollTo().performClick()
     waitForText("7 days free, then A$19.00/month")
     waitForText("A$190.00/year")
     waitForText("Cancel anytime in Google Play")
@@ -308,10 +309,34 @@ class SoloAppUiTest {
     waitForText("Settings and account")
     compose.onNodeWithText("Settings and account").performClick()
     waitForText("Pro · ")
-    compose.onNodeWithTag("pro-row").performClick()
+    compose.onNodeWithTag("pro-row").performScrollTo().performClick()
     waitForText("Your Pro subscription is managed where you subscribed.")
     compose.onNodeWithTag("manage-subscription").assertDoesNotExist()
     compose.onNodeWithTag("pro-buy").assertDoesNotExist()
+  }
+
+  @Test fun proShowsUnlimitedAndAFairUseNoteInsteadOfADailyCount() {
+    accountsOn.set(true)
+    billingOn.set(true)
+    proOn.set(true)
+    proSource = "play"
+    start()
+    waitForText("Sign in to chat with SOLO AI")
+    compose.onNodeWithText("Sign in").performClick()
+    signIn()
+    waitForText("Plan my week")
+    compose.onNodeWithContentDescription("Conversations and settings").performClick()
+    waitForText("Settings and account")
+    compose.onNodeWithText("Settings and account").performClick()
+    waitForText("SOLO AI Pro · Unlimited messages (fair use)")
+    compose.onNodeWithText("messages left today", substring = true).assertDoesNotExist()
+    compose.onNodeWithContentDescription("Back").performClick()
+    waitForText("Plan my week")
+    compose.onNodeWithText("messages left today", substring = true).assertDoesNotExist()
+    chatResponse = json(429, """{"error":"You've used today's messages.","code":"user_daily_limit"}""")
+    send("One more question")
+    waitForText("You've reached today's fair-use limit for SOLO AI Pro. It resets at midnight UTC.")
+    compose.onNodeWithTag("upgrade-pro").assertDoesNotExist()
   }
 
   @Test fun subscriptionsUnavailableHidesTheBuyButton() {
@@ -327,7 +352,7 @@ class SoloAppUiTest {
     waitForText("Settings and account")
     compose.onNodeWithText("Settings and account").performClick()
     compose.waitUntil(20000) { compose.onAllNodes(androidx.compose.ui.test.hasTestTag("pro-row")).fetchSemanticsNodes().isNotEmpty() }
-    compose.onNodeWithTag("pro-row").performClick()
+    compose.onNodeWithTag("pro-row").performScrollTo().performClick()
     waitForText("Subscriptions aren't available right now")
     compose.onNodeWithTag("pro-buy").assertDoesNotExist()
   }
@@ -617,7 +642,7 @@ class SoloAppUiTest {
     waitForText("Settings and account")
     compose.onNodeWithText("Settings and account").performClick()
     waitForText("Free account")
-    compose.onNodeWithTag("delete-account").performClick()
+    compose.onNodeWithTag("delete-account").performScrollTo().performClick()
     waitForText("Delete your SOLO AI account?")
     compose.onNodeWithTag("confirm-delete-account").performClick()
     waitForText("Create a free account to start")
@@ -654,7 +679,7 @@ class SoloAppUiTest {
     waitForText("Settings and account")
     compose.onNodeWithText("Settings and account").performClick()
     waitForText("Connected · read-only")
-    compose.onNodeWithTag("connector-google_calendar-action").performClick()
+    compose.onNodeWithTag("connector-google_calendar-action").performScrollTo().performClick()
     waitForText("Disconnect Google Calendar?")
     compose.onNodeWithTag("confirm-disconnect").performClick()
     waitForText("Connect", substring = false)
@@ -757,5 +782,143 @@ class SoloAppUiTest {
     compose.onNodeWithTag("action-cancel").performClick()
     waitForText("Cancelled. Nothing was changed.")
     assertEquals(null, lastAction("execute", "/api/solo-connect"))
+  }
+
+  // ---- 1.7.0: pinned chats, delete confirmation, appearance and voice settings ----------
+
+  private fun settingsPrefs() = currentActivity!!.getSharedPreferences(SettingsStore.FILE, Context.MODE_PRIVATE)
+
+  private fun openDrawer() {
+    compose.onNodeWithContentDescription("Conversations and settings").performClick()
+    waitForText("Settings and account")
+  }
+
+  private fun openSettings() {
+    openDrawer()
+    compose.onNodeWithText("Settings and account").performClick()
+    waitForText("Appearance")
+  }
+
+  /** Two saved conversations, "First chat" then "Second chat" (newest). */
+  private fun twoChats() {
+    start()
+    waitForText("Plan my week")
+    send("First chat")
+    waitForText("Hello from SOLO.")
+    compose.onNodeWithContentDescription("New conversation").performClick()
+    waitForText("Plan my week")
+    send("Second chat")
+    // Wait on the screen first: that also lets the app's main thread run.
+    waitForText("Hello from SOLO.")
+    compose.waitUntil(20000) { historyText()?.contains("Second chat") == true }
+  }
+
+  @Test fun aPinnedChatMovesToThePinnedSectionAndStaysPinned() {
+    twoChats()
+    openDrawer()
+    compose.onNodeWithText("Pinned").assertDoesNotExist()
+    compose.onNodeWithContentDescription("More options for First chat").performClick()
+    compose.onNodeWithText("Pin").performClick()
+    waitForText("Pinned")
+    compose.onNodeWithContentDescription("Pinned", useUnmergedTree = true).assertExists()
+    compose.waitUntil(20000) { historyText()?.contains("\"pinned\":true") == true }
+    shot("drawer-pinned", "build/screenshots")
+    // The pinned chat is listed above "Recent", even though it is older.
+    val pinnedTop = compose.onNodeWithContentDescription("More options for First chat").fetchSemanticsNode().boundsInRoot.top
+    val recentTop = compose.onNodeWithText("Recent").fetchSemanticsNode().boundsInRoot.top
+    val secondTop = compose.onNodeWithContentDescription("More options for Second chat").fetchSemanticsNode().boundsInRoot.top
+    assertTrue(pinnedTop < recentTop && recentTop < secondTop)
+    compose.onNodeWithContentDescription("More options for First chat").performClick()
+    compose.onNodeWithText("Unpin").performClick()
+    compose.waitUntil(20000) { historyText()?.contains("\"pinned\":true") == false }
+    compose.onNodeWithText("Pinned").assertDoesNotExist()
+  }
+
+  @Test fun deletingAChatAsksFirstByDefault() {
+    twoChats()
+    openDrawer()
+    compose.onNodeWithContentDescription("More options for First chat").performClick()
+    compose.onNodeWithText("Delete").performClick()
+    waitForText("Delete this conversation?")
+    shot("delete-confirm", "build/screenshots")
+    compose.onNodeWithTag("cancel-delete-thread").performClick()
+    compose.onNodeWithText("Delete this conversation?").assertDoesNotExist()
+    assertTrue(historyText()!!.contains("First chat"))
+    compose.onNodeWithContentDescription("More options for First chat").performClick()
+    compose.onNodeWithText("Delete").performClick()
+    compose.onNodeWithTag("confirm-delete-thread").performClick()
+    compose.waitUntil(20000) { historyText()?.contains("First chat") == false }
+    assertTrue(historyText()!!.contains("Second chat"))
+  }
+
+  @Test fun withAskingOffAChatIsDeletedAtOnceAndCanBeUndone() {
+    twoChats()
+    openSettings()
+    compose.onNodeWithTag("ask-before-delete").performScrollTo().performClick()
+    compose.waitUntil(20000) { !settingsPrefs().getBoolean("confirm_delete", true) }
+    compose.onNodeWithContentDescription("Back").performClick()
+    openDrawer()
+    compose.onNodeWithContentDescription("More options for First chat").performClick()
+    compose.onNodeWithText("Delete").performClick()
+    compose.onNodeWithText("Delete this conversation?").assertDoesNotExist()
+    waitForText("Conversation deleted")
+    compose.waitUntil(20000) { historyText()?.contains("First chat") == false }
+    compose.onNodeWithText("Undo").performClick()
+    compose.waitUntil(20000) { historyText()?.contains("First chat") == true }
+    compose.onNodeWithContentDescription("More options for First chat").assertExists()
+  }
+
+  @Test fun theLightThemeAppliesAtOnceAndIsSaved() {
+    start()
+    waitForText("Plan my week")
+    openSettings()
+    fun lightBars(): Boolean {
+      compose.waitForIdle()
+      var light = false
+      scenario!!.onActivity {
+        light = androidx.core.view.WindowCompat.getInsetsController(it.window, it.window.decorView).isAppearanceLightStatusBars
+      }
+      return light
+    }
+    assertFalse(lightBars())
+    compose.onNodeWithTag("theme-light").performClick()
+    compose.waitUntil(20000) { settingsPrefs().getString("theme", null) == "light" }
+    compose.waitUntil(20000) { lightBars() }
+    shot("settings-light", "build/screenshots")
+    compose.onNodeWithContentDescription("Back").performClick()
+    waitForText("Plan my week")
+    shot("welcome-light", "build/screenshots")
+    openSettings()
+    compose.onNodeWithTag("theme-dark").performClick()
+    compose.waitUntil(20000) { settingsPrefs().getString("theme", null) == "dark" && !lightBars() }
+  }
+
+  @Test fun theVoiceStyleIsSavedAndPreviewedProfessionalByDefault() {
+    org.robolectric.shadows.ShadowTextToSpeech.addLanguageAvailability(java.util.Locale("en", "AU"))
+    start()
+    waitForText("Plan my week")
+    ttsReady()
+    openSettings()
+    compose.onNodeWithTag("voice-style-professional").performScrollTo()
+    shot("settings-voice", "build/screenshots")
+    compose.onNodeWithTag("voice-style-friendly").performScrollTo().performClick()
+    compose.waitUntil(20000) { lastSpoken() == VoiceStyle.FRIENDLY.preview }
+    assertEquals("friendly", settingsPrefs().getString("voice_style", null))
+    compose.onNodeWithTag("speed-faster").performScrollTo().performClick()
+    compose.waitUntil(20000) { settingsPrefs().getString("speech_speed", null) == "faster" }
+    compose.onNodeWithTag("voice-style-professional").performScrollTo().performClick()
+    compose.waitUntil(20000) { lastSpoken() == VoiceStyle.PROFESSIONAL.preview }
+  }
+
+  @Test fun readAloudSkipsLinksCodeAndCitations() {
+    org.robolectric.shadows.ShadowTextToSpeech.addLanguageAvailability(java.util.Locale("en", "AU"))
+    chatResponse = json(200, """{"reply":"## Steps\n- Open https://example.com [1]\n- Run it\n```\nnpm start\n```"}""")
+    start()
+    waitForText("Plan my week")
+    send("How?")
+    waitForText("Run it")
+    ttsReady()
+    compose.onNodeWithContentDescription("Read aloud").performClick()
+    compose.waitUntil(20000) { lastSpoken() == "Steps. Open the link in the chat. Run it. ${SpeechText.CODE}" }
   }
 }

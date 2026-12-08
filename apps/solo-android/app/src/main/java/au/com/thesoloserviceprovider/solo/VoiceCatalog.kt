@@ -3,17 +3,34 @@ package au.com.thesoloserviceprovider.solo
 import java.util.Locale
 
 /** A read-aloud voice on this phone that SOLO can use. */
-data class VoiceOption(val name: String, val label: String, val male: Boolean, val needsInternet: Boolean)
+data class VoiceOption(
+  val name: String,
+  val label: String,
+  val male: Boolean,
+  val needsInternet: Boolean,
+  val quality: Int = VoiceCatalog.QUALITY_NORMAL,
+)
+
+/** What the phone's text-to-speech engine says about one voice (android.speech.tts.Voice). */
+data class VoiceInfo(
+  val name: String,
+  val locale: Locale,
+  val needsInternet: Boolean,
+  val quality: Int = VoiceCatalog.QUALITY_NORMAL,
+  val latency: Int = VoiceCatalog.LATENCY_NORMAL,
+)
 
 /**
  * Picks and labels the phone's English text-to-speech voices. Android doesn't say whether a
  * voice is male or female, so known Google voice codes are used; anything else is unlabelled.
+ * Higher-quality voices, and voices that run on the phone (no network delay), come first.
  */
 object VoiceCatalog {
-  /** Slightly deeper than the engine default, for a warmer male sound. 1.0 is normal. */
-  const val PITCH = 0.9f
-  const val RATE = 1.0f
-  const val PREVIEW = "G'day, I'm SOLO. What are we working on today?"
+  // The same values as android.speech.tts.Voice, kept here so this stays plain, testable Kotlin.
+  const val QUALITY_VERY_HIGH = 500
+  const val QUALITY_HIGH = 400
+  const val QUALITY_NORMAL = 300
+  const val LATENCY_NORMAL = 300
 
   // Google text-to-speech voice codes that are male (for example "en-au-x-aub-local").
   private val MALE_CODES = setOf("aub", "aud", "gbb", "gbd", "rjs", "iob", "iom", "tpd")
@@ -26,20 +43,42 @@ object VoiceCatalog {
 
   fun isMale(name: String): Boolean = code(name) in MALE_CODES
 
-  /** Builds the list shown in Settings: English voices only, male Australian first. */
-  fun options(voices: List<Triple<String, Locale, Boolean>>): List<VoiceOption> {
-    val english = voices.filter { it.second.language == "en" }
-    // Each voice often comes twice (on the phone and online). Keep one, preferring on the phone.
-    val unique = english.groupBy { code(it.first) ?: it.first }.map { (_, same) -> same.minBy { if (it.third) 1 else 0 } }
+  fun qualityLabel(quality: Int): String? = when {
+    quality >= QUALITY_VERY_HIGH -> "Very high quality"
+    quality >= QUALITY_HIGH -> "High quality"
+    else -> null
+  }
+
+  /** Name, locale and whether it needs the internet; quality and latency unknown (normal). */
+  @JvmName("optionsOf")
+  fun options(voices: List<Triple<String, Locale, Boolean>>): List<VoiceOption> =
+    options(voices.map { VoiceInfo(it.first, it.second, it.third) })
+
+  /** Builds the list shown in Settings: English voices only, male Australian first, best quality first. */
+  fun options(voices: List<VoiceInfo>): List<VoiceOption> {
+    val english = voices.filter { it.locale.language == "en" }
+    // Each voice often comes twice (on the phone and online). Keep one: on the phone (no network
+    // delay) first, then the higher quality, then the lower latency.
+    val unique = english.groupBy { code(it.name) ?: it.name }
+      .map { (_, same) -> same.sortedWith(compareBy({ it.needsInternet }, { -it.quality }, { it.latency })).first() }
     val numbered = mutableMapOf<String, Int>()
     return unique
-      .sortedWith(compareBy({ !isMale(it.first) }, { ORDER.indexOf(it.second.country).let { i -> if (i < 0) 99 else i } }, { it.first }))
-      .map { (name, locale, internet) ->
-        val country = COUNTRY[locale.country] ?: "English"
-        val male = isMale(name)
+      .sortedWith(compareBy(
+        { !isMale(it.name) },
+        { ORDER.indexOf(it.locale.country).let { i -> if (i < 0) 99 else i } },
+        { -it.quality },
+        { it.needsInternet },
+        { it.latency },
+        { it.name },
+      ))
+      .map { v ->
+        val country = COUNTRY[v.locale.country] ?: "English"
+        val male = isMale(v.name)
         val n = numbered.merge("$country$male", 1, Int::plus)!!
-        val label = "$country ${if (male) "male" else "voice"} $n" + if (internet) " (needs internet)" else ""
-        VoiceOption(name, label, male, internet)
+        val label = "$country ${if (male) "male" else "voice"} $n" +
+          (qualityLabel(v.quality)?.let { " · $it" } ?: "") +
+          if (v.needsInternet) " (needs internet)" else ""
+        VoiceOption(v.name, label, male, v.needsInternet, v.quality)
       }
   }
 

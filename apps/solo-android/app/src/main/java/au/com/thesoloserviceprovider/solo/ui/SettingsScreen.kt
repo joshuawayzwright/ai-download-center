@@ -58,7 +58,23 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import au.com.thesoloserviceprovider.solo.BuildConfig
 import au.com.thesoloserviceprovider.solo.R
+import au.com.thesoloserviceprovider.solo.SpeechSpeed
+import au.com.thesoloserviceprovider.solo.ThemeMode
 import au.com.thesoloserviceprovider.solo.UiState
+import au.com.thesoloserviceprovider.solo.VoiceStyle
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -77,6 +93,10 @@ fun SettingsScreen(
   onSelectVoice: (String) -> Unit = {},
   onPreviewVoice: () -> Unit = {},
   onOpenPro: () -> Unit = {},
+  onTheme: (ThemeMode) -> Unit = {},
+  onConfirmDelete: (Boolean) -> Unit = {},
+  onVoiceStyle: (VoiceStyle) -> Unit = {},
+  onSpeechSpeed: (SpeechSpeed) -> Unit = {},
 ) {
   val context = LocalContext.current
   val scope = rememberCoroutineScope()
@@ -104,6 +124,82 @@ fun SettingsScreen(
     },
   ) { padding ->
     Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp)) {
+      Section("Appearance") {
+        Column(Modifier.selectableGroup().padding(vertical = 6.dp)) {
+          for (mode in listOf(ThemeMode.SYSTEM, ThemeMode.LIGHT, ThemeMode.DARK)) {
+            Choice(mode.label, selected = state.theme == mode, tag = "theme-${mode.key}",
+              detail = if (mode == ThemeMode.SYSTEM) "Matches your phone's light or dark setting" else null) { onTheme(mode) }
+          }
+        }
+      }
+      Section("Chats") {
+        Row(
+          Modifier.testTag("ask-before-delete").fillMaxWidth().heightIn(min = 56.dp)
+            .toggleable(value = state.confirmDelete, role = Role.Switch, onValueChange = onConfirmDelete)
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+          verticalAlignment = Alignment.CenterVertically,
+        ) {
+          Icon(Icons.Outlined.DeleteOutline, contentDescription = null, tint = Solo.TextMuted, modifier = Modifier.size(22.dp))
+          Spacer(Modifier.width(16.dp))
+          Column(Modifier.weight(1f)) {
+            Text("Ask before deleting a chat", style = MaterialTheme.typography.bodyLarge, color = Solo.Text)
+            Text(if (state.confirmDelete) "You'll confirm each delete" else "Deletes at once, with Undo",
+              style = MaterialTheme.typography.bodySmall, color = Solo.TextMuted)
+          }
+          Switch(checked = state.confirmDelete, onCheckedChange = null,
+            colors = SwitchDefaults.colors(checkedTrackColor = Solo.Gold, checkedThumbColor = Solo.Surface,
+              uncheckedTrackColor = Solo.SurfaceHigh, uncheckedThumbColor = Solo.Steel, uncheckedBorderColor = Solo.Outline))
+        }
+        Item(Icons.Outlined.DeleteSweep, "Delete all conversations", "They're stored only on this phone", tag = "delete-all") { confirmClear = true }
+      }
+      Section("Voice") {
+        SubHeading("Voice style")
+        Column(Modifier.selectableGroup()) {
+          for (style in VoiceStyle.entries) {
+            Choice(style.label, selected = state.voiceStyle == style, tag = "voice-style-${style.key}",
+              detail = when (style) {
+                VoiceStyle.PROFESSIONAL -> "Clear, neutral and measured"
+                VoiceStyle.FRIENDLY -> "Warmer and more relaxed"
+              }) { onVoiceStyle(style) }
+          }
+        }
+        SubHeading("Speaking speed")
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
+          SpeechSpeed.entries.forEachIndexed { i, speed ->
+            SegmentedButton(
+              selected = state.speechSpeed == speed,
+              onClick = { onSpeechSpeed(speed) },
+              shape = SegmentedButtonDefaults.itemShape(i, SpeechSpeed.entries.size),
+              colors = SegmentedButtonDefaults.colors(
+                activeContainerColor = Solo.Gold, activeContentColor = if (Solo.isDark) Solo.OnGold else Color.White,
+                activeBorderColor = Solo.Gold, inactiveContainerColor = Solo.Surface, inactiveContentColor = Solo.Text,
+                inactiveBorderColor = Solo.Outline,
+              ),
+              modifier = Modifier.testTag("speed-${speed.key}"),
+            ) { Text(speed.label) }
+          }
+        }
+        if (state.voiceOptions.isNotEmpty()) {
+          SubHeading("Voice")
+          val current = state.voiceOptions.firstOrNull { it.name == state.selectedVoice }
+          Item(Icons.Outlined.RecordVoiceOver, "Play a sample", current?.label ?: "Your phone's default voice",
+            tag = "voice-preview", onClick = onPreviewVoice)
+          val shown = if (showAllVoices) state.voiceOptions else state.voiceOptions.take(6)
+          Column(Modifier.selectableGroup()) {
+            for (option in shown) {
+              Choice(option.label, selected = option.name == state.selectedVoice, tag = "voice-${option.name}") { onSelectVoice(option.name) }
+            }
+          }
+          if (!showAllVoices && state.voiceOptions.size > 6) {
+            TextButton(onClick = { showAllVoices = true }, modifier = Modifier.padding(start = 8.dp)) {
+              Text("Show all ${state.voiceOptions.size} voices", color = Solo.Gold)
+            }
+          }
+        }
+        Text("Voices come from your phone's text-to-speech app and run on your phone. For more, open your phone's Settings and search \"Text-to-speech\".",
+          style = MaterialTheme.typography.bodySmall, color = Solo.TextMuted,
+          modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 14.dp))
+      }
       Section("Account") {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
           SoloAvatar(44.dp)
@@ -112,6 +208,7 @@ fun SettingsScreen(
             Text(if (state.signedIn) state.email ?: "Signed in" else "Not signed in", style = MaterialTheme.typography.titleSmall, color = Solo.Text)
             Text(
               when {
+                state.signedIn && state.isPro -> "SOLO AI Pro · ${au.com.thesoloserviceprovider.solo.ProText.UNLIMITED}"
                 state.signedIn && state.remainingDaily != null ->
                   "${plan(state.tier)}${state.remainingDaily} messages left today"
                 state.signedIn && state.tier == "free" -> "Free account"
@@ -176,36 +273,7 @@ fun SettingsScreen(
             modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 14.dp))
         }
       }
-      if (state.voiceOptions.isNotEmpty()) {
-        Section("Voice") {
-          val current = state.voiceOptions.firstOrNull { it.name == state.selectedVoice }
-          Item(Icons.Outlined.RecordVoiceOver, "Play a sample", current?.label ?: "Your phone's default voice",
-            tag = "voice-preview", onClick = onPreviewVoice)
-          val shown = if (showAllVoices) state.voiceOptions else state.voiceOptions.take(6)
-          for (option in shown) {
-            Row(
-              Modifier.testTag("voice-${option.name}").fillMaxWidth().heightIn(min = 48.dp)
-                .clickable { onSelectVoice(option.name) }.padding(horizontal = 16.dp, vertical = 4.dp),
-              verticalAlignment = Alignment.CenterVertically,
-            ) {
-              RadioButton(selected = option.name == state.selectedVoice, onClick = { onSelectVoice(option.name) },
-                colors = RadioButtonDefaults.colors(selectedColor = Solo.Gold, unselectedColor = Solo.TextMuted))
-              Spacer(Modifier.width(8.dp))
-              Text(option.label, style = MaterialTheme.typography.bodyLarge, color = Solo.Text)
-            }
-          }
-          if (!showAllVoices && state.voiceOptions.size > 6) {
-            TextButton(onClick = { showAllVoices = true }, modifier = Modifier.padding(start = 8.dp)) {
-              Text("Show all ${state.voiceOptions.size} voices", color = Solo.Gold)
-            }
-          }
-          Text("Voices come from your phone's text-to-speech app. For more, open your phone's Settings and search \"Text-to-speech\".",
-            style = MaterialTheme.typography.bodySmall, color = Solo.TextMuted,
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 14.dp))
-        }
-      }
       Section("Your data") {
-        Item(Icons.Outlined.DeleteSweep, "Delete all conversations", "They're stored only on this phone") { confirmClear = true }
         if (state.signedIn) {
           Item(Icons.Outlined.PersonRemove, "Delete account", "Permanently delete your SOLO AI account", tag = "delete-account") {
             deleteError = null; confirmDelete = true
@@ -298,9 +366,35 @@ fun SettingsScreen(
   }
 }
 
+/** One option in a list of choices (a radio button row), announced as a radio button by TalkBack. */
+@Composable
+private fun Choice(label: String, selected: Boolean, tag: String, detail: String? = null, onClick: () -> Unit) {
+  Row(
+    Modifier.testTag(tag).fillMaxWidth().heightIn(min = 48.dp)
+      .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+      .padding(horizontal = 16.dp, vertical = 4.dp),
+    verticalAlignment = Alignment.CenterVertically,
+  ) {
+    RadioButton(selected = selected, onClick = null,
+      colors = RadioButtonDefaults.colors(selectedColor = Solo.Gold, unselectedColor = Solo.TextMuted))
+    Spacer(Modifier.width(16.dp))
+    Column {
+      Text(label, style = MaterialTheme.typography.bodyLarge, color = Solo.Text)
+      detail?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Solo.TextMuted) }
+    }
+  }
+}
+
+@Composable
+private fun SubHeading(title: String) {
+  Text(title, style = MaterialTheme.typography.titleSmall, color = Solo.Text,
+    modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 2.dp).semantics { heading() })
+}
+
 @Composable
 private fun Section(title: String, content: @Composable () -> Unit) {
-  Text(title, style = MaterialTheme.typography.labelMedium, color = Solo.Gold, modifier = Modifier.padding(start = 8.dp, top = 12.dp, bottom = 8.dp))
+  Text(title, style = MaterialTheme.typography.labelMedium, color = Solo.Gold,
+    modifier = Modifier.padding(start = 8.dp, top = 12.dp, bottom = 8.dp).semantics { heading() })
   Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Solo.Surface)) { content() }
 }
 

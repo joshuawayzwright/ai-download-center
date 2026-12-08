@@ -9,7 +9,12 @@ import androidx.compose.foundation.layout.union
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
@@ -19,29 +24,92 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import au.com.thesoloserviceprovider.solo.R
 
-/** SOLO brand lock palette: charcoal, weathered steel, burnished gold, electric blue. */
-object Solo {
-  val Charcoal = Color(0xFF0A0A0A)
-  val Night = Color(0xFF05080C)
-  val Surface = Color(0xFF11161C)
-  val SurfaceHigh = Color(0xFF19202A)
-  val Outline = Color(0xFF26303B)
-  val Gold = Color(0xFFD4AF37)
-  val GoldBright = Color(0xFFF2CF6A)
-  val GoldDeep = Color(0xFF9C7420)
-  val Blue = Color(0xFF0087FF)
-  val BlueGlow = Color(0xFF39A7FF)
-  val Steel = Color(0xFF8A8F98)
-  val Text = Color(0xFFF2F3F5)
-  val TextMuted = Color(0xFFA9AEB6)
-  val OnGold = Color(0xFF141004)
-  val Error = Color(0xFFFF8A80)
-  val CodeBg = Color(0xFF0B1016)
-  val CodeText = Color(0xFFE8C766)
-
-  val GoldGradient = Brush.linearGradient(listOf(GoldBright, Gold, GoldDeep))
-  val AuraGradient = Brush.sweepGradient(listOf(Blue, Gold, BlueGlow, GoldBright, Blue))
+/**
+ * SOLO brand lock palette: charcoal, weathered steel, burnished gold, electric blue. There is a
+ * dark set (the original look) and a light set. Every text colour meets WCAG AA (4.5:1) on the
+ * backgrounds it is used on; in the light set the gold used for text and icons is a deeper,
+ * burnished gold, while the gold gradient (message bubbles, Send) stays the brand gold.
+ */
+@Immutable
+data class SoloPalette(
+  val isDark: Boolean,
+  val Charcoal: Color,
+  val Night: Color,
+  val Surface: Color,
+  val SurfaceHigh: Color,
+  val Outline: Color,
+  val Gold: Color,
+  val GoldBright: Color,
+  val GoldDeep: Color,
+  val Blue: Color,
+  val BlueGlow: Color,
+  val Steel: Color,
+  val Text: Color,
+  val TextMuted: Color,
+  val OnGold: Color,
+  val Error: Color,
+  val CodeBg: Color,
+  val CodeText: Color,
+) {
+  /** The brand gold, the same in both themes; text on it uses [OnGold]. */
+  val GoldGradient: Brush = Brush.linearGradient(listOf(BrandGold.Bright, BrandGold.Gold, BrandGold.Deep))
+  val AuraGradient: Brush = Brush.sweepGradient(listOf(Blue, BrandGold.Gold, BlueGlow, BrandGold.Bright, Blue))
 }
+
+private object BrandGold {
+  val Gold = Color(0xFFD4AF37)
+  val Bright = Color(0xFFF2CF6A)
+  val Deep = Color(0xFF9C7420)
+}
+
+val DarkSolo = SoloPalette(
+  isDark = true,
+  Charcoal = Color(0xFF0A0A0A),
+  Night = Color(0xFF05080C),
+  Surface = Color(0xFF11161C),
+  SurfaceHigh = Color(0xFF19202A),
+  Outline = Color(0xFF26303B),
+  Gold = BrandGold.Gold,
+  GoldBright = BrandGold.Bright,
+  GoldDeep = BrandGold.Deep,
+  Blue = Color(0xFF0087FF),
+  BlueGlow = Color(0xFF39A7FF),
+  Steel = Color(0xFF8A8F98),
+  Text = Color(0xFFF2F3F5),
+  TextMuted = Color(0xFFA9AEB6),
+  OnGold = Color(0xFF141004),
+  Error = Color(0xFFFF8A80),
+  CodeBg = Color(0xFF0B1016),
+  CodeText = Color(0xFFE8C766),
+)
+
+/** Warm paper background, white cards, charcoal text and burnished-gold accents. */
+val LightSolo = SoloPalette(
+  isDark = false,
+  Charcoal = Color(0xFF0A0A0A),
+  Night = Color(0xFFF6F4EF),
+  Surface = Color(0xFFFFFFFF),
+  SurfaceHigh = Color(0xFFECE7DC),
+  Outline = Color(0xFFD9D2C3),
+  Gold = Color(0xFF86620F),
+  GoldBright = Color(0xFF7A5708),
+  GoldDeep = Color(0xFFB08A2E),
+  Blue = Color(0xFF0062C4),
+  BlueGlow = Color(0xFF2F8BE6),
+  Steel = Color(0xFF5C636D),
+  Text = Color(0xFF16191E),
+  TextMuted = Color(0xFF4B515A),
+  OnGold = Color(0xFF141004),
+  Error = Color(0xFFB3261E),
+  CodeBg = Color(0xFFF3EFE6),
+  CodeText = Color(0xFF6E4F0A),
+)
+
+val LocalSolo = staticCompositionLocalOf { DarkSolo }
+
+/** The SOLO colours for the current theme (light or dark). */
+val Solo: SoloPalette
+  @Composable @ReadOnlyComposable get() = LocalSolo.current
 
 /**
  * Edge to edge (enforced from Android 15): the status bar, navigation bar and any display
@@ -79,30 +147,58 @@ private val SoloTypography = Typography(
   labelSmall = TextStyle(fontFamily = Inter, fontWeight = FontWeight.Medium, fontSize = 11.sp, lineHeight = 15.sp, letterSpacing = 0.5.sp),
 )
 
-private val SoloColors = darkColorScheme(
-  primary = Solo.Gold,
-  onPrimary = Solo.OnGold,
-  primaryContainer = Solo.GoldDeep,
-  onPrimaryContainer = Solo.Text,
-  secondary = Solo.Blue,
+private fun colorScheme(p: SoloPalette) = if (p.isDark) darkColorScheme(
+  primary = p.Gold,
+  onPrimary = p.OnGold,
+  primaryContainer = p.GoldDeep,
+  onPrimaryContainer = p.Text,
+  secondary = p.Blue,
   onSecondary = Color.White,
-  tertiary = Solo.BlueGlow,
-  background = Solo.Night,
-  onBackground = Solo.Text,
-  surface = Solo.Night,
-  onSurface = Solo.Text,
-  surfaceVariant = Solo.SurfaceHigh,
-  onSurfaceVariant = Solo.TextMuted,
-  surfaceContainer = Solo.Surface,
-  surfaceContainerHigh = Solo.SurfaceHigh,
-  surfaceContainerHighest = Solo.SurfaceHigh,
-  surfaceContainerLow = Solo.Surface,
-  outline = Solo.Outline,
-  outlineVariant = Solo.Outline,
-  error = Solo.Error,
+  tertiary = p.BlueGlow,
+  background = p.Night,
+  onBackground = p.Text,
+  surface = p.Night,
+  onSurface = p.Text,
+  surfaceVariant = p.SurfaceHigh,
+  onSurfaceVariant = p.TextMuted,
+  surfaceContainer = p.Surface,
+  surfaceContainerHigh = p.SurfaceHigh,
+  surfaceContainerHighest = p.SurfaceHigh,
+  surfaceContainerLow = p.Surface,
+  outline = p.Outline,
+  outlineVariant = p.Outline,
+  error = p.Error,
+) else lightColorScheme(
+  primary = p.Gold,
+  onPrimary = Color.White,
+  primaryContainer = Color(0xFFF6E7B8),
+  onPrimaryContainer = p.Text,
+  secondary = p.Blue,
+  onSecondary = Color.White,
+  tertiary = p.BlueGlow,
+  background = p.Night,
+  onBackground = p.Text,
+  surface = p.Night,
+  onSurface = p.Text,
+  surfaceVariant = p.SurfaceHigh,
+  onSurfaceVariant = p.TextMuted,
+  surfaceContainer = p.Surface,
+  surfaceContainerHigh = p.Surface,
+  surfaceContainerHighest = p.SurfaceHigh,
+  surfaceContainerLow = p.Surface,
+  outline = p.Outline,
+  outlineVariant = p.Outline,
+  error = p.Error,
+  inverseSurface = Color(0xFF1F2329),
+  inverseOnSurface = Color(0xFFF2F3F5),
+  inversePrimary = BrandGold.Bright,
 )
 
+/** [dark] picks the palette; the app passes the user's Appearance choice, resolved against the system. */
 @Composable
-fun SoloTheme(content: @Composable () -> Unit) {
-  MaterialTheme(colorScheme = SoloColors, typography = SoloTypography, content = content)
+fun SoloTheme(dark: Boolean = true, content: @Composable () -> Unit) {
+  val palette = if (dark) DarkSolo else LightSolo
+  CompositionLocalProvider(LocalSolo provides palette) {
+    MaterialTheme(colorScheme = colorScheme(palette), typography = SoloTypography, content = content)
+  }
 }
