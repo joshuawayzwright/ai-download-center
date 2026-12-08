@@ -99,7 +99,7 @@ SOLO AI Pro is here. Subscribe in the app through Google Play for 100 chats a da
 Play Console, before 1.6.0 goes to any track:
 
 - **Subscription.** Create the subscription `solo_ai_pro` with base plans `monthly`
-  (A$19, auto-renewing every month) and `yearly` (A$190, auto-renewing every year). Add a
+  (A$18.99, auto-renewing every month) and `yearly` (A$189.99, auto-renewing every year). Add a
   free-trial offer (7 days, eligibility "new customer acquisition: never had this
   subscription") to each base plan. The app reads prices and offers from Google Play, so
   nothing in the app changes when prices do.
