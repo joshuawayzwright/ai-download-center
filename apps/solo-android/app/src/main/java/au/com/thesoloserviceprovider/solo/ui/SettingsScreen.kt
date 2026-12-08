@@ -93,8 +93,10 @@ fun SettingsScreen(
 
   Scaffold(
     containerColor = Solo.Night,
+    contentWindowInsets = SoloInsets.bars,
     topBar = {
       TopAppBar(
+        windowInsets = SoloInsets.top,
         title = { Text("Settings", style = MaterialTheme.typography.titleLarge) },
         navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back") } },
         colors = TopAppBarDefaults.topAppBarColors(containerColor = Solo.Night, titleContentColor = Solo.Text, navigationIconContentColor = Solo.Text),

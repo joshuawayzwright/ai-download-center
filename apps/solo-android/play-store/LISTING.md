@@ -88,6 +88,19 @@ unfinished features as live.
 an account deletion URL as well as the in-app option, for example
 https://thesoloserviceprovider.com.au/privacy.html#solo-ai with the deletion steps.
 
+## Release notes: 1.6.1
+
+Paste into "What's new" for the 1.6.1 release (en-AU, under 500 characters):
+
+```
+Better fit on every screen: SOLO AI now keeps clear of the camera notch, the status bar and the gesture bar, in portrait and landscape, including on Android 15 and later. Also includes updated Android components behind the scenes.
+```
+
+Nothing changes in Play Console for 1.6.1 beyond uploading the new bundle (version code 10).
+It answers three Play Console recommendations on 1.6.0: outdated androidx.fragment, edge to
+edge on Android 15+, and deprecated edge-to-edge APIs (see the 1.6.1 pull request for what
+is fixed in the app and what remains inside Google and AndroidX libraries).
+
 ## Release notes: 1.6.0
 
 Paste into "What's new" for the 1.6.0 release (en-AU, under 500 characters):

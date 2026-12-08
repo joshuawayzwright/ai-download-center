@@ -28,10 +28,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -279,9 +279,11 @@ private fun ChatScaffold(
 
   Scaffold(
     containerColor = Solo.Night,
+    contentWindowInsets = SoloInsets.bars,
     snackbarHost = { SnackbarHost(snackbar) },
     topBar = {
       CenterAlignedTopAppBar(
+        windowInsets = SoloInsets.top,
         colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = Solo.Night),
         navigationIcon = {
           IconButton(onClick = onMenu) { Icon(Icons.Outlined.Menu, contentDescription = "Conversations and settings", tint = Solo.Text) }
@@ -505,7 +507,7 @@ private fun VoiceBar(state: UiState, onTalk: () -> Unit, onEnd: () -> Unit) {
     VoicePhase.PAUSED -> "Voice chat paused" to (state.voiceNote ?: "Tap Talk when you're ready.")
     VoicePhase.OFF -> "" to ""
   }
-  Column(Modifier.fillMaxWidth().background(Solo.Night).navigationBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp).testTag("voiceBar")) {
+  Column(Modifier.fillMaxWidth().background(Solo.Night).windowInsetsPadding(SoloInsets.bottom).padding(horizontal = 12.dp, vertical = 8.dp).testTag("voiceBar")) {
     Row(
       Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(Solo.Surface)
         .border(1.dp, Solo.Gold.copy(alpha = if (state.voice == VoicePhase.LISTENING) glow else 0.4f), RoundedCornerShape(28.dp))
@@ -534,7 +536,7 @@ private fun VoiceBar(state: UiState, onTalk: () -> Unit, onEnd: () -> Unit) {
 
 @Composable
 private fun Composer(state: UiState, draft: String, onDraft: (String) -> Unit, onSend: () -> Unit, onStop: () -> Unit, onMic: () -> Unit) {
-  Column(Modifier.fillMaxWidth().background(Solo.Night).navigationBarsPadding().imePadding().padding(horizontal = 12.dp, vertical = 8.dp)) {
+  Column(Modifier.fillMaxWidth().background(Solo.Night).windowInsetsPadding(SoloInsets.bottom).imePadding().padding(horizontal = 12.dp, vertical = 8.dp)) {
     Row(
       Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(Solo.Surface)
         .border(1.dp, Solo.Outline, RoundedCornerShape(28.dp)).padding(start = 6.dp, end = 4.dp),
@@ -576,7 +578,7 @@ private fun Composer(state: UiState, draft: String, onDraft: (String) -> Unit, o
 
 @Composable
 private fun ConversationDrawer(state: UiState, onNew: () -> Unit, onOpen: (String) -> Unit, onDelete: (String) -> Unit, onSettings: () -> Unit) {
-  ModalDrawerSheet(drawerContainerColor = Solo.Surface, drawerShape = RoundedCornerShape(topEnd = 28.dp, bottomEnd = 28.dp)) {
+  ModalDrawerSheet(drawerContainerColor = Solo.Surface, drawerShape = RoundedCornerShape(topEnd = 28.dp, bottomEnd = 28.dp), windowInsets = SoloInsets.drawer) {
     Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
       SoloAvatar(36.dp)
       Spacer(Modifier.width(12.dp))
