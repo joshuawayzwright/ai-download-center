@@ -99,9 +99,20 @@ data class ChatThread(
   val updatedAt: Long,
   val messages: List<ChatMessage>,
   val history: List<Conversation.Message>,
+  /** Pinned conversations stay at the top of the drawer. Saved chats from before 1.7.0 are unpinned. */
+  val pinned: Boolean = false,
 )
 
-data class ThreadSummary(val id: String, val title: String, val updatedAt: Long)
+data class ThreadSummary(val id: String, val title: String, val updatedAt: Long, val pinned: Boolean = false)
+
+/** The conversation drawer's two lists: pinned (newest first), then the rest (newest first). */
+object ThreadOrder {
+  fun pinned(threads: List<ThreadSummary>): List<ThreadSummary> =
+    threads.filter { it.pinned }.sortedByDescending { it.updatedAt }
+
+  fun recent(threads: List<ThreadSummary>): List<ThreadSummary> =
+    threads.filterNot { it.pinned }.sortedByDescending { it.updatedAt }
+}
 
 /** Hands-free voice chat. OFF shows the normal message box. */
 enum class VoicePhase { OFF, LISTENING, THINKING, SPEAKING, PAUSED }
@@ -139,6 +150,13 @@ data class UiState(
   val voiceOptions: List<VoiceOption> = emptyList(),
   /** The voice SOLO reads aloud with (a VoiceOption name). */
   val selectedVoice: String? = null,
+  /** Settings › Voice: how SOLO sounds and how fast it speaks. */
+  val voiceStyle: VoiceStyle = VoiceStyle.DEFAULT,
+  val speechSpeed: SpeechSpeed = SpeechSpeed.DEFAULT,
+  /** Settings › Appearance. */
+  val theme: ThemeMode = ThemeMode.DEFAULT,
+  /** Settings › Chats › Ask before deleting a chat. */
+  val confirmDelete: Boolean = true,
   /** True when the server offers connected apps to this signed-in account. */
   val connectorsAvailable: Boolean = false,
   /** SOLO AI Pro (or a tester during the closed test): may connect apps. */

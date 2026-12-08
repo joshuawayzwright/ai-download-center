@@ -43,8 +43,11 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
   private val api = SoloApi(endpoint, { session.accessToken() }, agent)
   private val account = AccountApi(endpoint, agent)
   private val store = HistoryStore(File(app.filesDir, "conversations.json"))
+  private val settings = SettingsStore(app.getSharedPreferences(SettingsStore.FILE, android.content.Context.MODE_PRIVATE))
 
-  private val _state = MutableStateFlow(UiState())
+  // Settings are read before the first frame, so the chosen theme shows straight away.
+  private val _state = MutableStateFlow(UiState(theme = settings.theme, confirmDelete = settings.confirmDelete,
+    voiceStyle = settings.voiceStyle, speechSpeed = settings.speechSpeed))
   val state: StateFlow<UiState> = _state.asStateFlow()
 
   private val _notices = Channel<String>(Channel.BUFFERED)
@@ -401,7 +404,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
 
   // ---- Threads -----------------------------------------------------------------
 
-  private fun summaries() = threads.map { ThreadSummary(it.id, it.title, it.updatedAt) }
+  private fun summaries() = threads.map { ThreadSummary(it.id, it.title, it.updatedAt, it.pinned) }
 
   fun newChat() {
     stopVoice()
@@ -420,14 +423,50 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
     _state.update { it.copy(currentThreadId = id, messages = t.messages, sending = false, streamingText = "") }
   }
 
+  /** The conversation deleted last, kept in memory only so the snackbar's Undo can bring it back. */
+  private var lastDeleted: Pair<Int, ChatThread>? = null
+
   fun deleteThread(id: String) {
-    threads.removeAll { it.id == id }
+    val index = threads.indexOfFirst { it.id == id }
+    if (index < 0) return
+    lastDeleted = index to threads.removeAt(index)
     if (_state.value.currentThreadId == id) newChat()
     persist()
   }
 
+  /** Puts back the conversation deleted last (Undo). True if there was one. */
+  fun undoDelete(): Boolean {
+    val (index, thread) = lastDeleted ?: return false
+    lastDeleted = null
+    if (threads.any { it.id == thread.id }) return false
+    threads.add(index.coerceAtMost(threads.size), thread)
+    persist()
+    return true
+  }
+
+  /** Pins a conversation to the top of the drawer, or unpins it. Its date doesn't change. */
+  fun togglePin(id: String) {
+    val index = threads.indexOfFirst { it.id == id }
+    if (index < 0) return
+    threads[index] = threads[index].copy(pinned = !threads[index].pinned)
+    persist()
+  }
+
+  // ---- Settings -------------------------------------------------------------------
+
+  fun setTheme(mode: ThemeMode) {
+    settings.theme = mode
+    _state.update { it.copy(theme = mode) }
+  }
+
+  fun setConfirmDelete(on: Boolean) {
+    settings.confirmDelete = on
+    _state.update { it.copy(confirmDelete = on) }
+  }
+
   fun clearAllHistory() {
     threads.clear()
+    lastDeleted = null
     newChat()
     viewModelScope.launch(Dispatchers.IO) { store.clear() }
     _state.update { it.copy(threads = emptyList()) }
@@ -441,7 +480,8 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
       ?.take(48)?.trim().orEmpty().ifEmpty { "New conversation" }
     val existing = threads.indexOfFirst { it.id == id }
     val thread = ChatThread(id, if (existing >= 0) threads[existing].title else title,
-      System.currentTimeMillis(), messages, conversation.history().toList())
+      System.currentTimeMillis(), messages, conversation.history().toList(),
+      pinned = existing >= 0 && threads[existing].pinned)
     if (existing >= 0) threads.removeAt(existing)
     threads.add(0, thread)
     _state.update { it.copy(currentThreadId = id) }
@@ -550,9 +590,10 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
       send(text)
       return
     }
-    val failed = user.copy(status = MessageStatus.FAILED, error = r.error, errorCode = r.code)
+    val error = ProText.failureText(r.code, r.error, _state.value.isPro)
+    val failed = user.copy(status = MessageStatus.FAILED, error = error, errorCode = r.code)
     _state.update { it.copy(messages = current.dropLast(1) + failed, sending = false, streamingText = "", toolNote = null) }
-    pauseVoice(r.error ?: "SOLO couldn't answer that. Tap Talk to try again.")
+    pauseVoice(error ?: "SOLO couldn't answer that. Tap Talk to try again.")
     when {
       signedIn && r.status == 401 -> {
         session.clear()
@@ -658,16 +699,42 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
 
   private val voicePrefs by lazy { getApplication<Application>().getSharedPreferences("solo_voice", android.content.Context.MODE_PRIVATE) }
 
-  /** Uses the chosen voice (a male one by default), slightly deeper, and lists the choices. */
+  /** Uses the chosen voice (a male one by default) in the chosen style and speed, and lists the choices. */
   private fun applyVoice(engine: TextToSpeech) {
     val installed = try {
       engine.voices.orEmpty().filterNot { TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED in it.features.orEmpty() }
     } catch (e: Exception) { emptyList() }
-    val options = VoiceCatalog.options(installed.map { Triple(it.name, it.locale, it.isNetworkConnectionRequired) })
+    val options = VoiceCatalog.options(installed.map {
+      VoiceInfo(it.name, it.locale, it.isNetworkConnectionRequired, it.quality, it.latency)
+    })
     val chosen = VoiceCatalog.choose(options, voicePrefs.getString("voice", null))
     chosen?.let { option -> installed.firstOrNull { it.name == option.name }?.let { v -> try { engine.voice = v } catch (e: Exception) {} } }
-    try { engine.setPitch(VoiceCatalog.PITCH); engine.setSpeechRate(VoiceCatalog.RATE) } catch (e: Exception) {}
+    applySpeechParams(engine)
     _state.update { it.copy(voiceOptions = options, selectedVoice = chosen?.name) }
+  }
+
+  /** The voice style's pitch and pace, at the chosen speaking speed. */
+  private fun applySpeechParams(engine: TextToSpeech) {
+    val params = SpeechParams.of(_state.value.voiceStyle, _state.value.speechSpeed)
+    try { engine.setPitch(params.pitch); engine.setSpeechRate(params.rate) } catch (e: Exception) {}
+  }
+
+  fun setVoiceStyle(style: VoiceStyle) {
+    settings.voiceStyle = style
+    _state.update { it.copy(voiceStyle = style) }
+    val engine = tts ?: return
+    if (ttsStatus != Tts.READY) return
+    applySpeechParams(engine)
+    previewVoice()
+  }
+
+  fun setSpeechSpeed(speed: SpeechSpeed) {
+    settings.speechSpeed = speed
+    _state.update { it.copy(speechSpeed = speed) }
+    val engine = tts ?: return
+    if (ttsStatus != Tts.READY) return
+    applySpeechParams(engine)
+    previewVoice()
   }
 
   /** Switches SOLO's read-aloud voice and plays a short sample. */
@@ -686,7 +753,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
     if (ttsStatus != Tts.READY) { notify(NO_VOICE); return }
     stopVoice()
     if (mediaVolumeOff()) notify("Your media volume is off. Turn it up to hear SOLO.")
-    engine.speak(VoiceCatalog.PREVIEW, TextToSpeech.QUEUE_FLUSH, null, "voice-preview")
+    engine.speak(_state.value.voiceStyle.preview, TextToSpeech.QUEUE_FLUSH, null, "voice-preview")
   }
 
   /** Australian English if the phone has it, otherwise any English voice. */
@@ -706,7 +773,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
       _state.update { it.copy(speakingMessageId = null) }
       return
     }
-    val speakText = MarkdownText.plain(message.text)
+    val speakText = SpeechText.clean(message.text)
     // Show the stop button at once, even while the engine finishes starting.
     _state.update { it.copy(speakingMessageId = message.id) }
     if (mediaVolumeOff()) notify("Your media volume is off. Turn it up to hear SOLO.")
@@ -811,7 +878,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
 
   private fun afterVoiceReply(reply: ChatMessage) {
     if (_state.value.voice != VoicePhase.THINKING) return
-    val spoken = MarkdownText.plain(reply.text)
+    val spoken = SpeechText.clean(reply.text)
     when (VoicePolicy.afterReply(reply.actions.isNotEmpty(), spoken)) {
       VoicePolicy.AfterReply.PAUSE_FOR_CONFIRM ->
         pauseVoice("Nothing changes until you tap Confirm on the card. Then tap Talk to keep going.")

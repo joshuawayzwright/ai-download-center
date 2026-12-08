@@ -16,6 +16,10 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import au.com.thesoloserviceprovider.solo.ui.SoloApp
 import au.com.thesoloserviceprovider.solo.ui.SoloTheme
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import kotlinx.coroutines.launch
 
 /** SOLO AI. The UI is Jetpack Compose; all logic lives in [ChatViewModel]. */
@@ -26,15 +30,19 @@ class MainActivity : ComponentActivity() {
 
   override fun onCreate(savedInstanceState: Bundle?) {
     installSplashScreen()
-    // Draw edge to edge on every Android version (Android 15+ enforces it). The UI is always
-    // dark, so both bars use light icons on a transparent background; Compose pads the
-    // content with WindowInsets instead of the deprecated window bar colours.
-    enableEdgeToEdge(
-      statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
-      navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
-    )
+    // Draw edge to edge on every Android version (Android 15+ enforces it). Both bars are
+    // transparent; Compose pads the content with WindowInsets instead of the deprecated window
+    // bar colours. The splash screen is dark, so the bars start with light icons and then follow
+    // the theme (Settings › Appearance) below.
+    applyBars(dark = true)
     super.onCreate(savedInstanceState)
-    setContent { SoloTheme { SoloApp(vm) } }
+    setContent {
+      val state by vm.state.collectAsState()
+      val dark = state.theme.isDark(isSystemInDarkTheme())
+      // Light icons on the dark theme, dark icons on the light theme; changes apply at once.
+      DisposableEffect(dark) { applyBars(dark); onDispose {} }
+      SoloTheme(dark = dark) { SoloApp(vm) }
+    }
     // Google Play's rating dialog, at the moments ReviewPolicy allows, while SOLO is on screen.
     lifecycleScope.launch {
       repeatOnLifecycle(Lifecycle.State.RESUMED) {
@@ -42,6 +50,11 @@ class MainActivity : ComponentActivity() {
         vm.reviewRequests.collect { if (!vm.reviewBlocked) ReviewLauncher.launch(this@MainActivity) }
       }
     }
+  }
+
+  private fun applyBars(dark: Boolean) {
+    val style = if (dark) SystemBarStyle.dark(Color.TRANSPARENT) else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+    enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
   }
 
   // Back from connecting an app in the browser: soloai://connected (or the user just

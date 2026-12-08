@@ -88,6 +88,23 @@ unfinished features as live.
 an account deletion URL as well as the in-app option, for example
 https://thesoloserviceprovider.com.au/privacy.html#solo-ai with the deletion steps.
 
+## Release notes: 1.7.0
+
+Paste into "What's new" for the 1.7.0 release (en-AU, under 500 characters):
+
+```
+New settings: pin chats to the top of your list, confirm before deleting a chat (or undo a delete), and choose Light, Dark or your phone's setting. Voice mode sounds more professional, with Professional and Friendly styles, a speaking speed choice, the best voices on your phone first, and replies read without links, code or symbols. Pro now includes unlimited messages (fair use).
+```
+
+Upload the new bundle (version code 11). **Data safety does not change:** pinned chats, the
+delete confirmation, the appearance choice and the voice settings are all stored only on the
+phone (app-private storage, excluded from backup), and read aloud still uses the phone's own
+text-to-speech engine. No new data is collected or shared and no permission is added.
+Existing users keep the dark look: Appearance defaults to Dark.
+Pro now shows "Unlimited messages (fair use)" instead of a daily count; only free accounts
+see "N messages left today". If a Pro account reaches the server's fair-use ceiling, the app
+says so calmly and notes it resets at midnight UTC.
+
 ## Release notes: 1.6.1
 
 Paste into "What's new" for the 1.6.1 release (en-AU, under 500 characters):

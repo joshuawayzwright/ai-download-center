@@ -24,7 +24,9 @@ class HistoryStore(private val file: File) {
 
   @Synchronized
   fun save(threads: List<ChatThread>) {
-    val trimmed = threads.sortedByDescending { it.updatedAt }.take(MAX_THREADS)
+    // Pinned conversations are never the ones dropped when there are too many.
+    val trimmed = threads.sortedWith(compareByDescending<ChatThread> { it.pinned }.thenByDescending { it.updatedAt })
+      .take(MAX_THREADS).sortedByDescending { it.updatedAt }
     val tmp = File(file.parentFile, file.name + ".tmp")
     tmp.writeText(encode(trimmed))
     if (!tmp.renameTo(file)) {
@@ -83,7 +85,7 @@ class HistoryStore(private val file: File) {
       val history = JSONArray()
       for (h in t.history) history.put(JSONObject().put("role", h.role).put("content", h.content))
       array.put(JSONObject().put("id", t.id).put("title", t.title).put("updatedAt", t.updatedAt)
-        .put("messages", messages).put("history", history))
+        .put("messages", messages).put("history", history).apply { if (t.pinned) put("pinned", true) })
     }
     return JSONObject().put("version", 1).put("threads", array).toString()
   }
@@ -133,7 +135,9 @@ class HistoryStore(private val file: File) {
         val m = h.getJSONObject(j)
         Conversation.Message(m.getString("role"), m.getString("content"))
       }
-      out += ChatThread(t.getString("id"), t.getString("title"), t.getLong("updatedAt"), messages, history)
+      // "pinned" was added in 1.7.0; older saves don't have it and load unpinned.
+      out += ChatThread(t.getString("id"), t.getString("title"), t.getLong("updatedAt"), messages, history,
+        pinned = t.optBoolean("pinned", false))
     }
     return out
   }

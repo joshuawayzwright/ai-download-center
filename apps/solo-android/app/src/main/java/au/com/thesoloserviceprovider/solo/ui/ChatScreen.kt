@@ -49,7 +49,18 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.WifiOff
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.outlined.PushPin
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
+import au.com.thesoloserviceprovider.solo.ThreadOrder
+import au.com.thesoloserviceprovider.solo.ThreadSummary
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.CircularProgressIndicator
@@ -141,6 +152,19 @@ fun SoloApp(vm: ChatViewModel) {
   // The Terms or Privacy notice opened from the Pro sheet; the sheet comes back after.
   var proPage by remember { mutableStateOf<InAppLink?>(null) }
 
+  // The drawer has its own snackbar (for Undo), so it isn't hidden behind the drawer's scrim.
+  val drawerSnackbar = remember { SnackbarHostState() }
+  // A conversation waiting for "Delete this conversation?" (Settings › Chats › Ask before deleting).
+  var pendingDelete by remember { mutableStateOf<ThreadSummary?>(null) }
+  fun deleteNow(id: String) {
+    vm.deleteThread(id)
+    if (!state.confirmDelete) scope.launch {
+      drawerSnackbar.currentSnackbarData?.dismiss()
+      val result = drawerSnackbar.showSnackbar("Conversation deleted", actionLabel = "Undo", duration = SnackbarDuration.Short)
+      if (result == SnackbarResult.ActionPerformed) vm.undoDelete()
+    }
+  }
+
   LaunchedEffect(Unit) { vm.notices.collect { snackbar.showSnackbar(it) } }
 
   proPage?.let { link -> InAppPage(link, onBack = { proPage = null }); return }
@@ -161,6 +185,10 @@ fun SoloApp(vm: ChatViewModel) {
       onSelectVoice = vm::selectVoice,
       onPreviewVoice = vm::previewVoice,
       onOpenPro = vm::openPro,
+      onTheme = vm::setTheme,
+      onConfirmDelete = vm::setConfirmDelete,
+      onVoiceStyle = vm::setVoiceStyle,
+      onSpeechSpeed = vm::setSpeechSpeed,
     )
   } else {
     // Back on the chat screen asks once before closing the app (tester feedback): a second
@@ -178,8 +206,10 @@ fun SoloApp(vm: ChatViewModel) {
           state = state,
           onNew = { vm.newChat(); scope.launch { drawer.close() } },
           onOpen = { vm.openThread(it); scope.launch { drawer.close() } },
-          onDelete = vm::deleteThread,
+          onDelete = { t -> if (state.confirmDelete) pendingDelete = t else deleteNow(t.id) },
+          onTogglePin = vm::togglePin,
           onSettings = { showSettings = true; scope.launch { drawer.close() } },
+          snackbar = drawerSnackbar,
         )
       },
     ) {
@@ -229,6 +259,22 @@ fun SoloApp(vm: ChatViewModel) {
     onSignIn = { vm.closePro(); openAccount(AccountMode.SIGN_IN) },
     onOpenPage = { proPage = it },
   )
+  pendingDelete?.let { t ->
+    AlertDialog(
+      onDismissRequest = { pendingDelete = null },
+      title = { Text("Delete this conversation?") },
+      text = { Text("\u201c${t.title}\u201d will be removed from this phone. This can't be undone.") },
+      confirmButton = {
+        TextButton(modifier = Modifier.testTag("confirm-delete-thread"), onClick = { pendingDelete = null; deleteNow(t.id) }) {
+          Text("Delete", color = Solo.Error)
+        }
+      },
+      dismissButton = {
+        TextButton(modifier = Modifier.testTag("cancel-delete-thread"), onClick = { pendingDelete = null }) { Text("Cancel") }
+      },
+      containerColor = Solo.Surface,
+    )
+  }
   reportTarget?.let { target ->
     ReportSheet(onDismiss = { reportTarget = null }, onSend = { reason, note -> vm.report(target, reason, note); reportTarget = null })
   }
@@ -372,7 +418,7 @@ private fun ChatScaffold(
 
 private fun subtitle(state: UiState): String = when (state.service) {
   ServiceState.CHECKING -> "Connecting…"
-  ServiceState.READY -> state.remainingDaily?.let { if (it == 1) "1 message left today" else "$it messages left today" }
+  ServiceState.READY -> ProText.remainingLine(state.remainingDaily, state.isPro)
     ?: "Your AI guide. Always on."
   ServiceState.SIGNED_OUT -> if (state.signupEnabled) "Create a free account to start" else "Sign in to start"
   ServiceState.OFFLINE -> "Offline"
@@ -577,7 +623,15 @@ private fun Composer(state: UiState, draft: String, onDraft: (String) -> Unit, o
 }
 
 @Composable
-private fun ConversationDrawer(state: UiState, onNew: () -> Unit, onOpen: (String) -> Unit, onDelete: (String) -> Unit, onSettings: () -> Unit) {
+private fun ConversationDrawer(
+  state: UiState,
+  onNew: () -> Unit,
+  onOpen: (String) -> Unit,
+  onDelete: (ThreadSummary) -> Unit,
+  onTogglePin: (String) -> Unit,
+  onSettings: () -> Unit,
+  snackbar: SnackbarHostState,
+) {
   ModalDrawerSheet(drawerContainerColor = Solo.Surface, drawerShape = RoundedCornerShape(topEnd = 28.dp, bottomEnd = 28.dp), windowInsets = SoloInsets.drawer) {
     Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
       SoloAvatar(36.dp)
@@ -596,37 +650,29 @@ private fun ConversationDrawer(state: UiState, onNew: () -> Unit, onOpen: (Strin
       Spacer(Modifier.width(8.dp))
       Text("New conversation", color = Solo.Gold)
     }
-    Text("Recent", style = MaterialTheme.typography.labelMedium, color = Solo.Steel, modifier = Modifier.padding(start = 24.dp, top = 20.dp, bottom = 6.dp))
-    LazyColumn(Modifier.weight(1f)) {
-      if (state.threads.isEmpty()) {
-        item {
-          Text("Your conversations are saved on this phone and appear here.", style = MaterialTheme.typography.bodySmall,
-            color = Solo.TextMuted, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
+    val pinned = ThreadOrder.pinned(state.threads)
+    val recent = ThreadOrder.recent(state.threads)
+    Box(Modifier.weight(1f)) {
+      LazyColumn(Modifier.fillMaxSize().testTag("threads")) {
+        if (pinned.isNotEmpty()) {
+          item(key = "pinned-header") { DrawerHeader("Pinned") }
+          items(pinned, key = { it.id }) { t -> ThreadRow(t, t.id == state.currentThreadId, onOpen, onDelete, onTogglePin) }
         }
+        item(key = "recent-header") { DrawerHeader("Recent") }
+        if (state.threads.isEmpty()) {
+          item {
+            Text("Your conversations are saved on this phone and appear here.", style = MaterialTheme.typography.bodySmall,
+              color = Solo.TextMuted, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
+          }
+        } else if (recent.isEmpty()) {
+          item {
+            Text("Every conversation is pinned.", style = MaterialTheme.typography.bodySmall,
+              color = Solo.TextMuted, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
+          }
+        }
+        items(recent, key = { it.id }) { t -> ThreadRow(t, t.id == state.currentThreadId, onOpen, onDelete, onTogglePin) }
       }
-      items(state.threads, key = { it.id }) { t ->
-        NavigationDrawerItem(
-          label = {
-            Column {
-              Text(t.title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium)
-              Text(DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(t.updatedAt)),
-                style = MaterialTheme.typography.labelSmall, color = Solo.Steel)
-            }
-          },
-          selected = t.id == state.currentThreadId,
-          onClick = { onOpen(t.id) },
-          badge = {
-            IconButton(onClick = { onDelete(t.id) }) {
-              Icon(Icons.Outlined.Delete, contentDescription = "Delete ${t.title}", tint = Solo.Steel, modifier = Modifier.size(18.dp))
-            }
-          },
-          colors = NavigationDrawerItemDefaults.colors(
-            selectedContainerColor = Solo.SurfaceHigh, unselectedContainerColor = Color.Transparent,
-            selectedTextColor = Solo.Text, unselectedTextColor = Solo.Text,
-          ),
-          modifier = Modifier.padding(horizontal = 12.dp),
-        )
-      }
+      SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter))
     }
     HorizontalDivider(color = Solo.Outline)
     NavigationDrawerItem(
@@ -637,6 +683,70 @@ private fun ConversationDrawer(state: UiState, onNew: () -> Unit, onOpen: (Strin
       modifier = Modifier.padding(12.dp),
     )
   }
+}
+
+@Composable
+private fun DrawerHeader(title: String) {
+  Text(title, style = MaterialTheme.typography.labelMedium, color = Solo.Steel,
+    modifier = Modifier.padding(start = 24.dp, top = 20.dp, bottom = 6.dp).semantics { heading() })
+}
+
+/** One saved conversation. The ⋮ button (or TalkBack's actions) pins, unpins or deletes it. */
+@Composable
+private fun ThreadRow(
+  t: ThreadSummary,
+  selected: Boolean,
+  onOpen: (String) -> Unit,
+  onDelete: (ThreadSummary) -> Unit,
+  onTogglePin: (String) -> Unit,
+) {
+  var menu by remember { mutableStateOf(false) }
+  val pinLabel = if (t.pinned) "Unpin" else "Pin"
+  NavigationDrawerItem(
+    label = {
+      Column {
+        Text(t.title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium)
+        Text(DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(t.updatedAt)),
+          style = MaterialTheme.typography.labelSmall, color = Solo.Steel)
+      }
+    },
+    icon = if (t.pinned) {
+      { Icon(Icons.Outlined.PushPin, contentDescription = "Pinned", tint = Solo.Gold, modifier = Modifier.size(18.dp)) }
+    } else null,
+    selected = selected,
+    onClick = { onOpen(t.id) },
+    badge = {
+      Box {
+        IconButton(onClick = { menu = true }, modifier = Modifier.testTag("thread-menu-${t.id}")) {
+          Icon(Icons.Outlined.MoreVert, contentDescription = "More options for ${t.title}", tint = Solo.Steel, modifier = Modifier.size(20.dp))
+        }
+        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, containerColor = Solo.SurfaceHigh) {
+          DropdownMenuItem(
+            text = { Text(pinLabel, color = Solo.Text) },
+            leadingIcon = { Icon(Icons.Outlined.PushPin, contentDescription = null, tint = Solo.Gold) },
+            onClick = { menu = false; onTogglePin(t.id) },
+            modifier = Modifier.testTag("thread-pin-${t.id}"),
+          )
+          DropdownMenuItem(
+            text = { Text("Delete", color = Solo.Error) },
+            leadingIcon = { Icon(Icons.Outlined.Delete, contentDescription = null, tint = Solo.Error) },
+            onClick = { menu = false; onDelete(t) },
+            modifier = Modifier.testTag("thread-delete-${t.id}"),
+          )
+        }
+      }
+    },
+    colors = NavigationDrawerItemDefaults.colors(
+      selectedContainerColor = Solo.SurfaceHigh, unselectedContainerColor = Color.Transparent,
+      selectedTextColor = Solo.Text, unselectedTextColor = Solo.Text,
+    ),
+    modifier = Modifier.padding(horizontal = 12.dp).testTag("thread-${t.id}").semantics {
+      customActions = listOf(
+        CustomAccessibilityAction("$pinLabel conversation") { onTogglePin(t.id); true },
+        CustomAccessibilityAction("Delete conversation") { onDelete(t); true },
+      )
+    },
+  )
 }
 
 fun copy(context: Context, text: String) {

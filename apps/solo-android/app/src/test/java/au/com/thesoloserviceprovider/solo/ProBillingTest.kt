@@ -199,6 +199,27 @@ class ProBillingTest {
     assertFalse(ProText.needsPro("global_daily_limit"))
   }
 
+  @Test fun proIsUnlimitedWithFairUseAndShowsNoDailyCount() {
+    assertEquals("Unlimited messages (fair use)", ProText.UNLIMITED)
+    assertTrue(ProText.INCLUDES.first().startsWith("Unlimited messages (fair use)"))
+    assertFalse(ProText.INCLUDES.any { it.contains("100") })
+    // Free accounts see what is left; Pro never sees a daily count.
+    assertEquals("7 messages left today", ProText.remainingLine(7, isPro = false))
+    assertEquals("1 message left today", ProText.remainingLine(1, isPro = false))
+    assertEquals(null, ProText.remainingLine(null, isPro = false))
+    assertEquals(null, ProText.remainingLine(480, isPro = true))
+  }
+
+  @Test fun proReachingTheHiddenCeilingGetsACalmFairUseNote() {
+    assertEquals("You've reached today's fair-use limit for SOLO AI Pro. It resets at midnight UTC.",
+      ProText.failureText("user_daily_limit", "Daily limit reached", isPro = true))
+    // Free accounts keep the server's own words (and the Upgrade button).
+    assertEquals("Daily limit reached", ProText.failureText("user_daily_limit", "Daily limit reached", isPro = false))
+    // Other failures are unchanged for Pro.
+    assertEquals("Busy", ProText.failureText("global_daily_limit", "Busy", isPro = true))
+    assertEquals(null, ProText.failureText(null, null, isPro = true))
+  }
+
   @Test fun theManageLinkIsGooglePlays() {
     assertEquals("https://play.google.com/store/account/subscriptions?sku=solo_ai_pro&package=au.com.thesoloserviceprovider.solo",
       ProProduct.MANAGE_URL)

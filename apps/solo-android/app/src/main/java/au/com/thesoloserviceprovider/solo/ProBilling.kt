@@ -269,10 +269,26 @@ object ProText {
 
   /** What Pro includes, as listed in the Pro sheet. */
   val INCLUDES = listOf(
-    "100 chats a day (Free includes 10)",
+    "Unlimited messages (fair use). Free includes 10 a day",
     "Connected apps: Gmail, Google Calendar, Contacts, Tasks, Drive & Sheets",
     "Text message and WhatsApp drafts, ready to send from your phone",
   )
+
+  /** What Pro users see instead of a daily count: Pro has no visible daily limit. */
+  const val UNLIMITED = "Unlimited messages (fair use)"
+
+  /** Shown when a Pro user reaches the server's hidden fair-use ceiling (user_daily_limit). */
+  const val FAIR_USE_REACHED = "You've reached today's fair-use limit for SOLO AI Pro. It resets at midnight UTC."
+
+  /** "N messages left today" for free accounts; null for Pro, which never sees a daily count. */
+  fun remainingLine(remaining: Int?, isPro: Boolean): String? {
+    if (isPro || remaining == null) return null
+    return if (remaining == 1) "1 message left today" else "$remaining messages left today"
+  }
+
+  /** The error to show on a failed message. Pro users get the calm fair-use note for the daily limit. */
+  fun failureText(code: String?, serverError: String?, isPro: Boolean): String? =
+    if (isPro && code == "user_daily_limit") FAIR_USE_REACHED else serverError
 
   /** Error codes that mean "this needs SOLO AI Pro". */
   fun needsPro(code: String?): Boolean = code == "pro_required" || code == "user_daily_limit"

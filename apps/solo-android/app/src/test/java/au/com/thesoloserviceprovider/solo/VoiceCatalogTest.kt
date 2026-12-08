@@ -42,4 +42,30 @@ class VoiceCatalogTest {
     assertFalse(VoiceCatalog.isMale("en-au-language"))
     assertNull(VoiceCatalog.choose(VoiceCatalog.options(listOf(Triple("en-us-language", Locale.US, false))), null))
   }
+
+  @Test fun higherQualityVoicesComeFirstAndAreLabelled() {
+    val voices = listOf(
+      VoiceInfo("en-au-x-aud-local", au, false, quality = VoiceCatalog.QUALITY_NORMAL),
+      VoiceInfo("en-au-x-aub-local", au, false, quality = VoiceCatalog.QUALITY_VERY_HIGH),
+      VoiceInfo("en-gb-x-rjs-local", Locale.UK, false, quality = VoiceCatalog.QUALITY_HIGH),
+      VoiceInfo("en-au-x-afa-local", au, false, quality = VoiceCatalog.QUALITY_HIGH),
+    )
+    val options = VoiceCatalog.options(voices)
+    // Male Australian voices still come first; the best of them leads and is the default.
+    assertEquals(listOf("en-au-x-aub-local", "en-au-x-aud-local", "en-gb-x-rjs-local", "en-au-x-afa-local"), options.map { it.name })
+    assertEquals("Australian male 1 · Very high quality", options[0].label)
+    assertEquals("Australian male 2", options[1].label)
+    assertEquals("British male 1 · High quality", options[2].label)
+    assertEquals("Australian voice 1 · High quality", options[3].label)
+    assertEquals("en-au-x-aub-local", VoiceCatalog.choose(options, null)?.name)
+  }
+
+  @Test fun theOnPhoneCopyIsKeptEvenWhenTheOnlineOneIsHigherQuality() {
+    val options = VoiceCatalog.options(listOf(
+      VoiceInfo("en-au-x-aub-network", au, true, quality = VoiceCatalog.QUALITY_VERY_HIGH, latency = 400),
+      VoiceInfo("en-au-x-aub-local", au, false, quality = VoiceCatalog.QUALITY_HIGH),
+    ))
+    assertEquals(listOf("en-au-x-aub-local"), options.map { it.name })
+    assertEquals("Australian male 1 · High quality", options.single().label)
+  }
 }

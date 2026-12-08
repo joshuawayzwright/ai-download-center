@@ -1,6 +1,7 @@
 package au.com.thesoloserviceprovider.solo
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -106,5 +107,48 @@ class HistoryStoreTest {
     assertEquals(ActionState.DONE, loaded[1].state)
     assertEquals("https://docs.google.com/document/d/X", loaded[1].url)
     assertEquals("Created it.", loaded[1].result)
+  }
+
+  @Test fun aPinnedConversationStaysPinnedAfterSavingAndLoading() {
+    val store = HistoryStore(File(Files.createTempDirectory("solo").toFile(), "c.json"))
+    store.save(listOf(thread("a", 1).copy(pinned = true), thread("b", 2)))
+    val loaded = store.load().associateBy { it.id }
+    assertTrue(loaded.getValue("a").pinned)
+    assertFalse(loaded.getValue("b").pinned)
+    // Only pinned conversations carry the flag, so older app versions read the file unchanged.
+    val json = store.encode(listOf(thread("b", 2)))
+    assertFalse(json.contains("pinned"))
+  }
+
+  @Test fun conversationsSavedBeforePinningLoadUnpinned() {
+    // Saved by SOLO AI 1.6.1: no "pinned" field.
+    val old = """{"version":1,"threads":[{"id":"t1","title":"Quote for Sam","updatedAt":5,""" +
+      """"messages":[{"id":"m1","role":"USER","text":"Hi","status":"DONE"}],"history":[{"role":"user","content":"Hi"}]}]}"""
+    val file = File(Files.createTempDirectory("solo").toFile(), "c.json").apply { writeText(old) }
+    val loaded = HistoryStore(file).load().single()
+    assertEquals("Quote for Sam", loaded.title)
+    assertFalse(loaded.pinned)
+    assertEquals("Hi", loaded.messages.single().text)
+  }
+
+  @Test fun pinnedConversationsAreNeverTheOnesDroppedOverFifty() {
+    val store = HistoryStore(File(Files.createTempDirectory("solo").toFile(), "c.json"))
+    val oldPinned = thread("old", 0).copy(pinned = true)
+    store.save(listOf(oldPinned) + (1..60).map { thread("t$it", it.toLong()) })
+    val loaded = store.load()
+    assertEquals(50, loaded.size)
+    assertTrue(loaded.any { it.id == "old" && it.pinned })
+    assertEquals("t60", loaded.first().id)
+  }
+
+  @Test fun pinnedComeFirstNewestFirstThenTheRestNewestFirst() {
+    val threads = listOf(
+      ThreadSummary("a", "A", 1, pinned = false),
+      ThreadSummary("b", "B", 2, pinned = true),
+      ThreadSummary("c", "C", 3, pinned = false),
+      ThreadSummary("d", "D", 4, pinned = true),
+    )
+    assertEquals(listOf("d", "b"), ThreadOrder.pinned(threads).map { it.id })
+    assertEquals(listOf("c", "a"), ThreadOrder.recent(threads).map { it.id })
   }
 }

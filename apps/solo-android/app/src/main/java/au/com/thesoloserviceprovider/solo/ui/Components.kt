@@ -117,7 +117,7 @@ fun SoloAvatar(size: Dp, thinking: Boolean = false, modifier: Modifier = Modifie
 
 // ---- Formatted replies -------------------------------------------------------------
 
-private fun runsToAnnotated(runs: List<MarkdownText.Run>, linkColor: Color): AnnotatedString = buildAnnotatedString {
+private fun runsToAnnotated(runs: List<MarkdownText.Run>, linkColor: Color, palette: SoloPalette): AnnotatedString = buildAnnotatedString {
   for (r in runs) {
     when {
       r.url != null -> {
@@ -125,13 +125,13 @@ private fun runsToAnnotated(runs: List<MarkdownText.Run>, linkColor: Color): Ann
         withStyle(SpanStyle(color = linkColor, textDecoration = TextDecoration.Underline)) { append(r.text) }
         pop()
       }
-      r.code -> withStyle(SpanStyle(fontFamily = FontFamily.Monospace, background = Solo.CodeBg, color = Solo.CodeText, fontSize = 14.sp)) {
+      r.code -> withStyle(SpanStyle(fontFamily = FontFamily.Monospace, background = palette.CodeBg, color = palette.CodeText, fontSize = 14.sp)) {
         append(" ${r.text} ")
       }
       else -> withStyle(SpanStyle(
         fontWeight = if (r.bold) FontWeight.SemiBold else null,
         fontStyle = if (r.italic) FontStyle.Italic else null,
-        color = if (r.bold) Solo.Text else Color.Unspecified,
+        color = if (r.bold) palette.Text else Color.Unspecified,
       )) { append(r.text) }
     }
   }
@@ -139,7 +139,7 @@ private fun runsToAnnotated(runs: List<MarkdownText.Run>, linkColor: Color): Ann
 
 @Composable
 private fun RichText(runs: List<MarkdownText.Run>, style: androidx.compose.ui.text.TextStyle, modifier: Modifier = Modifier) {
-  val text = runsToAnnotated(runs, Solo.GoldBright)
+  val text = runsToAnnotated(runs, Solo.GoldBright, Solo)
   val uri = LocalUriHandler.current
   if (runs.any { it.url != null }) {
     @Suppress("DEPRECATION")

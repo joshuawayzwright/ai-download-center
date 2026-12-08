@@ -17,7 +17,9 @@ no provider keys. This is separate from `android-app/`, which is the WrightWayz 
   partial streamed text.
 - **Reply actions:** copy, **read aloud** (the phone's own text-to-speech, en-AU), share,
   **regenerate** the latest answer, and **report** (Google Play AI-content policy).
-- **Saved conversations:** a history drawer with new, open and delete. Conversations are kept
+- **Saved conversations:** a history drawer with new, open, **pin** (pinned chats stay in a
+  "Pinned" section at the top) and delete (asks first by default; with "Ask before deleting a
+  chat" off it deletes at once with **Undo**). Conversations are kept
   in the app's private storage (`conversations.json`, newest 50), excluded from backup and
   device transfer, and removed on uninstall. Settings can delete them all.
 - **Voice input:** the system speech-to-text intent. The app never records audio and has
@@ -30,7 +32,13 @@ no provider keys. This is separate from `android-app/`, which is the WrightWayz 
   "Forgot password?" only with `recoveryEnabled`. The access token is kept in memory. The refresh token is encrypted with a
   non-exportable Android Keystore AES-GCM key. A temporary error never signs the user out,
   and a refresh can't undo a sign-out.
-- **Settings:** account details, plan and messages left today, sign out, delete
+- **Appearance:** System default, Light or Dark (default Dark), applied at once. Both palettes
+  meet WCAG AA contrast; the status and navigation bar icons follow the theme.
+- **Voice:** Professional (default: natural pitch, measured pace) or Friendly style, a speaking
+  speed (Slower, Normal, Faster), the phone's highest-quality voices first (on-phone before
+  online), and spoken replies cleaned of markdown, emoji, links, code and citation markers
+  (`SpeechText`). All settings are kept on the phone (`AppSettings.kt`).
+- **Settings:** appearance, chats, voice, account details, plan and messages left today, sign out, delete
   conversations, **delete account** (in the app, with confirmation; also clears this
   phone's conversations), request deletion by email, privacy, terms, contact, open-source licences and version.
 - **Design:** branded splash screen, the approved SOLO AI icon (adaptive, round and
