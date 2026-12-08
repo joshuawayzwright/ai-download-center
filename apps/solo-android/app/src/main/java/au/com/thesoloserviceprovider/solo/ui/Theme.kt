@@ -1,5 +1,11 @@
 package au.com.thesoloserviceprovider.solo.ui
 
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
@@ -35,6 +41,21 @@ object Solo {
 
   val GoldGradient = Brush.linearGradient(listOf(GoldBright, Gold, GoldDeep))
   val AuraGradient = Brush.sweepGradient(listOf(Blue, Gold, BlueGlow, GoldBright, Blue))
+}
+
+/**
+ * Edge to edge (enforced from Android 15): the status bar, navigation bar and any display
+ * cutout (camera notch or hole) together. Every screen pads its content with these, so nothing
+ * sits under the status bar, the gesture bar or a cutout, in portrait or landscape.
+ */
+object SoloInsets {
+  val bars: WindowInsets @Composable get() = WindowInsets.systemBars.union(WindowInsets.displayCutout)
+  /** For top app bars: the status bar and cutout on top, plus side cutouts in landscape. */
+  val top: WindowInsets @Composable get() = bars.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
+  /** For bottom bars (composer, voice bar): the navigation bar plus side cutouts in landscape. */
+  val bottom: WindowInsets @Composable get() = bars.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal)
+  /** For the conversation drawer, which opens from the start edge. */
+  val drawer: WindowInsets @Composable get() = bars.only(WindowInsetsSides.Vertical + WindowInsetsSides.Start)
 }
 
 val Inter = FontFamily(
