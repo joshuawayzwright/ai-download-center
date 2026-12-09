@@ -12,7 +12,7 @@ listing**). Use these only once the conditions in "Before you upload" are met.
 | Website | https://thesoloserviceprovider.com.au/solo-ai.html | |
 | Privacy policy | https://thesoloserviceprovider.com.au/privacy.html | |
 
-## Full description (2,124 / 4,000 characters, describes 1.8.0)
+## Full description (2,144 / 4,000 characters, describes 1.8.0)
 
 ```
 SOLO AI is the AI assistant from The Solo Service Provider, built for Australian sole traders, freelancers and small teams who want practical help and clear answers without the noise.
@@ -39,7 +39,7 @@ WORKS THE WAY YOU DO
 • Example questions and a short introduction to get you started
 
 HONEST AND IN YOUR CONTROL
-• SOLO says when it isn't sure and never claims to have taken actions for you
+• SOLO says when it isn't sure, and never sends an email or changes your calendar without your OK
 • Report any reply that's harmful or wrong, right inside the app
 • Ask before deleting a chat, or undo a delete
 • Delete one conversation or all of them, and delete your account from Settings
