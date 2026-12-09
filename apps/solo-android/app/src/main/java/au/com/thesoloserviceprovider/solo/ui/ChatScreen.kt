@@ -51,6 +51,26 @@ import androidx.compose.material.icons.outlined.WifiOff
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.PushPin
+import androidx.compose.material.icons.outlined.AttachFile
+import androidx.compose.material.icons.outlined.Email
+import androidx.compose.material.icons.outlined.Handyman
+import androidx.compose.material.icons.outlined.PictureAsPdf
+import androidx.compose.material.icons.outlined.SaveAlt
+import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material3.SuggestionChip
+import androidx.compose.material3.SuggestionChipDefaults
+import androidx.compose.foundation.layout.FlowRow
+import androidx.activity.result.PickVisualMediaRequest
+import au.com.thesoloserviceprovider.solo.Attachment
+import au.com.thesoloserviceprovider.solo.AttachmentPolicy
+import au.com.thesoloserviceprovider.solo.ChatExport
+import au.com.thesoloserviceprovider.solo.ExamplePrompts
+import au.com.thesoloserviceprovider.solo.FeatureFlags
+import au.com.thesoloserviceprovider.solo.ReminderPolicy
+import au.com.thesoloserviceprovider.solo.Reminders
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.time.Instant
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
@@ -151,6 +171,54 @@ fun SoloApp(vm: ChatViewModel) {
   val activity = LocalActivity.current
   // The Terms or Privacy notice opened from the Pro sheet; the sheet comes back after.
   var proPage by remember { mutableStateOf<InAppLink?>(null) }
+  var showTools by rememberSaveable { mutableStateOf(false) }
+  // "Remind me": the reply it's for, then (while asking for notifications) the chosen time.
+  var remindTarget by remember { mutableStateOf<ChatMessage?>(null) }
+  var pendingReminder by remember { mutableStateOf<Pair<ChatMessage, Instant>?>(null) }
+  val notificationsOff = "Reminders need notifications. Allow them in Settings › Apps › SOLO AI › Notifications."
+  val notifyPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+    val (message, at) = pendingReminder ?: return@rememberLauncherForActivityResult
+    pendingReminder = null
+    if (granted && Reminders.canNotify(context)) vm.setReminder(message, at)
+    else scope.launch { snackbar.showSnackbar(notificationsOff) }
+  }
+  fun remind(message: ChatMessage, at: Instant) {
+    when {
+      Reminders.canNotify(context) -> vm.setReminder(message, at)
+      ReminderPolicy.needsPermission(Build.VERSION.SDK_INT) &&
+        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED -> {
+        pendingReminder = message to at
+        notifyPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+      }
+      else -> scope.launch { snackbar.showSnackbar(notificationsOff) }
+    }
+  }
+  // Export: the text waiting for "Save as PDF" while the user picks where to save it.
+  var pendingPdf by remember { mutableStateOf<String?>(null) }
+  val savePdf = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { uri ->
+    val text = pendingPdf
+    pendingPdf = null
+    if (uri == null || text == null) return@rememberLauncherForActivityResult
+    scope.launch {
+      val ok = withContext(Dispatchers.IO) {
+        try { context.contentResolver.openOutputStream(uri)?.use { ChatExport.writePdf(text, it) } != null } catch (e: Exception) { false }
+      }
+      snackbar.showSnackbar(if (ok) "Saved as PDF" else "Couldn't save the PDF. Please try again.")
+    }
+  }
+  fun export(kind: ExportKind) {
+    val text = vm.exportText() ?: return
+    val title = vm.exportTitle()
+    when (kind) {
+      ExportKind.TEXT -> shareChatText(context, title, text)
+      ExportKind.EMAIL -> if (!emailChat(context, title, text)) scope.launch { snackbar.showSnackbar("No email app found. Try Share instead.") }
+      ExportKind.PDF_SAVE -> { pendingPdf = text; savePdf.launch(ChatExport.fileName(title, Date(), "pdf")) }
+      ExportKind.PDF_SHARE -> scope.launch {
+        val uri = withContext(Dispatchers.IO) { try { pdfForSharing(context, title, text) } catch (e: Exception) { null } }
+        if (uri != null) sharePdf(context, uri) else snackbar.showSnackbar("Couldn't make the PDF. Please try again.")
+      }
+    }
+  }
 
   // The drawer has its own snackbar (for Undo), so it isn't hidden behind the drawer's scrim.
   val drawerSnackbar = remember { SnackbarHostState() }
@@ -166,6 +234,9 @@ fun SoloApp(vm: ChatViewModel) {
   }
 
   LaunchedEffect(Unit) { vm.notices.collect { snackbar.showSnackbar(it) } }
+
+  // First run: a short introduction, shown once (Skip at any time).
+  if (state.onboarding) { OnboardingScreen(onDone = vm::finishOnboarding); return }
 
   proPage?.let { link -> InAppPage(link, onBack = { proPage = null }); return }
 
@@ -189,6 +260,22 @@ fun SoloApp(vm: ChatViewModel) {
       onConfirmDelete = vm::setConfirmDelete,
       onVoiceStyle = vm::setVoiceStyle,
       onSpeechSpeed = vm::setSpeechSpeed,
+      onCancelReminders = vm::cancelReminders,
+      onShowIntro = { showSettings = false; vm.showIntroAgain() },
+      snackbar = snackbar,
+    )
+  } else if (showTools) {
+    BackHandler { vm.stopDictation(); showTools = false }
+    ToolsScreen(
+      state = state,
+      dictated = vm.dictated,
+      onBack = { vm.stopDictation(); showTools = false },
+      onUseInChat = { prompt -> vm.prefill(prompt); showTools = false },
+      onSendTemplate = { template, values -> vm.sendTemplate(template, values); showTools = false },
+      onDictate = vm::startDictation,
+      onStopDictation = vm::stopDictation,
+      onCopied = { copy(context, it); if (Build.VERSION.SDK_INT < 33) scope.launch { snackbar.showSnackbar("Copied") } },
+      snackbar = snackbar,
     )
   } else {
     // Back on the chat screen asks once before closing the app (tester feedback): a second
@@ -209,6 +296,7 @@ fun SoloApp(vm: ChatViewModel) {
           onDelete = { t -> if (state.confirmDelete) pendingDelete = t else deleteNow(t.id) },
           onTogglePin = vm::togglePin,
           onSettings = { showSettings = true; scope.launch { drawer.close() } },
+          onTools = { showTools = true; scope.launch { drawer.close() } },
           snackbar = drawerSnackbar,
         )
       },
@@ -234,8 +322,20 @@ fun SoloApp(vm: ChatViewModel) {
         onConfirmAction = vm::confirmAction,
         onCancelAction = vm::cancelAction,
         onUpgrade = vm::openPro,
+        onTools = { showTools = true },
+        onExport = ::export,
+        onRemind = { remindTarget = it },
+        onPrefillConsumed = vm::consumePrefill,
+        onVoiceRequestConsumed = vm::consumeVoiceRequest,
+        onReferralShare = { shareReferral(context); vm.dismissReferral() },
+        onReferralDismiss = vm::dismissReferral,
+        onAttach = vm::setAttachment,
+        onRemoveAttachment = vm::clearAttachment,
       )
     }
+  }
+  remindTarget?.let { target ->
+    ReminderDialog(onDismiss = { remindTarget = null }, onPick = { at -> remindTarget = null; remind(target, at) })
   }
 
   if (showSignIn) SignInSheet(
@@ -303,10 +403,21 @@ private fun ChatScaffold(
   onConfirmAction: (String, String) -> Unit = { _, _ -> },
   onCancelAction: (String, String) -> Unit = { _, _ -> },
   onUpgrade: () -> Unit = {},
+  onTools: () -> Unit = {},
+  onExport: (ExportKind) -> Unit = {},
+  onRemind: (ChatMessage) -> Unit = {},
+  onPrefillConsumed: () -> Unit = {},
+  onVoiceRequestConsumed: () -> Unit = {},
+  onReferralShare: () -> Unit = {},
+  onReferralDismiss: () -> Unit = {},
+  onAttach: (Attachment) -> Unit = {},
+  onRemoveAttachment: () -> Unit = {},
 ) {
   val context = LocalContext.current
   val haptics = LocalHapticFeedback.current
   var draft by rememberSaveable { mutableStateOf("") }
+  // Shared text, a tool template or an example prompt goes into the message box (never sent).
+  LaunchedEffect(state.prefill) { state.prefill?.let { draft = it; onPrefillConsumed() } }
   val listState = rememberLazyListState()
   val scope = rememberCoroutineScope()
   // Hands-free voice chat listens inside the app, so it needs the microphone permission.
@@ -315,6 +426,17 @@ private fun ChatScaffold(
     else scope.launch {
       snackbar.showSnackbar("Voice chat needs the microphone. Allow it in Settings › Apps › SOLO AI › Permissions.")
     }
+  }
+  fun startVoiceChat() {
+    if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+      onVoiceStart()
+    } else {
+      micPermission.launch(Manifest.permission.RECORD_AUDIO)
+    }
+  }
+  // The widget's or shortcut's Voice button: start voice chat once SOLO is ready.
+  LaunchedEffect(state.voiceRequested, state.canChat) {
+    if (state.voiceRequested && state.canChat) { onVoiceRequestConsumed(); if (state.voiceAvailable) startVoiceChat() }
   }
   // Leaving the app ends voice chat, so it never listens in the background.
   LifecycleEventEffect(Lifecycle.Event.ON_STOP) { onVoiceStop() }
@@ -345,9 +467,13 @@ private fun ChatScaffold(
           }
         },
         actions = {
+          IconButton(onClick = onTools, modifier = Modifier.testTag("tools-button")) {
+            Icon(Icons.Outlined.Handyman, contentDescription = "Tools", tint = Solo.Text)
+          }
           IconButton(onClick = onNewChat, enabled = state.messages.isNotEmpty() || state.sending) {
             Icon(Icons.Outlined.EditNote, contentDescription = "New conversation", tint = Solo.Text)
           }
+          if (state.messages.isNotEmpty() && !state.sending) ExportMenu(onExport)
         },
       )
     },
@@ -363,19 +489,16 @@ private fun ChatScaffold(
           onSend(draft); draft = ""
         },
         onStop = onStop,
-        onMic = {
-          if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
-            onVoiceStart()
-          } else {
-            micPermission.launch(Manifest.permission.RECORD_AUDIO)
-          }
-        },
+        onMic = ::startVoiceChat,
+        onAttach = onAttach,
+        onRemoveAttachment = onRemoveAttachment,
       )
     },
   ) { padding ->
     Box(Modifier.fillMaxSize().padding(padding)) {
       if (state.messages.isEmpty() && !state.sending) {
-        Welcome(state, onSuggestion = { onSend(it) }, onSignIn = onSignIn, onCreateAccount = onCreateAccount, onRecheck = onRecheck)
+        Welcome(state, onSuggestion = { onSend(it) }, onExample = { draft = it }, onSignIn = onSignIn,
+          onCreateAccount = onCreateAccount, onRecheck = onRecheck)
       } else {
         LazyColumn(
           state = listState,
@@ -403,10 +526,12 @@ private fun ChatScaffold(
                 onConfirmAction = { token -> onConfirmAction(m.id, token) },
                 onCancelAction = { token -> onCancelAction(m.id, token) },
                 onUpgrade = if (state.isPro) null else onUpgrade,
+                onRemind = { onRemind(m) },
               )
             }
           }
           if (state.sending) item(key = "streaming") { StreamingMessage(state.streamingText, onCopied, state.toolNote) }
+          if (state.referral && !state.sending) item(key = "referral") { ReferralCard(onReferralShare, onReferralDismiss) }
           if (!state.canChat && state.service != ServiceState.CHECKING) {
             item(key = "status") { StatusCard(state, onSignIn, onCreateAccount, onRecheck) }
           }
@@ -442,9 +567,10 @@ private val SUGGESTIONS = listOf(
 )
 
 @Composable
-private fun Welcome(state: UiState, onSuggestion: (String) -> Unit, onSignIn: () -> Unit, onCreateAccount: () -> Unit, onRecheck: () -> Unit) {
+private fun Welcome(state: UiState, onSuggestion: (String) -> Unit, onExample: (String) -> Unit, onSignIn: () -> Unit,
+  onCreateAccount: () -> Unit, onRecheck: () -> Unit) {
   LazyColumn(
-    Modifier.fillMaxSize(),
+    Modifier.fillMaxSize().testTag("welcome"),
     contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -470,6 +596,23 @@ private fun Welcome(state: UiState, onSuggestion: (String) -> Unit, onSignIn: ()
       items(SUGGESTIONS.chunked(2)) { pair ->
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
           for (s in pair) SuggestionCard(s, Modifier.weight(1f)) { onSuggestion(s.prompt) }
+        }
+      }
+      item {
+        Text("Try asking", style = MaterialTheme.typography.labelMedium, color = Solo.Steel,
+          modifier = Modifier.fillMaxWidth().padding(top = 8.dp, start = 4.dp).semantics { heading() })
+      }
+      item {
+        // A tap puts the example in the message box to edit; nothing is sent until Send.
+        FlowRow(Modifier.fillMaxWidth().testTag("examples"), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+          for (example in ExamplePrompts.ALL) {
+            SuggestionChip(
+              onClick = { onExample(example) },
+              label = { Text(example, style = MaterialTheme.typography.labelMedium) },
+              colors = SuggestionChipDefaults.suggestionChipColors(containerColor = Solo.Surface, labelColor = Solo.Text),
+              border = SuggestionChipDefaults.suggestionChipBorder(enabled = true, borderColor = Solo.Outline),
+            )
+          }
         }
       }
     } else if (state.service != ServiceState.CHECKING) {
@@ -581,13 +724,18 @@ private fun VoiceBar(state: UiState, onTalk: () -> Unit, onEnd: () -> Unit) {
 }
 
 @Composable
-private fun Composer(state: UiState, draft: String, onDraft: (String) -> Unit, onSend: () -> Unit, onStop: () -> Unit, onMic: () -> Unit) {
+private fun Composer(state: UiState, draft: String, onDraft: (String) -> Unit, onSend: () -> Unit, onStop: () -> Unit, onMic: () -> Unit,
+  onAttach: (Attachment) -> Unit = {}, onRemoveAttachment: () -> Unit = {}) {
+  val context = LocalContext.current
   Column(Modifier.fillMaxWidth().background(Solo.Night).windowInsetsPadding(SoloInsets.bottom).imePadding().padding(horizontal = 12.dp, vertical = 8.dp)) {
+    if (FeatureFlags.attachments) state.attachment?.let { AttachmentChip(it, onRemoveAttachment) }
     Row(
       Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(Solo.Surface)
         .border(1.dp, Solo.Outline, RoundedCornerShape(28.dp)).padding(start = 6.dp, end = 4.dp),
       verticalAlignment = Alignment.Bottom,
     ) {
+      // Photo and file attachments: built, but off until the server supports them (FeatureFlags).
+      if (FeatureFlags.attachments) AttachButton(enabled = state.canChat && !state.sending) { uri -> onAttach(describeAttachment(context, uri)) }
       TextField(
         value = draft,
         onValueChange = { if (it.length <= Conversation.MAX_CHARS) onDraft(it) },
@@ -631,6 +779,7 @@ private fun ConversationDrawer(
   onTogglePin: (String) -> Unit,
   onSettings: () -> Unit,
   snackbar: SnackbarHostState,
+  onTools: () -> Unit = {},
 ) {
   ModalDrawerSheet(drawerContainerColor = Solo.Surface, drawerShape = RoundedCornerShape(topEnd = 28.dp, bottomEnd = 28.dp), windowInsets = SoloInsets.drawer) {
     Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -675,6 +824,13 @@ private fun ConversationDrawer(
       SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter))
     }
     HorizontalDivider(color = Solo.Outline)
+    NavigationDrawerItem(
+      icon = { Icon(Icons.Outlined.Handyman, contentDescription = null, tint = Solo.TextMuted) },
+      label = { Text("Sole-trader tools") },
+      selected = false, onClick = onTools,
+      colors = NavigationDrawerItemDefaults.colors(unselectedContainerColor = Color.Transparent, unselectedTextColor = Solo.Text),
+      modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 12.dp).testTag("drawer-tools"),
+    )
     NavigationDrawerItem(
       icon = { Icon(Icons.Outlined.Settings, contentDescription = null, tint = Solo.TextMuted) },
       label = { Text("Settings and account") },
@@ -772,4 +928,60 @@ fun openLink(context: Context, url: String) {
 fun share(context: Context, text: String) {
   val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
   context.startActivity(Intent.createChooser(send, "Share SOLO AI reply"))
+}
+
+/** The ⋮ menu on the chat screen: export this conversation. */
+@Composable
+private fun ExportMenu(onExport: (ExportKind) -> Unit) {
+  var open by remember { mutableStateOf(false) }
+  Box {
+    IconButton(onClick = { open = true }, modifier = Modifier.testTag("chat-menu")) {
+      Icon(Icons.Outlined.MoreVert, contentDescription = "Export conversation", tint = Solo.Text)
+    }
+    DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = Solo.SurfaceHigh) {
+      for ((kind, label) in listOf(
+        ExportKind.TEXT to "Share as text",
+        ExportKind.EMAIL to "Email",
+        ExportKind.PDF_SHARE to "Share as PDF",
+        ExportKind.PDF_SAVE to "Save as PDF",
+      )) {
+        DropdownMenuItem(
+          text = { Text(label, color = Solo.Text) },
+          leadingIcon = {
+            Icon(when (kind) {
+              ExportKind.TEXT -> Icons.Outlined.Share
+              ExportKind.EMAIL -> Icons.Outlined.Email
+              ExportKind.PDF_SHARE -> Icons.Outlined.PictureAsPdf
+              ExportKind.PDF_SAVE -> Icons.Outlined.SaveAlt
+            }, contentDescription = null, tint = Solo.Gold)
+          },
+          onClick = { open = false; onExport(kind) },
+          modifier = Modifier.testTag("export-${kind.name.lowercase()}"),
+        )
+      }
+    }
+  }
+}
+
+/** Attach a photo (Android's photo picker: no storage permission) or a file (the system file picker). */
+@Composable
+private fun AttachButton(enabled: Boolean, onPicked: (Uri) -> Unit) {
+  var open by remember { mutableStateOf(false) }
+  val photo = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> uri?.let(onPicked) }
+  val file = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(onPicked) }
+  Box(Modifier.padding(bottom = 4.dp)) {
+    IconButton(onClick = { open = true }, enabled = enabled, modifier = Modifier.testTag("attach")) {
+      Icon(Icons.Outlined.AttachFile, contentDescription = "Attach a photo or file", tint = Solo.TextMuted)
+    }
+    DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = Solo.SurfaceHigh) {
+      DropdownMenuItem(text = { Text("Photo", color = Solo.Text) }, onClick = {
+        open = false
+        photo.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+      })
+      DropdownMenuItem(text = { Text("File", color = Solo.Text) }, onClick = {
+        open = false
+        file.launch(AttachmentPolicy.DOCUMENT_TYPES)
+      })
+    }
+  }
 }

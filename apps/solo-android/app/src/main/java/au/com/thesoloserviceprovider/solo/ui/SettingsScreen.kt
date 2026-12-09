@@ -22,7 +22,9 @@ import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.DeleteSweep
 import androidx.compose.material.icons.outlined.Login
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Mail
+import androidx.compose.material.icons.outlined.NotificationsOff
 import androidx.compose.material.icons.outlined.PersonAdd
 import androidx.compose.material.icons.outlined.PersonRemove
 import androidx.compose.material.icons.outlined.Policy
@@ -97,6 +99,10 @@ fun SettingsScreen(
   onConfirmDelete: (Boolean) -> Unit = {},
   onVoiceStyle: (VoiceStyle) -> Unit = {},
   onSpeechSpeed: (SpeechSpeed) -> Unit = {},
+  onCancelReminders: () -> Unit = {},
+  onShowIntro: () -> Unit = {},
+  /** Shows the app's notices (e.g. "All reminders cancelled") while Settings is open. */
+  snackbar: androidx.compose.material3.SnackbarHostState? = null,
 ) {
   val context = LocalContext.current
   val scope = rememberCoroutineScope()
@@ -114,6 +120,7 @@ fun SettingsScreen(
   Scaffold(
     containerColor = Solo.Night,
     contentWindowInsets = SoloInsets.bars,
+    snackbarHost = { snackbar?.let { androidx.compose.material3.SnackbarHost(it) } },
     topBar = {
       TopAppBar(
         windowInsets = SoloInsets.top,
@@ -273,6 +280,10 @@ fun SettingsScreen(
             modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 14.dp))
         }
       }
+      Section("Reminders") {
+        Item(Icons.Outlined.NotificationsOff, "Cancel all reminders",
+          "Reminders you set with \u201cRemind me\u201d are kept on this phone", tag = "cancel-reminders") { onCancelReminders() }
+      }
       Section("Your data") {
         if (state.signedIn) {
           Item(Icons.Outlined.PersonRemove, "Delete account", "Permanently delete your SOLO AI account", tag = "delete-account") {
@@ -289,6 +300,7 @@ fun SettingsScreen(
         Item(Icons.Outlined.Policy, "Terms", tag = "terms") { page = InAppLink("Terms", "$SITE/terms.html") }
         Item(Icons.Outlined.StarRate, "Rate SOLO AI", "Tell us what you think on Google Play", tag = "rate") { rate(context) }
         Item(Icons.Outlined.Share, "Share SOLO AI", "Send a friend the link", tag = "share-app") { shareApp(context) }
+        Item(Icons.Outlined.Info, "Show the introduction again", tag = "show-intro") { onShowIntro() }
         Item(Icons.AutoMirrored.Outlined.OpenInNew, "Contact and support") { open("$SITE/contact.html") }
         Item(Icons.AutoMirrored.Outlined.OpenInNew, "AI Download Centre") { open("https://joshuawayzwright.github.io/ai-download-center/") }
         Item(Icons.Outlined.Policy, "Open-source licences", "Inter typeface (SIL Open Font License)") { showLicences = true }
@@ -445,7 +457,7 @@ private fun ConnectorRow(name: String, icon: androidx.compose.ui.graphics.vector
   }
 }
 
-const val PLAY_LINK = "https://play.google.com/store/apps/details?id=au.com.thesoloserviceprovider.solo"
+const val PLAY_LINK = au.com.thesoloserviceprovider.solo.ReferralPolicy.PLAY_LINK
 
 /** Opens SOLO AI in the Play Store app (to rate it), or on the Play website if the store app is missing. */
 private fun rate(context: android.content.Context) {

@@ -20,13 +20,18 @@ android {
         applicationId = "au.com.thesoloserviceprovider.solo"
         minSdk = 26
         targetSdk = 36
-        versionCode = (signingValue("SOLO_VERSION_CODE") ?: "11").toInt()
-        versionName = "1.7.0"
+        versionCode = (signingValue("SOLO_VERSION_CODE") ?: "12").toInt()
+        versionName = "1.8.0"
         // Shared SOLO API (docs/SOLO-SHARED-API-CONTRACT.md). Override with
         // -PSOLO_API_URL=https://... for testing; it must be HTTPS.
         val apiUrl = signingValue("SOLO_API_URL") ?: "https://thesoloserviceprovider.com.au/api/solo-chat"
         require(apiUrl.startsWith("https://")) { "SOLO_API_URL must use HTTPS" }
         buildConfigField("String", "SOLO_API_URL", "\"$apiUrl\"")
+        // Photo and file attachments: OFF. The SOLO server doesn't accept attachments yet and
+        // reading photos needs a paid vision model. -PSOLO_ATTACHMENTS=true turns the UI on in a
+        // local debug build only (release always forces it off, below).
+        val attachments = signingValue("SOLO_ATTACHMENTS") == "true"
+        buildConfigField("boolean", "ATTACHMENTS_ENABLED", attachments.toString())
     }
 
     signingConfigs {
@@ -46,6 +51,8 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             if (uploadStore != null) signingConfig = signingConfigs.getByName("upload")
+            // Attachments stay off in every release build, whatever -PSOLO_ATTACHMENTS says.
+            buildConfigField("boolean", "ATTACHMENTS_ENABLED", "false")
         }
         debug {
             applicationIdSuffix = ".debug"
@@ -91,6 +98,8 @@ dependencies {
     // Google Play services (play-services-base/-basement). The app has no fragments of its own;
     // this pins the current stable release so the bundle no longer ships the outdated one.
     implementation("androidx.fragment:fragment:1.9.1")
+    // Reminders ("Remind me"): inexact, on-device scheduling, so no exact-alarm permission.
+    implementation("androidx.work:work-runtime-ktx:2.11.2")
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.compose.material3:material3")
@@ -106,6 +115,7 @@ dependencies {
     testImplementation("org.json:json:20260814")
     // Drives the real activity on the JVM (no emulator needed) and renders screenshots.
     testImplementation("org.robolectric:robolectric:4.16.1")
+    testImplementation("androidx.work:work-testing:2.11.2")
 }
 
 // Opt-in contract test against a running SOLO chat handler (see README):

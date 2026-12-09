@@ -13,6 +13,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.assertIsEnabled
@@ -116,6 +117,14 @@ class SoloAppUiTest {
   private var currentActivity: MainActivity? = null
 
   @Before fun setUp() {
+    // The first-run introduction has been seen, and the share card was shown today, so the
+    // existing tests start on the chat screen (the 1.8.0 tests below change these).
+    app.getSharedPreferences(OnboardingStore.FILE, Context.MODE_PRIVATE).edit().clear().putBoolean(OnboardingStore.DONE, true).commit()
+    app.getSharedPreferences(ReferralStore.FILE, Context.MODE_PRIVATE).edit().clear()
+      .putInt("chats", 0).putLong("shown", System.currentTimeMillis()).commit()
+    FeatureFlags.attachments = false
+    androidx.work.testing.WorkManagerTestInitHelper.initializeTestWorkManager(app,
+      androidx.work.Configuration.Builder().setExecutor(androidx.work.testing.SynchronousExecutor()).build())
     SoloConfig.billingOverride = billing
     SessionStore.prefsNameOverride = prefsName
     File(app.filesDir, "conversations.json").delete()
@@ -133,12 +142,13 @@ class SoloAppUiTest {
     SoloConfig.billingOverride = null
     SessionStore.cryptoOverride = null
     SessionStore.prefsNameOverride = null
+    FeatureFlags.attachments = false
     File(app.filesDir, "conversations.json").delete()
   }
 
   private fun json(status: Int, body: String) = arrayOf(status.toString(), "application/json", body)
 
-  private fun start(deployed: Boolean = true) {
+  private fun start(deployed: Boolean = true, intent: android.content.Intent? = null) {
     server = TinyHttpServer { method, path, body ->
       when {
         !deployed -> arrayOf("404", "text/plain", "The page could not be found")
@@ -202,7 +212,8 @@ class SoloAppUiTest {
       }
     }
     SoloConfig.endpointOverride = "http://127.0.0.1:${server!!.port()}/api/solo-chat"
-    scenario = ActivityScenario.launch(MainActivity::class.java)
+    scenario = if (intent != null) ActivityScenario.launch(intent.setClass(app, MainActivity::class.java))
+      else ActivityScenario.launch(MainActivity::class.java)
     currentActivity = activity()
   }
 
@@ -895,6 +906,9 @@ class SoloAppUiTest {
 
   @Test fun theVoiceStyleIsSavedAndPreviewedProfessionalByDefault() {
     org.robolectric.shadows.ShadowTextToSpeech.addLanguageAvailability(java.util.Locale("en", "AU"))
+    // Media volume up, so the "volume is off" notice (shown in Settings since 1.8.0) doesn't cover the buttons.
+    (app.getSystemService(Context.AUDIO_SERVICE) as android.media.AudioManager)
+      .setStreamVolume(android.media.AudioManager.STREAM_MUSIC, 5, 0)
     start()
     waitForText("Plan my week")
     ttsReady()
@@ -920,5 +934,181 @@ class SoloAppUiTest {
     ttsReady()
     compose.onNodeWithContentDescription("Read aloud").performClick()
     compose.waitUntil(20000) { lastSpoken() == "Steps. Open the link in the chat. Run it. ${SpeechText.CODE}" }
+  }
+
+  // ---- 1.8.0 ------------------------------------------------------------------------------
+
+  private val shots18 = System.getProperty("solo.shots18") ?: "build/screenshots-1.8.0"
+
+  private fun composerText(): String {
+    val node = compose.onNodeWithTag("composer").fetchSemanticsNode()
+    return node.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.EditableText) { null }?.text.orEmpty()
+  }
+
+  private fun waitForTag(tag: String) = compose.waitUntil(20000) {
+    compose.onAllNodes(androidx.compose.ui.test.hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+  }
+
+  private fun tagGone(tag: String) = compose.onAllNodes(androidx.compose.ui.test.hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes().isEmpty()
+
+  @Test fun theIntroductionShowsOnceAndCanBeSkipped() {
+    app.getSharedPreferences(OnboardingStore.FILE, Context.MODE_PRIVATE).edit().clear().commit()
+    start()
+    waitForTag("onboarding")
+    waitForText("Your business assistant")
+    shot("01-onboarding-welcome", shots18)
+    compose.onNodeWithTag("onboarding-next").performClick()
+    waitForText("Your privacy")
+    shot("02-onboarding-privacy", shots18)
+    compose.onNodeWithTag("onboarding-next").performClick()
+    waitForText("Get started")
+    shot("03-onboarding-try-asking", shots18)
+    compose.onNodeWithTag("onboarding-skip").performClick()
+    waitForText("Plan my week")
+    assertTrue(app.getSharedPreferences(OnboardingStore.FILE, Context.MODE_PRIVATE).getBoolean(OnboardingStore.DONE, false))
+    // Seen once: a fresh start goes straight to the chat.
+    scenario!!.close()
+    scenario = ActivityScenario.launch(MainActivity::class.java)
+    currentActivity = activity()
+    waitForText("Plan my week")
+    assertTrue(tagGone("onboarding"))
+  }
+
+  @Test fun exampleChipsFillTheMessageBoxWithoutSending() {
+    start()
+    waitForText("Plan my week")
+    compose.onNodeWithTag("welcome").performScrollToNode(androidx.compose.ui.test.hasTestTag("examples"))
+    waitForTag("examples")
+    shot("04-chat-examples", shots18)
+    val example = ExamplePrompts.ALL.first()
+    compose.onNodeWithText(example).performScrollTo().performClick()
+    compose.waitUntil(5000) { composerText() == example }
+    assertEquals(0, chatCalls.get())
+  }
+
+  @Test fun quoteTemplateGoesIntoTheMessageBox() {
+    start()
+    waitForText("Plan my week")
+    compose.onNodeWithTag("tools-button").performClick()
+    waitForTag("tools")
+    shot("05-tools", shots18)
+    compose.onNodeWithTag("open-quote").performClick()
+    waitForTag("tool-quote")
+    compose.onNodeWithTag("field-client").performTextInput("Sam Lee")
+    compose.onNodeWithTag("field-job").performTextInput("Repaint the bathroom ceiling")
+    compose.onNodeWithTag("field-price").performTextInput("$850 including GST")
+    shot("06-tools-quote", shots18)
+    compose.onNodeWithTag("use-template").performScrollTo().performClick()
+    compose.waitUntil(5000) { compose.onAllNodes(androidx.compose.ui.test.hasTestTag("composer")).fetchSemanticsNodes().isNotEmpty() }
+    compose.waitUntil(5000) { composerText().contains("Client name: Sam Lee") }
+    assertTrue(composerText().startsWith("Write a clear, professional quote"))
+    assertEquals("nothing is sent until Send", 0, chatCalls.get())
+  }
+
+  @Test fun gstCalculatorAddsAndRemovesGst() {
+    start()
+    waitForText("Plan my week")
+    compose.onNodeWithTag("tools-button").performClick()
+    waitForTag("gst")
+    compose.onNodeWithTag("gst-amount").performScrollTo().performTextInput("100")
+    compose.onNodeWithTag("gst-add").performClick()
+    compose.waitUntil(5000) { compose.onAllNodes(hasText("$110.00"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+    compose.onNodeWithTag("gst-remove").performClick()
+    compose.onNodeWithTag("gst-amount").performTextClearance()
+    compose.onNodeWithTag("gst-amount").performTextInput("110")
+    compose.waitUntil(5000) { compose.onAllNodes(hasText("$10.00"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+    assertTrue(compose.onAllNodes(hasText("$100.00"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
+    compose.onNodeWithTag("gst-copy").performScrollTo()
+    shot("07-tools-gst", shots18)
+  }
+
+  @Test fun sharedTextOpensANewChatWithoutSending() {
+    val share = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain")
+      .putExtra(android.content.Intent.EXTRA_TEXT, "Can you quote a bathroom repaint for Sam?")
+    start(intent = share)
+    compose.waitUntil(20000) { runCatching { composerText() }.getOrDefault("") == "Can you quote a bathroom repaint for Sam?" }
+    shot("08-shared-text", shots18)
+    compose.waitForIdle()
+    assertEquals(0, chatCalls.get())
+  }
+
+  @Test fun shareCardAfterFiveChatsCanBeDismissed() {
+    app.getSharedPreferences(ReferralStore.FILE, Context.MODE_PRIVATE).edit().clear().putInt("chats", 4).commit()
+    start()
+    waitForText("Plan my week")
+    send("Plan my week")
+    waitForText("Hello from SOLO.")
+    waitForTag("referral")
+    compose.onNodeWithTag("referral").performScrollTo()
+    shot("09-referral", shots18)
+    assertTrue(app.getSharedPreferences(ReferralStore.FILE, Context.MODE_PRIVATE).getLong("shown", 0) > 0)
+    compose.onNodeWithTag("referral-dismiss").performClick()
+    compose.waitUntil(5000) { tagGone("referral") }
+    // Not again for 30 days.
+    send("And next week?")
+    compose.waitUntil(20000) { chatCalls.get() == 2 }
+    compose.waitForIdle()
+    assertTrue(tagGone("referral"))
+  }
+
+  @Test fun exportMenuSharesTheConversationAsText() {
+    start()
+    waitForText("Plan my week")
+    send("Plan my week")
+    waitForText("Hello from SOLO.")
+    compose.onNodeWithTag("chat-menu").performClick()
+    waitForTag("export-text")
+    for (tag in listOf("export-email", "export-pdf_share", "export-pdf_save")) waitForTag(tag)
+    shot("10-export-menu", shots18)
+    compose.onNodeWithTag("export-text").performClick()
+    compose.waitForIdle()
+    val started = org.robolectric.Shadows.shadowOf(currentActivity!! as android.app.Activity).nextStartedActivity
+      ?: org.robolectric.Shadows.shadowOf(app as android.app.Application).nextStartedActivity
+    assertNotNull(started)
+    assertEquals(android.content.Intent.ACTION_CHOOSER, started.action)
+    val inner = started.getParcelableExtra(android.content.Intent.EXTRA_INTENT, android.content.Intent::class.java)!!
+    val text = inner.getStringExtra(android.content.Intent.EXTRA_TEXT)!!
+    assertTrue(text, text.contains("You:\nPlan my week"))
+    assertTrue(text, text.contains("SOLO AI:\nHello from SOLO."))
+  }
+
+  @Test fun remindMeSchedulesALocalReminder() {
+    org.robolectric.Shadows.shadowOf(app as android.app.Application).grantPermissions(android.Manifest.permission.POST_NOTIFICATIONS)
+    start()
+    waitForText("Plan my week")
+    send("Plan my week")
+    waitForText("Hello from SOLO.")
+    compose.onNodeWithContentDescription("Remind me").performClick()
+    waitForTag("remind-in_1_hour")
+    shot("11-remind-me", shots18)
+    compose.onNodeWithTag("remind-in_1_hour").performClick()
+    waitForText("Reminder set for")
+    val work = androidx.work.WorkManager.getInstance(app).getWorkInfosByTag(Reminders.TAG).get()
+    assertEquals(1, work.size)
+    assertEquals(androidx.work.WorkInfo.State.ENQUEUED, work[0].state)
+    // Let the confirmation go, so it doesn't cover the Settings item below.
+    compose.waitUntil(20000) { compose.onAllNodes(hasText("Reminder set for", substring = true), useUnmergedTree = true).fetchSemanticsNodes().isEmpty() }
+    // Settings can cancel every reminder.
+    compose.onNodeWithContentDescription("Conversations and settings").performClick()
+    waitForText("Settings and account")
+    compose.onNodeWithText("Settings and account").performClick()
+    waitForTag("cancel-reminders")
+    compose.onNodeWithTag("cancel-reminders").performScrollTo().performClick()
+    compose.waitUntil(20000) {
+      androidx.work.WorkManager.getInstance(app).getWorkInfosByTag(Reminders.TAG).get()[0].state == androidx.work.WorkInfo.State.CANCELLED
+    }
+    waitForText("All reminders cancelled")
+  }
+
+  @Test fun attachmentsAreHiddenUnlessTheFlagIsOn() {
+    start()
+    waitForText("Plan my week")
+    assertTrue(tagGone("attach"))
+    scenario!!.close()
+    FeatureFlags.attachments = true
+    scenario = ActivityScenario.launch(MainActivity::class.java)
+    currentActivity = activity()
+    waitForTag("attach")
+    shot("12-attach-flag-on", shots18)
   }
 }

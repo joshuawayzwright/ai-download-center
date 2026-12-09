@@ -180,6 +180,20 @@ data class UiState(
   val paymentPending: Boolean = false,
   /** A short note in the Pro sheet, e.g. why a purchase didn't go through. */
   val billingNote: String? = null,
+  /** The first-run introduction is showing. */
+  val onboarding: Boolean = false,
+  /** Text to put in the message box (shared text, a tool template, an example prompt). */
+  val prefill: String? = null,
+  /** The widget or the Voice shortcut asked for voice chat; starts once SOLO is ready. */
+  val voiceRequested: Boolean = false,
+  /** "Know another sole trader? Share SOLO AI" is showing under the conversation. */
+  val referral: Boolean = false,
+  /** A photo or file for the next message (only while [FeatureFlags.attachments] is on). */
+  val attachment: Attachment? = null,
+  /** Job-notes dictation in Tools: listening now. */
+  val dictating: Boolean = false,
+  /** Job-notes dictation: words heard so far in the current turn. */
+  val dictationHeard: String = "",
 ) {
   /** Pro from the billing server, or (before it answers) the existing account and connector flags. */
   val isPro: Boolean get() = pro?.pro ?: (tier == "member" || connectorsPro)

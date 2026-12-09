@@ -41,6 +41,21 @@ no provider keys. This is separate from `android-app/`, which is the WrightWayz 
 - **Settings:** appearance, chats, voice, account details, plan and messages left today, sign out, delete
   conversations, **delete account** (in the app, with confirmation; also clears this
   phone's conversations), request deletion by email, privacy, terms, contact, open-source licences and version.
+- **Sole-trader tools (1.8.0):** templates for a quote, invoice wording, a follow-up message
+  and job notes put a ready prompt in the message box to check and send, plus an on-device
+  Australian GST calculator (add or remove 10%, rounded to the cent). Job notes can be
+  dictated with the phone's speech recognition and summarised in one tap.
+- **Share, widget and shortcuts (1.8.0):** text shared from another app fills a new chat
+  (never sent automatically); a home-screen widget and app shortcuts open a new chat or voice.
+- **Export (1.8.0):** share a conversation as text, email it, or share or save it as a PDF,
+  all made on the phone (FileProvider, no storage permission).
+- **Reminders (1.8.0):** "Remind me" on a reply sets an inexact local notification with
+  WorkManager. Notification permission is asked for only then; Settings can cancel them all.
+- **First run (1.8.0):** a three-page introduction shown once (with Skip), example questions on
+  the empty chat, and a dismissible "Share SOLO AI" card after 5 replies, at most every 30 days.
+- **Attachments (built, off):** photo and file attach UI behind `FeatureFlags.attachments`,
+  off unless built with `-PSOLO_ATTACHMENTS=true` (never in release). The server does not
+  accept attachments yet.
 - **Design:** branded splash screen, the approved SOLO AI icon (adaptive, round and
   themed), the bundled Inter typeface (SIL OFL; licence in `res/raw`), edge-to-edge
   layout, TalkBack labels and 48dp targets.

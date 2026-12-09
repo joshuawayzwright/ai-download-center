@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Long-press the SOLO AI icon. targetPackage must match the build's application ID
+     (the debug build has its own copy in src/debug). -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_widget_chat"
+        android:shortcutId="new_chat"
+        android:shortcutLongLabel="@string/shortcut_new_chat_long"
+        android:shortcutShortLabel="@string/shortcut_new_chat_short">
+        <intent
+            android:action="au.com.thesoloserviceprovider.solo.action.NEW_CHAT"
+            android:targetClass="au.com.thesoloserviceprovider.solo.MainActivity"
+            android:targetPackage="au.com.thesoloserviceprovider.solo.debug" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_widget_mic"
+        android:shortcutId="voice"
+        android:shortcutLongLabel="@string/shortcut_voice_long"
+        android:shortcutShortLabel="@string/shortcut_voice_short">
+        <intent
+            android:action="au.com.thesoloserviceprovider.solo.action.VOICE"
+            android:targetClass="au.com.thesoloserviceprovider.solo.MainActivity"
+            android:targetPackage="au.com.thesoloserviceprovider.solo.debug" />
+    </shortcut>
+</shortcuts>
