@@ -88,6 +88,26 @@ unfinished features as live.
 an account deletion URL as well as the in-app option, for example
 https://thesoloserviceprovider.com.au/privacy.html#solo-ai with the deletion steps.
 
+## Release notes: 1.8.0
+
+Paste into "What's new" for the 1.8.0 release (en-AU, under 500 characters; this one is 391):
+
+```
+New tools for sole traders: quote, invoice, follow-up and job notes templates, and a GST calculator that works on your phone. Share text from any app into SOLO, start a chat or voice from a home-screen widget, and export a conversation as text, email or PDF. Set a reminder on any reply. Dictate job notes and have SOLO tidy them up. New users get a short introduction and example questions.
+```
+
+Upload the new bundle (version code 12). **Data safety does not change:** the tool
+templates, GST calculator, introduction, share card timing and reminders all work on the
+phone and are stored only in app-private storage. Exports are made on the phone and go only
+where the user sends them. Shared text is only placed in the message box; it is sent through
+the existing chat only when the user taps Send. Job notes dictation uses the existing
+on-device speech recognition and uploads no audio. No new data is collected or shared.
+
+New permissions in the merged manifest: `POST_NOTIFICATIONS` (asked for only when the user
+first sets a reminder) plus `RECEIVE_BOOT_COMPLETED` and `WAKE_LOCK`, which WorkManager adds
+so reminders survive a restart. No exact-alarm permission is used. Photo and file
+attachments are built but switched off (not yet enabled) and are not part of this release.
+
 ## Release notes: 1.7.0
 
 Paste into "What's new" for the 1.7.0 release (en-AU, under 500 characters):

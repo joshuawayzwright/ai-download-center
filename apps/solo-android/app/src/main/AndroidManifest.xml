@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Hands-free voice chat: the phone's own speech service listens inside the app and turns
@@ -7,6 +8,12 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- Voice chat is optional: phones and Chromebooks without a microphone can still install SOLO. -->
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <!-- Reminders you set on a message ("Remind me"). Asked for only when you set one, on
+         Android 13 and later. Reminders are scheduled and shown on the phone; nothing is sent. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- WorkManager (reminders) asks for this, but SOLO never runs long background work in a
+         foreground service, so it is removed. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />
 
     <queries>
         <!-- Android 11+ only lets the app find the phone's speech service when it declares this. -->
@@ -32,7 +39,7 @@
         android:usesCleartextTraffic="false">
         <activity
             android:name=".MainActivity"
-                        android:exported="true"
+            android:exported="true"
             android:launchMode="singleTop"
             android:windowSoftInputMode="adjustResize|stateHidden">
             <intent-filter>
@@ -46,6 +53,35 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="soloai" android:host="connected" />
             </intent-filter>
+            <!-- Share text from another app into a new SOLO chat. It fills the message box;
+                 nothing is sent until you tap Send. -->
+            <intent-filter android:label="@string/share_target_label">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <!-- Long-press the app icon: New chat, Voice. -->
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity>
+
+        <!-- Home-screen widget: New chat and Voice buttons. -->
+        <receiver
+            android:name=".SoloWidget"
+            android:exported="false"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_solo_info" />
+        </receiver>
+
+        <!-- Shares an exported chat PDF from the app's cache with the app the user picks. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.exports"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/export_paths" />
+        </provider>
     </application>
 </manifest>

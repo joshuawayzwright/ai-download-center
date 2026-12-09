@@ -43,6 +43,9 @@ class MainActivity : ComponentActivity() {
       DisposableEffect(dark) { applyBars(dark); onDispose {} }
       SoloTheme(dark = dark) { SoloApp(vm) }
     }
+    // Opened by sharing text, the widget, an app shortcut or a reminder. Only on a fresh start:
+    // after a rotation the request has already been handled.
+    if (savedInstanceState == null) vm.handleLaunch(LaunchRequest.from(intent))
     // Google Play's rating dialog, at the moments ReviewPolicy allows, while SOLO is on screen.
     lifecycleScope.launch {
       repeatOnLifecycle(Lifecycle.State.RESUMED) {
@@ -62,6 +65,7 @@ class MainActivity : ComponentActivity() {
   override fun onNewIntent(intent: Intent) {
     super.onNewIntent(intent)
     if (intent.data?.scheme == "soloai") vm.refreshConnections(announce = true)
+    else vm.handleLaunch(LaunchRequest.from(intent))
   }
 
   // Back in the app (including from Google Play's purchase sheet): pick up any SOLO AI Pro

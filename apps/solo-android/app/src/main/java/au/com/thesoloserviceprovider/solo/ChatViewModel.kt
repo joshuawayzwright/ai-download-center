@@ -44,10 +44,12 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
   private val account = AccountApi(endpoint, agent)
   private val store = HistoryStore(File(app.filesDir, "conversations.json"))
   private val settings = SettingsStore(app.getSharedPreferences(SettingsStore.FILE, android.content.Context.MODE_PRIVATE))
+  private val onboardingStore = OnboardingStore(app.getSharedPreferences(OnboardingStore.FILE, android.content.Context.MODE_PRIVATE))
+  private val referralStore = ReferralStore(app.getSharedPreferences(ReferralStore.FILE, android.content.Context.MODE_PRIVATE))
 
   // Settings are read before the first frame, so the chosen theme shows straight away.
   private val _state = MutableStateFlow(UiState(theme = settings.theme, confirmDelete = settings.confirmDelete,
-    voiceStyle = settings.voiceStyle, speechSpeed = settings.speechSpeed))
+    voiceStyle = settings.voiceStyle, speechSpeed = settings.speechSpeed, onboarding = onboardingStore.shouldShow))
   val state: StateFlow<UiState> = _state.asStateFlow()
 
   private val _notices = Channel<String>(Channel.BUFFERED)
@@ -411,7 +413,8 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
     stopGenerating()
     generation++
     conversation = Conversation().apply { setStream(true) }
-    _state.update { it.copy(currentThreadId = null, messages = emptyList(), sending = false, streamingText = "") }
+    _state.update { it.copy(currentThreadId = null, messages = emptyList(), sending = false, streamingText = "",
+      referral = false, attachment = null) }
   }
 
   fun openThread(id: String) {
@@ -420,7 +423,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
     stopGenerating()
     generation++
     conversation = Conversation().apply { setStream(true); restore(t.history) }
-    _state.update { it.copy(currentThreadId = id, messages = t.messages, sending = false, streamingText = "") }
+    _state.update { it.copy(currentThreadId = id, messages = t.messages, sending = false, streamingText = "", referral = false) }
   }
 
   /** The conversation deleted last, kept in memory only so the snackbar's Undo can bring it back. */
@@ -511,7 +514,10 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
     }
     val base = s.messages.filterNot { it.role == Role.USER && it.status == MessageStatus.FAILED }
     val userMessage = ChatMessage(UUID.randomUUID().toString(), Role.USER, text)
-    _state.update { it.copy(messages = base + userMessage, sending = true, streamingText = "", toolNote = null) }
+    // Attachments are a preview behind a flag: the server can't take them, so only the words go.
+    if (s.attachment != null) notify("Attachments aren't sent yet. SOLO received your message without ${s.attachment.name}.")
+    _state.update { it.copy(messages = base + userMessage, sending = true, streamingText = "", toolNote = null,
+      referral = false, attachment = null) }
     val gen = generation
     val signedIn = session.hasSession()
     val live = StringBuilder()
@@ -572,6 +578,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
       saveCurrent(messages)
       afterVoiceReply(reply)
       goodMoment()
+      referralMoment()
       return
     }
     if (r.code == "cancelled") {
@@ -1132,11 +1139,159 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
     _notices.trySend(text)
   }
 
+  // ---- Opening the app from outside: share, widget, shortcuts, reminders --------------
+
+  /** Acts on how the app was opened. Shared text only fills the message box: nothing is sent. */
+  fun handleLaunch(request: LaunchRequest?) {
+    when (request) {
+      null -> {}
+      is LaunchRequest.SharedText -> { newChat(); _state.update { it.copy(prefill = request.text) } }
+      LaunchRequest.NewChat -> newChat()
+      LaunchRequest.Voice -> { newChat(); _state.update { it.copy(voiceRequested = true) } }
+      is LaunchRequest.OpenThread -> {
+        val id = request.threadId
+        // Threads load from storage in the background; wait for them before opening one.
+        viewModelScope.launch {
+          var tries = 0
+          while (id != null && threads.none { it.id == id } && tries++ < 20) delay(50)
+          if (id != null && threads.any { it.id == id }) openThread(id)
+        }
+      }
+    }
+  }
+
+  /** Puts [text] in the message box (a tool template or an example prompt). */
+  fun prefill(text: String) { _state.update { it.copy(prefill = text) } }
+
+  fun consumePrefill() { _state.update { it.copy(prefill = null) } }
+
+  fun consumeVoiceRequest() { _state.update { it.copy(voiceRequested = false) } }
+
+  // ---- First-run introduction --------------------------------------------------------
+
+  fun finishOnboarding() {
+    onboardingStore.markDone()
+    _state.update { it.copy(onboarding = false) }
+  }
+
+  fun showIntroAgain() { _state.update { it.copy(onboarding = true) } }
+
+  // ---- Referral card -------------------------------------------------------------------
+
+  /** A reply went through: maybe show "Know another sole trader?" (ReferralPolicy). */
+  private fun referralMoment() {
+    val now = System.currentTimeMillis()
+    val record = ReferralPolicy.afterChat(referralStore.load())
+    val s = _state.value
+    val waiting = s.messages.lastOrNull()?.actions.orEmpty().isNotEmpty()
+    val busy = s.voice != VoicePhase.OFF || s.sending || waiting || reviewBlocked
+    if (ReferralPolicy.shouldShow(record, now, busy)) {
+      referralStore.save(record.copy(lastShownMs = now))
+      _state.update { it.copy(referral = true) }
+    } else referralStore.save(record)
+  }
+
+  fun dismissReferral() { _state.update { it.copy(referral = false) } }
+
+  // ---- Export ----------------------------------------------------------------------------
+
+  /** The current conversation's title, for exports. */
+  fun exportTitle(): String {
+    val s = _state.value
+    return s.threads.firstOrNull { it.id == s.currentThreadId }?.title
+      ?: s.messages.firstOrNull { it.role == Role.USER }?.text?.lineSequence()?.firstOrNull()?.take(48)?.trim()
+      ?: "New conversation"
+  }
+
+  /** The current conversation as plain text, or null when there is nothing to export. */
+  fun exportText(now: java.util.Date = java.util.Date()): String? {
+    val messages = _state.value.messages.filterNot { it.role == Role.USER && it.status == MessageStatus.FAILED }
+    if (messages.isEmpty()) return null
+    return ChatExport.text(exportTitle(), messages, now)
+  }
+
+  // ---- Reminders -----------------------------------------------------------------------
+
+  /** Schedules "Remind me" for [message] at [at]. The caller has checked notifications are allowed. */
+  fun setReminder(message: ChatMessage, at: java.time.Instant) {
+    val now = java.time.Instant.now()
+    ReminderPolicy.problem(at, now)?.let { notify(it); return }
+    val id = try {
+      Reminders.schedule(getApplication(), at, message.text, _state.value.currentThreadId, now)
+    } catch (e: Exception) { null }
+    if (id == null) { notify("Couldn't set that reminder. Please try again."); return }
+    notify(ReminderPolicy.confirmation(at.atZone(ReminderPolicy.zone())))
+  }
+
+  fun cancelReminders() {
+    try { Reminders.cancelAll(getApplication()) } catch (e: Exception) {}
+    notify("All reminders cancelled")
+  }
+
+  // ---- Attachments (behind FeatureFlags.attachments) ------------------------------------
+
+  fun setAttachment(a: Attachment) {
+    if (!FeatureFlags.attachments) return
+    val problem = AttachmentPolicy.problem(a.mimeType, a.sizeBytes)
+    if (problem != null) { notify(problem); return }
+    _state.update { it.copy(attachment = a) }
+  }
+
+  fun clearAttachment() { _state.update { it.copy(attachment = null) } }
+
+  // ---- Job notes by voice (Tools) ------------------------------------------------------
+  // Dictation uses the same on-phone speech service as voice chat. Only the words are kept,
+  // in the notes box; nothing is sent until the user taps "Summarise as job notes".
+
+  private var dictationListener: VoiceListener? = null
+  private val _dictated = Channel<String>(Channel.BUFFERED)
+  /** Words heard by dictation, to add to the notes box. */
+  val dictated = _dictated.receiveAsFlow()
+
+  private val dictationEvents = object : VoiceListener.Events {
+    override fun onPartial(text: String) { _state.update { if (it.dictating) it.copy(dictationHeard = text) else it } }
+    override fun onHeard(text: String) {
+      _dictated.trySend(text)
+      _state.update { it.copy(dictating = false, dictationHeard = "") }
+    }
+    override fun onNothingHeard() {
+      _state.update { it.copy(dictating = false, dictationHeard = "") }
+      notify("I didn't catch that. Tap Dictate and try again.")
+    }
+    override fun onVoiceError(message: String) {
+      _state.update { it.copy(dictating = false, dictationHeard = "") }
+      notify(message)
+    }
+  }
+
+  /** Listens for one turn of job notes. The microphone permission is already granted. */
+  fun startDictation() {
+    if (_state.value.dictating) return
+    stopVoice()
+    tts?.stop()
+    val listener = dictationListener ?: VoiceListener(getApplication(), dictationEvents).also { dictationListener = it }
+    _state.update { it.copy(dictating = true, dictationHeard = "", speakingMessageId = null) }
+    listener.start()
+  }
+
+  fun stopDictation() {
+    dictationListener?.cancel()
+    _state.update { it.copy(dictating = false, dictationHeard = "") }
+  }
+
+  /** Sends a tool template's prompt through the normal chat (e.g. "Summarise as job notes"). */
+  fun sendTemplate(template: ToolTemplate, values: Map<String, String>) {
+    stopDictation()
+    send(template.prompt(values))
+  }
+
   override fun onCleared() {
     generation++
     if (_state.value.sending) Thread { api.cancel() }.start()
     voiceListener?.release()
     voiceListener = null
+    dictationListener?.release()
+    dictationListener = null
     tts?.shutdown()
     billing?.end()
     billing = null

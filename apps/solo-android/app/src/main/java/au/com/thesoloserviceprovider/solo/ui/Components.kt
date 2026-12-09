@@ -54,6 +54,7 @@ import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material.icons.outlined.Mic
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.outlined.NotificationAdd
 import androidx.compose.material.icons.outlined.StopCircle
 import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.Stop
@@ -262,6 +263,7 @@ fun SoloMessage(
   onConfirmAction: (String) -> Unit = {},
   onCancelAction: (String) -> Unit = {},
   onUpgrade: (() -> Unit)? = null,
+  onRemind: (() -> Unit)? = null,
 ) {
   Row(Modifier.fillMaxWidth()) {
     SoloAvatar(30.dp)
@@ -287,6 +289,7 @@ fun SoloMessage(
         ActionIcon(if (speaking) Icons.Outlined.StopCircle else Icons.AutoMirrored.Outlined.VolumeUp,
           if (speaking) "Stop reading" else "Read aloud", onSpeak, active = speaking)
         ActionIcon(Icons.Outlined.Share, "Share reply", onShare)
+        if (onRemind != null && message.status == MessageStatus.DONE) ActionIcon(Icons.Outlined.NotificationAdd, "Remind me", onRemind)
         if (isLast && message.status == MessageStatus.DONE) ActionIcon(Icons.Outlined.Refresh, "Regenerate reply", onRegenerate)
         if (canReport) ActionIcon(Icons.Outlined.Flag, "Report this reply", onReport)
       }
