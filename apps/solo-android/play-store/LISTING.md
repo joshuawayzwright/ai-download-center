@@ -6,44 +6,49 @@ listing**). Use these only once the conditions in "Before you upload" are met.
 | Field | Value | Limit |
 | --- | --- | --- |
 | App name | SOLO AI | 30 |
-| Short description | Your AI guide for solo operators: plans, emails, ideas and clear answers. | 80 (73) |
+| Short description | AI assistant for sole traders: quotes, follow-ups, GST, job notes and answers. | 80 (78) |
 | Category | Productivity | |
 | Contact email | hello@thesoloserviceprovider.com.au | |
 | Website | https://thesoloserviceprovider.com.au/solo-ai.html | |
 | Privacy policy | https://thesoloserviceprovider.com.au/privacy.html | |
 
-## Full description (1,718 / 4,000 characters)
+## Full description (2,124 / 4,000 characters, describes 1.8.0)
 
 ```
-SOLO AI is the AI assistant from The Solo Service Provider, built for solo operators, freelancers and small teams who want clear answers and practical help without the noise.
+SOLO AI is the AI assistant from The Solo Service Provider, built for Australian sole traders, freelancers and small teams who want practical help and clear answers without the noise.
 
-WHAT SOLO AI HELPS WITH
+TOOLS FOR SOLE TRADERS
+• Quote writer, invoice wording, follow-up messages and job notes, ready to check and send
+• GST calculator: add or remove 10% GST in one tap, works offline
+• Dictate job notes by voice and have SOLO tidy them into a clear summary
+• Set a reminder on any reply so follow-ups don't slip
+
+ASK ANYTHING, GET CLEAR ANSWERS
 • Plan your week, your jobs and your priorities
 • Draft emails, quotes, follow-ups and social posts
 • Think through problems and decisions step by step
-• Explain unfamiliar topics in plain English
-• Suggest AI tools that suit the way you work
+• When a question needs current information, SOLO searches the web and shows the pages it used
 
-UP-TO-DATE ANSWERS WITH SOURCES
-• When a question needs current information, SOLO searches Google and shows the web pages it used
-• Tap a source to check it for yourself
-
-DESIGNED FOR YOUR PHONE
-• Replies stream in as SOLO writes them, and you can stop at any time
-• Clean formatting: headings, lists, bold text and code blocks with one-tap copy
-• Speak your question with your phone's voice typing, and have answers read aloud
-• Regenerate an answer, share it, or copy it in one tap
-• Your conversations are saved on your phone so you can pick up where you left off
+WORKS THE WAY YOU DO
+• Share text from any app straight into SOLO
+• Home-screen widget and shortcuts for a new chat or voice
+• Export a conversation as text, email or PDF
+• Pin important chats to the top
+• Speak your question and have answers read aloud in a clear, professional voice
+• Light, dark or follow your phone's setting
+• Example questions and a short introduction to get you started
 
 HONEST AND IN YOUR CONTROL
 • SOLO says when it isn't sure and never claims to have taken actions for you
 • Report any reply that's harmful or wrong, right inside the app
-• Delete one conversation or all of them at any time, and delete your account from Settings
-• No ads and no analytics in the app
-• Your sign-in is encrypted on your device and excluded from backups
+• Ask before deleting a chat, or undo a delete
+• Delete one conversation or all of them, and delete your account from Settings
+• Reminders, settings and pinned chats stay on your phone
+• No ads in the app
 
-FREE TO START
-Create a free account with your email address to get free messages every day.
+FREE TO START, PRO WHEN YOU NEED MORE
+• Free: 10 messages a day
+• SOLO AI Pro: unlimited messages (fair use), plus connect Google Calendar, Contacts, Tasks and Drive, and send emails from Gmail after you confirm. A$18.99 a month or A$189.99 a year, including GST. 7-day free trial for new subscribers; cancel anytime in Google Play.
 
 AI replies can be wrong, so check anything important. Don't share passwords, payment details or other sensitive information.
 
@@ -70,7 +75,7 @@ available. Replace it if you have a licensed copy.
 
 ## Before you upload
 
-This text describes version 1.1.0. Use it only once these are live on production:
+The full description above describes 1.8.0 (December 2026). Every feature it lists is live in 1.8.0; photo and file upload is built but switched off, so it is deliberately not listed. The conditions below were for the original 1.1.0 text and are kept for history:
 
 - **Free sign-up.** Creating an account, the 8-digit verification code and the password
   reset code all work for a new address, through `/api/solo-onboarding`. That needs custom SMTP on the commercial Supabase project; Supabase's
