@@ -60,8 +60,8 @@ The Solo Service Provider · Gold Coast, Queensland
 
 | Asset | File | Play requirement |
 | --- | --- | --- |
-| App icon | `icon-512.png` (the approved SOLO AI master, unchanged) | 512 × 512 PNG |
-| Feature graphic | `feature-graphic-1024x500.png` | 1024 × 500 PNG/JPEG |
+| App icon | `icon-512.png` (1.9.0: gold tile, navy chat bubble, Southern Cross; approved 11 Dec 2026) | 512 × 512 PNG |
+| Feature graphic | `feature-graphic-1024x500.png` (1.9.0, new icon) | 1024 × 500 PNG/JPEG |
 | Phone screenshots (1.8.0, use these) | `screenshots/1.8.0/1-clear.png` … `8-light.png`, captioned, in upload order | 2–8 images, 1080 × 2160 (2:1) |
 | Phone screenshots (1.1.0, old) | `screenshots/1-welcome.png`, `2-conversation.png`, `3-follow-up.png`, `4-plan-my-week.png` | 2–8 images, 1080 × 2160 (2:1) |
 
@@ -93,6 +93,30 @@ unfinished features as live.
 **Play Console data safety and account deletion.** The app creates accounts, so Play needs
 an account deletion URL as well as the in-app option, for example
 https://thesoloserviceprovider.com.au/privacy.html#solo-ai with the deletion steps.
+
+## Release notes: 1.9.0
+
+Paste into "What's new" for the 1.9.0 release (en-AU, under 500 characters; this one is 380):
+
+```
+A fresh new look: SOLO AI has a new icon. Read aloud sounds more natural: SOLO now uses Google's natural voices when you're online and your phone's own voice when you're offline, and it reads prices and shorthand the way a person would say them. SOLO AI Pro: ask SOLO to add a Google Meet link when it books a video call. Google Drive is now listed as Google Drive, Docs & Sheets.
+```
+
+Upload the new bundle (version code 13). In **Store presence → Main store listing → Graphics**,
+replace the app icon with `icon-512.png` and the feature graphic with
+`feature-graphic-1024x500.png`. The 1.8.0 screenshots show the old chat avatar; they are fine
+to keep, or regenerate them from `SoloAppUiTest` (see Graphics).
+
+**Data safety does not change.** The new `ACCESS_NETWORK_STATE` permission only lets the app
+check whether the phone is online, so it can pick the natural online voice or the on-phone
+one; nothing is collected or sent. The Google voices are the phone's own Google
+text-to-speech service. A Meet link is created by Google Calendar on the existing Calendar
+connection, after the user taps Confirm.
+
+**Google Business Profile reviews are built but switched off** (`SOLO_GOOGLE_BUSINESS_ENABLED`
+unset) and are not part of this release's listing. Before switching it on: Google must
+approve the Business Profile API for the Google Cloud project, and the
+`business.manage` scope must be added to the OAuth consent screen and verified.
 
 ## Release notes: 1.8.0
 

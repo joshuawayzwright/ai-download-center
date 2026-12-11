@@ -2,7 +2,7 @@
 <!-- SOLO brand lock palette. In-app colours live in ui/Theme.kt. -->
 <resources>
     <color name="solo_bg">#05080C</color>
-    <color name="ic_launcher_background">#00070D</color>
+    <color name="ic_launcher_background">#DEB03C</color>
     <!-- Home-screen widget. -->
     <color name="widget_bg">#E6101820</color>
     <color name="widget_gold">#D4AF37</color>

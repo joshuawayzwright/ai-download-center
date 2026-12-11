@@ -74,6 +74,7 @@ object Connectors {
     "google_tasks" -> "Checked your Google Tasks"
     "google_drive" -> "Opened your Google Drive files"
     "google_maps" -> "Checked Google Maps"
+    "google_business" -> "Checked your Google reviews"
     else -> "Checked a connected app"
   }
 }

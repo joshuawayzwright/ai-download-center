@@ -270,7 +270,7 @@ object ProText {
   /** What Pro includes, as listed in the Pro sheet. */
   val INCLUDES = listOf(
     "Unlimited messages (fair use). Free includes 10 a day",
-    "Connected apps: Gmail, Google Calendar, Contacts, Tasks, Drive & Sheets",
+    "Connected apps: Gmail, Google Calendar with Meet links, Contacts, Tasks, Drive, Docs & Sheets",
     "Text message and WhatsApp drafts, ready to send from your phone",
   )
 

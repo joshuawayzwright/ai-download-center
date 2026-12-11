@@ -704,6 +704,23 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
     pendingSpeech?.let { (id, text) -> pendingSpeech = null; speakNow(engine, id, text) }
   }
 
+  /** Every English-capable voice the engine reported, kept so an offline phone can swap in an on-phone copy. */
+  private var voiceInfos: List<VoiceInfo> = emptyList()
+
+  private fun online(): Boolean = try {
+    val cm = getApplication<Application>().getSystemService(android.content.Context.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager
+    cm.getNetworkCapabilities(cm.activeNetwork)?.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET) == true
+  } catch (e: Exception) { true }
+
+  /** Before speaking: the chosen natural (online) voice, or its on-phone copy while offline. */
+  private fun useReachableVoice(engine: TextToSpeech) {
+    val chosen = _state.value.selectedVoice ?: return
+    val name = VoiceCatalog.reachable(chosen, voiceInfos, online())
+    if (engine.voice?.name == name) return
+    val voice = try { engine.voices.orEmpty().firstOrNull { it.name == name } } catch (e: Exception) { null } ?: return
+    try { engine.voice = voice; applySpeechParams(engine) } catch (e: Exception) {}
+  }
+
   private val voicePrefs by lazy { getApplication<Application>().getSharedPreferences("solo_voice", android.content.Context.MODE_PRIVATE) }
 
   /** Uses the chosen voice (a male one by default) in the chosen style and speed, and lists the choices. */
@@ -711,9 +728,8 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
     val installed = try {
       engine.voices.orEmpty().filterNot { TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED in it.features.orEmpty() }
     } catch (e: Exception) { emptyList() }
-    val options = VoiceCatalog.options(installed.map {
-      VoiceInfo(it.name, it.locale, it.isNetworkConnectionRequired, it.quality, it.latency)
-    })
+    voiceInfos = installed.map { VoiceInfo(it.name, it.locale, it.isNetworkConnectionRequired, it.quality, it.latency) }
+    val options = VoiceCatalog.options(voiceInfos)
     val chosen = VoiceCatalog.choose(options, voicePrefs.getString("voice", null))
     chosen?.let { option -> installed.firstOrNull { it.name == option.name }?.let { v -> try { engine.voice = v } catch (e: Exception) {} } }
     applySpeechParams(engine)
@@ -760,6 +776,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
     if (ttsStatus != Tts.READY) { notify(NO_VOICE); return }
     stopVoice()
     if (mediaVolumeOff()) notify("Your media volume is off. Turn it up to hear SOLO.")
+    useReachableVoice(engine)
     engine.speak(_state.value.voiceStyle.preview, TextToSpeech.QUEUE_FLUSH, null, "voice-preview")
   }
 
@@ -797,6 +814,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
   } catch (e: Exception) { false }
 
   private fun speakNow(engine: TextToSpeech, id: String, text: String) {
+    useReachableVoice(engine)
     val result = engine.speak(text.take(TextToSpeech.getMaxSpeechInputLength() - 1), TextToSpeech.QUEUE_FLUSH, null, id)
     if (result == TextToSpeech.ERROR) {
       _state.update { if (it.speakingMessageId == id) it.copy(speakingMessageId = null) else it }
