@@ -44,6 +44,7 @@ import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Apps
 import androidx.compose.material.icons.outlined.Campaign
 import androidx.compose.material.icons.outlined.Payments
+import androidx.compose.material.icons.outlined.PhotoCamera
 import androidx.compose.material.icons.outlined.Sms
 import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.Folder
@@ -221,6 +222,13 @@ private fun CodeBlock(block: MarkdownText.Block.Code, onCopy: (String) -> Unit) 
 fun UserMessage(message: ChatMessage, onRetry: () -> Unit, onCopy: () -> Unit, onUpgrade: (() -> Unit)? = null) {
   val failed = message.status == MessageStatus.FAILED
   Column(Modifier.fillMaxWidth().padding(start = 56.dp), horizontalAlignment = Alignment.End) {
+    message.photoName?.let { name ->
+      Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 6.dp, end = 4.dp).testTag("sent-photo")) {
+        Icon(Icons.Outlined.PhotoCamera, contentDescription = null, tint = Solo.Gold, modifier = Modifier.size(16.dp))
+        Text(" Photo: $name", style = MaterialTheme.typography.labelMedium, color = Solo.TextMuted, maxLines = 1,
+          overflow = TextOverflow.Ellipsis)
+      }
+    }
     SelectionContainer {
       Text(
         message.text,

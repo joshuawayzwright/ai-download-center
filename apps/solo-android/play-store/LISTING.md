@@ -60,15 +60,16 @@ The Solo Service Provider · Gold Coast, Queensland
 
 | Asset | File | Play requirement |
 | --- | --- | --- |
-| App icon | `icon-512.png` (the approved SOLO AI master, unchanged) | 512 × 512 PNG |
-| Feature graphic | `feature-graphic-1024x500.png` | 1024 × 500 PNG/JPEG |
-| Phone screenshots (1.8.0, use these) | `screenshots/1.8.0/1-clear.png` … `8-light.png`, captioned, in upload order | 2–8 images, 1080 × 2160 (2:1) |
+| App icon | `icon-512.png` (1.9.0: gold tile, navy chat bubble, Southern Cross; approved 11 Dec 2026) | 512 × 512 PNG |
+| Feature graphic | `feature-graphic-1024x500.png` (1.9.0, new icon) | 1024 × 500 PNG/JPEG |
+| Phone screenshots (1.9.0, use these) | `screenshots/1.9.0/`, captioned, in upload order | 2–8 images, 1080 × 2160 (2:1) |
+| Phone screenshots (1.8.0, old avatar) | `screenshots/1.8.0/1-clear.png` … `8-light.png`, captioned | 2–8 images, 1080 × 2160 (2:1) |
 | Phone screenshots (1.1.0, old) | `screenshots/1-welcome.png`, `2-conversation.png`, `3-follow-up.png`, `4-plan-my-week.png` | 2–8 images, 1080 × 2160 (2:1) |
 
 The screenshots are rendered from the real app UI by `SoloAppUiTest`, using a scripted
 sample conversation. Regenerate them with
 `./gradlew :app:testDebugUnitTest --tests '*SoloAppUiTest'` (output:
-`app/build/play-screenshots/`). Once chat is live, replace them with captures from a real
+`app/build/screenshots/`, also in CI's `solo-ai-android-reports` artifact). Once chat is live, replace them with captures from a real
 phone showing real SOLO replies.
 
 The feature graphic uses Inter, the brand's body font. The brand headline font (Montra) wasn't
@@ -76,7 +77,7 @@ available. Replace it if you have a licensed copy.
 
 ## Before you upload
 
-The full description above describes 1.8.0 (December 2026). Every feature it lists is live in 1.8.0; photo and file upload is built but switched off, so it is deliberately not listed. The conditions below were for the original 1.1.0 text and are kept for history:
+The full description above describes 1.8.0 (December 2026). Every feature it lists is live in 1.8.0; photo and file upload is built but switched off, so it is deliberately not listed (1.9.0 adds job photos for Pro). The conditions below were for the original 1.1.0 text and are kept for history:
 
 - **Free sign-up.** Creating an account, the 8-digit verification code and the password
   reset code all work for a new address, through `/api/solo-onboarding`. That needs custom SMTP on the commercial Supabase project; Supabase's
@@ -93,6 +94,48 @@ unfinished features as live.
 **Play Console data safety and account deletion.** The app creates accounts, so Play needs
 an account deletion URL as well as the in-app option, for example
 https://thesoloserviceprovider.com.au/privacy.html#solo-ai with the deletion steps.
+
+## Release notes: 1.9.0
+
+Paste into "What's new" for the 1.9.0 release (en-AU, under 500 characters; this one is 420):
+
+```
+SOLO AI Pro: send a job photo. Take or choose a photo and SOLO describes what it sees, so you can quote faster. A fresh new look: SOLO AI has a new icon. Read aloud sounds more natural: Google's natural voices when you're online, your phone's own voice offline, and prices read the way a person says them. Pro can also add a Google Meet link when SOLO books a video call. Google Drive is now Google Drive, Docs & Sheets.
+```
+
+Upload the new bundle (version code 13). In **Store presence → Main store listing → Graphics**,
+replace the app icon with `icon-512.png`, the feature graphic with
+`feature-graphic-1024x500.png`, and the phone screenshots with `screenshots/1.9.0/` (new icon,
+job photo screenshot added).
+
+**Before the release goes live, switch photos on in Vercel:** add the environment variable
+`SOLO_PHOTOS_ENABLED` = `true` (Production) to the website project and redeploy. Until then a
+Pro user who sends a photo sees "Sending photos isn't available yet." and can resend without it.
+
+**Data safety changes: add Photos.** Job photos are sent off the phone, so update
+**App content → Data safety**:
+
+- Data types → **Photos and videos → Photos**: collected, **not shared** (Google's Gemini API
+  processes it for us as a service provider).
+- Processed ephemerally: **yes** (sent for one reply, never stored).
+- Required or optional: **optional** (users choose to add one; Pro only).
+- Purpose: **App functionality**.
+- Encrypted in transit: yes (already declared). Deletion request: unchanged.
+
+The app asks for **no new permissions** for photos: it uses the camera app
+(`ACTION_IMAGE_CAPTURE`, saving into the app's private cache through the existing FileProvider)
+and Android's photo picker. The new `ACCESS_NETWORK_STATE` permission only lets the app check
+whether the phone is online, to pick the natural online voice or the on-phone one; nothing is
+collected or sent. A Meet link is created by Google Calendar on the existing Calendar
+connection, after the user taps Confirm.
+
+**Photo limits.** Photos count toward the existing Pro fair-use daily limit. There is no
+separate photo cap yet; adding one needs a database change.
+
+**Google Business Profile reviews are built but switched off** (`SOLO_GOOGLE_BUSINESS_ENABLED`
+unset) and are not part of this release's listing. Before switching it on: Google must
+approve the Business Profile API for the Google Cloud project, and the
+`business.manage` scope must be added to the OAuth consent screen and verified.
 
 ## Release notes: 1.8.0
 

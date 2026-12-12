@@ -25,7 +25,7 @@ class VoiceCatalogTest {
     assertEquals("en-au-x-aub-local", VoiceCatalog.choose(options, null)?.name)
   }
 
-  @Test fun eachVoiceIsListedOnceEnglishOnlyAndPrefersTheOnPhoneCopy() {
+  @Test fun eachVoiceIsListedOnceEnglishOnlyAndPrefersTheOnPhoneCopyAtEqualQuality() {
     val names = VoiceCatalog.options(phone).map { it.name }
     assertEquals(4, names.size)
     assertTrue("en-au-x-aub-network" !in names)
@@ -60,12 +60,26 @@ class VoiceCatalogTest {
     assertEquals("en-au-x-aub-local", VoiceCatalog.choose(options, null)?.name)
   }
 
-  @Test fun theOnPhoneCopyIsKeptEvenWhenTheOnlineOneIsHigherQuality() {
+  @Test fun theNaturalOnlineCopyIsUsedWhenItSoundsBetter() {
     val options = VoiceCatalog.options(listOf(
       VoiceInfo("en-au-x-aub-network", au, true, quality = VoiceCatalog.QUALITY_VERY_HIGH, latency = 400),
       VoiceInfo("en-au-x-aub-local", au, false, quality = VoiceCatalog.QUALITY_HIGH),
     ))
-    assertEquals(listOf("en-au-x-aub-local"), options.map { it.name })
-    assertEquals("Australian male 1 · High quality", options.single().label)
+    assertEquals(listOf("en-au-x-aub-network"), options.map { it.name })
+    assertEquals("Australian male 1 · Very high quality (natural, uses internet)", options.single().label)
+  }
+
+  @Test fun offlineTheOnPhoneCopyOfTheSameVoiceIsUsed() {
+    val voices = listOf(
+      VoiceInfo("en-au-x-aub-network", au, true, quality = VoiceCatalog.QUALITY_VERY_HIGH),
+      VoiceInfo("en-au-x-aub-local", au, false, quality = VoiceCatalog.QUALITY_HIGH),
+      VoiceInfo("en-au-x-aud-local", au, false, quality = VoiceCatalog.QUALITY_VERY_HIGH),
+      VoiceInfo("en-gb-x-gbb-network", Locale.UK, true, quality = VoiceCatalog.QUALITY_VERY_HIGH),
+    )
+    assertEquals("en-au-x-aub-network", VoiceCatalog.reachable("en-au-x-aub-network", voices, online = true))
+    assertEquals("en-au-x-aub-local", VoiceCatalog.reachable("en-au-x-aub-network", voices, online = false))
+    // A voice with no on-phone copy stays chosen; the engine reports the error if it can't speak.
+    assertEquals("en-gb-x-gbb-network", VoiceCatalog.reachable("en-gb-x-gbb-network", voices, online = false))
+    assertEquals("en-au-x-aud-local", VoiceCatalog.reachable("en-au-x-aud-local", voices, online = false))
   }
 }
