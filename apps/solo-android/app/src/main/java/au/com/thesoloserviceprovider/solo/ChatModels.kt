@@ -31,6 +31,8 @@ data class ChatMessage(
   val connectors: List<String> = emptyList(),
   /** Changes SOLO proposed in this reply; each runs only if the user taps Confirm. */
   val actions: List<ActionCard> = emptyList(),
+  /** For user messages: the name of the job photo sent with it. The photo itself isn't kept. */
+  val photoName: String? = null,
 )
 
 enum class ActionState { PENDING, RUNNING, DONE, FAILED, CANCELLED }
@@ -189,7 +191,7 @@ data class UiState(
   val voiceRequested: Boolean = false,
   /** "Know another sole trader? Share SOLO AI" is showing under the conversation. */
   val referral: Boolean = false,
-  /** A photo or file for the next message (only while [FeatureFlags.attachments] is on). */
+  /** A job photo for the next message (SOLO AI Pro, while [FeatureFlags.attachments] is on). */
   val attachment: Attachment? = null,
   /** Job-notes dictation in Tools: listening now. */
   val dictating: Boolean = false,

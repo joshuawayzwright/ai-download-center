@@ -1,6 +1,7 @@
 package au.com.thesoloserviceprovider.solo
 
 import android.app.Application
+import android.net.Uri
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import androidx.lifecycle.AndroidViewModel
@@ -505,17 +506,32 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
     val text = raw.trim()
     val s = _state.value
     if (s.sending || !s.canChat || Conversation.validateDraft(text) != null) return
+    val attached = s.attachment?.takeIf { FeatureFlags.attachments && it.isImage }
+    if (attached == null) { sendWith(text, null, null); return }
+    // A job photo (SOLO AI Pro): shrink it on the phone first, off the main thread.
+    _state.update { it.copy(sending = true, streamingText = "", toolNote = "Preparing your photo") }
+    viewModelScope.launch(Dispatchers.IO) {
+      val photo = PhotoShrinker.shrink(getApplication(), Uri.parse(attached.uri))
+      withContext(Dispatchers.Main) {
+        _state.update { it.copy(sending = false, toolNote = null) }
+        if (photo == null) notify("SOLO couldn't read that photo. Try a different one.")
+        else sendWith(text, photo, attached.name)
+      }
+    }
+  }
+
+  private fun sendWith(text: String, photo: Conversation.Photo?, photoName: String?) {
+    val s = _state.value
+    if (s.sending || !s.canChat) return
     conversation.setConnectors(if (s.connectorsPro) s.connectedApps.filter { it.connected }.map { it.provider } else emptyList())
     val request = try {
-      conversation.prepare(text, UUID.randomUUID().toString())
+      conversation.prepare(text, UUID.randomUUID().toString(), photo)
     } catch (e: Exception) {
       notify("That message is too long to send.")
       return
     }
     val base = s.messages.filterNot { it.role == Role.USER && it.status == MessageStatus.FAILED }
-    val userMessage = ChatMessage(UUID.randomUUID().toString(), Role.USER, text)
-    // Attachments are a preview behind a flag: the server can't take them, so only the words go.
-    if (s.attachment != null) notify("Attachments aren't sent yet. SOLO received your message without ${s.attachment.name}.")
+    val userMessage = ChatMessage(UUID.randomUUID().toString(), Role.USER, text, photoName = photoName)
     _state.update { it.copy(messages = base + userMessage, sending = true, streamingText = "", toolNote = null,
       referral = false, attachment = null) }
     val gen = generation
@@ -550,7 +566,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
         if (signedIn && result.status == 401 && session.refreshToken() != null) {
           session.invalidateAccess()
           if (currentAccessToken() != null) {
-            attempt = conversation.prepare(text, UUID.randomUUID().toString())
+            attempt = conversation.prepare(text, UUID.randomUUID().toString(), photo)
             result = api.send(attempt, listener)
           }
         }
@@ -1246,10 +1262,11 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
     notify("All reminders cancelled")
   }
 
-  // ---- Attachments (behind FeatureFlags.attachments) ------------------------------------
+  // ---- Job photos (SOLO AI Pro, FeatureFlags.attachments) ------------------------------------
 
   fun setAttachment(a: Attachment) {
     if (!FeatureFlags.attachments) return
+    if (!_state.value.isPro) { notify("Sending photos is part of SOLO AI Pro."); return }
     val problem = AttachmentPolicy.problem(a.mimeType, a.sizeBytes)
     if (problem != null) { notify(problem); return }
     _state.update { it.copy(attachment = a) }

@@ -40,6 +40,24 @@ public final class Conversation {
     }
   }
 
+  /**
+   * A job photo sent with the newest message only (SOLO AI Pro). It is never kept in the
+   * history: later turns carry just the words. {@code data} is base64 without line breaks.
+   */
+  public static final class Photo {
+    /** Largest base64 photo the app sends; the server accepts up to 1,400,000 characters. */
+    public static final int MAX_BASE64_CHARS = 1_300_000;
+    public final String mimeType;
+    public final String data;
+
+    public Photo(String mimeType, String data) {
+      if (mimeType == null || !mimeType.startsWith("image/")) throw new IllegalArgumentException("Not a photo");
+      if (data == null || data.isEmpty() || data.length() > MAX_BASE64_CHARS) throw new IllegalArgumentException("Photo is too large");
+      this.mimeType = mimeType;
+      this.data = data;
+    }
+  }
+
   /** A prepared request: the exact JSON body plus the turns it contains. */
   public static final class Request {
     public final String body;
@@ -95,6 +113,15 @@ public final class Conversation {
    * complete exchanges until the contract limits are met.
    */
   public Request prepare(String userText, String requestId) throws JSONException {
+    return prepare(userText, requestId, null);
+  }
+
+  /**
+   * As {@link #prepare(String, String)}, with an optional photo for the newest message. The
+   * 16,000-byte limit applies to the words; the photo is added on top (the server allows a
+   * larger body only when it carries a photo).
+   */
+  public Request prepare(String userText, String requestId, Photo photo) throws JSONException {
     String text = userText.trim();
     if (validateDraft(text) != null) throw new IllegalArgumentException("Invalid draft");
     List<Message> pending = new ArrayList<>(committed);
@@ -106,6 +133,7 @@ public final class Conversation {
       body = encode(pending, requestId, stream, connectors);
     }
     if (utf8Length(body) > MAX_BODY_BYTES) throw new IllegalArgumentException("Message is too large");
+    if (photo != null) body = withPhoto(body, photo);
     return new Request(body, Collections.unmodifiableList(pending), requestId);
   }
 
@@ -162,6 +190,12 @@ public final class Conversation {
     if (stream) body.put("stream", true);
     if (connectors != null && !connectors.isEmpty()) body.put("connectors", new JSONArray(connectors));
     return body.toString();
+  }
+
+  static String withPhoto(String body, Photo photo) throws JSONException {
+    JSONObject json = new JSONObject(body);
+    json.put("photo", new JSONObject().put("mimeType", photo.mimeType).put("data", photo.data));
+    return json.toString();
   }
 
   static int utf8Length(String value) {

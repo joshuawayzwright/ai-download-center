@@ -272,6 +272,7 @@ object ProText {
     "Unlimited messages (fair use). Free includes 10 a day",
     "Connected apps: Gmail, Google Calendar with Meet links, Contacts, Tasks, Drive, Docs & Sheets",
     "Text message and WhatsApp drafts, ready to send from your phone",
+    "Job photos: snap a job and SOLO describes what it sees, ready for a quote",
   )
 
   /** What Pro users see instead of a daily count: Pro has no visible daily limit. */
@@ -291,5 +292,5 @@ object ProText {
     if (isPro && code == "user_daily_limit") FAIR_USE_REACHED else serverError
 
   /** Error codes that mean "this needs SOLO AI Pro". */
-  fun needsPro(code: String?): Boolean = code == "pro_required" || code == "user_daily_limit"
+  fun needsPro(code: String?): Boolean = code == "pro_required" || code == "user_daily_limit" || code == "photos_pro_only"
 }
