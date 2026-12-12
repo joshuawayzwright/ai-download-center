@@ -53,6 +53,7 @@ no provider keys. This is separate from `android-app/`, which is the WrightWayz 
   WorkManager. Notification permission is asked for only then; Settings can cancel them all.
 - **First run (1.8.0):** a three-page introduction shown once (with Skip), example questions on
   the empty chat, and a dismissible "Share SOLO AI" card after 5 replies, at most every 30 days.
+- **1.9.0 job photos (SOLO AI Pro):** take or choose one photo per message. The app shrinks it on the phone (1280 px, JPEG) and sends it with that message only; the server needs `SOLO_PHOTOS_ENABLED=true`. No camera or storage permission.
 - **1.9.0:** new icon (gold tile, navy chat bubble, Southern Cross). Read aloud prefers
   Google's natural online voice and swaps in the same voice's on-phone copy while offline
   (`VoiceCatalog.reachable`), and says written shorthand such as "A$95/hr" naturally
