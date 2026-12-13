@@ -60,7 +60,7 @@ The Solo Service Provider · Gold Coast, Queensland
 
 | Asset | File | Play requirement |
 | --- | --- | --- |
-| App icon | `icon-512.png` (1.9.0: gold tile, navy chat bubble, Southern Cross; approved 11 Dec 2026) | 512 × 512 PNG |
+| App icon | `icon-512.png` (1.9.0: bold gold S with a small star on navy; approved 13 Dec 2026) | 512 × 512 PNG |
 | Feature graphic | `feature-graphic-1024x500.png` (1.9.0, new icon) | 1024 × 500 PNG/JPEG |
 | Phone screenshots (1.9.0, use these) | `screenshots/1.9.0/`, captioned, in upload order | 2–8 images, 1080 × 2160 (2:1) |
 | Phone screenshots (1.8.0, old avatar) | `screenshots/1.8.0/1-clear.png` … `8-light.png`, captioned | 2–8 images, 1080 × 2160 (2:1) |
