@@ -20,17 +20,16 @@ android {
         applicationId = "au.com.thesoloserviceprovider.solo"
         minSdk = 26
         targetSdk = 36
-        versionCode = (signingValue("SOLO_VERSION_CODE") ?: "12").toInt()
-        versionName = "1.8.0"
+        versionCode = (signingValue("SOLO_VERSION_CODE") ?: "13").toInt()
+        versionName = "1.9.0"
         // Shared SOLO API (docs/SOLO-SHARED-API-CONTRACT.md). Override with
         // -PSOLO_API_URL=https://... for testing; it must be HTTPS.
         val apiUrl = signingValue("SOLO_API_URL") ?: "https://thesoloserviceprovider.com.au/api/solo-chat"
         require(apiUrl.startsWith("https://")) { "SOLO_API_URL must use HTTPS" }
         buildConfigField("String", "SOLO_API_URL", "\"$apiUrl\"")
-        // Photo and file attachments: OFF. The SOLO server doesn't accept attachments yet and
-        // reading photos needs a paid vision model. -PSOLO_ATTACHMENTS=true turns the UI on in a
-        // local debug build only (release always forces it off, below).
-        val attachments = signingValue("SOLO_ATTACHMENTS") == "true"
+        // Job photos (SOLO AI Pro): ON from 1.9.0. The server reads them only while its
+        // SOLO_PHOTOS_ENABLED switch is on. -PSOLO_ATTACHMENTS=false builds without the button.
+        val attachments = signingValue("SOLO_ATTACHMENTS") != "false"
         buildConfigField("boolean", "ATTACHMENTS_ENABLED", attachments.toString())
     }
 
@@ -51,8 +50,6 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             if (uploadStore != null) signingConfig = signingConfigs.getByName("upload")
-            // Attachments stay off in every release build, whatever -PSOLO_ATTACHMENTS says.
-            buildConfigField("boolean", "ATTACHMENTS_ENABLED", "false")
         }
         debug {
             applicationIdSuffix = ".debug"

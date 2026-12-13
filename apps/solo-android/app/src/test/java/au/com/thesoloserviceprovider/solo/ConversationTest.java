@@ -128,4 +128,32 @@ public class ConversationTest {
     c.setConnectors(null);
     assertFalse(new org.json.JSONObject(c.prepare("Plan my week", null).body).has("connectors"));
   }
+
+  @Test public void aPhotoGoesWithTheNewestMessageOnlyAndIsNeverKept() throws Exception {
+    Conversation c = new Conversation();
+    Conversation.Request first = c.prepare("Hi", ID);
+    c.commit(first, "Hello.");
+    // A large photo is allowed on top of the 16,000-byte limit for words.
+    String data = repeat("A", 200_000);
+    Conversation.Request r = c.prepare("Quote this deck repair", ID, new Conversation.Photo("image/jpeg", data));
+    JSONObject body = new JSONObject(r.body);
+    assertEquals("image/jpeg", body.getJSONObject("photo").getString("mimeType"));
+    assertEquals(data, body.getJSONObject("photo").getString("data"));
+    assertEquals(3, body.getJSONArray("messages").length());
+    assertTrue(Conversation.utf8Length(r.body) > Conversation.MAX_BODY_BYTES);
+    c.commit(r, "Looks like about 12 square metres.");
+    // The next turn carries only the words.
+    assertFalse(new JSONObject(c.prepare("Thanks", ID).body).has("photo"));
+    assertFalse(new JSONObject(c.prepare("Thanks", ID, null).body).has("photo"));
+  }
+
+  @Test public void photosMustBeImagesWithinTheSizeLimit() {
+    try { new Conversation.Photo("application/pdf", "AAAA"); throw new AssertionError("accepted a PDF"); }
+    catch (IllegalArgumentException expected) { }
+    try { new Conversation.Photo("image/jpeg", ""); throw new AssertionError("accepted an empty photo"); }
+    catch (IllegalArgumentException expected) { }
+    try { new Conversation.Photo("image/jpeg", repeat("A", Conversation.Photo.MAX_BASE64_CHARS + 1)); throw new AssertionError("accepted a huge photo"); }
+    catch (IllegalArgumentException expected) { }
+    assertNotNull(new Conversation.Photo("image/jpeg", repeat("A", Conversation.Photo.MAX_BASE64_CHARS)));
+  }
 }

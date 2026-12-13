@@ -51,4 +51,11 @@ class SpeechTextTest {
     assertEquals(text, SpeechText.clean(text))
     assertTrue(SpeechText.clean("").isEmpty())
   }
+
+  @Test fun writtenShorthandIsSaidTheWayAPersonWould() {
+    assertEquals("Labour is $95 an hour, about 3 hours, including GST.",
+      SpeechText.clean("Labour is A$95/hr, approx. 3 hours, incl. GST."))
+    assertEquals("Website Care is $79 a month, for example updates and so on.",
+      SpeechText.clean("Website Care is A$79/mo, e.g. updates etc."))
+  }
 }

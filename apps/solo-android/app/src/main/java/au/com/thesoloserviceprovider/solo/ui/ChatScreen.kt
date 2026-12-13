@@ -5,6 +5,7 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.widget.Toast
 import android.os.Build
 import android.Manifest
 import android.content.pm.PackageManager
@@ -51,7 +52,7 @@ import androidx.compose.material.icons.outlined.WifiOff
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.PushPin
-import androidx.compose.material.icons.outlined.AttachFile
+import androidx.compose.material.icons.outlined.AddAPhoto
 import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.Handyman
 import androidx.compose.material.icons.outlined.PictureAsPdf
@@ -728,14 +729,14 @@ private fun Composer(state: UiState, draft: String, onDraft: (String) -> Unit, o
   onAttach: (Attachment) -> Unit = {}, onRemoveAttachment: () -> Unit = {}) {
   val context = LocalContext.current
   Column(Modifier.fillMaxWidth().background(Solo.Night).windowInsetsPadding(SoloInsets.bottom).imePadding().padding(horizontal = 12.dp, vertical = 8.dp)) {
-    if (FeatureFlags.attachments) state.attachment?.let { AttachmentChip(it, onRemoveAttachment) }
+    if (FeatureFlags.attachments && state.isPro) state.attachment?.let { AttachmentChip(it, onRemoveAttachment) }
     Row(
       Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(Solo.Surface)
         .border(1.dp, Solo.Outline, RoundedCornerShape(28.dp)).padding(start = 6.dp, end = 4.dp),
       verticalAlignment = Alignment.Bottom,
     ) {
-      // Photo and file attachments: built, but off until the server supports them (FeatureFlags).
-      if (FeatureFlags.attachments) AttachButton(enabled = state.canChat && !state.sending) { uri -> onAttach(describeAttachment(context, uri)) }
+      // Job photos: SOLO AI Pro only (the server checks too).
+      if (FeatureFlags.attachments && state.isPro) AttachButton(enabled = state.canChat && !state.sending) { uri -> onAttach(describeAttachment(context, uri)) }
       TextField(
         value = draft,
         onValueChange = { if (it.length <= Conversation.MAX_CHARS) onDraft(it) },
@@ -963,25 +964,46 @@ private fun ExportMenu(onExport: (ExportKind) -> Unit) {
   }
 }
 
-/** Attach a photo (Android's photo picker: no storage permission) or a file (the system file picker). */
+/**
+ * Add a job photo (SOLO AI Pro): take one with the camera app, or choose one with Android's photo
+ * picker. Neither needs a camera or storage permission. A camera photo is saved to the app's
+ * private cache, replacing the last one.
+ */
 @Composable
 private fun AttachButton(enabled: Boolean, onPicked: (Uri) -> Unit) {
+  val context = LocalContext.current
   var open by remember { mutableStateOf(false) }
-  val photo = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> uri?.let(onPicked) }
-  val file = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(onPicked) }
+  var cameraUri by remember { mutableStateOf<Uri?>(null) }
+  val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> uri?.let(onPicked) }
+  val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { saved ->
+    if (saved) cameraUri?.let(onPicked)
+  }
   Box(Modifier.padding(bottom = 4.dp)) {
     IconButton(onClick = { open = true }, enabled = enabled, modifier = Modifier.testTag("attach")) {
-      Icon(Icons.Outlined.AttachFile, contentDescription = "Attach a photo or file", tint = Solo.TextMuted)
+      Icon(Icons.Outlined.AddAPhoto, contentDescription = "Add a job photo", tint = Solo.TextMuted)
     }
     DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = Solo.SurfaceHigh) {
-      DropdownMenuItem(text = { Text("Photo", color = Solo.Text) }, onClick = {
+      DropdownMenuItem(text = { Text("Take a photo", color = Solo.Text) }, onClick = {
         open = false
-        photo.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        try {
+          val uri = cameraPhotoUri(context)
+          cameraUri = uri
+          camera.launch(uri)
+        } catch (e: Exception) {
+          Toast.makeText(context, "No camera app found. Choose a photo instead.", Toast.LENGTH_SHORT).show()
+        }
       })
-      DropdownMenuItem(text = { Text("File", color = Solo.Text) }, onClick = {
+      DropdownMenuItem(text = { Text("Choose a photo", color = Solo.Text) }, onClick = {
         open = false
-        file.launch(AttachmentPolicy.DOCUMENT_TYPES)
+        pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
       })
     }
   }
+}
+
+/** Where the camera app saves a job photo: the app's private cache, shared through FileProvider. */
+private fun cameraPhotoUri(context: android.content.Context): Uri {
+  val dir = java.io.File(context.cacheDir, "photos").apply { mkdirs() }
+  val file = java.io.File(dir, "job-photo.jpg")
+  return androidx.core.content.FileProvider.getUriForFile(context, context.packageName + ".exports", file)
 }

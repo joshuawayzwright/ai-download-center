@@ -59,6 +59,22 @@ object SpeechText {
       .trim()
   }
 
+  // Written shorthand that text-to-speech reads awkwardly ("A dollar", "slash hr"), said the way a person would.
+  private val SAYINGS = listOf(
+    Regex("\\bA\\$(?=\\d)") to "$",
+    Regex("(?i)(?<=\\d)\\s*/\\s*(?:hr|hour)\\b") to " an hour",
+    Regex("(?i)(?<=\\d)\\s*/\\s*day\\b") to " a day",
+    Regex("(?i)(?<=\\d)\\s*/\\s*(?:wk|week)\\b") to " a week",
+    Regex("(?i)(?<=\\d)\\s*/\\s*(?:mo|mth|month)\\b") to " a month",
+    Regex("(?i)\\be\\.g\\.(?=\\s|,|$)") to "for example",
+    Regex("(?i)\\bi\\.e\\.(?=\\s|,|$)") to "that is",
+    Regex("(?i)\\bapprox\\.(?=\\s)") to "about",
+    Regex("(?i)\\binc(?:l)?\\.?\\s+GST\\b") to "including GST",
+    Regex("(?i)\\betc\\.") to "and so on",
+  )
+
+  fun say(text: String): String = SAYINGS.fold(text) { s, (pattern, spoken) -> pattern.replace(s, Regex.escapeReplacement(spoken)) }
+
   private fun inline(line: String): String {
     var s = line
     s = LINK_MD.replace(s) { m -> m.groupValues[1].takeIf { it.isNotBlank() && !URL.matches(it) } ?: LINK }
@@ -70,6 +86,7 @@ object SpeechText {
     s = ITALIC.replace(s) { it.groupValues[2] }
     s = EMOJI.replace(s, "")
     s = s.replace("→", " to ").replace("&", " and ")
+    s = say(s)
     // Stray markdown symbols that are never spoken.
     s = s.replace(Regex("[*#`|~^<>]"), " ")
     return s.replace(Regex("\\s{2,}"), " ").trim()

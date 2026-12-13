@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Exported chat PDFs, in the app's private cache, shared one at a time through FileProvider. -->
+<!-- Files in the app's private cache, shared one at a time through FileProvider:
+     exported chat PDFs, and the job photo the camera app saves for a message (SOLO AI Pro). -->
 <paths>
     <cache-path name="exports" path="exports/" />
+    <cache-path name="photos" path="photos/" />
 </paths>

@@ -23,7 +23,9 @@ data class VoiceInfo(
 /**
  * Picks and labels the phone's English text-to-speech voices. Android doesn't say whether a
  * voice is male or female, so known Google voice codes are used; anything else is unlabelled.
- * Higher-quality voices, and voices that run on the phone (no network delay), come first.
+ * Higher-quality voices come first. Google's online voices are its natural-sounding ones, so when a
+ * voice exists both online and on the phone, the better-sounding copy is listed, and [reachable]
+ * swaps in the on-phone copy while the phone has no internet.
  */
 object VoiceCatalog {
   // The same values as android.speech.tts.Voice, kept here so this stays plain, testable Kotlin.
@@ -57,10 +59,10 @@ object VoiceCatalog {
   /** Builds the list shown in Settings: English voices only, male Australian first, best quality first. */
   fun options(voices: List<VoiceInfo>): List<VoiceOption> {
     val english = voices.filter { it.locale.language == "en" }
-    // Each voice often comes twice (on the phone and online). Keep one: on the phone (no network
-    // delay) first, then the higher quality, then the lower latency.
+    // Each voice often comes twice (on the phone and online). Keep one: the higher quality first
+    // (Google's online copy is usually the natural one), then the on-phone copy, then the lower latency.
     val unique = english.groupBy { code(it.name) ?: it.name }
-      .map { (_, same) -> same.sortedWith(compareBy({ it.needsInternet }, { -it.quality }, { it.latency })).first() }
+      .map { (_, same) -> same.sortedWith(compareBy({ -it.quality }, { it.needsInternet }, { it.latency })).first() }
     val numbered = mutableMapOf<String, Int>()
     return unique
       .sortedWith(compareBy(
@@ -77,9 +79,21 @@ object VoiceCatalog {
         val n = numbered.merge("$country$male", 1, Int::plus)!!
         val label = "$country ${if (male) "male" else "voice"} $n" +
           (qualityLabel(v.quality)?.let { " · $it" } ?: "") +
-          if (v.needsInternet) " (needs internet)" else ""
+          if (v.needsInternet) " (natural, uses internet)" else ""
         VoiceOption(v.name, label, male, v.needsInternet, v.quality)
       }
+  }
+
+  /**
+   * The voice to use right now for the chosen one: the chosen voice itself, unless it needs the
+   * internet and the phone is offline, in which case its on-phone copy (same voice code), if any.
+   */
+  fun reachable(chosen: String, voices: List<VoiceInfo>, online: Boolean): String {
+    val picked = voices.firstOrNull { it.name == chosen } ?: return chosen
+    if (online || !picked.needsInternet) return chosen
+    val voiceCode = code(chosen) ?: return chosen
+    return voices.filter { !it.needsInternet && code(it.name) == voiceCode && it.locale == picked.locale }
+      .maxByOrNull { it.quality }?.name ?: chosen
   }
 
   /** The saved voice if the phone still has it, otherwise the first male voice, otherwise none. */

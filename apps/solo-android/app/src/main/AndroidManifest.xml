@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Hands-free voice chat: the phone's own speech service listens inside the app and turns
          speech into words. The app never stores or uploads audio; SOLO only receives the words. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />

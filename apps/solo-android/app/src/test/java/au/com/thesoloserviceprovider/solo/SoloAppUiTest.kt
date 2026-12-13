@@ -262,7 +262,7 @@ class SoloAppUiTest {
   }
 
   /** Draws the real window at Play's 1080 x 2160 phone size (Robolectric native graphics). */
-  private fun shot(name: String, folder: String = "build/play-screenshots") {
+  private fun shot(name: String, folder: String = "build/screenshots/play") {
     compose.waitForIdle()
     scenario!!.onActivity { activity ->
       val root = activity.window.decorView
@@ -938,7 +938,8 @@ class SoloAppUiTest {
 
   // ---- 1.8.0 ------------------------------------------------------------------------------
 
-  private val shots18 = System.getProperty("solo.shots18") ?: "build/screenshots-1.8.0"
+  private val shots18 = System.getProperty("solo.shots18") ?: "build/screenshots/1.8.0"
+  private val shots19 = System.getProperty("solo.shots19") ?: "build/screenshots/1.9.0"
 
   private fun composerText(): String {
     val node = compose.onNodeWithTag("composer").fetchSemanticsNode()
@@ -1100,15 +1101,53 @@ class SoloAppUiTest {
     waitForText("All reminders cancelled")
   }
 
-  @Test fun attachmentsAreHiddenUnlessTheFlagIsOn() {
+  @Test fun jobPhotosAreForProOnly() {
+    FeatureFlags.attachments = true
     start()
     waitForText("Plan my week")
+    // Free (signed out) users don't get the button.
     assertTrue(tagGone("attach"))
-    scenario!!.close()
-    FeatureFlags.attachments = true
-    scenario = ActivityScenario.launch(MainActivity::class.java)
-    currentActivity = activity()
-    waitForTag("attach")
-    shot("12-attach-flag-on", shots18)
   }
+
+  @Test fun proUsersSendAShrunkJobPhotoWithTheirMessage() {
+    FeatureFlags.attachments = true
+    accountsOn.set(true)
+    billingOn.set(true)
+    proOn.set(true)
+    chatResponse = json(200, """{"reply":"From the photo, the deck is about **4 × 3 m (12 m²)** with grey, weathered boards. A re-oil usually means:\n\n1. Clean and brighten the boards\n2. Light sand where it's rough\n3. Two coats of decking oil\n\nTell me your rate and I'll turn this into a quote."}""")
+    start()
+    waitForText("Sign in to chat with SOLO AI")
+    compose.onNodeWithText("Sign in").performClick()
+    signIn()
+    waitForText("Plan my week")
+    waitForTag("attach")
+    // A 3000 x 2000 "camera" photo.
+    val file = File(app.cacheDir, "deck.jpg")
+    val big = Bitmap.createBitmap(3000, 2000, Bitmap.Config.ARGB_8888).apply { eraseColor(android.graphics.Color.rgb(140, 110, 80)) }
+    FileOutputStream(file).use { big.compress(Bitmap.CompressFormat.JPEG, 95, it) }
+    scenario!!.onActivity {
+      androidx.lifecycle.ViewModelProvider(it)[ChatViewModel::class.java]
+        .setAttachment(Attachment(android.net.Uri.fromFile(file).toString(), "deck.jpg", "image/jpeg", file.length()))
+    }
+    waitForTag("attachment-chip")
+    send("Rough quote to re-oil this deck?")
+    waitForText("Two coats of decking oil")
+    waitForTag("sent-photo")
+    assertTrue(tagGone("attachment-chip"))
+    val body = JSONObject(lastRequest("/api/solo-chat")!!.body)
+    val photo = body.getJSONObject("photo")
+    assertEquals("image/jpeg", photo.getString("mimeType"))
+    val bytes = android.util.Base64.decode(photo.getString("data"), android.util.Base64.DEFAULT)
+    val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+    assertEquals(1280, bounds.outWidth)
+    assertEquals(853, bounds.outHeight)
+    shot("2-job-photo", shots19)
+    // The photo goes with that message only.
+    chatResponse = json(200, """{"reply":"Done."}""")
+    send("Thanks")
+    waitForText("Done.")
+    assertFalse(JSONObject(lastRequest("/api/solo-chat")!!.body).has("photo"))
+  }
+
 }
