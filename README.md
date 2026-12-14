@@ -87,6 +87,16 @@ These GitHub Actions run free on this public repository:
 - **Validate catalog** ([validate-catalog.yml](.github/workflows/validate-catalog.yml)): checks `data/tools.json` on every pull request and every push to main (required fields, allowed categories, https links, no duplicates). Run it locally with `node scripts/validate-catalog.mjs`.
 - **Weekly link check** ([link-check.yml](.github/workflows/link-check.yml)): every Monday morning (Australian time), it tests every catalog link and opens or updates a "Broken catalog links" issue when any fail. When they're fixed, it closes the issue. You can also run it from the Actions tab.
 
+## Contributing
+
+The whole catalog is one JSON file, so adding or fixing a tool takes about five minutes and no knowledge of the site's code. Start with [CONTRIBUTING.md](CONTRIBUTING.md), pick a [good first issue](https://github.com/joshuawayzwright/ai-download-center/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22), or run `node scripts/catalog-gaps.mjs` to see what the catalog is missing.
+
+### Contributors
+
+Thanks to everyone who has improved the catalog. Each merged contributor is added here.
+
+- [@joshuawayzwright](https://github.com/joshuawayzwright): creator and maintainer
+
 ## Project ownership
 
 AI Download Center's concept, design direction, and curation are credited to [@joshuawayzwright](https://github.com/joshuawayzwright). The site implementation was developed with GitHub Copilot and Claude Code. The original project code is covered by the MIT license in [LICENSE](LICENSE). Provider names, model names, logos, and linked resources belong to their respective owners.
