@@ -54,7 +54,8 @@ class HistoryStoreTest {
     val loaded = store.load()[0].messages[0].actions.single()
     assertEquals(card.lines, loaded.lines)
     assertEquals("Hi Jo", loaded.body)
-    assertEquals(open, loaded.open)
+    // Field order may differ after the round trip; the fields must not.
+    assertTrue(org.json.JSONObject(open).similar(org.json.JSONObject(loaded.open!!)))
     assertEquals(ActionState.DONE, loaded.state)
   }
 
