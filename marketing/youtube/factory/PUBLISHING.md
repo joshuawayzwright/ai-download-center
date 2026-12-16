@@ -394,3 +394,11 @@ Review notes: script 095 and its description were reworded so the narrator voice
 | TP10 | The Computer That Beat Jeopardy!'s Greatest Champions (5:30) | https://www.youtube.com/watch?v=6UyZ1VN7gE4 |
 
 Both arrived with tags intact. All 42 videos from batches 06–08 are now public. Further YouTube uploads need batch 09 written and approved.
+
+## Batch 09: drafted 16 Dec 2026, waiting for approval
+
+10 Shorts (097–106, `videos/batch-09.json`) and 5 long-form videos (`videos/longform-05.json`: lf07 prompting guide, lf08 run AI locally, lf09 AI image generators; `videos/longform-06.json`: tp11 Netflix Prize, tp12 DARPA Grand Challenge). All long-form scripts are about 8 minutes or longer at roughly 160 words per minute.
+
+Proposed schedule once approved (vidIQ allows 10 YouTube uploads a day):
+- Day 1: 097–104, lf07, tp11
+- Day 2: 105, 106, lf08, lf09, tp12
