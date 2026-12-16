@@ -55,7 +55,13 @@ class HistoryStoreTest {
     assertEquals(card.lines, loaded.lines)
     assertEquals("Hi Jo", loaded.body)
     // Field order may differ after the round trip; the fields must not.
-    assertTrue(org.json.JSONObject(open).similar(org.json.JSONObject(loaded.open!!)))
+    val saved = org.json.JSONObject(loaded.open!!)
+    assertEquals("email", saved.getString("kind"))
+    assertEquals("jo@example.com", saved.getJSONArray("to").getString(0))
+    assertEquals(0, saved.getJSONArray("cc").length())
+    assertEquals("Quote", saved.getString("subject"))
+    assertEquals("Hi Jo", saved.getString("body"))
+    assertEquals(5, saved.length())
     assertEquals(ActionState.DONE, loaded.state)
   }
 
