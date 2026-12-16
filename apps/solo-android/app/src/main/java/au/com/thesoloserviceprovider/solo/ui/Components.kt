@@ -1,6 +1,7 @@
 package au.com.thesoloserviceprovider.solo.ui
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -41,6 +42,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Map
+import androidx.compose.material.icons.outlined.WbSunny
+import androidx.compose.material.icons.outlined.Call
+import androidx.compose.material.icons.outlined.Navigation
+import androidx.compose.material.icons.outlined.EditCalendar
 import androidx.compose.material.icons.outlined.Apps
 import androidx.compose.material.icons.outlined.Campaign
 import androidx.compose.material.icons.outlined.Payments
@@ -316,6 +321,11 @@ fun connectorIcon(provider: String?): androidx.compose.ui.graphics.vector.ImageV
   "phone_sms", "slack" -> Icons.Outlined.Sms
   "xero", "myob", "quickbooks", "stripe", "square" -> Icons.Outlined.Payments
   "canva", "meta_pages" -> Icons.Outlined.Campaign
+  "weather" -> Icons.Outlined.WbSunny
+  "phone_call" -> Icons.Outlined.Call
+  "phone_directions" -> Icons.Outlined.Navigation
+  "phone_email" -> Icons.Outlined.Email
+  "phone_calendar" -> Icons.Outlined.EditCalendar
   else -> Icons.Outlined.Apps
 }
 
@@ -328,7 +338,7 @@ fun ActionCardView(card: au.com.thesoloserviceprovider.solo.ActionCard, onConfir
   onOpen: (String) -> Unit, onUpgrade: (() -> Unit)? = null) {
   val state = card.state
   Column(
-    Modifier.padding(top = 12.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Solo.Surface)
+    Modifier.padding(top = 12.dp).fillMaxWidth().animateContentSize(Motion.settle()).clip(RoundedCornerShape(16.dp)).background(Solo.Surface)
       .border(1.dp, if (state == au.com.thesoloserviceprovider.solo.ActionState.PENDING) Solo.Gold else Solo.Outline, RoundedCornerShape(16.dp))
       .padding(14.dp).testTag("action-card"),
   ) {
@@ -351,7 +361,11 @@ fun ActionCardView(card: au.com.thesoloserviceprovider.solo.ActionCard, onConfir
     }
     when (state) {
       au.com.thesoloserviceprovider.solo.ActionState.PENDING -> Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-        androidx.compose.material3.Button(onClick = onConfirm, modifier = Modifier.testTag("action-confirm"),
+        val haptics = androidx.compose.ui.platform.LocalHapticFeedback.current
+        androidx.compose.material3.Button(onClick = {
+            haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.Confirm)
+            onConfirm()
+          }, modifier = Modifier.testTag("action-confirm"),
           colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = Solo.Gold, contentColor = Solo.OnGold)) {
           Text(card.confirmLabel)
         }
@@ -443,7 +457,8 @@ fun StreamingMessage(text: String, onCopyCode: (String) -> Unit, toolNote: Strin
   Row(Modifier.fillMaxWidth()) {
     SoloAvatar(30.dp, thinking = true)
     Spacer(Modifier.width(12.dp))
-    Column(Modifier.weight(1f)) {
+    // The reply grows smoothly as lines arrive, instead of jumping a line at a time.
+    Column(Modifier.weight(1f).animateContentSize(Motion.settle())) {
       Text("SOLO AI", style = MaterialTheme.typography.labelMedium, color = Solo.Gold, modifier = Modifier.padding(top = 5.dp, bottom = 6.dp))
       toolNote?.let { ConnectorNote(it) }
       if (text.isEmpty()) {

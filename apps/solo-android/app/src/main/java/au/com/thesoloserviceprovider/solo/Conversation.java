@@ -80,7 +80,9 @@ public final class Conversation {
   private List<String> connectors = Collections.emptyList();
 
   public void setConnectors(List<String> connectors) {
-    this.connectors = connectors == null ? Collections.<String>emptyList() : new ArrayList<>(connectors);
+    // The server accepts at most 24 app names.
+    this.connectors = connectors == null ? Collections.<String>emptyList()
+        : new ArrayList<>(connectors.subList(0, Math.min(24, connectors.size())));
   }
 
   public void setStream(boolean stream) {
