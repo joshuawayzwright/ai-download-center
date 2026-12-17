@@ -421,3 +421,11 @@ All public, Science & Technology. The worker restarted mid-run, so the run finis
 | tp11 (8:05) | https://www.youtube.com/watch?v=MuDre51ewto |
 
 Day 2 (105, 106, lf08, lf09, tp12) is uploaded to vidIQ as drafts with thumbnails, and set to publish at 08:05 UTC on 18 Dec.
+
+## Batch 10: drafted 17 Dec 2026, waiting for approval
+
+10 Shorts (107–116, `videos/batch-10.json`) and 5 long-form videos (`videos/longform-07.json`: lf10 AI for small business, lf11 how AI agents work, lf12 recommendation algorithms; `videos/longform-08.json`: tp13 the Perceptron, tp14 Microsoft Tay). Every long-form script is 1,339–1,409 words, about 8:20–8:50 at roughly 160 words per minute.
+
+Proposed schedule once approved (18 Dec is taken by batch 09 day 2):
+- 19 Dec: 107–114, lf10, tp13
+- 20 Dec: 115, 116, lf11, lf12, tp14
