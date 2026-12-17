@@ -402,3 +402,22 @@ Both arrived with tags intact. All 42 videos from batches 06–08 are now public
 Proposed schedule once approved (vidIQ allows 10 YouTube uploads a day):
 - Day 1: 097–104, lf07, tp11
 - Day 2: 105, 106, lf08, lf09, tp12
+
+### Batch 09: approved 17 Dec 2026, day 1 published 17 Dec
+
+All public, Science & Technology. The worker restarted mid-run, so the run finished at about 13:22 UTC instead of 08:05. All 10 tags were checked and none were dropped. tp12 was lengthened to 8:05 before upload so it passes 8 minutes.
+
+| ID | Video |
+|---|---|
+| 097 | https://www.youtube.com/watch?v=kZVu6XKk3qI |
+| 098 | https://www.youtube.com/watch?v=VpXpncah8Os |
+| 099 | https://www.youtube.com/watch?v=GcvPEJVwWrs |
+| 100 | https://www.youtube.com/watch?v=et8gRkDtUu0 |
+| 101 | https://www.youtube.com/watch?v=__EY41gtu4Y |
+| 102 | https://www.youtube.com/watch?v=PMsoXyB2HuU |
+| 103 | https://www.youtube.com/watch?v=dF4ncGwt1yA |
+| 104 | https://www.youtube.com/watch?v=N4OMVH0yetY |
+| lf07 (8:28) | https://www.youtube.com/watch?v=PtdclWU-8R8 |
+| tp11 (8:05) | https://www.youtube.com/watch?v=MuDre51ewto |
+
+Day 2 (105, 106, lf08, lf09, tp12) is uploaded to vidIQ as drafts with thumbnails, and set to publish at 08:05 UTC on 18 Dec.
