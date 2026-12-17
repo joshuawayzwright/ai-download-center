@@ -53,6 +53,8 @@ no provider keys. This is separate from `android-app/`, which is the WrightWayz 
   WorkManager. Notification permission is asked for only then; Settings can cancel them all.
 - **First run (1.8.0):** a three-page introduction shown once (with Skip), example questions on
   the empty chat, and a dismissible "Share SOLO AI" card after 5 replies, at most every 30 days.
+- **1.9.1 connections (SOLO AI Pro, built in, no sign-in):** Weather (server: MET Norway, needs `SOLO_WEATHER_ENABLED=true`), and four cards that open the phone's own apps with everything filled in (`PhoneIntents`): Phone calls (`ACTION_DIAL`), Directions (Google Maps directions link), Email app (`ACTION_SENDTO` mailto) and Phone calendar (`ACTION_INSERT` into `CalendarContract`). No permissions; the server never runs these cards. `SoloApi.cleanOpen` re-checks every field.
+- **1.9.1 smoother:** Settings and Tools slide in and out, the welcome screen fades into the chat, your messages fade in, live replies grow smoothly (`animateContentSize`) and the list glides with new lines unless you scrolled up (`followEnd`), a "latest message" button, cards that sink when pressed (`pressable`), a gold edge on the welcome icon and a haptic tap on Confirm. Shared timings live in `ui/Motion.kt`.
 - **1.9.0 job photos (SOLO AI Pro):** take or choose one photo per message. The app shrinks it on the phone (1280 px, JPEG) and sends it with that message only; the server needs `SOLO_PHOTOS_ENABLED=true`. No camera or storage permission.
 - **1.9.0:** new icon (bold gold S with a small star on navy). Read aloud prefers
   Google's natural online voice and swaps in the same voice's on-phone copy while offline

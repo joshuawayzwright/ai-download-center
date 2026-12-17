@@ -95,6 +95,28 @@ unfinished features as live.
 an account deletion URL as well as the in-app option, for example
 https://thesoloserviceprovider.com.au/privacy.html#solo-ai with the deletion steps.
 
+## Release notes: 1.9.1
+
+Paste into "What's new" for the 1.9.1 release (en-AU, under 500 characters; this one is 400):
+
+```
+Smoother all round: screens slide, messages fade in, and the chat glides along as SOLO writes, with a button to jump back to the latest message. Five new connections for SOLO AI Pro, no sign-in needed: weather for your jobs, call a customer, start directions, write an email in your own email app, and add a booking to your phone calendar. SOLO gets everything ready and you press call, send or save.
+```
+
+Upload the new bundle (version code 14). No new screenshots are needed.
+
+**Before the release goes live:**
+
+1. Deploy the website change that adds the new connections (it also lets the app send more
+   connected apps at once; an older website refuses more than 8).
+2. Weather only: read and accept MET Norway's terms at https://api.met.no/doc/TermsOfService
+   (they require a person to accept them), then add `SOLO_WEATHER_ENABLED` = `true`
+   (Production) in Vercel and redeploy. Until then Weather is not listed.
+
+**Data safety: no change.** Calls, directions, email and calendar open the phone's own apps,
+and nothing new leaves the phone: the details are part of the chat, which is already declared.
+Weather sends only a map point from our server to MET Norway, not from the phone.
+
 ## Release notes: 1.9.0
 
 Paste into "What's new" for the 1.9.0 release (en-AU, under 500 characters; this one is 420):

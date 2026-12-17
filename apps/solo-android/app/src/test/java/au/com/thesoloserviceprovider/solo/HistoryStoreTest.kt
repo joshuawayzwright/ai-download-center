@@ -44,6 +44,27 @@ class HistoryStoreTest {
     assertEquals("sms", loaded.messageChannel)
   }
 
+  @Test fun roundTripsPhoneAppCards() {
+    val store = HistoryStore(File(Files.createTempDirectory("solo").toFile(), "c.json"))
+    val open = """{"kind":"email","to":["jo@example.com"],"cc":[],"subject":"Quote","body":"Hi Jo"}"""
+    val card = ActionCard("v1.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "phone_email", "Email",
+      listOf("To: jo@example.com", "Subject: Quote"), "Open email app", state = ActionState.DONE,
+      result = "Opened your email app.", body = "Hi Jo", open = open)
+    store.save(listOf(ChatThread("t", "Mail", 1, listOf(ChatMessage("m", Role.SOLO, "Here", actions = listOf(card))), emptyList())))
+    val loaded = store.load()[0].messages[0].actions.single()
+    assertEquals(card.lines, loaded.lines)
+    assertEquals("Hi Jo", loaded.body)
+    // Field order may differ after the round trip; the fields must not.
+    val saved = org.json.JSONObject(loaded.open!!)
+    assertEquals("email", saved.getString("kind"))
+    assertEquals("jo@example.com", saved.getJSONArray("to").getString(0))
+    assertEquals(0, saved.getJSONArray("cc").length())
+    assertEquals("Quote", saved.getString("subject"))
+    assertEquals("Hi Jo", saved.getString("body"))
+    assertEquals(5, saved.length())
+    assertEquals(ActionState.DONE, loaded.state)
+  }
+
   @Test fun keepsOnlyTheNewestFiftyThreads() {
     val store = HistoryStore(File(Files.createTempDirectory("solo").toFile(), "c.json"))
     store.save((1..60).map { thread("t$it", it.toLong()) })

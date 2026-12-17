@@ -34,6 +34,19 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material3.SmallFloatingActionButton
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -241,7 +254,14 @@ fun SoloApp(vm: ChatViewModel) {
 
   proPage?.let { link -> InAppPage(link, onBack = { proPage = null }); return }
 
-  if (showSettings) {
+  // Settings and Tools slide in from the side and back out again, instead of cutting.
+  val page = when { showSettings -> Page.SETTINGS; showTools -> Page.TOOLS; else -> Page.CHAT }
+  AnimatedContent(page, label = "page", transitionSpec = {
+    val forward = targetState != Page.CHAT
+    (slideInHorizontally(Motion.page()) { w -> if (forward) w / 4 else -w / 8 } + fadeIn(Motion.page())) togetherWith
+      (slideOutHorizontally(Motion.page()) { w -> if (forward) -w / 8 else w / 4 } + fadeOut(Motion.fade()))
+  }) { shown ->
+  if (shown == Page.SETTINGS) {
     BackHandler { showSettings = false }
     SettingsScreen(
       state = state,
@@ -265,7 +285,7 @@ fun SoloApp(vm: ChatViewModel) {
       onShowIntro = { showSettings = false; vm.showIntroAgain() },
       snackbar = snackbar,
     )
-  } else if (showTools) {
+  } else if (shown == Page.TOOLS) {
     BackHandler { vm.stopDictation(); showTools = false }
     ToolsScreen(
       state = state,
@@ -334,6 +354,7 @@ fun SoloApp(vm: ChatViewModel) {
         onRemoveAttachment = vm::clearAttachment,
       )
     }
+  }
   }
   remindTarget?.let { target ->
     ReminderDialog(onDismiss = { remindTarget = null }, onPick = { at -> remindTarget = null; remind(target, at) })
@@ -442,9 +463,19 @@ private fun ChatScaffold(
   // Leaving the app ends voice chat, so it never listens in the background.
   LifecycleEventEffect(Lifecycle.Event.ON_STOP) { onVoiceStop() }
   val itemCount = state.messages.size + if (state.sending) 1 else 0
-  LaunchedEffect(itemCount, state.streamingText.length / 120) {
-    if (itemCount > 0) listState.animateScrollToItem(itemCount - 1)
+  // A new message (or a conversation opened) goes to the end; while SOLO writes, the list
+  // glides along with the new lines unless the user has scrolled up to read.
+  val readingRoom = with(LocalDensity.current) { 240.dp.roundToPx() }
+  var seenCount by remember { mutableIntStateOf(0) }
+  LaunchedEffect(itemCount) {
+    val grew = itemCount > seenCount
+    seenCount = itemCount
+    if (itemCount > 0) listState.followEnd(itemCount - 1, force = grew, readingRoom = readingRoom)
   }
+  LaunchedEffect(state.streamingText.length / 40) {
+    if (state.sending && itemCount > 0) listState.followEnd(itemCount - 1, force = false, readingRoom = readingRoom)
+  }
+  val nearEnd by remember { derivedStateOf { listState.distanceToEnd() < readingRoom / 2 } }
 
   Scaffold(
     containerColor = Solo.Night,
@@ -497,7 +528,8 @@ private fun ChatScaffold(
     },
   ) { padding ->
     Box(Modifier.fillMaxSize().padding(padding)) {
-      if (state.messages.isEmpty() && !state.sending) {
+      Crossfade(state.messages.isEmpty() && !state.sending, animationSpec = Motion.fade(), label = "welcome") { welcome ->
+      if (welcome) {
         Welcome(state, onSuggestion = { onSend(it) }, onExample = { draft = it }, onSignIn = onSignIn,
           onCreateAccount = onCreateAccount, onRecheck = onRecheck)
       } else {
@@ -508,6 +540,9 @@ private fun ChatScaffold(
           verticalArrangement = Arrangement.spacedBy(22.dp),
         ) {
           items(state.messages, key = { it.id }) { m ->
+            // Your messages fade in; SOLO's reply takes the place of the live text, so it appears at once.
+            Box(Modifier.animateItem(fadeInSpec = if (m.role == Role.USER) Motion.fade() else null,
+              placementSpec = Motion.settle(), fadeOutSpec = null)) {
             if (m.role == Role.USER) {
               UserMessage(m, onRetry = { onRetry(m) }, onCopy = { onCopied(m.text) },
                 onUpgrade = if (!state.isPro && ProText.needsPro(m.errorCode)) onUpgrade else null)
@@ -530,17 +565,39 @@ private fun ChatScaffold(
                 onRemind = { onRemind(m) },
               )
             }
+            }
           }
-          if (state.sending) item(key = "streaming") { StreamingMessage(state.streamingText, onCopied, state.toolNote) }
+          if (state.sending) item(key = "streaming") {
+            Box(Modifier.animateItem(fadeInSpec = Motion.fade(), placementSpec = Motion.settle(), fadeOutSpec = null)) {
+              StreamingMessage(state.streamingText, onCopied, state.toolNote)
+            }
+          }
           if (state.referral && !state.sending) item(key = "referral") { ReferralCard(onReferralShare, onReferralDismiss) }
           if (!state.canChat && state.service != ServiceState.CHECKING) {
             item(key = "status") { StatusCard(state, onSignIn, onCreateAccount, onRecheck) }
           }
         }
       }
+      }
+      // Back to the newest message after scrolling up.
+      AnimatedVisibility(!welcomeShown(state) && !nearEnd, enter = fadeIn(Motion.fade()) + scaleIn(Motion.fade(), 0.8f),
+        exit = fadeOut(Motion.fade()) + scaleOut(Motion.fade(), 0.8f),
+        modifier = Modifier.align(Alignment.BottomEnd).padding(end = 16.dp, bottom = 12.dp)) {
+        SmallFloatingActionButton(
+          onClick = {
+            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            scope.launch { listState.followEnd(itemCount - 1, force = true, readingRoom = readingRoom) }
+          },
+          containerColor = Solo.Surface, contentColor = Solo.Gold, modifier = Modifier.testTag("jump-to-latest"),
+        ) { Icon(Icons.Rounded.KeyboardArrowDown, contentDescription = "Go to the latest message") }
+      }
     }
   }
 }
+
+private enum class Page { CHAT, SETTINGS, TOOLS }
+
+private fun welcomeShown(state: UiState) = state.messages.isEmpty() && !state.sending
 
 private fun subtitle(state: UiState): String = when (state.service) {
   ServiceState.CHECKING -> "Connecting…"
@@ -579,23 +636,26 @@ private fun Welcome(state: UiState, onSuggestion: (String) -> Unit, onExample: (
     item {
       Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(top = 18.dp)) {
         Box(Modifier.size(170.dp).background(
-          Brush.radialGradient(listOf(Solo.Blue.copy(alpha = 0.35f), Color.Transparent)), RoundedCornerShape(85.dp)))
-        SoloAvatar(118.dp, thinking = state.service == ServiceState.CHECKING)
+          Brush.radialGradient(listOf(Solo.Gold.copy(alpha = 0.22f), Solo.Blue.copy(alpha = 0.18f), Color.Transparent)),
+          RoundedCornerShape(85.dp)))
+        // A thin gold edge keeps the navy icon from melting into the dark background.
+        Box(Modifier.size(124.dp).border(1.5.dp, Solo.GoldGradient, RoundedCornerShape(30.dp)))
+        SoloAvatar(118.dp, thinking = state.service == ServiceState.CHECKING, modifier = Modifier.riseIn())
       }
     }
     item {
       Text(greeting(), style = MaterialTheme.typography.displaySmall, color = Solo.Text, textAlign = TextAlign.Center,
-        modifier = Modifier.semantics { heading() })
+        modifier = Modifier.riseIn(60).semantics { heading() })
     }
     item {
       Text("I'm SOLO AI, your guide for planning, writing and getting more done.",
         style = MaterialTheme.typography.bodyLarge, color = Solo.TextMuted, textAlign = TextAlign.Center,
-        modifier = Modifier.padding(horizontal = 12.dp))
+        modifier = Modifier.riseIn(120).padding(horizontal = 12.dp))
     }
     if (state.canChat) {
       item { Spacer(Modifier.height(8.dp)) }
-      items(SUGGESTIONS.chunked(2)) { pair ->
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+      itemsIndexed(SUGGESTIONS.chunked(2)) { row, pair ->
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth().riseIn(180 + row * 70)) {
           for (s in pair) SuggestionCard(s, Modifier.weight(1f)) { onSuggestion(s.prompt) }
         }
       }
@@ -627,8 +687,8 @@ private fun Welcome(state: UiState, onSuggestion: (String) -> Unit, onExample: (
 @Composable
 private fun SuggestionCard(s: Suggestion, modifier: Modifier, onClick: () -> Unit) {
   Column(
-    modifier.clip(RoundedCornerShape(20.dp)).background(Solo.Surface)
-      .border(1.dp, Solo.Outline, RoundedCornerShape(20.dp)).clickable(onClick = onClick)
+    modifier.pressable(onClick = onClick).clip(RoundedCornerShape(20.dp)).background(Solo.Surface)
+      .border(1.dp, Solo.Outline, RoundedCornerShape(20.dp))
       .heightIn(min = 104.dp).padding(16.dp),
     verticalArrangement = Arrangement.spacedBy(10.dp),
   ) {
