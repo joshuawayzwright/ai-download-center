@@ -1,0 +1,402 @@
+[
+  {
+    "id": "107-what-is-a-vector-database",
+    "pillar": "AI Explained",
+    "title": "What is a vector database? How AI finds the right document #Shorts",
+    "description": "A vector database stores text as lists of numbers called embeddings, so AI tools can search by meaning instead of exact words. It's how many chat-with-your-documents tools find the right page. Narrated with an AI voice.\n\n#AI #VectorDatabase #RAG #Shorts",
+    "tags": [
+      "what is a vector database",
+      "vector database explained",
+      "embeddings",
+      "semantic search",
+      "RAG explained",
+      "AI explained"
+    ],
+    "segments": [
+      {
+        "screen": "Search by meaning",
+        "say": "Ask an AI tool about your company's refund policy, and it finds the right page, even if that page never uses the word refund. How?"
+      },
+      {
+        "screen": "Text into numbers",
+        "say": "First, every chunk of text is turned into a list of numbers called an embedding. Text with similar meaning gets similar numbers."
+      },
+      {
+        "screen": "A map of meaning",
+        "say": "Picture each chunk as a dot on a huge map, where money back and refund sit close together, and pizza sits far away."
+      },
+      {
+        "screen": "The vector database",
+        "say": "A vector database stores those dots, and is built to quickly find the ones closest to your question."
+      },
+      {
+        "screen": "Feeding the chatbot",
+        "say": "The closest chunks are then handed to the chatbot to answer from. That's the retrieval step in RAG."
+      },
+      {
+        "screen": "Close isn't correct",
+        "say": "One catch: close in meaning isn't always the right answer, so good tools show you their sources. Follow for more AI explained."
+      }
+    ]
+  },
+  {
+    "id": "108-what-is-chain-of-thought",
+    "pillar": "AI Explained",
+    "title": "Chain-of-thought: why asking AI to show its working helps #Shorts",
+    "description": "Chain-of-thought prompting means asking an AI model to work through a problem step by step before answering. A 2022 Google paper showed it helped large models on maths and logic. Here's why, and the catch. Narrated with an AI voice.\n\n#AI #PromptEngineering #LLM #Shorts",
+    "tags": [
+      "chain of thought prompting",
+      "what is chain of thought",
+      "think step by step",
+      "prompt engineering tips",
+      "AI reasoning",
+      "AI explained"
+    ],
+    "segments": [
+      {
+        "screen": "Show your working",
+        "say": "Remember maths teachers saying show your working? It turns out that helps AI too. It's called chain-of-thought."
+      },
+      {
+        "screen": "Step by step",
+        "say": "Chain-of-thought means getting a model to write out the steps of a problem before it gives the final answer."
+      },
+      {
+        "screen": "The 2022 paper",
+        "say": "In 2022, Google researchers showed that giving large models worked examples with the steps written out improved their scores on maths and logic problems."
+      },
+      {
+        "screen": "Why it helps",
+        "say": "One reason: a chatbot writes one piece at a time. Writing the steps gives it room to work things out before committing to an answer."
+      },
+      {
+        "screen": "Built in now",
+        "say": "Many newer reasoning models now do this automatically, before they reply."
+      },
+      {
+        "screen": "Steps can be wrong",
+        "say": "The catch: neat-looking steps can still contain a mistake, so check the steps, not just the answer. Follow for more AI explained."
+      }
+    ]
+  },
+  {
+    "id": "109-how-wake-words-work",
+    "pillar": "AI in Everyday Life",
+    "title": "How does your smart speaker hear its name? Wake words explained #Shorts",
+    "description": "How do voice assistants know when you say their name? A small model on the device listens for the wake word, and only then starts the full assistant. Why false wake-ups happen, and how to check your recordings. Narrated with an AI voice.\n\n#AI #VoiceAssistant #EverydayAI #Shorts",
+    "tags": [
+      "how wake words work",
+      "is my smart speaker always listening",
+      "voice assistant privacy",
+      "Alexa wake word",
+      "Hey Google",
+      "everyday AI"
+    ],
+    "segments": [
+      {
+        "screen": "Is it always listening?",
+        "say": "Say the name of your voice assistant, and it lights up. So is it listening to everything you say?"
+      },
+      {
+        "screen": "A tiny model",
+        "say": "Here's how it generally works. A small AI model runs on the device itself, listening for one thing only: its wake word."
+      },
+      {
+        "screen": "Waiting for a match",
+        "say": "It's trained on many recordings of that word, said by lots of different voices, and checks short snippets of sound for a match."
+      },
+      {
+        "screen": "Then the cloud",
+        "say": "When it thinks it hears the wake word, it starts recording, and for many assistants, sends your request to the company's servers to work out an answer."
+      },
+      {
+        "screen": "False wake-ups",
+        "say": "It can mishear, though. A word on TV that sounds similar can wake it by mistake."
+      },
+      {
+        "screen": "Check your history",
+        "say": "Most assistant apps let you review and delete your voice recordings, so it's worth a look. Follow for more everyday AI."
+      }
+    ]
+  },
+  {
+    "id": "110-how-ai-spots-card-fraud",
+    "pillar": "AI in Everyday Life",
+    "title": "Why your bank blocked your card: how AI spots fraud #Shorts",
+    "description": "Banks use machine learning to score card payments for fraud in a split second, by comparing each one with your usual patterns. Why your card sometimes gets blocked when you travel, and the one rule to remember about fraud alerts. Narrated with an AI voice.\n\n#AI #Fraud #EverydayAI #Shorts",
+    "tags": [
+      "how banks detect fraud",
+      "AI fraud detection",
+      "why was my card declined",
+      "card blocked overseas",
+      "machine learning fraud",
+      "everyday AI"
+    ],
+    "segments": [
+      {
+        "screen": "Card declined?",
+        "say": "You're on holiday, you tap your card, and it's declined. Your bank thinks it might be fraud. How did it decide that so fast?"
+      },
+      {
+        "screen": "Scored in a split second",
+        "say": "Many banks use machine learning models that score each payment for risk in a split second, before it's approved."
+      },
+      {
+        "screen": "Your normal pattern",
+        "say": "The model compares the payment with your usual pattern: where you shop, how much you spend, what time of day, and which device you use."
+      },
+      {
+        "screen": "Learning from fraud",
+        "say": "It's trained on huge numbers of past payments, including ones later confirmed as fraud, so it learns what suspicious looks like."
+      },
+      {
+        "screen": "False alarms",
+        "say": "Travel looks unusual, so you can get a false alarm. Some banks let you add travel plans in their app."
+      },
+      {
+        "screen": "Call back yourself",
+        "say": "And one rule: if you get a fraud alert, contact your bank using the number on its app or card, not a number in the message. Follow for more."
+      }
+    ]
+  },
+  {
+    "id": "111-why-ai-uses-calculators",
+    "pillar": "AI Explained",
+    "title": "Why do chatbots get maths wrong, and how do tools fix it? #Shorts",
+    "description": "Chatbots predict text, so they can slip on arithmetic. Many now hand maths to a calculator or code tool instead. How tool use works and how to tell when your chatbot used one. Narrated with an AI voice.\n\n#AI #ChatGPT #AIexplained #Shorts",
+    "tags": [
+      "why is AI bad at maths",
+      "chatbot maths mistakes",
+      "AI tool use",
+      "code interpreter",
+      "function calling",
+      "AI explained"
+    ],
+    "segments": [
+      {
+        "screen": "Bad at sums?",
+        "say": "AI can write an essay in seconds, then get a long multiplication wrong. Why?"
+      },
+      {
+        "screen": "Predicting, not calculating",
+        "say": "A chatbot predicts text, piece by piece. It doesn't have a built-in calculator, so for big numbers, it can produce something that only looks right."
+      },
+      {
+        "screen": "Hand it to a tool",
+        "say": "The fix is tool use. Many chatbots can now write a short piece of code, or call a calculator, run it, and use the exact result."
+      },
+      {
+        "screen": "How it works",
+        "say": "The model decides a tool is needed, sends the sum to it, gets the answer back, then writes its reply using that answer."
+      },
+      {
+        "screen": "Look for the sign",
+        "say": "Many apps show when this happens, with a note that code ran or a tool was used."
+      },
+      {
+        "screen": "Ask for it",
+        "say": "So for anything with numbers that matters, ask it to calculate with code, and check the result. Follow for more AI explained."
+      }
+    ]
+  },
+  {
+    "id": "112-what-was-imagenet",
+    "pillar": "AI History",
+    "title": "ImageNet: the 14-million-photo dataset that changed AI #Shorts",
+    "description": "ImageNet, led by Fei-Fei Li and presented in 2009, labelled millions of images and launched an annual competition. In 2012 that contest became the moment deep learning took off. Narrated with an AI voice.\n\n#AI #AIhistory #ImageNet #Shorts",
+    "tags": [
+      "what is ImageNet",
+      "Fei-Fei Li",
+      "ImageNet history",
+      "ImageNet challenge",
+      "history of deep learning",
+      "AI history"
+    ],
+    "segments": [
+      {
+        "screen": "Data, not just code",
+        "say": "In the 2000s, most AI researchers focused on clever algorithms. Computer scientist Fei-Fei Li bet on something else: much more data."
+      },
+      {
+        "screen": "ImageNet, 2009",
+        "say": "Her team built ImageNet, presented in 2009. It grew to more than fourteen million images, each labelled with what it shows."
+      },
+      {
+        "screen": "Crowdsourced labels",
+        "say": "Labelling that many pictures needed huge numbers of people, so the team used online workers through Amazon Mechanical Turk."
+      },
+      {
+        "screen": "The yearly challenge",
+        "say": "From 2010, ImageNet ran an annual competition. Teams' programs had to recognise objects in images they hadn't seen."
+      },
+      {
+        "screen": "2012: AlexNet",
+        "say": "In 2012, a deep neural network called AlexNet won by a big margin. That result helped start the deep learning boom."
+      },
+      {
+        "screen": "Follow for more",
+        "say": "The lesson? Sometimes the breakthrough is the data. Follow for more AI history."
+      }
+    ]
+  },
+  {
+    "id": "113-ada-lovelace-and-ai",
+    "pillar": "AI History",
+    "title": "Did Ada Lovelace predict AI in 1843? #Shorts",
+    "description": "In 1843, Ada Lovelace wrote notes on Charles Babbage's Analytical Engine, imagining it working with music and symbols, but arguing it could not originate anything. Alan Turing answered her a century later. Narrated with an AI voice.\n\n#AI #AIhistory #AdaLovelace #Shorts",
+    "tags": [
+      "Ada Lovelace",
+      "Ada Lovelace AI",
+      "Lady Lovelace's objection",
+      "Analytical Engine",
+      "Charles Babbage",
+      "AI history"
+    ],
+    "segments": [
+      {
+        "screen": "1843",
+        "say": "In 1843, long before electronic computers, Ada Lovelace was already thinking about what machines might do."
+      },
+      {
+        "screen": "The Analytical Engine",
+        "say": "She wrote detailed notes on the Analytical Engine, a general-purpose computer designed by Charles Babbage. It was never fully built."
+      },
+      {
+        "screen": "More than numbers",
+        "say": "Lovelace saw that it could work with symbols, not just numbers. She even suggested it might compose music, if music were expressed in the right form."
+      },
+      {
+        "screen": "But not original",
+        "say": "But she also wrote that the engine had no pretensions to originate anything. It could only do what we know how to order it to do."
+      },
+      {
+        "screen": "Turing replies",
+        "say": "In 1950, Alan Turing called this Lady Lovelace's Objection, and argued that machines might still surprise us."
+      },
+      {
+        "screen": "Still debated",
+        "say": "Can AI truly create, or only remix what it learned? People are still arguing about it. Follow for more AI history."
+      }
+    ]
+  },
+  {
+    "id": "114-the-bitter-lesson",
+    "pillar": "AI History",
+    "title": "The Bitter Lesson: the short essay that explains modern AI #Shorts",
+    "description": "In 2019, AI pioneer Rich Sutton wrote The Bitter Lesson: over decades, general methods that scale with computing power have beaten approaches built on human expertise. What it says and why people still argue about it. Narrated with an AI voice.\n\n#AI #MachineLearning #AIhistory #Shorts",
+    "tags": [
+      "the bitter lesson",
+      "Rich Sutton",
+      "bitter lesson AI",
+      "scaling AI",
+      "AI compute",
+      "AI history"
+    ],
+    "segments": [
+      {
+        "screen": "A bitter lesson",
+        "say": "In 2019, AI researcher Rich Sutton, one of the founders of reinforcement learning, wrote a short essay called The Bitter Lesson."
+      },
+      {
+        "screen": "The pattern",
+        "say": "His point: over seventy years of AI research, a pattern keeps repeating."
+      },
+      {
+        "screen": "Expert rules lose",
+        "say": "Researchers build human knowledge into their systems, like chess strategy or rules about language. It helps at first."
+      },
+      {
+        "screen": "Scale wins",
+        "say": "But in the long run, simpler, general methods, like search and learning, that use more and more computing power end up winning."
+      },
+      {
+        "screen": "Why bitter?",
+        "say": "It's bitter because it means clever, hand-built human insight often loses to scale. Chess, Go, speech recognition and computer vision all followed this path."
+      },
+      {
+        "screen": "Still debated",
+        "say": "Not everyone agrees it applies to everything, but it helps explain today's race to build bigger models. Follow for more AI history."
+      }
+    ]
+  },
+  {
+    "id": "115-what-is-an-ai-jailbreak",
+    "pillar": "AI Safety",
+    "title": "What is an AI jailbreak? #Shorts",
+    "description": "A jailbreak is a prompt designed to trick an AI chatbot into ignoring its safety rules. How it differs from prompt injection, why it keeps happening, and what it means for you. Narrated with an AI voice.\n\n#AI #AISafety #LLM #Shorts",
+    "tags": [
+      "what is an AI jailbreak",
+      "AI jailbreak explained",
+      "jailbreak vs prompt injection",
+      "AI guardrails",
+      "chatbot safety",
+      "AI safety"
+    ],
+    "segments": [
+      {
+        "screen": "Breaking the rules",
+        "say": "AI chatbots are trained to refuse some requests. A jailbreak is a prompt designed to trick them into ignoring those rules."
+      },
+      {
+        "screen": "Common tricks",
+        "say": "Common tricks include role-play, like pretend you're a character with no rules, or wrapping a harmful request inside a story or a game."
+      },
+      {
+        "screen": "Not prompt injection",
+        "say": "It's related to prompt injection, but different. A jailbreak usually comes from the person typing. Prompt injection hides instructions in content the AI reads, like a web page."
+      },
+      {
+        "screen": "Why it works",
+        "say": "Why does it work? Safety training teaches patterns, not a perfect rulebook, so unusual wording can slip through."
+      },
+      {
+        "screen": "Cat and mouse",
+        "say": "AI companies patch known jailbreaks, people find new ones, and the cycle continues."
+      },
+      {
+        "screen": "What it means",
+        "say": "The takeaway: guardrails reduce harm, but they aren't a guarantee, so don't rely on a chatbot's rules alone. Follow for more on AI safety."
+      }
+    ]
+  },
+  {
+    "id": "116-what-is-model-collapse",
+    "pillar": "AI Explained",
+    "title": "What is model collapse? When AI trains on AI #Shorts",
+    "description": "Model collapse is what researchers call it when AI models trained on AI-generated data, generation after generation, lose the rare details of the real world. A 2024 Nature paper showed the effect. Narrated with an AI voice.\n\n#AI #MachineLearning #AIexplained #Shorts",
+    "tags": [
+      "what is model collapse",
+      "model collapse AI",
+      "AI trained on AI",
+      "synthetic data risks",
+      "AI training data",
+      "AI explained"
+    ],
+    "segments": [
+      {
+        "screen": "A copy of a copy",
+        "say": "Photocopy a photocopy again and again, and the image slowly degrades. Something similar can happen to AI. It's called model collapse."
+      },
+      {
+        "screen": "AI on AI",
+        "say": "Imagine training a model on text made by an earlier model, then training the next model on that, generation after generation."
+      },
+      {
+        "screen": "Losing the rare stuff",
+        "say": "Each generation tends to over-represent common patterns and drop rare ones. Over time, the unusual details of the real world fade away."
+      },
+      {
+        "screen": "2024 Nature paper",
+        "say": "A 2024 paper in the journal Nature showed this effect when models were trained repeatedly on their own outputs."
+      },
+      {
+        "screen": "Real data matters",
+        "say": "Researchers say mixing in fresh, real human data helps prevent it, which is one reason original human-made content stays valuable."
+      },
+      {
+        "screen": "Follow for more",
+        "say": "So as the web fills with AI-made text, where training data comes from matters more than ever. Follow for more AI explained."
+      }
+    ]
+  }
+]
