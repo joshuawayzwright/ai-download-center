@@ -441,3 +441,11 @@ Batch 09 is complete: all 15 videos are public.
 Proposed schedule once approved (18 Dec is taken by batch 09 day 2):
 - Day 1 (first day after approval): 107–114, lf10, tp13
 - Day 2: 115, 116, lf11, lf12, tp14
+
+### Batch 10: approved 19 Dec 2026, uploaded as drafts
+
+All 15 rendered and uploaded to vidIQ as public YouTube drafts (Science & Technology). The five long-form videos have thumbnails. Rendered lengths: Shorts 43–49 s; lf10 8:02, lf11 8:02, lf12 8:05, tp13 8:39, tp14 8:05. tp13's series list stops at Ep 13, because Ep 14 goes out a day later.
+
+Scheduled publishing:
+- 19 Dec 08:05 UTC: 107–114, lf10, tp13
+- 20 Dec 08:05 UTC: 115, 116, lf11, lf12, tp14
