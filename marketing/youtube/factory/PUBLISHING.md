@@ -449,3 +449,20 @@ All 15 rendered and uploaded to vidIQ as public YouTube drafts (Science & Techno
 Scheduled publishing:
 - 19 Dec 08:05 UTC: 107–114, lf10, tp13
 - 20 Dec 08:05 UTC: 115, 116, lf11, lf12, tp14
+
+### Batch 10: day 1 published 19 Dec (13:19 UTC)
+
+The 08:05 UTC run was cut short when the worker restarted: only 107 started. The other nine were retried and went out at about 13:19 UTC. All 10 kept their tags.
+
+| ID | Video |
+|---|---|
+| 107 | https://www.youtube.com/watch?v=omTUJof5wyg |
+| 108 | https://www.youtube.com/watch?v=YelpbY0lTaM |
+| 109 | https://www.youtube.com/watch?v=peIsyQkZ8KM |
+| 110 | https://www.youtube.com/watch?v=u--GkvZe5Xo |
+| 111 | https://www.youtube.com/watch?v=xC29wvnVg1U |
+| 112 | https://www.youtube.com/watch?v=gaIwf5p_S3E |
+| 113 | https://www.youtube.com/watch?v=NT1JMaF6Tw4 |
+| 114 | https://www.youtube.com/watch?v=i6kvB1CQbiE |
+| lf10 (8:02) | https://www.youtube.com/watch?v=DAccaFSQlwY |
+| tp13 (8:40) | https://www.youtube.com/watch?v=VE6BwU9TKro |
