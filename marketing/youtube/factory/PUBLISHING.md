@@ -518,3 +518,13 @@ The owner chose to use the spare slots on 22 Dec, which batch 11 day 2 only half
 - 23 Dec 08:05 UTC: 130–136, lf17, lf18, tp18
 
 tp17 still goes out a day ahead of tp18.
+
+## Batch 13: drafted 20 Dec 2026, waiting for approval
+
+10 Shorts (137–146, `videos/batch-13.json`) and 5 long-form videos (`videos/longform-13.json`: lf19 research with AI without getting fooled, lf20 AI in healthcare today, lf21 open source AI explained; `videos/longform-14.json`: tp19 GPT-2 "too dangerous to release", tp20 Stable Diffusion's open release). Shorts are 121–138 words. Long-form scripts are 1,487–1,505 words.
+
+Proposed schedule once approved (21–23 Dec are full):
+- 24 Dec 08:05 UTC: 137–144, lf19, tp19
+- 25 Dec 08:05 UTC: 145, 146, lf20, lf21, tp20
+
+tp19's series list stops at Ep 19, and its outro previews Ep 20, which goes out the next day.
