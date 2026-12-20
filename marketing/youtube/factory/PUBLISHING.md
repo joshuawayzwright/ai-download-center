@@ -508,3 +508,13 @@ Proposed schedule once approved (21 and 22 Dec are batch 11):
 - Day 2 (24 Dec): 135, 136, lf17, lf18, tp18
 
 tp17's series list stops at Ep 17, and its outro previews Ep 18, which goes out the next day.
+
+### Batch 12: approved 20 Dec 2026, uploaded as drafts
+
+All 15 rendered and uploaded to vidIQ as public YouTube drafts (Science & Technology). The five long-form videos have thumbnails. Rendered lengths: Shorts 42–53 s; lf16 8:43, lf17 9:10, lf18 8:45, tp17 9:43, tp18 9:27.
+
+The owner chose to use the spare slots on 22 Dec, which batch 11 day 2 only half fills. This replaces the proposed 23/24 Dec schedule above:
+- 22 Dec about 08:20 UTC (after batch 11 day 2): lf16, tp17, 127, 128, 129
+- 23 Dec 08:05 UTC: 130–136, lf17, lf18, tp18
+
+tp17 still goes out a day ahead of tp18.
