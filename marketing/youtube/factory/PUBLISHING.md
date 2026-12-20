@@ -466,3 +466,17 @@ The 08:05 UTC run was cut short when the worker restarted: only 107 started. The
 | 114 | https://www.youtube.com/watch?v=i6kvB1CQbiE |
 | lf10 (8:02) | https://www.youtube.com/watch?v=DAccaFSQlwY |
 | tp13 (8:40) | https://www.youtube.com/watch?v=VE6BwU9TKro |
+
+### Batch 10: day 2 published 20 Dec (08:41 UTC)
+
+All five were published one at a time and went out on schedule. All kept their tags.
+
+| ID | Video |
+|---|---|
+| 115 | https://www.youtube.com/watch?v=1R_QLaG_ZZQ |
+| 116 | https://www.youtube.com/watch?v=zkesRM3uHyg |
+| lf11 (8:03) | https://www.youtube.com/watch?v=qq_-uLTrrRA |
+| lf12 (8:05) | https://www.youtube.com/watch?v=7uVeu1_sP2g |
+| tp14 (8:06) | https://www.youtube.com/watch?v=eE188rLiBRw |
+
+Batch 10 is complete: all 15 videos are public.
