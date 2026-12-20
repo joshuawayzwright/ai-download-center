@@ -490,3 +490,11 @@ Proposed schedule once approved:
 - Day 2: 125, 126, lf14, lf15, tp16
 
 tp15's series list stops at Ep 15, and its outro previews Ep 16, which goes out the next day.
+
+### Batch 11: approved 20 Dec 2026, uploaded as drafts
+
+All 15 rendered and uploaded to vidIQ as public YouTube drafts (Science & Technology). The five long-form videos have thumbnails. lf13 first rendered at 7:59.9, so one segment was added to lf13 and lf14 and both were re-rendered. Rendered lengths: Shorts 49–55 s; lf13 8:14, lf14 8:16, lf15 8:10, tp15 8:32, tp16 8:16. tp15's series list stops at Ep 15, because Ep 16 goes out a day later.
+
+Scheduled publishing (today's 10-upload limit was already half used by batch 10 day 2):
+- 21 Dec 08:05 UTC: 117–124, lf13, tp15
+- 22 Dec 08:05 UTC: 125, 126, lf14, lf15, tp16
