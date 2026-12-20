@@ -137,6 +137,10 @@
         "say": "Across the week, mix in practice sets that combine topics. Review your flashcards for a few minutes each day. And every so often, ask the AI to give you a mixed test on everything so far, under exam conditions, with your notes closed."
       },
       {
+        "screen": "Track progress",
+        "say": "Keep a simple list of the questions you keep getting wrong. At the start of each week, paste that list into the chat and ask for a fresh quiz built around those weak spots. Your mistakes become your study guide, and they slowly disappear from the list."
+      },
+      {
         "chapter": "The big idea",
         "screen": "Effort is the point",
         "say": "Here's the big idea to take away. Learning sticks when you make your brain work to pull information back out. AI can't do that work for you. But it can make the work easier to start, easier to repeat, and much easier to aim at the right things."
@@ -276,6 +280,10 @@
       {
         "screen": "Report it",
         "say": "Then report it. In Australia, report to Scamwatch, and to ReportCyber for cybercrime. In the US, report to the Federal Trade Commission and the FBI's Internet Crime Complaint Center. In the UK, report fraud to the national reporting service. Reports help authorities warn others and spot patterns."
+      },
+      {
+        "screen": "Warn others",
+        "say": "If a scam message is still circulating, for example a fake ad or a fake profile, report it to the platform where you saw it too. Social media sites and app stores have reporting buttons, and every report helps them take down the account before it reaches the next person."
       },
       {
         "screen": "No shame",
