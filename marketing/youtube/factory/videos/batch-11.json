@@ -1,0 +1,402 @@
+[
+  {
+    "id": "117-what-is-a-gan",
+    "pillar": "AI Explained",
+    "title": "What is a GAN? Two AIs competing to make fakes #Shorts",
+    "description": "A GAN, or generative adversarial network, pits two neural networks against each other: one makes fakes, the other tries to catch them. Ian Goodfellow and colleagues introduced the idea in 2014. Narrated with an AI voice.\n\n#AI #GAN #AIexplained #Shorts",
+    "tags": [
+      "what is a GAN",
+      "generative adversarial network",
+      "GAN explained",
+      "Ian Goodfellow",
+      "how deepfakes are made",
+      "AI explained"
+    ],
+    "segments": [
+      {
+        "screen": "Two AIs, one game",
+        "say": "Some of the first convincing AI faces came from a clever trick: make two AIs compete. It's called a GAN."
+      },
+      {
+        "screen": "The forger",
+        "say": "The first network is the generator. It starts with random noise and tries to turn it into something that looks real, like a photo of a face."
+      },
+      {
+        "screen": "The detective",
+        "say": "The second network is the discriminator. It's shown real photos and the generator's fakes, and it has to guess which is which."
+      },
+      {
+        "screen": "Both get better",
+        "say": "When the detective catches a fake, the forger learns from it. When a fake slips through, the detective learns. Round after round, the fakes improve."
+      },
+      {
+        "screen": "2014",
+        "say": "Ian Goodfellow and his colleagues introduced GANs in a 2014 paper, and they powered many early deepfakes and AI faces."
+      },
+      {
+        "screen": "What came next",
+        "say": "Today, most image generators use diffusion models instead, but the GAN idea of learning by competition was a big step. Follow for more AI explained."
+      }
+    ]
+  },
+  {
+    "id": "118-what-is-transfer-learning",
+    "pillar": "AI Explained",
+    "title": "What is transfer learning? Why AI doesn't start from scratch #Shorts",
+    "description": "Transfer learning means taking a model that already learned one task and adapting it to a new one, instead of training from zero. It's why small teams can build useful AI with far less data. Narrated with an AI voice.\n\n#AI #MachineLearning #AIexplained #Shorts",
+    "tags": [
+      "what is transfer learning",
+      "transfer learning explained",
+      "pretrained models",
+      "fine tuning explained",
+      "machine learning basics",
+      "AI explained"
+    ],
+    "segments": [
+      {
+        "screen": "Don't start from zero",
+        "say": "Say you want an AI that spots diseased leaves in photos of your crops. You've only got a few hundred pictures. Is that enough?"
+      },
+      {
+        "screen": "A head start",
+        "say": "Often, yes, thanks to transfer learning. Instead of training a model from nothing, you start with one that's already learned from millions of everyday photos."
+      },
+      {
+        "screen": "What it already knows",
+        "say": "That model already knows how to pick out edges, textures, shapes and colours. Those skills are useful for almost any picture."
+      },
+      {
+        "screen": "A little extra training",
+        "say": "So you only retrain it a little, on your leaf photos, and it learns the new job far faster, with far less data."
+      },
+      {
+        "screen": "Same idea in chatbots",
+        "say": "Big chatbots work the same way. A model is pretrained on huge amounts of text, then fine-tuned for specific jobs like following instructions."
+      },
+      {
+        "screen": "Why it matters",
+        "say": "Transfer learning is a big reason small teams can build useful AI without a supercomputer. Follow for more AI explained."
+      }
+    ]
+  },
+  {
+    "id": "119-zero-shot-vs-few-shot-prompting",
+    "pillar": "Practical AI",
+    "title": "Zero-shot vs few-shot prompting: show AI an example #Shorts",
+    "description": "Zero-shot means asking an AI to do a task with no examples. Few-shot means including a few examples in your prompt, so it can copy the pattern. A simple trick for more consistent answers. Narrated with an AI voice.\n\n#AI #PromptEngineering #PracticalAI #Shorts",
+    "tags": [
+      "few shot prompting",
+      "zero shot prompting",
+      "prompt engineering tips",
+      "how to write AI prompts",
+      "AI prompt examples",
+      "practical AI"
+    ],
+    "segments": [
+      {
+        "screen": "Show, don't tell",
+        "say": "Here's one of the easiest ways to get better results from an AI chatbot: give it an example."
+      },
+      {
+        "screen": "Zero-shot",
+        "say": "Asking with no examples is called zero-shot. Like: write a product description for my candle. It works, but the style is a guess."
+      },
+      {
+        "screen": "Few-shot",
+        "say": "Few-shot means including a few examples in your prompt. Paste in two descriptions you like, then ask it to write a third in the same style."
+      },
+      {
+        "screen": "Why it works",
+        "say": "The model copies the pattern: the length, tone and format. A 2020 paper on GPT-3 showed large models could pick up tasks this way, straight from the prompt."
+      },
+      {
+        "screen": "Great for formats",
+        "say": "It's especially useful for fixed formats, like sorting emails into categories or summarising notes the same way every time."
+      },
+      {
+        "screen": "One tip",
+        "say": "Pick examples that are actually good, because it will copy their mistakes too. Follow for more practical AI tips."
+      }
+    ]
+  },
+  {
+    "id": "120-how-ai-upscaling-works",
+    "pillar": "AI in Everyday Life",
+    "title": "How AI upscaling makes blurry photos sharp #Shorts",
+    "description": "AI upscaling makes low-resolution images and video look sharper by predicting the missing detail, based on what it learned from millions of high-quality images. It's in photo apps, TVs and video games. But the detail it adds is a guess. Narrated with an AI voice.\n\n#AI #Photography #EverydayAI #Shorts",
+    "tags": [
+      "how AI upscaling works",
+      "AI image upscaler",
+      "super resolution",
+      "enhance blurry photo",
+      "AI upscaling TV",
+      "everyday AI"
+    ],
+    "segments": [
+      {
+        "screen": "Zoom and enhance",
+        "say": "In movies, someone says zoom and enhance, and a blurry face turns sharp. AI upscaling can do something like that. With a catch."
+      },
+      {
+        "screen": "Learning what sharp looks like",
+        "say": "An upscaling model trains on pairs of images: a sharp original and a blurry, shrunk copy. It learns to turn the blurry one back into the sharp one."
+      },
+      {
+        "screen": "Predicting the details",
+        "say": "After millions of examples, it can predict the missing detail in a new blurry image: hair, brick, text, skin."
+      },
+      {
+        "screen": "Where you'll find it",
+        "say": "It's in photo apps, many modern TVs, and video games that render at lower resolution and upscale to save power."
+      },
+      {
+        "screen": "The catch",
+        "say": "The extra detail isn't recovered. It's invented, from what similar images usually look like. It can look convincing and still be wrong."
+      },
+      {
+        "screen": "Not evidence",
+        "say": "So upscaling is fine for a nicer picture, but it's not proof of what a face or number plate really looked like. Follow for more everyday AI."
+      }
+    ]
+  },
+  {
+    "id": "121-how-maps-predict-arrival-time",
+    "pillar": "AI in Everyday Life",
+    "title": "How does your maps app predict when you'll arrive? #Shorts",
+    "description": "Map apps predict your arrival time by combining live traffic data with patterns from past trips. In 2020, Google and DeepMind described using graph neural networks to improve Google Maps arrival predictions. Narrated with an AI voice.\n\n#AI #GoogleMaps #EverydayAI #Shorts",
+    "tags": [
+      "how Google Maps predicts arrival time",
+      "ETA prediction",
+      "how traffic prediction works",
+      "DeepMind Google Maps",
+      "graph neural network",
+      "everyday AI"
+    ],
+    "segments": [
+      {
+        "screen": "Arriving at 5:42",
+        "say": "Your maps app says you'll arrive at 5:42, and it's usually right within a few minutes. How does it know?"
+      },
+      {
+        "screen": "Live traffic",
+        "say": "Part of it is live data. Map apps use anonymised location data from phones on the road to see how fast traffic is moving now."
+      },
+      {
+        "screen": "Past patterns",
+        "say": "But traffic changes during your trip. So they also learn from history: how that road usually behaves at this time, on this day of the week."
+      },
+      {
+        "screen": "Roads as a network",
+        "say": "In 2020, Google and DeepMind described using a graph neural network, which treats roads as connected pieces, so a jam on one road can predict delays on the next."
+      },
+      {
+        "screen": "Predicting the future",
+        "say": "The app isn't just measuring traffic. It's predicting traffic for when you reach each road, maybe twenty minutes from now."
+      },
+      {
+        "screen": "When it's wrong",
+        "say": "Accidents and sudden closures are hard to predict, which is why estimates can jump mid-trip. Follow for more everyday AI."
+      }
+    ]
+  },
+  {
+    "id": "122-arthur-samuel-checkers",
+    "pillar": "AI History",
+    "title": "The 1950s checkers program that named machine learning #Shorts",
+    "description": "In the 1950s, IBM's Arthur Samuel wrote a checkers program that improved by playing against itself. His 1959 paper helped popularise the term machine learning. Narrated with an AI voice.\n\n#AI #AIhistory #MachineLearning #Shorts",
+    "tags": [
+      "Arthur Samuel",
+      "Arthur Samuel checkers",
+      "who coined machine learning",
+      "history of machine learning",
+      "IBM 701",
+      "AI history"
+    ],
+    "segments": [
+      {
+        "screen": "A game that learned",
+        "say": "Long before chatbots, an IBM engineer named Arthur Samuel wanted a computer that could get better at something without being told how. He chose checkers."
+      },
+      {
+        "screen": "1950s computers",
+        "say": "He wrote his program in the 1950s, for IBM's early computers, which had only a tiny fraction of the power of a modern phone."
+      },
+      {
+        "screen": "Scoring the board",
+        "say": "The program scored board positions, looked a few moves ahead, and adjusted how it scored things based on which positions led to wins."
+      },
+      {
+        "screen": "Playing itself",
+        "say": "Crucially, it could play against itself, thousands of times, and slowly improve, eventually playing better than Samuel himself."
+      },
+      {
+        "screen": "Naming the field",
+        "say": "In 1959, he published a paper called Some Studies in Machine Learning Using the Game of Checkers. He's widely credited with popularising the term machine learning."
+      },
+      {
+        "screen": "Still the idea",
+        "say": "Learning by playing itself is the same core idea later used by AlphaGo. Follow for more AI history."
+      }
+    ]
+  },
+  {
+    "id": "123-what-were-expert-systems",
+    "pillar": "AI History",
+    "title": "Expert systems: the 1980s AI boom you've never heard of #Shorts",
+    "description": "In the 1970s and 1980s, expert systems tried to capture human expertise as hand-written if-then rules. Some, like XCON at Digital Equipment Corporation, were real business successes, before the boom faded. Narrated with an AI voice.\n\n#AI #AIhistory #ExpertSystems #Shorts",
+    "tags": [
+      "what are expert systems",
+      "expert systems history",
+      "MYCIN",
+      "XCON",
+      "1980s AI boom",
+      "AI history"
+    ],
+    "segments": [
+      {
+        "screen": "AI before learning",
+        "say": "Before AI learned from data, there was another big idea: if you want a machine to be an expert, just write down everything an expert knows."
+      },
+      {
+        "screen": "If-then rules",
+        "say": "These were called expert systems. Engineers interviewed specialists and turned their knowledge into hundreds or thousands of if-then rules."
+      },
+      {
+        "screen": "MYCIN",
+        "say": "One famous example was MYCIN, developed at Stanford in the 1970s. It suggested treatments for certain blood infections, based on a doctor's answers to its questions."
+      },
+      {
+        "screen": "XCON",
+        "say": "In business, Digital Equipment Corporation used a system called XCON to configure computer orders. It was widely reported to save the company millions a year."
+      },
+      {
+        "screen": "Why it faded",
+        "say": "But rules were slow to write, hard to update, and broke on situations nobody had planned for. By the late 1980s, the boom faded."
+      },
+      {
+        "screen": "The lesson",
+        "say": "That brittleness is a big reason modern AI learns patterns from data instead. Follow for more AI history."
+      }
+    ]
+  },
+  {
+    "id": "124-what-is-ai-red-teaming",
+    "pillar": "AI Safety",
+    "title": "What is AI red teaming? Attacking AI to make it safer #Shorts",
+    "description": "Red teaming means deliberately trying to make an AI system misbehave before it's released, so the problems can be fixed. It's now a standard part of how major AI labs test their models. Narrated with an AI voice.\n\n#AI #AISafety #RedTeaming #Shorts",
+    "tags": [
+      "what is red teaming",
+      "AI red teaming",
+      "AI safety testing",
+      "how AI is tested",
+      "AI security",
+      "AI safety"
+    ],
+    "segments": [
+      {
+        "screen": "Attack it first",
+        "say": "Before a new AI model is released, people are paid to try to break it. This is called red teaming."
+      },
+      {
+        "screen": "Where the name comes from",
+        "say": "The term comes from military and security exercises, where a red team plays the attacker to find weaknesses before a real attacker does."
+      },
+      {
+        "screen": "What they try",
+        "say": "AI red teamers try to get a model to give dangerous instructions, leak private data, produce harmful content, or ignore its rules."
+      },
+      {
+        "screen": "Experts and automation",
+        "say": "Labs use their own staff, outside experts in areas like cybersecurity and biology, and increasingly other AI models to generate attacks at scale."
+      },
+      {
+        "screen": "Then fix it",
+        "say": "Problems they find are used to retrain the model, add filters, or change how it's released. Many labs describe this testing in published safety reports."
+      },
+      {
+        "screen": "Not perfect",
+        "say": "Red teaming can't find every problem, so testing continues after launch too. Follow for more on AI safety."
+      }
+    ]
+  },
+  {
+    "id": "125-plan-a-trip-with-ai",
+    "pillar": "Practical AI",
+    "title": "Plan a trip with AI: and the 3 things to double-check #Shorts",
+    "description": "AI chatbots are great for drafting a trip itinerary, packing lists and ideas. But opening hours, prices and visa or entry rules can be wrong or out of date, so always check them with official sources. Narrated with an AI voice.\n\n#AI #Travel #PracticalAI #Shorts",
+    "tags": [
+      "plan a trip with AI",
+      "AI travel planner",
+      "ChatGPT travel itinerary",
+      "AI travel tips",
+      "travel planning",
+      "practical AI"
+    ],
+    "segments": [
+      {
+        "screen": "Your AI travel agent",
+        "say": "AI chatbots can be really good at planning a trip. But there are three things you should never take on trust."
+      },
+      {
+        "screen": "Give it the details",
+        "say": "Start with the details: where, how many days, your budget, your pace, and what you love. Ask for a day-by-day plan with travel times between stops."
+      },
+      {
+        "screen": "Use it for drafts",
+        "say": "It's great for first drafts, packing lists, ideas off the tourist trail, and phrases in the local language."
+      },
+      {
+        "screen": "Check one: opening hours",
+        "say": "But check one: opening hours and closures. AI often doesn't know about seasonal hours, renovations or public holidays."
+      },
+      {
+        "screen": "Check two and three",
+        "say": "Check two: prices and bookings, which change constantly. Check three: visa, passport and entry rules. Always confirm those on official government websites."
+      },
+      {
+        "screen": "Trust, then verify",
+        "say": "Use AI to plan faster, then confirm anything that could cost you money or a trip. Follow for more practical AI tips."
+      }
+    ]
+  },
+  {
+    "id": "126-what-is-a-gguf-file",
+    "pillar": "Run AI Privately",
+    "title": "What is a GGUF file? The format for running AI at home #Shorts",
+    "description": "GGUF is a file format used to run AI language models on your own computer, especially with llama.cpp and tools built on it. It packs the model into one file, often in a compressed, quantised form. Narrated with an AI voice.\n\n#AI #LocalAI #LLM #Shorts",
+    "tags": [
+      "what is GGUF",
+      "GGUF file explained",
+      "llama.cpp",
+      "run AI locally",
+      "quantized models",
+      "local LLM"
+    ],
+    "segments": [
+      {
+        "screen": "Q4_K_M?",
+        "say": "If you've run AI on your own computer, you've probably seen files ending in dot GGUF, with odd codes like Q4 K M. What does it mean?"
+      },
+      {
+        "screen": "One file",
+        "say": "GGUF is a file format for AI language models. It packs everything a model needs into one file: the weights, plus details about how to run it."
+      },
+      {
+        "screen": "Where it's used",
+        "say": "It was created by the llama.cpp project, and it's used by many beginner-friendly apps for running models on your own machine."
+      },
+      {
+        "screen": "The codes",
+        "say": "The codes describe quantisation: how much the model's numbers were compressed. Q4 means roughly four bits per number. Q8 means about eight."
+      },
+      {
+        "screen": "Pick your size",
+        "say": "Lower numbers mean smaller files that need less memory, but lose some quality. Many people start with Q4 or Q5."
+      },
+      {
+        "screen": "Stay safe",
+        "say": "Download models only from sources you trust, and check the licence before you use them. Follow for more on running AI privately."
+      }
+    ]
+  }
+]

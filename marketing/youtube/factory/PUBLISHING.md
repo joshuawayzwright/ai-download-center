@@ -480,3 +480,13 @@ All five were published one at a time and went out on schedule. All kept their t
 | tp14 (8:06) | https://www.youtube.com/watch?v=eE188rLiBRw |
 
 Batch 10 is complete: all 15 videos are public.
+
+## Batch 11: drafted 20 Dec 2026, waiting for approval
+
+10 Shorts (117–126, `videos/batch-11.json`) and 5 long-form videos (`videos/longform-09.json`: lf13 learn faster with AI, lf14 deepfakes and AI scams, lf15 the hardware behind AI; `videos/longform-10.json`: tp15 the Dartmouth workshop, tp16 Siri). Shorts are 127–140 words (about 45–50 s). Every long-form script is 1,370–1,397 words, so each should render at just over 8 minutes.
+
+Proposed schedule once approved:
+- Day 1 (first day after approval): 117–124, lf13, tp15
+- Day 2: 125, 126, lf14, lf15, tp16
+
+tp15's series list stops at Ep 15, and its outro previews Ep 16, which goes out the next day.
