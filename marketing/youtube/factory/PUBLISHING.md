@@ -498,3 +498,13 @@ All 15 rendered and uploaded to vidIQ as public YouTube drafts (Science & Techno
 Scheduled publishing (today's 10-upload limit was already half used by batch 10 day 2):
 - 21 Dec 08:05 UTC: 117–124, lf13, tp15
 - 22 Dec 08:05 UTC: 125, 126, lf14, lf15, tp16
+
+## Batch 12: drafted 20 Dec 2026, waiting for approval
+
+10 Shorts (127–136, `videos/batch-12.json`) and 5 long-form videos (`videos/longform-11.json`: lf16 AI at work safely, lf17 how self-driving cars work, lf18 what AI still can't do; `videos/longform-12.json`: tp17 Google Translate goes neural, tp18 AlphaZero). Shorts are 111–138 words. Long-form scripts are 1,474–1,519 words, longer than batch 11, because the voice reads at about 175 words a minute and lf13 first came out under 8 minutes.
+
+Proposed schedule once approved (21 and 22 Dec are batch 11):
+- Day 1 (23 Dec): 127–134, lf16, tp17
+- Day 2 (24 Dec): 135, 136, lf17, lf18, tp18
+
+tp17's series list stops at Ep 17, and its outro previews Ep 18, which goes out the next day.
