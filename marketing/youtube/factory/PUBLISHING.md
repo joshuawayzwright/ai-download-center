@@ -581,3 +581,29 @@ Proposed schedule once approved (21–25 Dec are full):
 - 27 Dec 08:05 UTC: 155, 156, lf23, lf24, tp22
 
 tp21's series list stops at Ep 21, and its outro previews Ep 22, which goes out the next day.
+
+### Batch 14: approved 21 Dec 2026, uploaded as drafts
+
+The owner approved the scripts and the schedule. All 15 were rendered, uploaded to vidIQ (status ready) and saved as YouTube drafts, with custom thumbnails on the 5 long-form videos. Draft IDs are in `out/b14-drafts.txt`.
+
+| ID | Length |
+|---|---|
+| 147 | 0:49 |
+| 148 | 0:51 |
+| 149 | 0:47 |
+| 150 | 0:49 |
+| 151 | 0:43 |
+| 152 | 0:47 |
+| 153 | 0:49 |
+| 154 | 0:48 |
+| 155 | 0:44 |
+| 156 | 0:47 |
+| lf22 | 8:44 |
+| lf23 | 8:43 |
+| lf24 | 9:18 |
+| tp21 | 8:56 |
+| tp22 | 8:54 |
+
+Scheduled publishing (one at a time, tags checked after):
+- 26 Dec 08:05 UTC: 147–154, lf22, tp21
+- 27 Dec 08:05 UTC: 155, 156, lf23, lf24, tp22
