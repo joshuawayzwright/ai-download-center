@@ -528,3 +528,20 @@ Proposed schedule once approved (21–23 Dec are full):
 - 25 Dec 08:05 UTC: 145, 146, lf20, lf21, tp20
 
 tp19's series list stops at Ep 19, and its outro previews Ep 20, which goes out the next day.
+
+### Batch 11: day 1 published 21 Dec (09:08 UTC)
+
+The scheduled run started at 08:05 UTC. A worker restart slowed it down, but all 10 were published one at a time and went out at about 09:08 UTC. All kept their tags.
+
+| ID | Video |
+|---|---|
+| 117 | https://www.youtube.com/watch?v=ATUqjCQksFk |
+| 118 | https://www.youtube.com/watch?v=l2VqaVEUXF8 |
+| 119 | https://www.youtube.com/watch?v=9MKhU9n4UAE |
+| 120 | https://www.youtube.com/watch?v=tKvHmNHXgps |
+| 121 | https://www.youtube.com/watch?v=E8sq-J2h2f0 |
+| 122 | https://www.youtube.com/watch?v=fOmyrb6TsEU |
+| 123 | https://www.youtube.com/watch?v=EUKWczedtOc |
+| 124 | https://www.youtube.com/watch?v=ubBXmoiV17k |
+| lf13 (8:14) | https://www.youtube.com/watch?v=2WEr7-_Bzas |
+| tp15 (8:32) | https://www.youtube.com/watch?v=mSzdMdbQBXw |
