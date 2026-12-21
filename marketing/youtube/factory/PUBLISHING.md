@@ -545,3 +545,13 @@ The scheduled run started at 08:05 UTC. A worker restart slowed it down, but all
 | 124 | https://www.youtube.com/watch?v=ubBXmoiV17k |
 | lf13 (8:14) | https://www.youtube.com/watch?v=2WEr7-_Bzas |
 | tp15 (8:32) | https://www.youtube.com/watch?v=mSzdMdbQBXw |
+
+## Batch 14: drafted 21 Dec 2026, waiting for approval
+
+10 Shorts (147–156, `videos/batch-14.json`) and 5 long-form videos (`videos/longform-15.json`: lf22 write with AI and keep your voice, lf23 how AI is changing search, lf24 how AI understands images; `videos/longform-16.json`: tp21 DeepMind's Atari agent, tp22 the Google Brain cat experiment). Shorts are 119–138 words. Long-form scripts are 1,480–1,508 words.
+
+Proposed schedule once approved (21–25 Dec are full):
+- 26 Dec 08:05 UTC: 147–154, lf22, tp21
+- 27 Dec 08:05 UTC: 155, 156, lf23, lf24, tp22
+
+tp21's series list stops at Ep 21, and its outro previews Ep 22, which goes out the next day.

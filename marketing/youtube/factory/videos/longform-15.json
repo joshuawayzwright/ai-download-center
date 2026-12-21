@@ -1,0 +1,526 @@
+[
+  {
+    "id": "lf22-write-with-ai-keep-your-voice",
+    "format": "landscape",
+    "pillar": "Practical AI",
+    "footer": "AI Field Notes · Writing with AI · Narrated with an AI voice",
+    "title": "How to Write With AI Without Losing Your Own Voice",
+    "thumbnail": {
+      "text": "Write with AI, sound like you",
+      "kicker": "Practical guide",
+      "tag": "Drafts · Edits · Voice"
+    },
+    "description": "AI can help you write faster, but it can also flatten everything into the same bland, overly polished style. This practical guide shows how to use AI as a writing partner without sounding like a robot: where AI helps most in the writing process, how to give it your own voice, how to use it as an editor instead of a ghostwriter, the tell-tale signs of AI writing, honesty and rules about AI use, and a simple workflow you can use for emails, essays, posts and reports.\n\nCHAPTERS\n{chapters}\n\nA SIMPLE WORKFLOW\n1. Decide what you want to say, in rough notes, before opening the AI.\n2. Use AI to brainstorm, outline or challenge your ideas.\n3. Write the first draft yourself, or heavily rewrite an AI draft.\n4. Use AI as an editor: ask what's unclear, too long or weak.\n5. Read it aloud and cut anything that doesn't sound like you.\n6. Check facts, names and numbers.\n7. Follow your school's, employer's or publisher's rules on AI use.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #Writing #AItips",
+    "tags": [
+      "write with AI",
+      "AI writing tips",
+      "make AI sound like me",
+      "AI writing style",
+      "ChatGPT for writing",
+      "avoid AI sounding writing",
+      "AI editor",
+      "writing workflow",
+      "AI tips",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "The bland problem",
+        "screen": "It all sounds the same",
+        "say": "You've probably read writing that just feels like AI. It's smooth, polite and perfectly organised, and somehow says almost nothing. Lots of lists. Big words where small ones would do. Every paragraph ends with a neat little summary. It's not wrong, exactly. It's just not anyone."
+      },
+      {
+        "screen": "Why it happens",
+        "say": "That happens because AI models learn from huge amounts of text, and by default they tend to produce something like an average of it: safe, general and familiar. If you just ask it to write something for you, that average voice is what you'll get."
+      },
+      {
+        "screen": "This video",
+        "say": "In this video, we'll look at how to use AI to write faster and better, while still sounding like you. We'll cover where AI helps most, how to feed it your voice, how to use it as an editor rather than a ghostwriter, the signs of AI writing to watch for, being honest about AI use, and a simple workflow to finish."
+      },
+      {
+        "chapter": "Where AI helps",
+        "screen": "The writing process",
+        "say": "Writing isn't one job. It's several: deciding what to say, organising it, drafting, editing, and checking. AI is useful at some of these stages, and much less useful at others. The trick is using it where it's strong, and keeping control where it matters."
+      },
+      {
+        "screen": "Before you write",
+        "say": "AI is great before you start writing. Use it to brainstorm angles, list questions your reader might have, or poke holes in your argument. Ask: what would a sceptical reader object to here? Or: what am I missing? That makes your thinking stronger, without putting words in your mouth."
+      },
+      {
+        "screen": "Outlines",
+        "say": "It's also good at structure. If you have a messy pile of notes, ask it to suggest three different ways to organise them. You pick the one that fits, or mix them. You stay in charge of the shape, and the AI just does the tedious sorting."
+      },
+      {
+        "screen": "Background",
+        "say": "AI can also help you gather background, like explaining a concept you need to write about, or suggesting what a reader might already know. But treat any facts it gives you as leads to check, not as material to copy straight into your piece."
+      },
+      {
+        "chapter": "Your thinking first",
+        "screen": "Notes before prompts",
+        "say": "Here's the most important habit. Before you open the AI, write down what you actually want to say, even as rough notes. Three bullet points is fine. If you skip this, the AI decides what the piece says, and you end up editing its ideas instead of expressing your own."
+      },
+      {
+        "screen": "Specific beats general",
+        "say": "Your notes should include the specific things only you know: the real example, the actual number, the story from last Tuesday, your opinion. AI can't invent those. And those specific details are exactly what makes writing feel human and worth reading."
+      },
+      {
+        "chapter": "Teach it your voice",
+        "screen": "Show, don't tell",
+        "say": "If you do want AI to draft something, show it how you write. Paste in two or three pieces of your own writing, and say: match the tone, sentence length and vocabulary of these examples. Examples work much better than describing your style in vague words like friendly or professional."
+      },
+      {
+        "screen": "Describe it too",
+        "say": "You can add a few specific rules. For example: short sentences. No buzzwords. Don't start with a question. Use British spelling. Never use the words delve, leverage or unlock. Specific instructions like these push the AI away from its default style."
+      },
+      {
+        "screen": "Save it",
+        "say": "Many chatbots let you save instructions or create a custom assistant, so you don't have to repeat this every time. It's worth spending ten minutes setting up a style guide once, if you write a lot."
+      },
+      {
+        "screen": "A voice profile",
+        "say": "Another trick is to ask the AI to analyse your own writing first. Paste in a few samples and ask: describe my writing style in ten specific rules. Then check the rules, fix any that are wrong, and use them as your style guide in future prompts."
+      },
+      {
+        "chapter": "Editor, not ghostwriter",
+        "screen": "Ask for feedback",
+        "say": "Here's a powerful shift: write the first draft yourself, then use AI as an editor. Paste your draft in and ask: which sentences are unclear? What's too long? Where is the argument weakest? Ask it not to rewrite anything, just to point out problems."
+      },
+      {
+        "screen": "Why this works",
+        "say": "This way, every sentence is still yours. You decide which suggestions to take. And you learn from the feedback, so your writing improves over time, instead of your skills slowly fading because the AI always does the hard part."
+      },
+      {
+        "screen": "Targeted help",
+        "say": "You can also ask for small, targeted help. Give me five other ways to say this sentence. Make this paragraph twenty percent shorter. Suggest a stronger opening line. Then pick, or ignore, what it offers. Small jobs keep your voice in control."
+      },
+      {
+        "screen": "Ask why",
+        "say": "When the AI suggests a change, ask why. Is this sentence actually confusing, or just different from how the AI would write it? Not every suggestion is an improvement. Sometimes your quirky phrasing is the best part, and you should keep it."
+      },
+      {
+        "chapter": "Spot AI writing",
+        "screen": "The tell-tale signs",
+        "say": "Whether you used AI or not, it helps to know the common signs of AI-style writing, so you can cut them. Lots of lists of three. Phrases like it's important to note, or in today's fast-paced world. Overused words. Bold headings everywhere. And a cheerful summary at the end of everything."
+      },
+      {
+        "screen": "Too smooth",
+        "say": "Another sign is that everything is hedged and balanced, and nothing is risky. Real writers have opinions, make jokes, and sometimes break the rules. If every sentence sounds like it came from the same polite customer service assistant, readers will notice."
+      },
+      {
+        "screen": "Read it aloud",
+        "say": "The best test is simple: read it aloud. Would you actually say this? If a sentence feels stiff, rewrite it the way you'd say it to a friend. Cut anything that sounds impressive but means nothing."
+      },
+      {
+        "screen": "Cut the padding",
+        "say": "AI drafts are often padded with filler: introductions that repeat the title, conclusions that repeat the introduction, and sentences that announce what's coming next. Cutting these usually makes writing shorter, sharper and more like a real person wrote it."
+      },
+      {
+        "chapter": "Check the facts",
+        "screen": "Accuracy",
+        "say": "If AI helped write it, check every fact, name, date, quote and number. AI can slip in confident mistakes, especially in the details. Your readers will hold you responsible, not the tool. This matters most in work documents, school assignments and anything published."
+      },
+      {
+        "chapter": "Be honest",
+        "screen": "Rules and trust",
+        "say": "Next, honesty. Many schools, universities, employers and publishers now have rules about using AI. Some ban it for certain work, some allow it with disclosure, some encourage it. Find out what applies to you, and follow it. Breaking these rules can have serious consequences."
+      },
+      {
+        "screen": "When to say so",
+        "say": "Even where it's allowed, think about your reader. For a quick email, nobody needs to know you used AI to tidy a sentence. For a personal message, a eulogy, or anything where people expect your own words, leaning heavily on AI can feel like a betrayal if they find out."
+      },
+      {
+        "screen": "Detectors",
+        "say": "You may hear about AI detectors that claim to spot AI writing. Be cautious. They can be wrong in both directions, and have sometimes wrongly flagged writing by people, including non-native English speakers. Good, honest writing habits protect you better than trying to beat a detector."
+      },
+      {
+        "screen": "Keep drafts",
+        "say": "If you're a student or writing for work, it's worth keeping your notes and earlier drafts. If anyone questions whether you wrote something, your drafts show your process. That's a far better defence than any detector score."
+      },
+      {
+        "chapter": "Different jobs",
+        "screen": "Emails to essays",
+        "say": "Different kinds of writing need different amounts of AI. For routine emails and admin, letting AI draft and you edit is usually fine. For essays, opinion pieces, creative work and anything personal, keep AI to brainstorming and feedback, and write the words yourself."
+      },
+      {
+        "screen": "Social posts",
+        "say": "For social media, AI can help with ideas and formats, but your audience follows you for you. Posts that sound like everyone else's tend to blend in. Your own stories, opinions and humour are what make people stop scrolling."
+      },
+      {
+        "screen": "A helping hand",
+        "say": "AI can also be a big help if you're writing in a second language, or if writing is hard for you because of dyslexia or other reasons. Used as a careful editor and checker, it can give people the confidence to share ideas they might otherwise keep to themselves."
+      },
+      {
+        "chapter": "Your workflow",
+        "screen": "Step by step",
+        "say": "So here's a simple workflow. Decide what you want to say, in rough notes. Use AI to brainstorm and outline. Write the draft yourself, or rewrite an AI draft heavily. Use AI as an editor. Read it aloud. Check the facts. And follow the rules that apply to you."
+      },
+      {
+        "screen": "Practice",
+        "say": "Try it on something small this week, like an important email. Write it yourself first, then ask the AI for feedback only. Notice what it catches, and what it gets wrong. You'll quickly learn where it really helps you."
+      },
+      {
+        "screen": "Read people",
+        "say": "And keep reading good writing by people, not just AI. The more varied, lively writing you read, the better your ear for what sounds natural, and the easier it is to spot when an AI draft has slipped back into its bland default voice."
+      },
+      {
+        "screen": "The big idea",
+        "say": "Here's the big idea. AI is a powerful writing assistant, but it doesn't know what you think, what you've lived, or how you talk. Use it to think better and edit faster. Keep the ideas, the details and the voice your own."
+      },
+      {
+        "screen": "Your turn",
+        "say": "What's the most AI-sounding phrase you've seen lately? Tell me in the comments."
+      },
+      {
+        "screen": "Thanks for watching",
+        "say": "If this helped, subscribe to AI Field Notes for more practical, plain-English guides to using AI well. Thanks for watching."
+      }
+    ]
+  },
+  {
+    "id": "lf23-how-ai-is-changing-search",
+    "format": "landscape",
+    "pillar": "AI in Everyday Life",
+    "footer": "AI Field Notes · AI search · Narrated with an AI voice",
+    "title": "How AI Is Changing the Way We Search the Internet",
+    "thumbnail": {
+      "text": "Search, rewritten by AI",
+      "kicker": "Plain-English explainer",
+      "tag": "Answers · Links · Trust"
+    },
+    "description": "For decades, searching meant typing keywords and clicking blue links. Now AI writes answers at the top of the page, and chatbots search the web for you. This plain-English explainer covers how traditional search engines work, how AI search answers are built, what went wrong in some early AI answers, how AI search affects the websites that create the information, how ads and shopping fit in, and how to search well when the first thing you see is an AI summary.\n\nCHAPTERS\n{chapters}\n\nTIPS FOR AI SEARCH\n1. Treat the AI answer as a summary, not the final word.\n2. Open the sources behind any important claim.\n3. Check dates for anything that changes over time.\n4. Use traditional results or go straight to official sites for health, money and legal questions.\n5. Be sceptical of answers about very new events, and about satire or jokes taken literally.\n\nIMPORTANT\nSearch products change often. Features described here may differ by country, account and over time.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #Search #EverydayAI",
+    "tags": [
+      "AI search",
+      "AI overviews",
+      "how AI search works",
+      "AI search engines",
+      "search engine future",
+      "ChatGPT search",
+      "Perplexity",
+      "how search engines work",
+      "everyday AI",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "Ten blue links",
+        "screen": "Search is changing",
+        "say": "For more than twenty years, searching the internet looked roughly the same. You typed a few keywords, and got a page of links. You clicked one, read, came back, and clicked another. Now, more and more often, the first thing you see isn't a link at all. It's an answer, written by AI."
+      },
+      {
+        "screen": "Everywhere",
+        "say": "Search engines now put AI summaries at the top of some results. Chatbots can search the web and answer with sources. Some apps are built entirely around asking questions instead of typing keywords. It's one of the biggest changes to how people find information since search engines began."
+      },
+      {
+        "screen": "This video",
+        "say": "In this video, we'll look at how traditional search works, how AI search answers are made, where they go wrong, what this means for the websites that create information in the first place, and how to search well in this new world."
+      },
+      {
+        "chapter": "How search works",
+        "screen": "Crawl, index, rank",
+        "say": "First, the classic way. A search engine sends programs called crawlers to visit web pages and follow links, collecting copies of what they find. It builds a giant index, a bit like the index at the back of a book, recording which words and topics appear on which pages."
+      },
+      {
+        "screen": "Ranking",
+        "say": "When you search, the engine looks up matching pages in its index and ranks them. Ranking uses many signals: how relevant the page is, how trustworthy the site seems, how many other sites link to it, how fresh it is, and how people have interacted with similar results. Machine learning has been part of ranking for years."
+      },
+      {
+        "screen": "Old AI",
+        "say": "In fact, AI has been inside search engines for a long time, quietly. It helps understand what you mean, fix spelling, recognise synonyms, and spot spam. What's new is AI writing the answer itself, in full sentences, at the top of the page."
+      },
+      {
+        "screen": "Quick answers",
+        "say": "Search engines had also been moving towards direct answers for years before generative AI, with features like boxes that show the weather, a quick definition, or a short snippet from a web page at the top of the results. AI summaries take that idea much further."
+      },
+      {
+        "chapter": "AI answers",
+        "screen": "How they're built",
+        "say": "So how does an AI search answer get made? Usually, the system first runs a search, retrieves a set of relevant pages, then gives the most relevant parts of those pages to a large language model. The model writes a summary that answers your question, often with links to the sources it used."
+      },
+      {
+        "screen": "RAG again",
+        "say": "This approach is called retrieval augmented generation. Retrieval means fetching relevant information. Generation means writing the answer. It's much more reliable than a chatbot answering purely from memory, because the answer is grounded in real, current pages that you can check."
+      },
+      {
+        "screen": "Chatbots that search",
+        "say": "Chatbots work in a similar way when they search the web. They decide what to search for, read the results, and may run several searches in a row for a complex question. Some research modes run dozens of searches and write long reports."
+      },
+      {
+        "screen": "Answer engines",
+        "say": "Some newer services describe themselves as answer engines rather than search engines. Instead of a page of links, they give you a written answer with numbered citations, and invite follow-up questions, so searching feels more like a conversation."
+      },
+      {
+        "chapter": "Why people like it",
+        "screen": "Fast answers",
+        "say": "People like AI answers for good reasons. They're fast. You can ask in plain language, the way you'd ask a person. You can ask follow-up questions. And for complex questions that would need several searches, a good summary can save a lot of time."
+      },
+      {
+        "screen": "Complex questions",
+        "say": "AI answers are especially handy for questions that don't match a single page, like comparing options, or questions with several conditions, such as a vegetarian recipe for six people that takes under thirty minutes and needs no oven."
+      },
+      {
+        "chapter": "When it goes wrong",
+        "screen": "Early mistakes",
+        "say": "But AI search has had very public mistakes. When Google rolled out AI Overviews widely in the United States in 2024, some answers went viral for the wrong reasons, like suggesting glue to help cheese stick to pizza, and advice about eating rocks. Some of these traced back to jokes and satire taken literally."
+      },
+      {
+        "screen": "Fixes",
+        "say": "Google said those examples were uncommon, and made changes to reduce them. But they showed the core weakness. An AI summary is only as good as the pages it draws on, and it can misread sarcasm, mix sources, or state something confidently that a human would immediately question."
+      },
+      {
+        "screen": "Subtle errors",
+        "say": "The more worrying errors are the subtle ones: an outdated price, a rule that applies in one country but not yours, a number copied wrongly, or a source that says something slightly different from the summary. These look plausible, so they're easy to miss."
+      },
+      {
+        "screen": "Looks official",
+        "say": "Part of the problem is presentation. A summary at the top of a search page looks official, so people tend to trust it more than a random link. People also tend to click the first few results and rarely scroll far, which gives the top answer a lot of influence."
+      },
+      {
+        "chapter": "Health and money",
+        "screen": "High-stakes searches",
+        "say": "This matters most for searches about health, money and the law. A summary can leave out important warnings, or blend advice meant for different situations. For these topics, use AI answers as a starting point, then go to official or expert sources, like health services, government sites, or a professional."
+      },
+      {
+        "chapter": "The web's problem",
+        "screen": "Fewer clicks?",
+        "say": "AI search also raises a big question for the web itself. Websites, from news outlets to small blogs and recipe sites, often depend on visitors clicking through from search. If AI answers the question on the search page, fewer people may click. Many publishers have said they're worried about losing traffic."
+      },
+      {
+        "screen": "Who pays?",
+        "say": "That matters to everyone, because those websites create the information the AI summarises. If they can't earn money, fewer people may write careful reviews, guides and news. Some AI companies have signed licensing deals with publishers. Others face lawsuits. How this settles will shape the future of the web."
+      },
+      {
+        "screen": "Blocking crawlers",
+        "say": "Some websites now block AI companies' crawlers from collecting their pages, using a file called robots.txt, which tells crawlers what they're allowed to visit. But blocking can also mean disappearing from AI answers, so websites face difficult trade-offs."
+      },
+      {
+        "screen": "Fewer voices",
+        "say": "There's also a risk of everything starting to sound the same. If millions of people get the same AI summary, drawn from a handful of sources, fewer people see the range of views and details that come from visiting different sites themselves."
+      },
+      {
+        "chapter": "Ads and shopping",
+        "screen": "Following the money",
+        "say": "Search engines make most of their money from ads. As answers move into AI summaries, companies are working out how ads fit in, and some are testing ads inside or alongside AI answers. When you ask an AI search engine which product to buy, it's worth asking whether any suggestions are sponsored."
+      },
+      {
+        "screen": "Optimising for AI",
+        "say": "Businesses have also noticed. Just as they once optimised pages to rank highly in search results, many now try to get mentioned in AI answers. That means some content online is written partly to influence AI summaries, which is another reason to check the original sources."
+      },
+      {
+        "screen": "Spam pages",
+        "say": "AI also makes it cheap to create huge amounts of low-quality web pages, written only to attract search traffic. Search engines are constantly working to filter this out, but some still slips through, and AI summaries can end up drawing on it."
+      },
+      {
+        "chapter": "Search well",
+        "screen": "Better habits",
+        "say": "So how do you search well now? First, treat the AI answer as a summary, not the final word. If something matters, open at least one or two of the sources. Check that they say what the summary says, and that they're from trustworthy sites."
+      },
+      {
+        "screen": "Dates and places",
+        "say": "Second, add details that matter: your country, the year, the exact product model. And check dates on anything that changes, like prices, laws, opening hours and software features."
+      },
+      {
+        "screen": "Go direct",
+        "say": "Third, for some searches, skip the summary. If you want a company's opening hours, an official form, or a train time, go straight to the official website. And for breaking news, AI answers can lag behind or mix up early reports, so check reputable news sources."
+      },
+      {
+        "screen": "Voice answers",
+        "say": "AI is also changing search by voice. Assistants on phones and speakers can now give longer, conversational answers rather than reading out a single result. That's handy when you're cooking or driving, but you can't see the sources, so save important questions for a screen."
+      },
+      {
+        "screen": "Switch modes",
+        "say": "Finally, remember you can usually still see traditional links, and some search engines let you filter for them. Different tools suit different jobs: quick facts, deep research, shopping, or finding a specific page."
+      },
+      {
+        "screen": "Kids and search",
+        "say": "If you have children who use search for homework, talk to them about AI answers too. Show them how to open the sources, compare a couple of sites, and notice when a summary seems too neat. It's a skill that will matter for the rest of their lives."
+      },
+      {
+        "chapter": "The big idea",
+        "screen": "What's next",
+        "say": "Here's the big idea. Search is turning from a list of places to look into a conversation that gives you answers. That's convenient, and often genuinely better. But it puts more trust in one summary, so your own checking habits matter more than ever."
+      },
+      {
+        "screen": "Your turn",
+        "say": "Do you trust AI answers at the top of search results, or do you scroll straight past them? Tell me in the comments."
+      },
+      {
+        "screen": "Thanks for watching",
+        "say": "If this helped, subscribe to AI Field Notes for more plain-English explainers on how AI shows up in everyday life. Thanks for watching."
+      }
+    ]
+  },
+  {
+    "id": "lf24-how-ai-understands-images",
+    "format": "landscape",
+    "pillar": "AI Explained",
+    "footer": "AI Field Notes · Computer vision · Narrated with an AI voice",
+    "title": "How AI Understands Images: Computer Vision Explained",
+    "thumbnail": {
+      "text": "How AI sees",
+      "kicker": "Plain-English explainer",
+      "tag": "Pixels · Patterns · Meaning"
+    },
+    "description": "How does an AI look at a photo and know it shows a dog on a beach? This plain-English explainer covers how computers see images as numbers, the classic jobs of computer vision, how convolutional neural networks learn patterns from edges to objects, why ImageNet mattered, vision transformers, how models like CLIP link pictures and words, how today's chatbots can read images, and the ways computer vision still fails.\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- LeCun et al., \"Gradient-Based Learning Applied to Document Recognition\", Proceedings of the IEEE (1998)\n- Krizhevsky, Sutskever and Hinton, \"ImageNet Classification with Deep Convolutional Neural Networks\", NeurIPS (2012)\n- Dosovitskiy et al., \"An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale\" (2020)\n- Radford et al., \"Learning Transferable Visual Models From Natural Language Supervision\" (CLIP, 2021)\n- Goodfellow, Shlens and Szegedy, \"Explaining and Harnessing Adversarial Examples\" (2014)\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #ComputerVision #AIexplained",
+    "tags": [
+      "computer vision explained",
+      "how AI sees images",
+      "image recognition",
+      "convolutional neural network",
+      "vision transformer",
+      "CLIP AI",
+      "multimodal AI",
+      "object detection",
+      "AI explained",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "Seeing",
+        "screen": "What's in the picture?",
+        "say": "Show a photo to a child, and they'll instantly tell you it's a dog on a beach. For computers, that simple act of seeing was one of the hardest problems in AI for decades. Today, your phone can find every photo of your dog, read a menu in another language, and describe a picture out loud. How?"
+      },
+      {
+        "screen": "This video",
+        "say": "In this video, we'll look at how AI understands images. We'll start with how a computer stores a picture, then look at the main jobs of computer vision, the neural networks that made it work, how AI links pictures with words, how chatbots can now read images, and where computer vision still fails."
+      },
+      {
+        "chapter": "Just numbers",
+        "screen": "Pixels",
+        "say": "To a computer, an image is just a grid of numbers. Each tiny square, or pixel, has numbers for how much red, green and blue it contains. A typical phone photo has millions of pixels. So a picture of a dog is really millions of numbers, and nothing in those numbers says dog."
+      },
+      {
+        "screen": "The hard part",
+        "say": "That's the challenge. The same dog looks completely different in sunlight or shade, from the front or the side, close up or far away. The pixel numbers change hugely, but it's still the same dog. A vision system has to learn what stays the same underneath all that change."
+      },
+      {
+        "screen": "Clutter",
+        "say": "There's also clutter. In a real photo, the dog might be half hidden behind a chair, next to a cat, on a patterned rug. A vision system has to separate the object from everything around it, and decide which parts of the image actually matter."
+      },
+      {
+        "screen": "Old approaches",
+        "say": "For a long time, researchers tried to write rules by hand: look for edges, corners, particular shapes and textures. These methods worked for some tasks, like reading printed text or spotting faces in good conditions. But hand-written rules struggled with the endless variety of the real world."
+      },
+      {
+        "screen": "Faces",
+        "say": "One famous early success was face detection. In 2001, Paul Viola and Michael Jones published a fast method for finding faces in images, and similar ideas helped digital cameras put boxes around faces. But recognising who a face belongs to was much harder."
+      },
+      {
+        "chapter": "The jobs",
+        "screen": "What vision does",
+        "say": "Computer vision covers several different jobs. Classification answers: what's in this image? Detection answers: where are the objects, and what are they? Usually by drawing boxes around them. Segmentation goes further, marking exactly which pixels belong to each object, like cutting out a person from the background."
+      },
+      {
+        "screen": "More jobs",
+        "say": "There's also reading text in images, called optical character recognition, recognising faces, estimating body poses, tracking objects in video, and measuring depth. Different apps combine these, like a self-driving car detecting pedestrians, or a photo app cutting out a subject for a sticker."
+      },
+      {
+        "screen": "Labelled examples",
+        "say": "Each of these jobs needs training data. For detection, people draw boxes around objects in thousands of images. For segmentation, they outline objects pixel by pixel. That careful labelling work is a big part of why some vision tasks took so long to solve."
+      },
+      {
+        "chapter": "Learning to see",
+        "screen": "Neural networks",
+        "say": "The breakthrough came from letting computers learn to see from examples, using neural networks. Instead of writing rules, you show a network huge numbers of labelled images, and it adjusts millions of internal numbers until it gets good at the task."
+      },
+      {
+        "screen": "Convolutions",
+        "say": "For images, a special type called a convolutional neural network became the standard. It slides small filters across the image, each one looking for a simple pattern, like a vertical edge or a patch of colour, wherever it appears. That makes it efficient, and good at spotting the same pattern in different places."
+      },
+      {
+        "screen": "Layer by layer",
+        "say": "These networks are stacked in layers. Early layers detect edges and colours. Middle layers combine them into textures and shapes, like fur, eyes or wheels. Later layers combine those into whole objects, like faces, dogs or cars. Nobody programs these features. The network learns them from data."
+      },
+      {
+        "screen": "Peeking inside",
+        "say": "Researchers can actually visualise what these layers respond to. Early ones light up for stripes and edges, while deeper ones respond to things like eyes, fur or text. It's one of the clearest examples of a neural network building up understanding in steps."
+      },
+      {
+        "screen": "Early success",
+        "say": "This idea is decades old. In the late 1980s and 1990s, Yann LeCun and colleagues used convolutional networks to read handwritten digits, and versions were used to read cheques. But computers then were too slow, and datasets too small, for much harder problems."
+      },
+      {
+        "chapter": "ImageNet",
+        "screen": "The big moment",
+        "say": "That changed around 2012. A huge dataset called ImageNet, with millions of labelled photos, ran a yearly competition. In 2012, a deep convolutional network called AlexNet, trained on graphics chips, won by a big margin. It's often seen as the start of the modern deep learning boom."
+      },
+      {
+        "screen": "Better than people?",
+        "say": "Over the next few years, error rates on that competition fell rapidly, and by around 2015, the best systems reported results that beat a human benchmark on that specific test. That doesn't mean AI sees better than people in general, but it showed how fast the field was moving."
+      },
+      {
+        "screen": "Transfer learning",
+        "say": "Another big trick was transfer learning. A network trained on millions of everyday photos learns general visual features, which can then be adapted to a new task, like spotting disease in leaves or defects in factory parts, using far fewer examples."
+      },
+      {
+        "chapter": "Transformers",
+        "screen": "Images as words",
+        "say": "In 2020, researchers at Google showed another approach, called the vision transformer. It chops an image into small square patches and treats them a bit like words in a sentence, using the same transformer design that powers language models. With enough data, it matched or beat convolutional networks."
+      },
+      {
+        "screen": "Why it mattered",
+        "say": "That mattered because it meant the same basic architecture could handle text and images. It made it easier to build models that work with both at once, which is how many of today's multimodal AI systems work."
+      },
+      {
+        "chapter": "Pictures and words",
+        "screen": "CLIP",
+        "say": "In early 2021, OpenAI introduced a model called CLIP. Instead of learning from neatly labelled categories, it learned from hundreds of millions of images paired with their captions from the internet. It learned to place images and text close together when they match, and far apart when they don't."
+      },
+      {
+        "screen": "Search by meaning",
+        "say": "This was a big deal. A model like CLIP can recognise things it was never specifically labelled for, just from a text description. It helped power text-to-image generators and image search by meaning, like searching your photos for dog on a beach at sunset."
+      },
+      {
+        "screen": "No labels needed",
+        "say": "Newer vision models also learn without labels at all, for example by hiding parts of an image and learning to predict what's missing. This kind of self-supervised learning lets models learn from vast numbers of images that nobody has labelled."
+      },
+      {
+        "chapter": "Chatbots that see",
+        "screen": "Multimodal models",
+        "say": "Today, many chatbots can take images as input. You can upload a photo of a broken appliance, a chart or a handwritten note, and ask questions about it. These models turn the image into a form the language model can work with, then answer in words."
+      },
+      {
+        "screen": "Useful everywhere",
+        "say": "That's genuinely useful: describing images for people with sight loss, reading documents, explaining diagrams, identifying plants, and helping with homework from a photo. Vision is also central to robots, medical imaging, factory quality checks and farming."
+      },
+      {
+        "screen": "Video",
+        "say": "Video adds another dimension: time. Vision systems for video must track objects from frame to frame, recognise actions like waving or falling, and do it fast enough to keep up. That's harder and more expensive, but it's what driver assist, sports analysis and many security systems rely on."
+      },
+      {
+        "chapter": "Where it fails",
+        "screen": "Fooled easily",
+        "say": "But computer vision still fails in ways humans don't. Researchers have shown that tiny, carefully designed changes to an image, invisible to people, can make a model misclassify it completely. These are called adversarial examples, and they're a real concern for security-sensitive systems."
+      },
+      {
+        "screen": "Context and counting",
+        "say": "Vision models can also struggle with unusual angles, poor lighting, objects in strange places, counting many small things, and reading fine details in busy images. And chatbots that see images can describe details that aren't actually there, just like they can make up facts in text."
+      },
+      {
+        "screen": "Real or fake?",
+        "say": "There's a twist, too. AI can now generate realistic images, so vision systems are increasingly asked to judge whether a photo is real at all. That turns out to be very hard, which is why people are developing labels and content credentials that record where an image came from."
+      },
+      {
+        "screen": "Bias",
+        "say": "Vision models also inherit biases from their training data. Some face analysis systems have been shown to perform less accurately for some groups of people than others. That's especially serious when vision is used in policing, hiring or security."
+      },
+      {
+        "chapter": "Privacy",
+        "screen": "Watching back",
+        "say": "And there's privacy. Cameras plus computer vision can identify people, track movements and read number plates at large scale. Many countries are debating, or already setting, rules on facial recognition in public spaces. It's one of the most contested uses of AI."
+      },
+      {
+        "chapter": "The big idea",
+        "screen": "How AI sees",
+        "say": "Here's the big idea. AI doesn't see the way we do. It learns statistical patterns in pixels, from edges up to objects, and links them to words. That's powerful enough to read, search and describe images in ways that were science fiction not long ago. But it can still be fooled, and it doesn't truly understand the scene."
+      },
+      {
+        "screen": "Your turn",
+        "say": "What's the most useful thing you've done by showing an AI a photo? Tell me in the comments."
+      },
+      {
+        "screen": "Thanks for watching",
+        "say": "If this helped, subscribe to AI Field Notes for more plain-English explainers about how AI really works. Thanks for watching."
+      }
+    ]
+  }
+]
