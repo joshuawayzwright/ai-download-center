@@ -529,6 +529,32 @@ Proposed schedule once approved (21–23 Dec are full):
 
 tp19's series list stops at Ep 19, and its outro previews Ep 20, which goes out the next day.
 
+### Batch 13: approved 21 Dec 2026, uploaded as drafts
+
+The owner approved the scripts and the schedule. All 15 were rendered, uploaded to vidIQ (status ready) and saved as YouTube drafts, with custom thumbnails on the 5 long-form videos. Draft IDs are in `out/b13-drafts.txt`.
+
+| ID | Length |
+|---|---|
+| 137 | 0:49 |
+| 138 | 0:51 |
+| 139 | 0:47 |
+| 140 | 0:47 |
+| 141 | 0:50 |
+| 142 | 0:49 |
+| 143 | 0:57 |
+| 144 | 0:48 |
+| 145 | 0:49 |
+| 146 | 0:45 |
+| lf19 | 8:43 |
+| lf20 | 9:13 |
+| lf21 | 9:00 |
+| tp19 | 9:06 |
+| tp20 | 9:20 |
+
+Scheduled publishing (one at a time, tags checked after):
+- 24 Dec 08:05 UTC: 137–144, lf19, tp19
+- 25 Dec 08:05 UTC: 145, 146, lf20, lf21, tp20
+
 ### Batch 11: day 1 published 21 Dec (09:08 UTC)
 
 The scheduled run started at 08:05 UTC. A worker restart slowed it down, but all 10 were published one at a time and went out at about 09:08 UTC. All kept their tags.
