@@ -1,0 +1,330 @@
+[
+  {
+    "id": "tp21-deepmind-atari-dqn",
+    "format": "landscape",
+    "pillar": "AI Turning Points",
+    "footer": "AI Turning Points · Episode 21 · Narrated with an AI voice",
+    "title": "The AI That Learned to Play Atari From the Screen",
+    "thumbnail": {
+      "text": "It learned from pixels",
+      "kicker": "AI Turning Points · Episode 21",
+      "tag": "DeepMind DQN, 2013–2015"
+    },
+    "description": "In 2013, a small London startup called DeepMind showed an AI that learned to play classic Atari video games using only the pixels on the screen and the score. By 2015, the same program had learned 49 different games, and reached human-level performance on many of them. This is the story of the deep Q-network, the famous Breakout tunnel, Google's purchase of DeepMind, the games it couldn't crack, and how it led to AlphaGo.\n\nAI TURNING POINTS (series)\nEp 1: The Move That Broke the Best Human Player Alive\nEp 2: The 1966 Chatbot People Couldn't Stop Confiding In\nEp 3: The Paper With a Joke Title That Built Modern AI\nEp 4: How an Amateur Beat a Superhuman AI\nEp 5: The Day a Computer Beat the World Chess Champion\nEp 6: The Bedroom Experiment That Started the AI Boom\nEp 7: The Question That Started AI\nEp 8: The Research Preview That Started the AI Race\nEp 9: The 50-Year Puzzle That AlphaFold Took On\nEp 10: The Computer That Beat Jeopardy!'s Greatest Champions\nEp 11: The Million-Dollar Contest to Predict Your Movie Taste\nEp 12: The Desert Race Where Every Robot Car Failed\nEp 13: The 1958 Machine That Promised a Thinking Computer\nEp 14: The Chatbot Microsoft Shut Down in 16 Hours\nEp 15: The Summer Workshop That Named AI\nEp 16: The Phone Assistant That Put AI in Your Pocket\nEp 17: The Day Google Translate Suddenly Got Good\nEp 18: The AI That Taught Itself Chess in Hours\nEp 19: The AI Its Makers Said Was Too Dangerous to Release\nEp 20: The Day Anyone Could Make AI Images at Home\nEp 21: The AI That Learned to Play Atari From the Screen (this video)\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- Mnih et al., \"Playing Atari with Deep Reinforcement Learning\" (arXiv, December 2013)\n- Mnih et al., \"Human-level control through deep reinforcement learning\", Nature 518 (2015)\n- Bellemare et al., \"The Arcade Learning Environment: An Evaluation Platform for General Agents\", Journal of Artificial Intelligence Research (2013)\n- Badia et al., \"Agent57: Outperforming the Atari Human Benchmark\" (2020)\n- Sutton and Barto, Reinforcement Learning: An Introduction (2nd edition, 2018)\n\nSubscribe for the next AI Turning Points episode.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #DeepMind #AIhistory",
+    "tags": [
+      "DeepMind Atari",
+      "deep Q network",
+      "DQN explained",
+      "deep reinforcement learning",
+      "Breakout AI",
+      "DeepMind history",
+      "Google DeepMind acquisition",
+      "reinforcement learning history",
+      "AI history",
+      "AI Turning Points"
+    ],
+    "segments": [
+      {
+        "chapter": "Just the screen",
+        "screen": "Learning from pixels",
+        "say": "Imagine sitting down at a video game you've never seen. Nobody tells you the rules. You can see the screen, you can press buttons, and you can see your score. That's all. Could you work out how to play well? In 2013, an AI did exactly that, and it changed the direction of AI research."
+      },
+      {
+        "screen": "The startup",
+        "say": "The AI came from a small London startup called DeepMind. It learned to play classic Atari video games from the 1970s and 1980s, using only the raw pixels on the screen and the score. The same program, with the same settings, learned game after game."
+      },
+      {
+        "screen": "Why games?",
+        "say": "Why games? Games are a convenient test for AI. They have clear rules and a score, they can be played millions of times quickly and safely, and they're varied enough to test whether a program can handle more than one kind of challenge."
+      },
+      {
+        "screen": "This episode",
+        "say": "In this episode of AI Turning Points, we'll look at how this program, called the deep Q-network, worked, the famous moment it discovered a clever trick in Breakout, why Google bought DeepMind, which games it couldn't crack, and how it led to AlphaGo and beyond."
+      },
+      {
+        "chapter": "Learning by reward",
+        "screen": "Reinforcement learning",
+        "say": "First, the idea behind it. Reinforcement learning is learning by trial and error. An agent takes actions in an environment, gets rewards, and gradually learns which actions lead to more reward. It's a bit like training a pet with treats, except the agent has to figure out for itself which actions earned the treat."
+      },
+      {
+        "screen": "An old idea",
+        "say": "Reinforcement learning was decades old, and had real successes, like TD-Gammon, which taught itself backgammon in the early 1990s. But it usually worked only when someone carefully described the situation in a few useful numbers, like the positions of pieces on a board. Raw images were far too messy."
+      },
+      {
+        "screen": "The Atari test",
+        "say": "Meanwhile, researchers had built a testbed called the Arcade Learning Environment, which let AI programs play dozens of classic Atari 2600 games. The games were simple by modern standards, but varied: shooting, racing, puzzles, sports. A program that could learn many of them would have to be general."
+      },
+      {
+        "chapter": "The combination",
+        "screen": "Deep learning meets rewards",
+        "say": "DeepMind's idea was to combine reinforcement learning with deep learning. Around that time, deep convolutional networks had just shown they could learn to recognise objects in photos. Could a similar network learn to see what's happening in a game, and decide what to do, just from rewards?"
+      },
+      {
+        "screen": "Q values",
+        "say": "The method they used is called Q-learning. The network looks at the screen and estimates, for each possible button press, how much future score it expects to get if it presses that button now and plays well afterwards. These estimates are called Q values. The agent usually picks the action with the highest one."
+      },
+      {
+        "screen": "Explore or exploit",
+        "say": "There's a balance to strike. If the agent always presses the button it currently thinks is best, it may never discover something better. So, especially early on, it sometimes presses random buttons, just to see what happens. This trade-off between exploring and exploiting is central to reinforcement learning."
+      },
+      {
+        "screen": "Learning from mistakes",
+        "say": "At first, the estimates are random, and the agent plays terribly. But after each move, it compares what it expected with what actually happened, and adjusts the network a little. Over millions of frames of play, the estimates get better, and so does the play."
+      },
+      {
+        "chapter": "Two tricks",
+        "screen": "Making it stable",
+        "say": "Training a neural network this way was notoriously unstable. DeepMind used two important tricks. The first, called experience replay, stores past moments of play in a memory and trains on random samples from it, so the network doesn't just learn from the last few seconds of a game."
+      },
+      {
+        "screen": "Second trick",
+        "say": "The second trick, added in the later version, used a separate, slowly updated copy of the network to calculate the targets the main network was learning towards. That stopped the network from chasing its own constantly shifting guesses. Together, these tricks made learning much more reliable."
+      },
+      {
+        "chapter": "December 2013",
+        "screen": "The first paper",
+        "say": "In December 2013, DeepMind published a paper called Playing Atari with Deep Reinforcement Learning. Their agent learned seven Atari games from pixels, and outperformed previous methods on six of them. On a few, it beat an expert human player."
+      },
+      {
+        "chapter": "Google",
+        "screen": "Big interest",
+        "say": "The work caught attention. In early 2014, Google bought DeepMind, reportedly for hundreds of millions of dollars. DeepMind had been founded in 2010 by Demis Hassabis, Shane Legg and Mustafa Suleyman, with the goal of building general purpose learning systems. Atari was a public sign of that ambition."
+      },
+      {
+        "chapter": "Breakout",
+        "screen": "The tunnel",
+        "say": "One game became famous. In Breakout, you move a paddle to bounce a ball into a wall of bricks. At first, DeepMind's agent missed constantly. After more training, it played well. And then, after even more, it discovered a strategy: dig a tunnel through one side of the wall, and send the ball behind the bricks, where it bounces around and scores without any risk."
+      },
+      {
+        "screen": "Nobody told it",
+        "say": "Nobody taught it that trick. It emerged purely from trying to maximise its score. Videos of the agent tunnelling through the wall were shown in talks around the world, and they became one of the most memorable early demonstrations of what deep reinforcement learning could do."
+      },
+      {
+        "screen": "Seeing motion",
+        "say": "To see what was happening in the game, the network looked at the last few frames together, so it could tell which way the ball was moving. A single still image can't tell you that. It learned to track the ball, the paddle and the bricks without anyone pointing them out."
+      },
+      {
+        "chapter": "Nature 2015",
+        "screen": "Forty-nine games",
+        "say": "In February 2015, DeepMind published a bigger version of the work in the journal Nature. The same network design and the same settings were used to learn forty-nine different Atari games. It received only the screen pixels and the score, and it played each game from scratch."
+      },
+      {
+        "screen": "The results",
+        "say": "On many of the games, it reached a level comparable to a professional human games tester, and on some, far above. It was especially good at fast reaction games like Breakout, boxing and video pinball. It was one of the first times a single learning system had mastered so many different tasks from raw pixels, with no game-specific rules built in."
+      },
+      {
+        "chapter": "The failures",
+        "screen": "Montezuma's Revenge",
+        "say": "But it also failed badly on some games. The most famous was Montezuma's Revenge, an adventure game where you have to explore rooms, collect keys and avoid traps, often for a long time, before scoring any points at all."
+      },
+      {
+        "screen": "Why it failed",
+        "say": "The problem was sparse rewards. Random button pressing almost never earns a single point in Montezuma's Revenge, so the agent had almost nothing to learn from. It's a bit like trying to learn chess when you're only told if you won, after thousands of moves, and you never win."
+      },
+      {
+        "screen": "Exploration",
+        "say": "That pushed researchers to work on exploration: how an agent can be curious, and seek out new situations even without rewards. Over the following years, new methods made big progress, and in 2020, a DeepMind agent called Agent57 beat a standard human benchmark on all fifty-seven games in the Atari test set."
+      },
+      {
+        "screen": "Other limits",
+        "say": "There were other limits too. The agent needed millions of frames of play to learn each game, far more practice than a person needs. And what it learned didn't transfer: mastering one game didn't help it with the next. Each game started from zero."
+      },
+      {
+        "screen": "Loopholes",
+        "say": "And like other reward-driven systems, game-playing agents sometimes found loopholes, scoring points in odd ways their designers never intended. That's a small, harmless version of a problem researchers now take very seriously, called reward hacking."
+      },
+      {
+        "chapter": "What came next",
+        "screen": "From Atari to Go",
+        "say": "Still, the Atari work set DeepMind's direction. The same combination of deep learning and reinforcement learning, with search added, led to AlphaGo, which beat Lee Sedol at Go in 2016, as we covered in episode one. And after that, to AlphaZero, which taught itself chess, shogi and Go, from episode eighteen."
+      },
+      {
+        "screen": "A new field",
+        "say": "It also helped launch a whole field. Deep reinforcement learning became one of the hottest areas in AI, applied to robotics, game playing, recommendation systems and controlling complex machinery. Researchers built on DQN with many improvements, and Atari games became a standard test."
+      },
+      {
+        "screen": "Today",
+        "say": "Reinforcement learning is also part of how today's chatbots are trained. After learning from huge amounts of text, models are further trained with rewards, based on human preferences or on whether they solved a problem correctly. It's a very different setting from Atari, but the same basic idea of learning from rewards."
+      },
+      {
+        "chapter": "Why it matters",
+        "screen": "The turning point",
+        "say": "So why is DeepMind's Atari agent a turning point? Because it showed that one learning system, given only pixels and a score, could teach itself to play many different games, sometimes better than people, and discover strategies nobody had programmed. It turned deep reinforcement learning into a major force in AI."
+      },
+      {
+        "screen": "The lesson",
+        "say": "It's also a lesson in the limits. Learning from scratch takes enormous amounts of practice, and sparse rewards are hard. Many of the biggest challenges in AI since then have been about learning more efficiently, exploring wisely, and carrying knowledge from one task to the next."
+      },
+      {
+        "screen": "Next time",
+        "say": "Next time on AI Turning Points: the Google computer that taught itself to recognise cats, by watching YouTube. Sources are in the description. Subscribe so you don't miss it, and tell me in the comments which classic video game you'd like to see an AI master next. Thanks for watching."
+      }
+    ]
+  },
+  {
+    "id": "tp22-google-cat-neuron",
+    "format": "landscape",
+    "pillar": "AI Turning Points",
+    "footer": "AI Turning Points · Episode 22 · Narrated with an AI voice",
+    "title": "The Google Computer That Found Cats on Its Own",
+    "thumbnail": {
+      "text": "It found cats",
+      "kicker": "AI Turning Points · Episode 22",
+      "tag": "Google Brain, 2012"
+    },
+    "description": "In 2012, researchers at Google connected about 16,000 computer processor cores into one giant neural network and showed it millions of still frames from YouTube videos, without telling it what was in them. When they looked inside, they found an artificial neuron that responded strongly to cats. This is the story of the Google Brain cat experiment, what it really showed, why it made headlines, and how it helped set off the deep learning race between big tech companies.\n\nAI TURNING POINTS (series)\nEp 1: The Move That Broke the Best Human Player Alive\nEp 2: The 1966 Chatbot People Couldn't Stop Confiding In\nEp 3: The Paper With a Joke Title That Built Modern AI\nEp 4: How an Amateur Beat a Superhuman AI\nEp 5: The Day a Computer Beat the World Chess Champion\nEp 6: The Bedroom Experiment That Started the AI Boom\nEp 7: The Question That Started AI\nEp 8: The Research Preview That Started the AI Race\nEp 9: The 50-Year Puzzle That AlphaFold Took On\nEp 10: The Computer That Beat Jeopardy!'s Greatest Champions\nEp 11: The Million-Dollar Contest to Predict Your Movie Taste\nEp 12: The Desert Race Where Every Robot Car Failed\nEp 13: The 1958 Machine That Promised a Thinking Computer\nEp 14: The Chatbot Microsoft Shut Down in 16 Hours\nEp 15: The Summer Workshop That Named AI\nEp 16: The Phone Assistant That Put AI in Your Pocket\nEp 17: The Day Google Translate Suddenly Got Good\nEp 18: The AI That Taught Itself Chess in Hours\nEp 19: The AI Its Makers Said Was Too Dangerous to Release\nEp 20: The Day Anyone Could Make AI Images at Home\nEp 21: The AI That Learned to Play Atari From the Screen\nEp 22: The Google Computer That Found Cats on Its Own (this video)\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- Le, Ranzato, Monga, Devin, Chen, Corrado, Dean and Ng, \"Building High-level Features Using Large Scale Unsupervised Learning\", ICML (2012)\n- Google Official Blog, \"Using large-scale brain simulations for machine learning and A.I.\" (June 2012)\n- Markoff, \"How Many Computers to Identify a Cat? 16,000\", The New York Times (June 2012)\n- Coates et al., \"Deep learning with COTS HPC systems\", ICML (2013)\n- Krizhevsky, Sutskever and Hinton, \"ImageNet Classification with Deep Convolutional Neural Networks\", NeurIPS (2012)\n\nSubscribe for the next AI Turning Points episode.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #GoogleBrain #AIhistory",
+    "tags": [
+      "Google Brain cat",
+      "Google cat neuron",
+      "unsupervised learning",
+      "Andrew Ng",
+      "Jeff Dean",
+      "Quoc Le",
+      "deep learning history",
+      "Google Brain history",
+      "AI history",
+      "AI Turning Points"
+    ],
+    "segments": [
+      {
+        "chapter": "A cat detector",
+        "screen": "Nobody told it",
+        "say": "In June 2012, a story spread around the world with an irresistible headline. A Google computer had taught itself to recognise cats, by watching YouTube. Nobody had told it what a cat was. It had worked it out alone. The internet, of course, loved it."
+      },
+      {
+        "screen": "More than a joke",
+        "say": "It sounded like a joke about the internet's love of cat videos. But behind it was a serious experiment, run by some of the people who would go on to shape modern AI. And it helped persuade big technology companies that deep learning was worth enormous investment."
+      },
+      {
+        "screen": "This episode",
+        "say": "In this episode of AI Turning Points, we'll look at what the Google Brain team built, how a network could learn about cats without labels, what the experiment really showed, and how it fed into the deep learning race that followed."
+      },
+      {
+        "chapter": "Google Brain",
+        "screen": "A side project",
+        "say": "The story starts in 2011, inside Google. Andrew Ng, a Stanford professor working part-time at Google, teamed up with Jeff Dean, one of Google's most famous engineers, and researcher Greg Corrado. Their project, which became known as Google Brain, asked a simple question: what happens if you make neural networks much, much bigger?"
+      },
+      {
+        "screen": "The bet",
+        "say": "At the time, neural networks were still unfashionable in much of AI. They were usually small, trained on modest computers. Ng believed they would get much better if they were scaled up, and Google had something few universities did: huge numbers of computers in its data centres."
+      },
+      {
+        "screen": "Many machines",
+        "say": "Jeff Dean's team built software to split a giant network across many machines, each handling a piece, and coordinating their updates. This kind of distributed training was a major engineering achievement in itself, and the ideas fed into Google's later AI tools."
+      },
+      {
+        "chapter": "No labels",
+        "screen": "Learning without answers",
+        "say": "The team set themselves an ambitious goal. Most image recognition systems then learned from labelled examples: this is a cat, this is a car. But labelling is slow and expensive. Could a network learn useful ideas about the visual world from unlabelled images alone? That's called unsupervised learning."
+      },
+      {
+        "screen": "How babies learn",
+        "say": "The inspiration was partly biological. Babies don't get labels for most of what they see. They just look at the world, and gradually make sense of it. The researchers wondered whether a large enough network, shown enough images, might discover meaningful patterns on its own."
+      },
+      {
+        "chapter": "The setup",
+        "screen": "Sixteen thousand cores",
+        "say": "To test this, they built one of the largest neural networks ever trained at the time. It had about a billion connections between its artificial neurons. They spread it across about a thousand computers in Google's data centres, with sixteen thousand processor cores working together."
+      },
+      {
+        "screen": "The data",
+        "say": "For data, they took ten million still frames from random YouTube videos, small square images about two hundred pixels wide. Nobody labelled them. The network was simply shown these images, again and again, for about three days."
+      },
+      {
+        "screen": "The task",
+        "say": "Its training task was to compress each image into a smaller set of numbers, and then rebuild the image from them as accurately as possible. To do that well, it had to find patterns that appear often in the images, because those are the most useful things to remember."
+      },
+      {
+        "screen": "Layers",
+        "say": "The network was built in layers, so each layer found patterns in the layer below. Lower layers learned simple features like edges, and higher layers combined them into more complex shapes. The hope was that, near the top, some neurons would come to represent whole objects."
+      },
+      {
+        "chapter": "The cat",
+        "screen": "Looking inside",
+        "say": "After training, the researchers looked inside, at the individual artificial neurons in the network's higher layers, and tested what each one responded to. They found one neuron that responded strongly to human faces, even though no face had ever been labelled."
+      },
+      {
+        "screen": "And cats",
+        "say": "And they found another that responded strongly to cats. When they showed the network many test images, this neuron lit up for pictures of cat faces, and much less for other things. When they worked out what image would excite it the most, the result looked like a fuzzy, ghostly cat face."
+      },
+      {
+        "screen": "Why cats?",
+        "say": "Why cats? Because YouTube had a lot of them. Cat faces appeared often enough in those ten million frames that representing them was a useful pattern for the network to learn. It also found a neuron that responded to human bodies. The network learned what was common in its data."
+      },
+      {
+        "screen": "A ghostly cat",
+        "say": "That cat-like face, produced from the network itself, became iconic. It was blurry and strange, but unmistakably feline. For many people, it was the first time they'd seen what was going on inside a neural network, and it made the idea of a machine learning on its own feel real."
+      },
+      {
+        "chapter": "Real results",
+        "screen": "A big jump",
+        "say": "The team also tested the network on a serious benchmark. They used what it had learned as a starting point for a huge image classification task, sorting images into around twenty thousand categories from the ImageNet dataset. They reported a large relative improvement over the previous best results."
+      },
+      {
+        "screen": "The accuracy",
+        "say": "The absolute accuracy was still low, around sixteen percent, because twenty thousand categories is extremely hard. But the jump showed that learning from unlabelled data at a huge scale could genuinely help. The paper was presented at the International Conference on Machine Learning in 2012."
+      },
+      {
+        "chapter": "Headlines",
+        "screen": "16,000 computers",
+        "say": "Google announced the results in a blog post, and The New York Times ran a story with a memorable headline: How Many Computers to Identify a Cat? Sixteen thousand. Suddenly, neural networks were in the mainstream news, framed in a way everyone could understand."
+      },
+      {
+        "screen": "A careful claim",
+        "say": "The researchers themselves were careful. They didn't claim the network understood cats the way people do. One neuron reacting strongly to cat faces showed the network had learned a useful pattern, not that it knew what a cat was, or that it could recognise cats in every situation."
+      },
+      {
+        "chapter": "What it showed",
+        "screen": "Beyond the cat",
+        "say": "The cat itself wasn't the point. What mattered was the evidence that bigger networks, trained on more data, could learn rich, meaningful features automatically, without people hand-designing them or labelling everything. That idea, scale plus learning, would drive much of AI in the following decade."
+      },
+      {
+        "screen": "Google bets",
+        "say": "It also convinced Google. Google Brain grew from an experiment into a major research group, and its work spread into Google products: speech recognition on Android phones, image search in Google Photos, and later, translation, as we saw in episode seventeen."
+      },
+      {
+        "chapter": "Same year",
+        "screen": "AlexNet",
+        "say": "The same year brought another breakthrough. In late 2012, a small team in Toronto led by Geoffrey Hinton won the ImageNet competition with AlexNet, which we covered in episode six. Their network was trained with labels, on just two graphics cards, not sixteen thousand processor cores."
+      },
+      {
+        "screen": "Graphics chips",
+        "say": "That contrast mattered. Graphics chips, or GPUs, turned out to be far more efficient for neural networks. In 2013, Andrew Ng and colleagues showed they could train a network of similar size using a small cluster of GPU servers, at a tiny fraction of the cost of Google's thousand machines."
+      },
+      {
+        "screen": "Labels won",
+        "say": "For practical image recognition in the following years, supervised learning with labels, on GPUs, mostly won. The cat experiment's fully unsupervised approach didn't immediately take over. But its core idea, learning from huge amounts of unlabelled data, came back in a huge way."
+      },
+      {
+        "screen": "The cost",
+        "say": "There was also the cost. A thousand computers for three days is a lot of electricity and hardware, available to very few organisations. That question, of who can afford to train the biggest models, has only grown in importance since 2012."
+      },
+      {
+        "chapter": "Self-supervised",
+        "screen": "Learning from raw data",
+        "say": "Today's large language models are trained mostly by predicting the next word in huge amounts of text, which needs no human labels. Many modern image models learn by filling in missing parts of images, or matching pictures to captions. This is often called self-supervised learning, a close relative of what Google Brain tried in 2012."
+      },
+      {
+        "screen": "The talent race",
+        "say": "The cat experiment, AlexNet and other successes also set off a race for talent. In the following years, big tech companies hired many leading deep learning researchers and bought startups. Google acquired DNNresearch, Hinton's small company, in 2013, and DeepMind in 2014, which we covered last episode."
+      },
+      {
+        "screen": "The people",
+        "say": "Many of the people involved went on to shape modern AI. Andrew Ng co-founded the online learning platform Coursera and later led AI at Baidu. Quoc Le, the paper's lead author, worked on sequence to sequence learning, which powered neural translation. Jeff Dean went on to lead Google's AI efforts."
+      },
+      {
+        "chapter": "Why it matters",
+        "screen": "The turning point",
+        "say": "So why is the Google cat a turning point? Not because recognising cats was useful. It's because it showed, in a way the whole world understood, that a big enough neural network, fed enough data, could discover concepts on its own. And it helped convince one of the world's biggest companies to bet heavily on deep learning."
+      },
+      {
+        "screen": "The lesson",
+        "say": "It's also a reminder that AI learns what's in its data. The network found cats because YouTube is full of cats. Today's models learn the patterns, strengths and biases of the data they're trained on, which is why where that data comes from matters so much."
+      },
+      {
+        "screen": "Subscribe",
+        "say": "Sources are in the description. Subscribe for the next AI Turning Points episode, and tell me in the comments: what do you think an AI trained on your camera roll would learn first? Thanks for watching."
+      }
+    ]
+  }
+]

@@ -1,0 +1,496 @@
+[
+  {
+    "id": "lf07-how-to-write-ai-prompts",
+    "format": "landscape",
+    "pillar": "Practical AI",
+    "footer": "AI Field Notes · Prompting guide · Narrated with an AI voice",
+    "title": "How to Write AI Prompts That Actually Work: A Beginner's Guide",
+    "thumbnail": {
+      "text": "Better prompts",
+      "kicker": "Prompting guide",
+      "tag": "Any chatbot"
+    },
+    "description": "A plain-English guide to getting better answers from ChatGPT, Gemini, Claude or any AI chatbot. The four-part prompt (task, context, example, format), giving the AI a role and an audience, asking for a format, improving an answer instead of starting over, letting the AI ask you questions, working with long documents, checking the answer, and the most common mistakes.\n\nCHAPTERS\n{chapters}\n\nPROMPT CHECKLIST\n1. Task: what do you want done?\n2. Context: who is it for, and what does the AI need to know?\n3. Example: show what good looks like.\n4. Format: length, structure, tone.\nThen: improve the answer in follow-ups, and check facts before you rely on them.\n\nIMPORTANT\nChatbots change often, and the same prompt can give different answers on different days or in different apps. Never paste passwords, private data or confidential work into a chatbot.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #PromptEngineering #ChatGPT",
+    "tags": [
+      "how to write AI prompts",
+      "prompt engineering for beginners",
+      "ChatGPT prompts",
+      "better AI answers",
+      "prompting guide",
+      "how to use ChatGPT",
+      "AI tips",
+      "AI for beginners",
+      "prompt examples",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "Intro: why prompts matter",
+        "screen": "Better prompts",
+        "say": "Ask two people to use the same AI chatbot for the same job, and one gets something useful while the other gets something bland. Usually the difference isn't the AI. It's the prompt. In this video, I'll show you a simple method that works in ChatGPT, Gemini, Claude, or any other chatbot."
+      },
+      {
+        "screen": "No magic words",
+        "say": "First, a myth to drop. There are no secret magic words. You don't need to tell the AI it's a genius, and you don't need to buy a pack of prompts. Good prompting is mostly just clear instructions, the same kind you'd give a capable new colleague on their first day."
+      },
+      {
+        "screen": "Why vague fails",
+        "say": "Here's why vague prompts fail. A chatbot predicts a likely response to what you typed. If you type something vague, the most likely response is something generic. It isn't being lazy. It simply doesn't know who you are, what you need, or what good looks like for you, unless you say so."
+      },
+      {
+        "chapter": "The four-part prompt",
+        "screen": "Four parts",
+        "say": "So here's the structure I use. Four parts: the task, the context, an example, and the format. You won't always need all four. But when an answer disappoints you, one of these four is almost always what's missing."
+      },
+      {
+        "screen": "1. The task",
+        "say": "Part one is the task. Start with a clear verb. Write, summarise, compare, explain, plan, check, rewrite. Write me something about my business is a weak task. Write a two-sentence description of my bakery for its Google listing is a strong one."
+      },
+      {
+        "screen": "One job at a time",
+        "say": "Try to give one main job at a time. If you ask for a business plan, a logo idea, a website and a social media calendar in one message, each part gets a thin answer. Break big jobs into steps, and do them one after another in the same chat."
+      },
+      {
+        "screen": "2. The context",
+        "say": "Part two is context. This is the part people skip most, and it makes the biggest difference. Context means the background the AI can't guess. Who is this for? What's the situation? What have you already tried? What should it avoid?"
+      },
+      {
+        "screen": "Audience and goal",
+        "say": "The two most useful pieces of context are the audience and the goal. Explain inflation tells the AI nothing about the reader. Explain inflation to a fourteen-year-old who's saving up for a car, in under a hundred and fifty words, tells it almost everything."
+      },
+      {
+        "screen": "Give it a role?",
+        "say": "You'll often see advice to give the AI a role, like act as an experienced editor. That can help set the tone and level of detail. But a role is no substitute for real context. Act as a marketing expert, with no details about your product, still gets you generic marketing advice."
+      },
+      {
+        "screen": "Paste the material",
+        "say": "If the task is about a document, an email or some notes, paste the material in, or attach it if your chatbot supports files. Don't make the AI guess what your email said. Just remember the privacy rule: never paste passwords, other people's private details, or confidential work into a chatbot."
+      },
+      {
+        "chapter": "Show an example",
+        "screen": "3. An example",
+        "say": "Part three is an example. This is one of the most powerful tricks there is. Instead of describing the style you want, show it. Paste a past email you liked, or a product description you wrote, and say: match this style."
+      },
+      {
+        "screen": "Show, don't tell",
+        "say": "Words like friendly, professional or punchy mean different things to different people. An example removes the guesswork. Researchers sometimes call this few-shot prompting: you give the model a few examples, and it picks up the pattern."
+      },
+      {
+        "screen": "Examples can over-steer",
+        "say": "One warning. The AI can copy an example too closely, reusing the same phrases or structure. If that happens, say so. Tell it to match the tone, not the wording, or give two or three different examples so it can find what they have in common."
+      },
+      {
+        "chapter": "Ask for a format",
+        "screen": "4. The format",
+        "say": "Part four is the format. Tell the AI what shape the answer should take. How long? Bullet points or paragraphs? A table? A checklist? Headings? Plain English or technical terms? If you don't say, you'll get whatever the default is, and the default is often too long."
+      },
+      {
+        "screen": "Format examples",
+        "say": "Here are some format instructions that work well. Give me three options, each under twenty words. Put the answer in a table with columns for price, pros and cons. Start with a one-sentence answer, then explain. Use simple words a beginner would know."
+      },
+      {
+        "screen": "All four together",
+        "say": "Let's put all four together. Task: write a reminder email to customers about our holiday closing hours. Context: we're a small bike repair shop, our customers are locals, and we're closed from the twenty-fourth to the second. Example: here's last year's email. Format: under a hundred words, friendly, with the dates in bold. That's a prompt that gets a usable answer first time."
+      },
+      {
+        "chapter": "Improve, don't restart",
+        "screen": "It's a conversation",
+        "say": "Now, the second big skill. Your first prompt is a starting point, not a final exam. The best results usually come from a few rounds of feedback in the same chat, because the AI can see everything you've said so far."
+      },
+      {
+        "screen": "Specific feedback",
+        "say": "Make your feedback specific. Make it better doesn't tell the AI much. Instead try: cut it by half, the second paragraph is too formal, drop the exclamation marks, or keep the first sentence but rewrite the rest for a younger reader."
+      },
+      {
+        "screen": "When to start fresh",
+        "say": "Sometimes, though, a fresh chat is better. If a conversation has gone in circles, or the AI keeps repeating a mistake, start a new chat with a better first prompt that includes what you've learned. Long chats can also drift, because the AI has a limit on how much it can keep in view at once."
+      },
+      {
+        "chapter": "Let the AI ask you",
+        "screen": "Ask me questions",
+        "say": "Here's a tip many people never try. If you're not sure what context to give, ask the AI to interview you. Add a line like: before you answer, ask me any questions you need to do this well. You'll often get a short list of questions that shows you exactly what was missing."
+      },
+      {
+        "screen": "Ask for options",
+        "say": "Another useful habit is asking for options instead of one answer. Give me five different subject lines, from safe to bold. Then pick the one you like, and ask for more like it. It's much easier to choose than to describe what you want from scratch."
+      },
+      {
+        "screen": "Ask for a plan first",
+        "say": "For bigger tasks, ask for a plan before the full answer. Outline the sections first, and wait for my approval. You can fix the structure in seconds, before the AI spends a long reply going in the wrong direction."
+      },
+      {
+        "chapter": "Long documents",
+        "screen": "Working with documents",
+        "say": "Many people now use AI on long documents: reports, contracts, research papers, meeting notes. A few habits make this far more reliable."
+      },
+      {
+        "screen": "Ask for quotes",
+        "say": "First, ask it to quote the exact sentences it's relying on. Something like: answer using only this document, and quote the parts that support each point. That makes it much easier to check, and it discourages the AI from filling gaps with things the document never said."
+      },
+      {
+        "screen": "Allow I don't know",
+        "say": "Second, give it permission to say it doesn't know. Add: if the document doesn't answer this, say so. Without that line, chatbots tend to produce an answer anyway, because producing an answer is what they're built to do."
+      },
+      {
+        "chapter": "Check the answer",
+        "screen": "Prompting isn't checking",
+        "say": "Even a perfect prompt doesn't guarantee a correct answer. Chatbots can state things that are false with complete confidence. These are often called hallucinations. A better prompt reduces them, but doesn't remove them."
+      },
+      {
+        "screen": "What to check",
+        "say": "So check anything that matters. Names, dates, numbers, quotes, prices, laws and medical or financial advice should all be checked against a reliable source before you rely on them. If the chatbot gives you links, open them, and make sure they actually say what the chatbot claims."
+      },
+      {
+        "chapter": "Common mistakes",
+        "screen": "Mistake 1: too short",
+        "say": "Let's finish with the most common mistakes. Mistake one: prompts that are too short. A one-line prompt is fine for a quick fact. For real work, a few sentences of context usually pays for itself many times over."
+      },
+      {
+        "screen": "Mistake 2: hidden rules",
+        "say": "Mistake two: rules that only exist in your head. If you hate a certain phrase, need British spelling, or can't use the word cheap, the AI won't know unless you tell it. Write those rules down once, and if your chatbot lets you save custom instructions, put them there."
+      },
+      {
+        "screen": "Mistake 3: accepting draft one",
+        "say": "Mistake three: accepting the first draft. Treat it as a draft. One or two rounds of specific feedback is often the difference between generic and genuinely useful."
+      },
+      {
+        "screen": "Mistake 4: trusting it blindly",
+        "say": "And mistake four: trusting it blindly. You're still the editor. The AI is fast, but you know your audience, your facts and your standards."
+      },
+      {
+        "chapter": "Recap",
+        "screen": "Task. Context. Example. Format.",
+        "say": "So here's the recap. Task: say exactly what you want done. Context: who it's for and what the AI needs to know. Example: show what good looks like. Format: say what shape the answer should take. Then improve it with specific feedback, and check anything important."
+      },
+      {
+        "screen": "Thanks for watching",
+        "say": "There's a checklist in the description you can copy. If this helped, subscribe to AI Field Notes for more plain-English AI guides. Thanks for watching."
+      }
+    ]
+  },
+  {
+    "id": "lf08-run-ai-on-your-own-computer",
+    "format": "landscape",
+    "pillar": "Run AI Privately",
+    "footer": "AI Field Notes · Run AI locally · Narrated with an AI voice",
+    "title": "How to Run AI on Your Own Computer: A Beginner's Guide",
+    "thumbnail": {
+      "text": "AI with no cloud",
+      "kicker": "Run AI locally",
+      "tag": "Private · Offline"
+    },
+    "description": "A beginner's guide to running an AI chatbot on your own laptop or desktop: why people do it (privacy, offline use, no subscription), what open-weight models are, how much memory you need, what model sizes like 8B and quantization mean, beginner-friendly apps, picking a first model, licences, and staying safe when you download models.\n\nCHAPTERS\n{chapters}\n\nTOOLS MENTIONED\n- Ollama: https://ollama.com\n- LM Studio: https://lmstudio.ai\n- GPT4All (Nomic): https://www.nomic.ai/gpt4all\n- llama.cpp: https://github.com/ggml-org/llama.cpp\n- Hugging Face (model hub): https://huggingface.co\nThese are examples, not endorsements. Download software only from the official sites.\n\nIMPORTANT\nMemory figures in this video are rough rules of thumb, not exact requirements. They vary with the model, the settings and the app. Always check a model's licence before using it for work or in a product.\n\nSOURCES\n- Ollama, LM Studio, GPT4All and llama.cpp official sites and documentation (links above)\n- Hugging Face documentation, Safetensors (why it is a safer format than pickle-based files)\n- PyTorch documentation, torch.load security notes on loading untrusted files\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #LocalAI #Privacy",
+    "tags": [
+      "run AI locally",
+      "local LLM",
+      "run AI offline",
+      "Ollama",
+      "LM Studio",
+      "open weight models",
+      "private AI chatbot",
+      "AI on your laptop",
+      "quantization explained",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "Intro: AI on your own machine",
+        "screen": "AI with no cloud",
+        "say": "When you use most AI chatbots, your messages travel over the internet to a company's servers, get processed there, and the answer comes back. But you can also run an AI chatbot entirely on your own computer, with no internet connection at all. This video explains how it works, what you need, and what to watch out for."
+      },
+      {
+        "screen": "Plain-English guide",
+        "say": "This is a beginner's guide, so I'll keep it general. Apps and models change fast, so I won't give you click-by-click steps that go out of date. Instead, you'll learn the ideas that let you follow any app's instructions with confidence."
+      },
+      {
+        "chapter": "Why run AI locally?",
+        "screen": "1. Privacy",
+        "say": "So why would you do this? Reason one is privacy. When a model runs on your own machine, your prompts and documents don't need to leave your computer. That can matter if you work with private notes, client files, or anything you'd rather not upload."
+      },
+      {
+        "screen": "2. Offline",
+        "say": "Reason two: it works offline. On a plane, in a remote area, or when your internet drops, a local model keeps working, because everything it needs is already on your drive."
+      },
+      {
+        "screen": "3. No subscription",
+        "say": "Reason three: cost and control. Many local apps and models are free to download, and there's no message limit except your own hardware's speed. You also choose exactly which model you use, and it won't change underneath you when a company pushes an update."
+      },
+      {
+        "screen": "The trade-offs",
+        "say": "Now the honest trade-offs. The models you can run at home are usually smaller than the biggest cloud models, so they can be less capable on hard tasks. They can be slower, depending on your hardware. And they still make mistakes and hallucinate, just like cloud chatbots."
+      },
+      {
+        "chapter": "Open-weight models",
+        "screen": "What are weights?",
+        "say": "To run a model at home, you need its weights. The weights are the billions of numbers the model learned during training. They're stored in a big file, and that file, plus software to run it, is basically the whole model."
+      },
+      {
+        "screen": "Open-weight models",
+        "say": "Most big chatbots keep their weights secret, so you can only use them online. But many companies and labs release open-weight models, where anyone can download the weights. Well-known families include Meta's Llama, Google's Gemma, Mistral, Alibaba's Qwen, Microsoft's Phi, DeepSeek, and OpenAI's gpt-oss models."
+      },
+      {
+        "screen": "Open weight, not open source",
+        "say": "A quick distinction. Open weight doesn't always mean open source. Often you get the weights, but not the training data or full training code. And each model comes with its own licence, which we'll get to."
+      },
+      {
+        "chapter": "What hardware you need",
+        "screen": "Memory is key",
+        "say": "Now hardware. The single most important number is memory. The model's weights have to fit into your computer's memory while it runs: either your graphics card's memory, called VRAM, or your regular system memory, called RAM."
+      },
+      {
+        "screen": "What 8B means",
+        "say": "Model names often include a size, like 8B or 70B. The B means billions of parameters, which are those learned numbers. More parameters usually means a more capable model, but also a bigger file that needs more memory."
+      },
+      {
+        "screen": "Quantization",
+        "say": "Here's the trick that makes home AI practical: quantization. It stores each number with less precision, for example four bits instead of sixteen. That makes the file roughly a quarter of the size, with a usually modest drop in quality. Most models people run at home are quantized."
+      },
+      {
+        "screen": "Rough rule of thumb",
+        "say": "As a very rough rule of thumb, a four-bit model needs a bit more than half a gigabyte of memory per billion parameters. So an 8B model needs something like five or six gigabytes, plus room for everything else your computer is doing. A 70B model needs over forty. Treat those as ballpark figures, not promises."
+      },
+      {
+        "screen": "Speed: GPU vs CPU",
+        "say": "Speed depends mostly on where the model runs. A graphics card with enough VRAM is usually fastest. Apple's M-series Macs also do well, because their memory is shared between the processor and the graphics chip. A model running only on an ordinary processor will work, but more slowly."
+      },
+      {
+        "screen": "A realistic start",
+        "say": "So a realistic starting point: a laptop or desktop with at least sixteen gigabytes of memory can comfortably try small models of around three to eight billion parameters. Less memory can still run the smallest models. More memory, or a good graphics card, opens up bigger ones."
+      },
+      {
+        "chapter": "Beginner-friendly apps",
+        "screen": "The software",
+        "say": "Next, the software. You don't need to be a programmer. Several free apps handle downloading a model, loading it, and giving you a chat window. Here are a few well-known options, with links in the description."
+      },
+      {
+        "screen": "LM Studio, GPT4All",
+        "say": "LM Studio and GPT4All are desktop apps with a familiar chat interface. You browse a list of models, click download, and start chatting. They're a gentle place to start if you've never done this before."
+      },
+      {
+        "screen": "Ollama",
+        "say": "Ollama is another popular option. It started out as a command-line tool: you type a short command to download and run a model. It also runs a local server that other apps can connect to, which is handy if you later want to build things."
+      },
+      {
+        "screen": "llama.cpp",
+        "say": "Under the hood, many of these tools build on an open-source project called llama.cpp, which made it practical to run language models efficiently on ordinary computers. It uses a model file format called GGUF, which is a name you'll see a lot."
+      },
+      {
+        "chapter": "Picking your first model",
+        "screen": "Start small",
+        "say": "Picking a first model can feel overwhelming, because there are thousands. My advice: start small. Choose a well-known model family, in a size that fits your memory comfortably, in a four-bit version. Many apps label which versions should fit your machine."
+      },
+      {
+        "screen": "Instruct or chat",
+        "say": "Look for a version labelled instruct or chat. Those are tuned to follow instructions and hold a conversation. A base model, without that tuning, tends to continue your text rather than answer it, which is confusing if you're expecting a chatbot."
+      },
+      {
+        "screen": "Test it on real tasks",
+        "say": "Then test it on the things you actually do: summarising your notes, drafting emails, explaining code. Try two or three models. You'll quickly get a feel for which one suits your hardware and your work."
+      },
+      {
+        "chapter": "What you can do with it",
+        "screen": "Everyday uses",
+        "say": "So what can you actually do with a local model? Quite a lot of everyday work. Drafting and rewriting emails, summarising notes, brainstorming, explaining a confusing paragraph, or helping with simple code. All without sending a word to anyone's servers."
+      },
+      {
+        "screen": "Chat with your files",
+        "say": "Some apps also let you chat with your own documents. You point the app at a folder or attach a file, and it pulls the relevant passages into the conversation. It's the same idea as retrieval-augmented generation, or RAG, that cloud tools use, just running on your own machine."
+      },
+      {
+        "screen": "Long chats need memory",
+        "say": "One thing to know: long conversations and long documents use extra memory too, on top of the model itself. If a model slows right down or crashes when you give it a big file, try a shorter document, a smaller model, or a shorter context setting in the app."
+      },
+      {
+        "chapter": "Licences",
+        "screen": "Read the licence",
+        "say": "Before you use a model for work, read its licence. Some models use permissive licences like Apache 2.0, which allow broad use, including commercial. Others use custom licences with conditions, such as limits on certain uses or on very large companies. The model's download page should link to its licence."
+      },
+      {
+        "chapter": "Staying safe",
+        "screen": "Official sources",
+        "say": "Now safety. Download apps only from their official websites, and models from trusted sources, like the official page of the company that released them, or well-known publishers on model hubs like Hugging Face."
+      },
+      {
+        "screen": "File formats matter",
+        "say": "File formats matter too. Some older model files use a Python format called pickle, which can run code when the file is loaded. That means a malicious file could harm your computer. Formats like safetensors and GGUF are designed to store just the data, which is safer. Beginner apps generally use those."
+      },
+      {
+        "screen": "Local isn't always offline",
+        "say": "And remember, local doesn't automatically mean nothing ever leaves your machine. An app may still check for updates, download models, or collect usage statistics. Check its privacy settings, and if you need to be certain, you can test it with your internet switched off."
+      },
+      {
+        "screen": "Same old cautions",
+        "say": "Finally, the usual AI cautions still apply. A local model can be confidently wrong. Smaller models tend to make more mistakes than big cloud ones. So check anything important, just as you would with any chatbot."
+      },
+      {
+        "chapter": "Recap",
+        "screen": "Recap",
+        "say": "Let's recap. Running AI locally gives you privacy, offline use and control. You need an open-weight model and an app to run it. Memory is the key number, and quantized four-bit models make home AI practical. Start small, read the licence, and download from official sources."
+      },
+      {
+        "screen": "Thanks for watching",
+        "say": "The tools I mentioned are linked in the description. If this helped, subscribe to AI Field Notes for more plain-English AI guides. Thanks for watching."
+      }
+    ]
+  },
+  {
+    "id": "lf09-how-ai-image-generators-work",
+    "format": "landscape",
+    "pillar": "AI Explained",
+    "footer": "AI Field Notes · AI images explained · Narrated with an AI voice",
+    "title": "How AI Image Generators Work, and How to Spot AI Images",
+    "thumbnail": {
+      "text": "From noise to picture",
+      "kicker": "AI images explained",
+      "tag": "Diffusion · Detection"
+    },
+    "description": "How do AI image generators turn a sentence into a picture? A plain-English explanation of diffusion models, how text guides the image, latent diffusion, the earlier GAN approach, why AI images used to get hands and text wrong, editing and inpainting, and a practical guide to checking whether an image is AI-generated.\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- Ho, Jain and Abbeel, \"Denoising Diffusion Probabilistic Models\", arXiv:2006.11239 (2020)\n- Rombach et al., \"High-Resolution Image Synthesis with Latent Diffusion Models\", arXiv:2112.10752 (2021), the research behind Stable Diffusion\n- Radford et al., \"Learning Transferable Visual Models From Natural Language Supervision\" (CLIP), arXiv:2103.00020 (2021)\n- Goodfellow et al., \"Generative Adversarial Networks\", arXiv:1406.2661 (2014)\n- C2PA / Content Credentials: https://contentcredentials.org\n- Google DeepMind, SynthID: https://deepmind.google/technologies/synthid/\n\nIMPORTANT\nNo single check can prove an image is real or AI-generated. Explanations are simplified for beginners, and different image generators work in different ways.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #AIart #Deepfakes",
+    "tags": [
+      "how AI image generators work",
+      "diffusion models explained",
+      "how to spot AI images",
+      "is this image AI generated",
+      "Stable Diffusion explained",
+      "AI art explained",
+      "text to image AI",
+      "Content Credentials",
+      "deepfake detection",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "Intro: words into pictures",
+        "screen": "Words into pictures",
+        "say": "Type a sentence like a fox reading a newspaper in a rainy cafe, and a few seconds later an AI tool hands you a picture of exactly that. A picture that didn't exist a moment ago. How does that actually work? And now that these images are everywhere, how can you tell when a picture was made by AI?"
+      },
+      {
+        "screen": "Two halves",
+        "say": "This video has two halves. First, how image generators work, in plain English, no maths. Second, a practical guide to checking images, including why the old tricks don't work as well as they used to."
+      },
+      {
+        "chapter": "Not a collage",
+        "screen": "Not a collage",
+        "say": "Let's clear up a common misunderstanding first. An AI image generator doesn't search the internet and stitch together pieces of existing photos. It isn't a collage machine. It generates new pixels, based on patterns it learned during training."
+      },
+      {
+        "screen": "Learning from pictures",
+        "say": "That training uses a huge collection of images paired with text, usually captions or descriptions. Over millions of examples, the model learns how words relate to what things look like: what fur looks like, how light falls on wet streets, what a newspaper is."
+      },
+      {
+        "screen": "Training data questions",
+        "say": "Where those training images came from is a big debate. Many were collected from the public web, often without the creators' permission. Several lawsuits over this are working their way through the courts, and the rules differ from country to country."
+      },
+      {
+        "chapter": "Diffusion: from noise to picture",
+        "screen": "Diffusion models",
+        "say": "Most of the well-known image generators of recent years are built on an idea called diffusion. And it starts with something surprising: noise. Think of the random static on an old television screen."
+      },
+      {
+        "screen": "Training: add noise",
+        "say": "Here's how training works. Take a real image, and add a little random noise. Then add a little more, and more, step by step, until the picture is pure static. Now train a neural network to do the reverse: given a noisy image, predict the noise so it can be removed, one step at a time."
+      },
+      {
+        "screen": "A skilled restorer",
+        "say": "Think of it like training a restorer on millions of damaged photos. After enough practice, the restorer gets very good at guessing what a cleaner version of any noisy image should look like."
+      },
+      {
+        "screen": "Generating: remove noise",
+        "say": "Now the clever part. To make a new image, you start with pure random noise, an image of nothing. You ask the model to clean it up, step by step. With each step, shapes, colours and details emerge, until you have a finished picture that was never in the training data."
+      },
+      {
+        "screen": "Why each image differs",
+        "say": "Because you start from random noise, each run gives you a different picture, even with the same prompt. Many tools let you set a seed number, which fixes the starting noise, so you can reproduce an image or make small variations of it."
+      },
+      {
+        "chapter": "How text steers the image",
+        "screen": "Steering with text",
+        "say": "But how does your sentence come in? Removing noise from static could produce anything. The answer is that the denoising is guided by your prompt."
+      },
+      {
+        "screen": "A text encoder",
+        "say": "Your prompt is first turned into a list of numbers by a text encoder, a model that has learned to represent the meaning of words. One well-known example is CLIP, from OpenAI, which was trained on images and their captions to match pictures with matching text."
+      },
+      {
+        "screen": "Guided cleanup",
+        "say": "At every cleanup step, the image model is given those numbers. So instead of removing noise in any direction, it removes noise in the direction of a fox, a newspaper and a rainy cafe. Settings often called guidance control how strongly the prompt steers the image."
+      },
+      {
+        "screen": "Latent diffusion",
+        "say": "One more idea made this practical. Working on full-size images, pixel by pixel, takes huge amounts of computing power. So researchers developed latent diffusion, which does the noisy work on a compressed version of the image, and then decodes it into full pixels at the end. That research became the basis of Stable Diffusion, released in 2022."
+      },
+      {
+        "screen": "Steps and settings",
+        "say": "You'll often see a few settings in image tools. Steps is how many rounds of cleanup the model does. More steps can add refinement, but take longer. Some tools also take a negative prompt, a list of things you don't want, like blurry or extra fingers, which steers the image away from them."
+      },
+      {
+        "screen": "Video works similarly",
+        "say": "And AI video? Many video generators extend the same diffusion idea across time. Instead of cleaning up one image, they clean up a whole stack of frames together, so that objects stay consistent as they move. That's much harder, which is why AI video still slips more often than AI images."
+      },
+      {
+        "screen": "Other approaches",
+        "say": "Diffusion isn't the only method. Before it, a popular approach was the GAN, or generative adversarial network, introduced in 2014, where one network creates images and another tries to catch the fakes. And some newer systems generate images more like a chatbot writes text, piece by piece. But the core idea of learning patterns from captioned images is shared."
+      },
+      {
+        "chapter": "Why hands and text went wrong",
+        "screen": "The famous hands",
+        "say": "You've probably seen AI images with six fingers or garbled writing. Why did that happen? Hands are hard. They appear in countless positions, often partly hidden, and the model learns patterns, not anatomy. It knew hands have fingers, but not reliably how many."
+      },
+      {
+        "screen": "Text in images",
+        "say": "Text was similar. Older models learned what writing looks like, rather than spelling actual words, so signs came out as convincing gibberish. Newer models are much better at both hands and text. Which brings us to the second half."
+      },
+      {
+        "chapter": "Editing and inpainting",
+        "screen": "Editing photos",
+        "say": "Before we get to detection, a quick word on editing. The same technology can change part of a real photo. You mark an area, and the model fills it with something new, matching the surroundings. That's called inpainting. It's how photo erasers remove a stranger, and how a sky can be swapped in one click."
+      },
+      {
+        "screen": "Real photo, fake detail",
+        "say": "This matters for detection, because many misleading images aren't fully generated. They're real photos with one AI-edited detail. So the question isn't only, is this image AI? It's also, has this been changed?"
+      },
+      {
+        "chapter": "How to spot AI images",
+        "screen": "Old tells fade",
+        "say": "Now, spotting AI images. First, an honest warning. The old visual tells, like extra fingers, melted text and waxy skin, are much less reliable than they were. The best generators rarely make those mistakes now. And no detector, human or software, is right every time."
+      },
+      {
+        "screen": "1. Check the source",
+        "say": "So the strongest checks are about where the image came from, not just how it looks. Step one: who posted it first? A news agency, an official account, or a brand-new account with no history? An image that only exists on social media, with no credible original source, deserves extra suspicion."
+      },
+      {
+        "screen": "2. Reverse search",
+        "say": "Step two: do a reverse image search, with a tool like Google Lens or TinEye. You might find the original, an earlier version, or a fact-check that's already been done. If an important event really happened, there are usually several photos from different people and angles."
+      },
+      {
+        "screen": "3. Look for labels",
+        "say": "Step three: look for labels. Some images carry Content Credentials, information attached to the file that can show if AI was used. Some AI tools also add invisible watermarks, like Google DeepMind's SynthID. And many platforms now label content they know is AI-generated."
+      },
+      {
+        "screen": "Missing isn't proof",
+        "say": "But a missing label proves nothing. Metadata is often stripped when an image is re-saved or screenshotted, and many tools add no label at all. Treat labels as a helpful clue when they're present, not as proof when they're absent."
+      },
+      {
+        "screen": "4. Then look closely",
+        "say": "Step four: then look closely. Zoom in on the details that still trip models up: small text in the background, jewellery, earrings that don't match, reflections, shadows pointing different ways, and patterns that blur or repeat oddly. These can raise suspicion. They rarely prove anything on their own."
+      },
+      {
+        "screen": "5. Ask: does it fit?",
+        "say": "And step five: ask if it makes sense. Is the image a little too perfect, too dramatic, or too convenient for the story it's being used to tell? Strong emotion is the oldest trick in misinformation. When an image makes you angry or amazed, slow down before you share."
+      },
+      {
+        "chapter": "Using AI images well",
+        "screen": "Using them well",
+        "say": "If you make AI images yourself, a few good habits. Label them clearly when the context could mislead, especially for real people, news or events. Check the tool's terms and the platform's rules. And be careful with real people's likenesses, which can be harmful and, in some places, illegal."
+      },
+      {
+        "chapter": "Recap",
+        "screen": "Recap",
+        "say": "So, the recap. Image generators learn from huge sets of captioned images. Diffusion models create pictures by starting from noise and removing it step by step, guided by your prompt. To check an image, start with the source, do a reverse search, look for labels, then examine the details, and remember that no single check is proof."
+      },
+      {
+        "screen": "Thanks for watching",
+        "say": "Sources are in the description. If this helped, subscribe to AI Field Notes for more plain-English AI explainers. Thanks for watching."
+      }
+    ]
+  }
+]

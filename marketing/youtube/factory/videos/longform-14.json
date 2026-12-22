@@ -1,0 +1,334 @@
+[
+  {
+    "id": "tp19-gpt-2-too-dangerous",
+    "format": "landscape",
+    "pillar": "AI Turning Points",
+    "footer": "AI Turning Points · Episode 19 · Narrated with an AI voice",
+    "title": "The AI Its Makers Said Was Too Dangerous to Release",
+    "thumbnail": {
+      "text": "Too dangerous?",
+      "kicker": "AI Turning Points · Episode 19",
+      "tag": "GPT-2, 2019"
+    },
+    "description": "In February 2019, OpenAI announced GPT-2, a language model that could write surprisingly convincing text, and said it would not release the full model because of concerns about misuse. The decision made headlines, divided researchers, and started a debate about how powerful AI should be shared that is still going today. This is the story of GPT-2, its staged release, and how it pointed the way to GPT-3 and ChatGPT.\n\nAI TURNING POINTS (series)\nEp 1: The Move That Broke the Best Human Player Alive\nEp 2: The 1966 Chatbot People Couldn't Stop Confiding In\nEp 3: The Paper With a Joke Title That Built Modern AI\nEp 4: How an Amateur Beat a Superhuman AI\nEp 5: The Day a Computer Beat the World Chess Champion\nEp 6: The Bedroom Experiment That Started the AI Boom\nEp 7: The Question That Started AI\nEp 8: The Research Preview That Started the AI Race\nEp 9: The 50-Year Puzzle That AlphaFold Took On\nEp 10: The Computer That Beat Jeopardy!'s Greatest Champions\nEp 11: The Million-Dollar Contest to Predict Your Movie Taste\nEp 12: The Desert Race Where Every Robot Car Failed\nEp 13: The 1958 Machine That Promised a Thinking Computer\nEp 14: The Chatbot Microsoft Shut Down in 16 Hours\nEp 15: The Summer Workshop That Named AI\nEp 16: The Phone Assistant That Put AI in Your Pocket\nEp 17: The Day Google Translate Suddenly Got Good\nEp 18: The AI That Taught Itself Chess in Hours\nEp 19: The AI Its Makers Said Was Too Dangerous to Release (this video)\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- Radford et al., \"Improving Language Understanding by Generative Pre-Training\" (OpenAI, June 2018)\n- Radford et al., \"Language Models are Unsupervised Multitask Learners\" (OpenAI, February 2019)\n- OpenAI, \"Better Language Models and Their Implications\" (February 2019)\n- Solaiman et al., \"Release Strategies and the Social Impacts of Language Models\" (OpenAI, November 2019)\n- OpenAI, \"GPT-2: 1.5B Release\" (November 2019)\n- Brown et al., \"Language Models are Few-Shot Learners\" (2020)\n\nSubscribe for the next AI Turning Points episode.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #GPT2 #AIhistory",
+    "tags": [
+      "GPT-2",
+      "GPT-2 too dangerous to release",
+      "OpenAI history",
+      "history of language models",
+      "staged release",
+      "AI misuse",
+      "GPT-3",
+      "responsible AI release",
+      "AI history",
+      "AI Turning Points"
+    ],
+    "segments": [
+      {
+        "chapter": "Too dangerous?",
+        "screen": "A strange announcement",
+        "say": "On the fourteenth of February 2019, the AI lab OpenAI announced a new language model called GPT-2. It could write paragraphs of text that were, for the time, remarkably convincing. And then OpenAI did something unusual. It said it would not release the full model, because it was worried about how people might misuse it."
+      },
+      {
+        "screen": "Headlines",
+        "say": "The story spread quickly. Headlines described an AI too dangerous to release. Some people were alarmed. Some researchers rolled their eyes and called it hype. Others thought it was a sensible first attempt at a hard question. Either way, people started arguing about something that had rarely been debated in public before."
+      },
+      {
+        "screen": "This episode",
+        "say": "In this episode of AI Turning Points, we'll look at what GPT-2 was, why it surprised people, why OpenAI held it back, what happened when it was finally released, and how it pointed the way towards GPT-3, ChatGPT, and today's debate about sharing powerful AI."
+      },
+      {
+        "chapter": "Before GPT-2",
+        "screen": "Predicting the next word",
+        "say": "To understand GPT-2, we need to go back a little. In 2017, Google researchers introduced the transformer, a new kind of neural network that we covered in episode three. It turned out to be very good at learning patterns in language."
+      },
+      {
+        "screen": "GPT",
+        "say": "In June 2018, OpenAI published a paper describing a model it called GPT, short for generative pre-trained transformer. The idea was simple. First, train a transformer on a large amount of text to predict the next word. Then, fine-tune it for specific tasks, like answering questions or classifying sentences."
+      },
+      {
+        "screen": "Why it worked",
+        "say": "Predicting the next word sounds trivial. But to do it well across millions of sentences, a model has to pick up grammar, facts, styles and some reasoning. The original GPT had around a hundred and seventeen million parameters, and it set strong results on several language tasks."
+      },
+      {
+        "chapter": "Bigger",
+        "screen": "Ten times larger",
+        "say": "GPT-2 was the same basic idea, scaled up. Its largest version had about one and a half billion parameters, more than ten times as many as the original GPT. And it was trained on far more text, using far more computing power, a sign of where the whole field was heading."
+      },
+      {
+        "screen": "WebText",
+        "say": "To build its training data, OpenAI collected web pages that had been linked from the social site Reddit, in posts that received at least a few upvotes, as a rough filter for quality. The result, called WebText, was around eight million documents, or about forty gigabytes of text."
+      },
+      {
+        "chapter": "The surprise",
+        "screen": "Unicorns in the Andes",
+        "say": "The results surprised many people. OpenAI published sample outputs. The most famous began with a short prompt written by a person, about scientists discovering a herd of unicorns living in a remote valley in the Andes mountains, who could speak perfect English."
+      },
+      {
+        "screen": "The story",
+        "say": "GPT-2 continued the story for several paragraphs, inventing a named scientist, describing the valley, and quoting researchers, all in the style of a news article. It wasn't perfect. OpenAI noted it took several attempts to get a sample that good. But the writing was fluent and stayed on topic in a way earlier systems rarely managed."
+      },
+      {
+        "screen": "No special training",
+        "say": "There was another surprise. Without being trained for any specific task, GPT-2 could attempt translation, summarisation and answering questions, simply by being given the right kind of prompt. It was far from the best at these tasks. But the fact it could do them at all hinted that bigger language models might become general-purpose tools."
+      },
+      {
+        "chapter": "Holding it back",
+        "screen": "The decision",
+        "say": "Alongside the research, OpenAI made its announcement about release. It would publish a much smaller version of GPT-2, along with the research paper, but not the full model. It said it was concerned the full model could be used to generate fake news, impersonate people, or automate spam and abuse at scale."
+      },
+      {
+        "screen": "An experiment",
+        "say": "OpenAI described this as an experiment in responsible disclosure. In computer security, researchers often warn companies about a flaw before making it public, giving them time to prepare. OpenAI suggested AI might need similar norms, and it wanted to start a conversation about them."
+      },
+      {
+        "chapter": "Pushback",
+        "screen": "The criticism",
+        "say": "The decision was controversial. Many researchers pointed out that the method was published, so others with enough computing power could rebuild it. Some argued that withholding the model went against the open research culture of AI, and made it harder for academics to study its risks."
+      },
+      {
+        "screen": "Hype?",
+        "say": "Others suspected the warnings were partly a publicity move, and complained that the media coverage made GPT-2 sound far more dangerous than it was. Supporters replied that it was better to think about these risks too early than too late. The debate was heated, and it played out largely on social media."
+      },
+      {
+        "chapter": "Staged release",
+        "screen": "Step by step",
+        "say": "Over the rest of 2019, OpenAI released GPT-2 in stages. It published larger versions in May and August, sharing them with some researchers and partners, and studying how they were used. It also worked with outside researchers on studies of detection and misuse."
+      },
+      {
+        "screen": "Recreations",
+        "say": "Meanwhile, others did exactly what critics predicted. In August 2019, two graduate students released their own recreation of a model of the same size, to show that it could be done on a modest budget, and to argue that open release was the better path."
+      },
+      {
+        "screen": "Talking to it",
+        "say": "The public also got to play. Websites appeared that let anyone type a prompt and watch GPT-2 continue it. For many people, this was the first time they had seen a computer write a whole paragraph that sounded like a person, even if it often wandered off into nonsense."
+      },
+      {
+        "screen": "Not so smart",
+        "say": "Playing with it also showed GPT-2's limits. It often repeated itself, contradicted what it had said a few sentences earlier, or drifted off topic. It had no idea whether anything it wrote was true. It was very good at sounding right, which is exactly why some people found it worrying."
+      },
+      {
+        "chapter": "November 2019",
+        "screen": "The full release",
+        "say": "On the fifth of November 2019, OpenAI released the full one and a half billion parameter model. In its announcement, it said it had seen no strong evidence of misuse so far. It also released a tool to help detect text written by GPT-2, while warning that detection alone would not be enough to stop misuse."
+      },
+      {
+        "screen": "A report",
+        "say": "Alongside the release, OpenAI and outside researchers published a report on release strategies and the social impacts of language models. It looked at how people might misuse such models, how well humans could spot machine-written text, and what norms the AI community might adopt."
+      },
+      {
+        "screen": "Hard to spot",
+        "say": "One finding stood out. In studies, many people found it hard to tell GPT-2's better outputs from articles written by humans, especially from the larger versions. That raised a question that's even more important now: if machine-written text looks human, how do we know what to trust online?"
+      },
+      {
+        "chapter": "Looking back",
+        "screen": "Was it right?",
+        "say": "So was holding back GPT-2 the right call? Even today, people disagree. GPT-2 didn't flood the world with fake news. But many of the misuses people worried about, like automated spam and fake reviews, did become real problems once language models became much more capable a few years later."
+      },
+      {
+        "screen": "What it started",
+        "say": "What GPT-2 really started was a habit of asking the question before release. Today, many AI labs test new models for dangerous capabilities, publish safety reports, and choose between releasing weights openly, offering access through an app or an interface, or holding back. That debate traces back, in part, to February 2019."
+      },
+      {
+        "chapter": "Bigger still",
+        "screen": "Scaling up",
+        "say": "GPT-2 also pointed to a bigger idea: that making language models larger, and training them on more data, kept making them better. In early 2020, OpenAI researchers published work on scaling laws, showing that performance improved in a surprisingly predictable way as models grew."
+      },
+      {
+        "screen": "GPT-3",
+        "say": "In 2020, OpenAI introduced GPT-3, with a hundred and seventy-five billion parameters, more than a hundred times larger than GPT-2. This time, it didn't release the model's weights at all. Instead, it offered access through a paid interface for developers. That became a common pattern for the most powerful models."
+      },
+      {
+        "screen": "ChatGPT",
+        "say": "Two years later, a version of this technology, trained further to follow instructions and hold conversations, was released as ChatGPT, which we covered in episode eight. The jump from GPT-2's unicorn story to a chatbot used by millions took less than four years."
+      },
+      {
+        "chapter": "Full circle",
+        "screen": "Back to open",
+        "say": "There's a twist at the end of this story. In August 2025, OpenAI released open weights language models again, called gpt-oss, which it described as its first open weights language models since GPT-2. The debate about what to share, and when, keeps evolving."
+      },
+      {
+        "chapter": "Why it matters",
+        "screen": "The turning point",
+        "say": "So why is GPT-2 a turning point? Not because it was the most powerful model of its time for long. It wasn't. It matters because it was the moment people started taking seriously the idea that a text generator might be powerful enough to cause harm, and that labs should think about release before, not after."
+      },
+      {
+        "screen": "The lesson",
+        "say": "It's also a reminder that capability can arrive faster than our rules and habits. GPT-2 was a small step in what these models could do, but a big step in how people talked about them. That conversation is still unfinished."
+      },
+      {
+        "screen": "Next time",
+        "say": "Next time on AI Turning Points: the day anyone could make AI images on their own computer. Sources are in the description. Subscribe so you don't miss it, and tell me in the comments: was OpenAI right to hold GPT-2 back? Thanks for watching."
+      }
+    ]
+  },
+  {
+    "id": "tp20-stable-diffusion-release",
+    "format": "landscape",
+    "pillar": "AI Turning Points",
+    "footer": "AI Turning Points · Episode 20 · Narrated with an AI voice",
+    "title": "The Day Anyone Could Make AI Images at Home",
+    "thumbnail": {
+      "text": "AI art for everyone",
+      "kicker": "AI Turning Points · Episode 20",
+      "tag": "Stable Diffusion, 2022"
+    },
+    "description": "In August 2022, a text-to-image model called Stable Diffusion was released with its weights available to download, so anyone with a decent graphics card could generate images from words on their own computer. Within weeks, a huge community of tools, add-ons and custom models grew around it, along with fierce arguments about artists' rights, training data and misuse. This is the story of Stable Diffusion, how latent diffusion made it possible, and how it changed AI images for good.\n\nAI TURNING POINTS (series)\nEp 1: The Move That Broke the Best Human Player Alive\nEp 2: The 1966 Chatbot People Couldn't Stop Confiding In\nEp 3: The Paper With a Joke Title That Built Modern AI\nEp 4: How an Amateur Beat a Superhuman AI\nEp 5: The Day a Computer Beat the World Chess Champion\nEp 6: The Bedroom Experiment That Started the AI Boom\nEp 7: The Question That Started AI\nEp 8: The Research Preview That Started the AI Race\nEp 9: The 50-Year Puzzle That AlphaFold Took On\nEp 10: The Computer That Beat Jeopardy!'s Greatest Champions\nEp 11: The Million-Dollar Contest to Predict Your Movie Taste\nEp 12: The Desert Race Where Every Robot Car Failed\nEp 13: The 1958 Machine That Promised a Thinking Computer\nEp 14: The Chatbot Microsoft Shut Down in 16 Hours\nEp 15: The Summer Workshop That Named AI\nEp 16: The Phone Assistant That Put AI in Your Pocket\nEp 17: The Day Google Translate Suddenly Got Good\nEp 18: The AI That Taught Itself Chess in Hours\nEp 19: The AI Its Makers Said Was Too Dangerous to Release\nEp 20: The Day Anyone Could Make AI Images at Home (this video)\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- Rombach et al., \"High-Resolution Image Synthesis with Latent Diffusion Models\", CVPR (2022)\n- Stability AI, \"Stable Diffusion Public Release\" (August 2022)\n- Schuhmann et al., \"LAION-5B: An open large-scale dataset for training next generation image-text models\" (2022)\n- Ruiz et al., \"DreamBooth: Fine Tuning Text-to-Image Diffusion Models for Subject-Driven Generation\" (2022)\n- Zhang, Rao and Agrawala, \"Adding Conditional Control to Text-to-Image Diffusion Models\" (2023)\n- Thiel, \"Identifying and Eliminating CSAM in Generative ML Training Data and Models\", Stanford Internet Observatory (December 2023)\n\nSubscribe for the next AI Turning Points episode.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #StableDiffusion #AIhistory",
+    "tags": [
+      "Stable Diffusion",
+      "Stable Diffusion history",
+      "latent diffusion",
+      "AI image generation history",
+      "open source AI art",
+      "LAION-5B",
+      "AI art debate",
+      "text to image AI",
+      "AI history",
+      "AI Turning Points"
+    ],
+    "segments": [
+      {
+        "chapter": "Your own image AI",
+        "screen": "Words into pictures",
+        "say": "In August 2022, something changed in AI art. A model called Stable Diffusion was released with its weights available to download. That meant anyone with a reasonably good graphics card could type a description and generate images on their own computer, for free, without asking anyone's permission."
+      },
+      {
+        "screen": "An explosion",
+        "say": "Within weeks, there was an explosion of tools, add-ons, custom models and online communities. Artists, hobbyists and developers built things the creators never planned. And at the same time, fierce arguments broke out about artists' rights, training data and misuse that are still going today."
+      },
+      {
+        "screen": "This episode",
+        "say": "In this episode of AI Turning Points, we'll look at how AI image generation got to that point, the research idea that made Stable Diffusion possible, what happened after its release, and why it became such a turning point, for good and for bad."
+      },
+      {
+        "chapter": "The race of 2022",
+        "screen": "A busy year",
+        "say": "2022 was the year AI images went mainstream. In April, OpenAI announced DALL-E 2, which produced striking images from text, at first through a waitlist. In July, Midjourney opened a public beta, used through the chat app Discord. Google also showed impressive research systems, but didn't release them to the public."
+      },
+      {
+        "screen": "Closed doors",
+        "say": "These early tools were impressive, but they ran on the companies' own servers. You used them on their terms, with their filters, and often paid per image. You couldn't look inside the model, change it, or run it yourself. Stable Diffusion was different."
+      },
+      {
+        "screen": "The open approach",
+        "say": "Stability AI's founder, Emad Mostaque, argued that this kind of technology should be open, so that anyone could use it, study it and build on it, not just a handful of big companies. That belief shaped how Stable Diffusion was released, and why it spread so fast."
+      },
+      {
+        "chapter": "Diffusion",
+        "screen": "Noise to image",
+        "say": "First, a quick reminder of how these models work. A diffusion model is trained by taking real images, gradually adding random noise until they're just static, and learning to reverse that process. To make a new image, it starts with pure noise and removes it step by step, guided by your text description."
+      },
+      {
+        "screen": "Too expensive",
+        "say": "The problem was cost. Working directly on millions of pixels, through dozens of steps, takes a lot of computing power. Early diffusion models needed powerful data centre hardware to run, and even more to train."
+      },
+      {
+        "screen": "Reading the prompt",
+        "say": "There's one more ingredient: understanding the text. Models like this use a separate text encoder, trained to link words and images, to turn your prompt into numbers that guide each step of removing noise. That's how typing a red fox in the snow, in watercolour, steers the noise towards exactly that picture."
+      },
+      {
+        "chapter": "The key idea",
+        "screen": "Latent diffusion",
+        "say": "The breakthrough behind Stable Diffusion came from researchers led by Robin Rombach and Björn Ommer, at a group called CompVis, then at LMU Munich, together with collaborators. Their paper, published at a major computer vision conference in 2022, described latent diffusion."
+      },
+      {
+        "screen": "Compressing first",
+        "say": "Their idea was to compress images first. One part of the system squeezes an image into a much smaller representation, called a latent, that keeps the important information. The diffusion process then works in that small space, which is far cheaper. At the end, the latent is decoded back into a full image."
+      },
+      {
+        "screen": "Fits at home",
+        "say": "That made a huge difference. The resulting model could generate images on a consumer graphics card, with less than ten gigabytes of video memory, in seconds. Suddenly, high-quality image generation didn't need a data centre."
+      },
+      {
+        "screen": "Why open mattered",
+        "say": "Being small enough to run at home was only half the story. The other half was that the weights were published. A model you can download is a model you can inspect, modify, fine-tune, and build into your own products. That combination is what made Stable Diffusion so different."
+      },
+      {
+        "chapter": "Who made it",
+        "screen": "A collaboration",
+        "say": "Stable Diffusion was trained by the CompVis group with the startup Stability AI, which provided computing power, and with the company Runway. It learned from a subset of a huge public dataset called LAION-5B: billions of image and text pairs, gathered from across the web by a non-profit research group."
+      },
+      {
+        "chapter": "August 2022",
+        "screen": "The release",
+        "say": "After an early release to researchers, the model's weights were released publicly in late August 2022, under a licence that allowed broad use but listed some forbidden uses. People could download the files, run them locally, and change them. And they did, almost immediately."
+      },
+      {
+        "chapter": "The community",
+        "screen": "Tools everywhere",
+        "say": "Within days, developers built easy-to-use interfaces, so people didn't need to write code. Plug-ins appeared for painting and design programs. People ran it on gaming laptops, and soon on some Apple computers. Online communities shared tips, prompts and results by the thousands."
+      },
+      {
+        "screen": "New tricks",
+        "say": "Features piled up. Image to image let you turn a rough sketch into a finished picture. Inpainting let you replace just one part of an image. And techniques like DreamBooth, from a 2022 Google paper, let people teach the model a specific person, pet or object from just a handful of photos."
+      },
+      {
+        "screen": "Custom models",
+        "say": "Because the weights were open, people fine-tuned their own versions for particular styles, like anime, photorealism or architecture, and shared them online. In early 2023, a technique called ControlNet let users guide images using outlines, poses or depth maps, giving much more precise control."
+      },
+      {
+        "screen": "Small add-ons",
+        "say": "People also used a lightweight technique called LoRA, originally developed for language models, to make small add-on files that taught the base model a new style or character. These files were tiny compared to the full model, so they were easy to share, and thousands appeared online."
+      },
+      {
+        "screen": "Faster progress",
+        "say": "This open ecosystem moved remarkably fast. Ideas from hobbyists, researchers and companies fed into each other. Many of the features we now take for granted in image tools were tried, refined and popularised in this open community first."
+      },
+      {
+        "chapter": "The backlash",
+        "screen": "Artists push back",
+        "say": "But the release also brought a fierce backlash, especially from artists. The training data included huge numbers of images taken from the web, including artists' work, without their permission. And people could type an artist's name into a prompt to imitate their style."
+      },
+      {
+        "screen": "Lawsuits",
+        "say": "In January 2023, a group of artists filed a class action lawsuit in the United States against Stability AI and other companies behind image generators. The stock image company Getty Images also brought legal action against Stability AI. These cases took years, and courts in different countries have reached different conclusions on different questions."
+      },
+      {
+        "screen": "Opting out",
+        "say": "Some responses came from outside the courts. Tools appeared that let artists check whether their work was in training datasets, and some companies offered ways to opt out of future training. Researchers also built tools that subtly alter images to make them harder for models to learn from. None of these fully settled the argument."
+      },
+      {
+        "screen": "The dataset",
+        "say": "In December 2023, researchers at the Stanford Internet Observatory reported finding child sexual abuse material in the LAION-5B dataset, among its billions of web links. LAION took the dataset offline to remove it, and later released a cleaned version. It was a stark lesson about training on huge, unfiltered scrapes of the internet."
+      },
+      {
+        "screen": "Misuse",
+        "say": "Open models brought other risks too. Safety filters in the official release could be switched off or removed. People used open image models to create non-consensual fake images of real people, a serious harm that governments have since tried to address with new laws."
+      },
+      {
+        "screen": "Labels",
+        "say": "To help people tell what's real, many companies now add invisible watermarks or content credentials to AI-generated images, and some platforms label them. But these can be removed or missing, especially with open models, so they help, but they're not a complete answer."
+      },
+      {
+        "chapter": "What followed",
+        "screen": "Better and faster",
+        "say": "Image models kept improving rapidly. Stability AI released larger versions, other companies and researchers released their own open models, and closed services like DALL-E and Midjourney became much more capable too. Today, image generation is built into phones, design software and chat apps."
+      },
+      {
+        "screen": "Creative work",
+        "say": "AI images also affected work. Some illustrators and concept artists reported losing commissions, while others started using the tools to speed up sketches and ideas. The long-term effect on creative jobs is still unclear, and it's one of the most heated parts of the debate."
+      },
+      {
+        "screen": "A pattern",
+        "say": "Stable Diffusion also set a pattern that later happened with language models: a capable open weights release, followed by a burst of community experiments, custom versions and tools, alongside debates about safety and rights. When open language models took off in 2023, many people saw echoes of what had happened with images."
+      },
+      {
+        "chapter": "Why it matters",
+        "screen": "The turning point",
+        "say": "So why is Stable Diffusion a turning point? Because it moved powerful image generation out of a few companies' servers and onto ordinary computers. That made AI art cheap, customisable and impossible to control centrally. It unleashed huge creativity, and some real harms, at the same time."
+      },
+      {
+        "screen": "The questions",
+        "say": "It also forced society to face questions it hadn't settled. Who owns an artist's style? Should training on public images require permission or payment? How do you prevent harmful uses of a tool anyone can download? Those questions are still being worked out in courts, parliaments and studios around the world."
+      },
+      {
+        "screen": "Your view",
+        "say": "Whether you see Stable Diffusion as a liberation, a theft, or something in between, it changed how millions of people make images, and how we think about who gets to control AI."
+      },
+      {
+        "screen": "Subscribe",
+        "say": "Sources are in the description. Tell me in the comments where you stand on AI art and training data. And subscribe for the next AI Turning Points episode. Thanks for watching."
+      }
+    ]
+  }
+]

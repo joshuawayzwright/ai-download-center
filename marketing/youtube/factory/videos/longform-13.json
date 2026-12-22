@@ -1,0 +1,494 @@
+[
+  {
+    "id": "lf19-research-with-ai-without-getting-fooled",
+    "format": "landscape",
+    "pillar": "Practical AI",
+    "footer": "AI Field Notes · Research with AI · Narrated with an AI voice",
+    "title": "How to Research With AI Without Getting Fooled",
+    "thumbnail": {
+      "text": "Research with AI, safely",
+      "kicker": "Practical guide",
+      "tag": "Sources · Checks · Habits"
+    },
+    "description": "AI can turn hours of research into minutes, but it can also invent sources, misquote studies and sound certain about things that are wrong. This practical guide covers choosing the right kind of AI tool for research, asking better research questions, checking citations, reading sideways like a fact-checker, going back to primary sources, spotting outdated answers, getting the other side of the argument, and a simple research routine you can use every day.\n\nCHAPTERS\n{chapters}\n\nRESEARCH ROUTINE\n1. Use a tool that searches the web and shows sources.\n2. Ask specific questions, with dates and places.\n3. Open every source that supports an important claim.\n4. Check the source says what the AI says it says.\n5. Look up who is behind a source before trusting it.\n6. Ask for the strongest counterarguments.\n7. Write your conclusion in your own words.\n\nIMPORTANT\nFor health, legal and financial decisions, use AI research to prepare questions, then check with a qualified professional.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #Research #AItips",
+    "tags": [
+      "research with AI",
+      "AI research tips",
+      "fact check AI",
+      "AI citations",
+      "AI fake sources",
+      "ChatGPT for research",
+      "AI search tools",
+      "lateral reading",
+      "AI tips",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "The shortcut",
+        "screen": "Research in minutes",
+        "say": "You need to understand something quickly. Maybe it's a health question, a product you're about to buy, a topic for school, or a decision at work. An AI chatbot will happily give you a neat, confident answer in seconds. It feels like having a research assistant who has read everything."
+      },
+      {
+        "screen": "The trap",
+        "say": "But there's a trap. AI tools can invent sources that don't exist, misquote real studies, mix up dates, and present one side of a debate as settled fact. And they sound just as sure when they're wrong as when they're right. If you're not careful, you can end up confidently wrong, faster than ever."
+      },
+      {
+        "screen": "This video",
+        "say": "In this video, we'll build a simple research routine that lets you get the speed of AI without getting fooled. We'll cover which tools to use, how to ask better questions, how to check sources, and some habits that professional fact-checkers use every day."
+      },
+      {
+        "chapter": "Pick the right tool",
+        "screen": "Two kinds of AI",
+        "say": "Step one is choosing the right kind of tool. Some chatbots answer purely from what they learned during training. Others can search the web, then write an answer based on what they find, with links to the pages they used. For research, you almost always want the second kind."
+      },
+      {
+        "screen": "Why search helps",
+        "say": "A model answering from memory only knows what was in its training data, which stops at a cutoff date. It can also blend facts from different sources into something that sounds right but isn't. When a tool searches the web and shows sources, you can at least see where each claim came from, and check it."
+      },
+      {
+        "screen": "Deep research",
+        "say": "Many AI apps now have a deep research mode. It runs many searches, reads dozens of pages, and writes a long report, often over several minutes. These can be excellent starting points. But they can still misread sources or lean on weak ones, so treat the report as a first draft, not a final answer."
+      },
+      {
+        "screen": "Two opinions",
+        "say": "One more tip: try the same question in two different AI tools. If they disagree, that's a sign the evidence is mixed, or that one of them is wrong. Either way, it tells you exactly where to dig deeper. Agreement doesn't prove something is true, but disagreement is a useful warning light."
+      },
+      {
+        "chapter": "Ask better questions",
+        "screen": "Be specific",
+        "say": "Step two: ask better questions. Vague questions get vague answers. Instead of asking is coffee bad for you, ask what large studies from the last ten years say about coffee and heart health in healthy adults. Add the place, the time period and the kind of evidence you want."
+      },
+      {
+        "screen": "Don't lead it",
+        "say": "Be careful not to lead the AI. If you ask why is this product the best, it will usually tell you why it's the best. Chatbots tend to agree with the way a question is framed. Ask neutral questions, like what are the strengths and weaknesses of this product, and what do independent reviews say."
+      },
+      {
+        "screen": "Ask for sources",
+        "say": "Finally, ask for sources directly. Say: give me the key sources for this, with links, and tell me which claims are well supported and which are uncertain. A good tool will separate strong evidence from guesswork. If it can't give you any sources at all, treat the answer as a rough starting point only."
+      },
+      {
+        "chapter": "Check the citations",
+        "screen": "Do they exist?",
+        "say": "Step three is the most important. Check the citations. AI chatbots have been caught inventing references: realistic-looking studies, authors and journal names that simply don't exist. There have been real cases of lawyers submitting AI-written court documents that cited made-up cases, and facing serious consequences."
+      },
+      {
+        "screen": "Open the link",
+        "say": "So open every source behind an important claim. Does the page exist? Is it what the AI says it is? Is the date right? This takes a few minutes, but it catches a surprising number of problems. If a link is broken or leads somewhere unrelated, be suspicious of the claim attached to it."
+      },
+      {
+        "screen": "Does it say that?",
+        "say": "Even when the source is real, check that it actually says what the AI claims. A common error is subtle: a study found a link in mice, and the AI says it works in people. Or a report said something might happen, and the AI says it will. Read the relevant part yourself, especially the summary and conclusions."
+      },
+      {
+        "screen": "Quotes",
+        "say": "Be especially careful with quotes. AI tools sometimes put words in people's mouths, or stitch together a quote from several sentences. If you're going to repeat a quote, find it in the original article, interview or document, word for word, with its context. If you can't find it, don't use it."
+      },
+      {
+        "chapter": "Read sideways",
+        "screen": "Who is behind it?",
+        "say": "Step four is a habit fact-checkers use, often called lateral reading. When you land on an unfamiliar website or source, don't just read it from top to bottom. Open new tabs and look up who's behind it. Is it a university, a government agency, a news organisation, a company selling something, or an anonymous blog?"
+      },
+      {
+        "screen": "Follow the money",
+        "say": "Ask who funded a study, and whether the source has something to gain. A supplement company's research on its own supplement isn't worthless, but it deserves extra scrutiny. AI tools don't always flag these conflicts of interest, so this is where your own judgement really matters."
+      },
+      {
+        "screen": "Images and posts",
+        "say": "The same goes for images, screenshots and viral posts. AI can describe an image, but it can't always tell you whether it's real, edited or taken out of context. Try a reverse image search, look for the original post, and check whether reputable news outlets have reported the same thing."
+      },
+      {
+        "chapter": "Go to the source",
+        "screen": "Primary sources",
+        "say": "Step five: go back to primary sources wherever you can. A primary source is the original: the actual study, the official statistics, the law itself, the company's own announcement. News articles and AI summaries are secondary. Each step away from the original is a chance for something to get lost or twisted."
+      },
+      {
+        "screen": "Numbers",
+        "say": "Be extra careful with numbers. AI tools sometimes get figures wrong, swap units, or quote an old statistic as if it were current. If a number matters to your decision, find it in the original source, check the date it refers to, and make sure you understand what it actually measures."
+      },
+      {
+        "chapter": "Check the date",
+        "screen": "Is it current?",
+        "say": "Step six: check how up to date everything is. Prices, laws, product versions and scientific advice all change. An AI might describe a rule that was replaced last year, or recommend software features that no longer exist. Ask directly: as of what date is this true? And look for the most recent sources."
+      },
+      {
+        "screen": "Fast-moving topics",
+        "say": "This matters most for fast-moving topics, like new technology, ongoing news stories, and anything to do with AI itself. For these, trust recent, reputable sources over the AI's general knowledge, and be wary of answers that don't mention any dates at all."
+      },
+      {
+        "chapter": "Get the other side",
+        "screen": "Steelman it",
+        "say": "Step seven: get the other side. Once you have an answer, ask the AI: what are the strongest arguments against this conclusion? Which experts disagree, and why? This helps you spot weak points, and it pushes back against the AI's habit of agreeing with you."
+      },
+      {
+        "screen": "Real debates",
+        "say": "Some questions don't have one right answer. Experts may genuinely disagree, or the evidence may be mixed. A good research summary should tell you that, rather than pretending there's a single answer. If the AI presents a messy debate as simple, ask it to show the different positions and the evidence for each."
+      },
+      {
+        "screen": "How sure?",
+        "say": "It also helps to ask the AI directly how confident it is, and what would change its answer. It won't always know, but the question often brings out caveats it skipped the first time, like small study sizes, or results that haven't been repeated."
+      },
+      {
+        "chapter": "Your own words",
+        "screen": "Make it yours",
+        "say": "Step eight: write your conclusion in your own words. Close the chat, and try to explain what you've learned in a few sentences, as if to a friend. If you can't, you probably don't understand it yet. This also helps you notice gaps, and stops you copying errors straight into your work."
+      },
+      {
+        "screen": "Keep a record",
+        "say": "It's also worth keeping a simple record of the sources you relied on. If someone asks how you know something, you can show them the original evidence, not just say an AI told me. For work and school, this is often required anyway."
+      },
+      {
+        "chapter": "High stakes",
+        "screen": "When it really matters",
+        "say": "Some research is higher stakes than others. For health, legal and money decisions, use AI to understand the basics and prepare good questions. Then take those questions to a doctor, a lawyer, an accountant or another qualified professional. AI can make you a better-informed client. It shouldn't be the final word."
+      },
+      {
+        "chapter": "Your routine",
+        "screen": "The checklist",
+        "say": "So here's the routine. Use a tool that searches and shows sources. Ask specific, neutral questions. Open every source behind an important claim. Check the source says what the AI says. Look up who's behind each source. Check dates. Ask for the other side. Then write your conclusion in your own words."
+      },
+      {
+        "screen": "The big idea",
+        "say": "Here's the big idea. AI is brilliant at finding, sorting and summarising information. It is not a reliable judge of truth. Use it to get to the evidence faster, then let the evidence, not the chatbot, decide what you believe."
+      },
+      {
+        "screen": "Your turn",
+        "say": "Have you ever caught an AI making up a source or a fact? Tell me what happened in the comments."
+      },
+      {
+        "screen": "Thanks for watching",
+        "say": "If this helped, subscribe to AI Field Notes for more practical, plain-English guides to using AI well. Thanks for watching."
+      }
+    ]
+  },
+  {
+    "id": "lf20-ai-in-healthcare-today",
+    "format": "landscape",
+    "pillar": "AI in Everyday Life",
+    "footer": "AI Field Notes · AI in healthcare · Narrated with an AI voice",
+    "title": "How AI Is Actually Used in Healthcare Today",
+    "thumbnail": {
+      "text": "AI in healthcare",
+      "kicker": "Plain-English explainer",
+      "tag": "Scans · Notes · Drugs"
+    },
+    "description": "AI is already part of healthcare, often behind the scenes. This plain-English explainer covers how AI helps read medical scans, the first autonomous AI diagnostic system authorised in the US, AI in breast cancer screening, AI scribes that write clinical notes, prediction tools in hospitals and why some have disappointed, AI in drug discovery, people using chatbots for health questions, and the questions to ask about any medical AI.\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- US Food and Drug Administration, Artificial Intelligence-Enabled Medical Devices list\n- US Food and Drug Administration, news release on IDx-DR (April 2018)\n- Lang et al., MASAI trial of AI-supported mammography screening, The Lancet Oncology (2023)\n- Wong et al., External validation of a widely implemented proprietary sepsis prediction model, JAMA Internal Medicine (2021)\n- Jumper et al., Highly accurate protein structure prediction with AlphaFold, Nature (2021)\n\nIMPORTANT\nThis video is general information, not medical advice. For any health concern, speak to a qualified health professional.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #Healthcare #EverydayAI",
+    "tags": [
+      "AI in healthcare",
+      "AI in medicine",
+      "medical AI",
+      "AI radiology",
+      "AI medical scans",
+      "AI scribe",
+      "AI drug discovery",
+      "health chatbot",
+      "everyday AI",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "Behind the scenes",
+        "screen": "Already here",
+        "say": "When people talk about AI in medicine, they often picture robot doctors, or a chatbot replacing your GP. The reality is quieter, but in some ways more interesting. AI is already used in many hospitals and clinics today, mostly behind the scenes, helping people who still make the decisions."
+      },
+      {
+        "screen": "This video",
+        "say": "In this video, we'll look at where AI is really being used in healthcare right now: reading scans, screening for disease, writing notes, predicting risk, and discovering drugs. We'll look at where it works well, where it has disappointed, and the questions worth asking about any medical AI."
+      },
+      {
+        "screen": "Disclaimer",
+        "say": "Quick note before we start: this is a general explainer, not medical advice. For anything about your own health, talk to a qualified health professional."
+      },
+      {
+        "chapter": "Reading scans",
+        "screen": "Pattern spotting",
+        "say": "The biggest area by far is medical imaging: X-rays, CT scans, MRI scans and photographs of the eye or skin. Reading images is pattern recognition, and that's exactly what deep learning is good at. Models are trained on huge numbers of labelled scans to spot signs of disease."
+      },
+      {
+        "screen": "Approved devices",
+        "say": "In the United States, the Food and Drug Administration keeps a public list of AI-enabled medical devices it has authorised. The list has grown quickly over the past decade, and most of the devices on it are in radiology. Other regulators, in Europe, the UK and elsewhere, have their own approval routes."
+      },
+      {
+        "screen": "How it helps",
+        "say": "These tools do different jobs. Some flag scans that look urgent, like a possible bleed on the brain, and move them to the top of a busy radiologist's list. Some highlight suspicious areas for a doctor to look at. Some measure things automatically that would take a person a long time by hand."
+      },
+      {
+        "screen": "Not replacing doctors",
+        "say": "Years ago, some experts predicted that AI would soon replace radiologists altogether. That hasn't happened. Demand for imaging keeps growing, and AI tools mostly handle narrow tasks. Reading a scan well also means knowing the patient's history, comparing with older images, and talking to other doctors. AI helps with parts of that job, not all of it."
+      },
+      {
+        "chapter": "A first",
+        "screen": "Autonomous diagnosis",
+        "say": "In April 2018, the FDA authorised a system called IDx-DR. It analyses photos of the back of the eye to detect more than mild diabetic retinopathy, a common cause of sight loss in people with diabetes. The FDA described it as the first device authorised to give a screening decision without a clinician also needing to interpret the image."
+      },
+      {
+        "screen": "Why it matters",
+        "say": "That matters, because many people with diabetes are supposed to have regular eye checks, but specialists are in short supply. A tool like this can be used in a regular clinic, and refer only the people who need a specialist. It's a good example of AI extending care, rather than replacing doctors."
+      },
+      {
+        "screen": "Built-in limits",
+        "say": "But even a tool like this has limits. It's designed for a specific condition, in specific patients, using specific cameras. It doesn't replace a full eye examination, and poor-quality photos can't be graded. Every medical AI comes with rules about exactly where and how it should be used."
+      },
+      {
+        "chapter": "Breast screening",
+        "screen": "A second reader",
+        "say": "Breast cancer screening is another big area. In many countries, each mammogram is read by two specialists. Researchers have tested whether AI can take on some of that work. A large Swedish trial, called MASAI, published early results in 2023."
+      },
+      {
+        "screen": "The results",
+        "say": "In that trial, screening supported by AI found at least as many cancers as the standard approach with two human readers, while substantially reducing the reading workload for radiologists. Studies like this are promising, but researchers continue to follow up, to check longer-term outcomes, like cancers that appear between screens."
+      },
+      {
+        "screen": "Skin and tissue",
+        "say": "AI is also being tested on photos of skin, to help spot possible skin cancers, and on slides of tissue in pathology labs. Some of these tools are approved in some countries, and many are still in research. Results in the lab don't always hold up in the real world, so careful trials matter."
+      },
+      {
+        "chapter": "Writing notes",
+        "screen": "AI scribes",
+        "say": "One of the fastest-growing uses isn't about diagnosis at all. It's paperwork. Doctors and nurses can spend a large part of their day typing notes. AI scribes, sometimes called ambient scribes, listen to a consultation, with the patient's permission, and draft the clinical note automatically."
+      },
+      {
+        "screen": "Pros and cons",
+        "say": "Many clinicians say these tools reduce their admin load and let them focus on the patient rather than the screen. But the notes still need checking, because speech recognition and summarising can introduce errors, and a wrong detail in a medical record can matter. Privacy and consent also need careful handling."
+      },
+      {
+        "chapter": "Predicting risk",
+        "screen": "Early warnings",
+        "say": "Hospitals also use AI to predict risk. Systems look at data in electronic health records, like vital signs and lab results, and warn staff when a patient might be getting worse, or might develop a serious condition like sepsis, a dangerous reaction to infection."
+      },
+      {
+        "screen": "When it disappointed",
+        "say": "These tools can help, but they don't always work as well as hoped. In 2021, researchers published an independent study in JAMA Internal Medicine of a widely used sepsis prediction model. They found it missed many patients with sepsis and generated a lot of alerts, performing worse than its developer had reported."
+      },
+      {
+        "screen": "The lesson",
+        "say": "The lesson is important. A model that works well in one hospital, or in the developer's own tests, may perform differently somewhere else, with different patients, equipment and ways of recording data. That's why independent testing and ongoing monitoring matter so much in healthcare."
+      },
+      {
+        "screen": "Alert fatigue",
+        "say": "There's a human side too. If a system sends too many false alarms, busy staff start to ignore it. This is called alert fatigue. So a useful prediction tool isn't just accurate. It has to fit into how doctors and nurses actually work, and tell them something they can act on."
+      },
+      {
+        "chapter": "New drugs",
+        "screen": "Proteins and molecules",
+        "say": "AI is also changing medical research. In 2020 and 2021, DeepMind's AlphaFold made a huge leap in predicting the 3D shapes of proteins, which helps scientists understand diseases and design drugs. Its database now includes predicted structures for a vast number of proteins, freely available to researchers."
+      },
+      {
+        "screen": "Drug discovery",
+        "say": "Companies are also using AI to suggest new molecules, predict how they'll behave, and choose which ones to test. Several drug candidates discovered with heavy use of AI have entered human trials. But making medicines is slow, and whether AI-designed drugs succeed more often in trials is still being answered."
+      },
+      {
+        "screen": "Running hospitals",
+        "say": "AI also helps with less glamorous jobs that still matter: predicting how many beds a hospital will need, scheduling operating theatres, spotting likely missed appointments, and handling insurance and billing paperwork. These uses rarely make headlines, but they can save staff time and money, which matters for every patient waiting in a queue."
+      },
+      {
+        "chapter": "Chatbots and you",
+        "screen": "Asking a chatbot",
+        "say": "Then there's the AI many people use directly: asking a chatbot about symptoms, test results or medication. Large language models can explain medical terms in plain English, and help you prepare questions for an appointment. That can be genuinely useful."
+      },
+      {
+        "screen": "Exam scores",
+        "say": "You may have seen headlines about AI passing medical exams. Some large language models do score highly on medical exam questions. But passing a multiple choice exam is very different from caring for a real patient, with incomplete information and real consequences."
+      },
+      {
+        "screen": "The risks",
+        "say": "But chatbots can also be confidently wrong, miss warning signs, or give advice that doesn't fit your situation. They don't examine you, and they may not know your history. Use them to understand and prepare, not to diagnose yourself or change treatment. And in an emergency, contact emergency services, not a chatbot."
+      },
+      {
+        "chapter": "Privacy",
+        "screen": "Your data",
+        "say": "Health information is some of the most sensitive data there is. Before typing your medical details into any AI tool, check who runs it, how your data is stored, and whether it's used for training. Tools provided by your health service usually have stricter rules than general consumer apps."
+      },
+      {
+        "chapter": "Bias",
+        "screen": "Fair for everyone?",
+        "say": "There's also the question of fairness. If a model is trained mostly on data from certain groups, it may work less well for others, for example on different skin tones in dermatology, or different populations in risk prediction. Good developers test performance across groups, and report the results."
+      },
+      {
+        "screen": "Who is responsible?",
+        "say": "And there's the question of responsibility. If an AI tool contributes to a mistake, who is responsible: the doctor, the hospital, or the company that built it? Laws and professional rules are still catching up. For now, in most settings, the clinician using the tool remains responsible for the decision."
+      },
+      {
+        "chapter": "Questions to ask",
+        "screen": "A checklist",
+        "say": "So if you hear that AI is being used in your care, here are good questions to ask. What does the AI do? Has it been approved or independently tested? Does a person check its output? How well does it work for people like me? And how is my data being used?"
+      },
+      {
+        "screen": "The big picture",
+        "say": "Here's the big picture. AI in healthcare is real, useful, and growing, especially for reading images, screening, and reducing paperwork. But medicine is high stakes. The best uses today keep skilled people in charge, with AI as a tireless assistant that helps them see more and spend more time with patients."
+      },
+      {
+        "screen": "Your turn",
+        "say": "Has AI been part of your healthcare yet, maybe a scan, an app, or an AI scribe? Tell me about it in the comments."
+      },
+      {
+        "screen": "Thanks for watching",
+        "say": "If you found this useful, subscribe to AI Field Notes for more plain-English explainers on how AI shows up in everyday life. Thanks for watching."
+      }
+    ]
+  },
+  {
+    "id": "lf21-open-source-ai-explained",
+    "format": "landscape",
+    "pillar": "AI Explained",
+    "footer": "AI Field Notes · Open source AI · Narrated with an AI voice",
+    "title": "Open Source AI Explained: Open Weights, Licences and Why It Matters",
+    "thumbnail": {
+      "text": "Open source AI, explained",
+      "kicker": "Plain-English guide",
+      "tag": "Weights · Licences · Risks"
+    },
+    "description": "What does it mean when an AI model is called open source? This plain-English guide explains the difference between open weights and fully open source AI, what is actually inside a model you can download, how licences work, examples from Meta's Llama to Mistral, DeepSeek and others, why people run open models, the safety debate over releasing them, and how to choose between open and closed AI.\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- Open Source Initiative, The Open Source AI Definition 1.0 (October 2024)\n- Meta, Llama 2 announcement and licence (July 2023)\n- Mistral AI, Mistral 7B announcement (September 2023)\n- DeepSeek, DeepSeek-R1 release (January 2025)\n- OpenAI, gpt-oss announcement (August 2025)\n\nIMPORTANT\nLicences change, and each model has its own terms. Always read the licence of the specific model version you plan to use, especially for business use.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #OpenSourceAI #AIexplained",
+    "tags": [
+      "open source AI",
+      "open weights",
+      "open source vs closed AI",
+      "AI model licences",
+      "Llama",
+      "Mistral",
+      "DeepSeek",
+      "local AI",
+      "AI explained",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "What does open mean?",
+        "screen": "Open, or not?",
+        "say": "You've probably seen AI models described as open source. Meta's Llama, Mistral's models, DeepSeek, and many more. You can download them, run them on your own computer, and build them into your own apps. But what does open actually mean for an AI model? It's more complicated, and more interesting, than it sounds."
+      },
+      {
+        "screen": "This video",
+        "say": "In this video, we'll look at what's inside an AI model you can download, the difference between open weights and truly open source, how licences work, why people use open models, the safety debate, and how to decide whether open or closed AI is right for you."
+      },
+      {
+        "chapter": "Open source software",
+        "screen": "The original idea",
+        "say": "Let's start with ordinary software. Open source software is software whose source code is publicly available, under a licence that lets anyone use, study, change and share it. Linux, Firefox and countless tools that run the internet are open source. The idea is decades old, and it's well defined."
+      },
+      {
+        "screen": "AI is different",
+        "say": "But an AI model isn't just code. To build one, you need training code, a huge training dataset, and a lot of computing power. The result of training is a set of weights: billions of numbers that hold everything the model learned. You need the weights to run the model."
+      },
+      {
+        "screen": "Three ingredients",
+        "say": "So you can think of an AI model as having three main ingredients: the code that trains and runs it, the data it learned from, and the weights that training produced. Different releases share different combinations of these. And that's where the confusion around the word open comes from."
+      },
+      {
+        "chapter": "Open weights",
+        "screen": "What you download",
+        "say": "When most companies release an open model, they publish the weights, plus some code to run them. That's called an open weights model. You can download it, run it, and fine-tune it on your own data. That's genuinely useful. But you usually don't get the training data, or all the details of how it was trained."
+      },
+      {
+        "screen": "Why it matters",
+        "say": "Why does that matter? Without the training data, you can't fully study what the model learned, check it for copyrighted or harmful material, or rebuild it from scratch. It's a bit like getting a finished cake and the oven settings, but not the recipe or the list of ingredients."
+      },
+      {
+        "screen": "A definition",
+        "say": "In October 2024, the Open Source Initiative, the organisation that maintains the widely used definition of open source software, published version one of an Open Source AI Definition. It says that to count as open source, a system should share its weights and code, along with enough detailed information about its training data for someone to build a substantially similar system."
+      },
+      {
+        "screen": "Few qualify",
+        "say": "By that standard, many popular open models don't fully qualify. Some research groups release fully open models, including training data and code, so others can study and reproduce them. But many well-known models are open weights, often with extra licence restrictions."
+      },
+      {
+        "screen": "Fully open",
+        "say": "Examples include the OLMo models from the Allen Institute for AI, which publish their training data, code and detailed training records. Fully open releases like these are especially valuable to scientists, because they let people study every step of how a model was made."
+      },
+      {
+        "chapter": "Licences",
+        "screen": "Read the terms",
+        "say": "That brings us to licences, which matter a lot. Some models use standard, permissive open source licences, like Apache 2.0 or MIT. These let you use the model for almost anything, including commercial products, with few conditions. Mistral's first model, Mistral 7B, released in September 2023, used Apache 2.0."
+      },
+      {
+        "screen": "Custom licences",
+        "say": "Others use custom licences written by the company. Meta's Llama 2, released in July 2023, allowed commercial use, but with conditions, including an acceptable use policy and extra terms for companies with very large numbers of users. Licences like this are more open than a closed model, but they're not open source in the traditional sense."
+      },
+      {
+        "screen": "Check versions",
+        "say": "Licences can also change between versions of the same model family. So always check the licence for the exact model version you're using, especially if you're building a product or a business on it."
+      },
+      {
+        "screen": "Get advice",
+        "say": "If you're unsure what a licence allows, especially for a business, ask someone with legal knowledge. Licences can include rules about how you name your product, which uses are forbidden, and what you must tell users. Getting it wrong can be expensive."
+      },
+      {
+        "chapter": "Key releases",
+        "screen": "A quick history",
+        "say": "The open model movement has grown fast. In early 2023, Meta's original LLaMA was released to researchers, and its weights quickly leaked online. That sparked a wave of experiments, as hobbyists and researchers fine-tuned it and got it running on laptops and even phones."
+      },
+      {
+        "screen": "Catching up",
+        "say": "Since then, open models have improved quickly. In January 2025, the Chinese company DeepSeek released DeepSeek-R1, a reasoning model, under the MIT licence, and its strong results drew huge attention. In August 2025, OpenAI released open weights models called gpt-oss under Apache 2.0, its first open weights language models since GPT-2."
+      },
+      {
+        "screen": "Where to find them",
+        "say": "Today, platforms like Hugging Face host a vast number of models and variations, from tiny ones that run on a phone, to giants that need a data centre. Tools like Ollama and LM Studio make it easy to download and run many of them on your own computer."
+      },
+      {
+        "screen": "Sizes and versions",
+        "say": "When you browse these sites, you'll see the same model in many versions. There are different sizes, like seven billion or seventy billion parameters. There are base models, and chat models that were trained further to follow instructions. And there are compressed, or quantized, versions that run on smaller computers, with a small loss in quality."
+      },
+      {
+        "chapter": "Why use open?",
+        "screen": "Privacy and control",
+        "say": "So why would you choose an open model? The biggest reason is control. You can run it on your own computer or your own servers, so your data doesn't have to go to an outside company. For sensitive work, or places with strict data rules, that can be decisive."
+      },
+      {
+        "screen": "More reasons",
+        "say": "Open models can also be cheaper at scale, work offline, and be fine-tuned for a specific job, like a particular language, a company's writing style, or a specialist field. And because they're widely available, researchers can study them, test them for problems, and build on each other's work."
+      },
+      {
+        "screen": "No surprises",
+        "say": "There's also stability. A cloud AI service can change or retire its model without much notice, which can break your app. A downloaded model stays exactly the same until you decide to change it."
+      },
+      {
+        "screen": "Fine-tuning",
+        "say": "Fine-tuning is a big part of the appeal. With a few thousand good examples, a business can teach an open model its own format or tone, and the result stays under its control. Communities also share fine-tuned versions for particular languages and tasks, which is one reason open models spread so quickly."
+      },
+      {
+        "chapter": "The downsides",
+        "screen": "Trade-offs",
+        "say": "But there are trade-offs. The very largest and most capable models are often closed. Running a big open model yourself needs powerful hardware and technical skill. And you're responsible for security, updates, and safety filters that a cloud provider would otherwise handle."
+      },
+      {
+        "screen": "Hidden behaviour",
+        "say": "And because you usually can't see the training data, you can't be completely sure what a model learned. It may carry biases, outdated information, or behaviour its creators didn't notice. Test any model carefully on your own tasks before relying on it."
+      },
+      {
+        "chapter": "The safety debate",
+        "screen": "Can't take it back",
+        "say": "Open models are also at the centre of a big safety debate. Once weights are published, they can't be recalled. Anyone can fine-tune a model to remove its safety training, and use it for things the creators didn't intend, like generating spam, scams or harmful content."
+      },
+      {
+        "screen": "Both sides",
+        "say": "Supporters of open models argue that openness lets many more people find and fix problems, prevents a few companies from controlling powerful technology, and that most risks come from how AI is used, not from the weights themselves. Critics argue that as models get more capable, some should not be released openly. Both sides include serious researchers."
+      },
+      {
+        "screen": "In practice",
+        "say": "In practice, many companies now test models for dangerous capabilities before deciding whether to release the weights. Governments are also paying attention, and rules about the most powerful models are still developing in different countries."
+      },
+      {
+        "screen": "Not just big tech",
+        "say": "Open models also matter for countries, universities and smaller companies that can't afford to train their own models from scratch. Building on open weights lets them create AI for their own languages and needs, rather than relying entirely on a few large technology companies."
+      },
+      {
+        "chapter": "How to choose",
+        "screen": "Open or closed?",
+        "say": "So how do you choose? If you want the most capable model with the least effort, a closed cloud service is often easiest. If privacy, cost at scale, offline use or customisation matter most, an open weights model may be better. Many organisations use both, choosing for each task."
+      },
+      {
+        "screen": "The big idea",
+        "say": "Here's the big idea. Open AI models come in shades. Open weights let you run and adapt a model. Fully open source also shares the training data and process. Licences decide what you're allowed to do. Know which kind you're using, read the terms, and test it on your own tasks."
+      },
+      {
+        "screen": "Your turn",
+        "say": "Do you run any AI models on your own computer? Tell me which ones in the comments, what you use them for, and whether you'd ever go back to only using cloud AI."
+      },
+      {
+        "screen": "Thanks for watching",
+        "say": "If this helped, subscribe to AI Field Notes for more plain-English explainers about how AI really works, and how to use it well. Thanks for watching."
+      }
+    ]
+  }
+]

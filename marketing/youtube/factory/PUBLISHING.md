@@ -394,3 +394,227 @@ Review notes: script 095 and its description were reworded so the narrator voice
 | TP10 | The Computer That Beat Jeopardy!'s Greatest Champions (5:30) | https://www.youtube.com/watch?v=6UyZ1VN7gE4 |
 
 Both arrived with tags intact. All 42 videos from batches 06–08 are now public. Further YouTube uploads need batch 09 written and approved.
+
+## Batch 09: drafted 16 Dec 2026, waiting for approval
+
+10 Shorts (097–106, `videos/batch-09.json`) and 5 long-form videos (`videos/longform-05.json`: lf07 prompting guide, lf08 run AI locally, lf09 AI image generators; `videos/longform-06.json`: tp11 Netflix Prize, tp12 DARPA Grand Challenge). All long-form scripts are about 8 minutes or longer at roughly 160 words per minute.
+
+Proposed schedule once approved (vidIQ allows 10 YouTube uploads a day):
+- Day 1: 097–104, lf07, tp11
+- Day 2: 105, 106, lf08, lf09, tp12
+
+### Batch 09: approved 17 Dec 2026, day 1 published 17 Dec
+
+All public, Science & Technology. The worker restarted mid-run, so the run finished at about 13:22 UTC instead of 08:05. All 10 tags were checked and none were dropped. tp12 was lengthened to 8:05 before upload so it passes 8 minutes.
+
+| ID | Video |
+|---|---|
+| 097 | https://www.youtube.com/watch?v=kZVu6XKk3qI |
+| 098 | https://www.youtube.com/watch?v=VpXpncah8Os |
+| 099 | https://www.youtube.com/watch?v=GcvPEJVwWrs |
+| 100 | https://www.youtube.com/watch?v=et8gRkDtUu0 |
+| 101 | https://www.youtube.com/watch?v=__EY41gtu4Y |
+| 102 | https://www.youtube.com/watch?v=PMsoXyB2HuU |
+| 103 | https://www.youtube.com/watch?v=dF4ncGwt1yA |
+| 104 | https://www.youtube.com/watch?v=N4OMVH0yetY |
+| lf07 (8:28) | https://www.youtube.com/watch?v=PtdclWU-8R8 |
+| tp11 (8:05) | https://www.youtube.com/watch?v=MuDre51ewto |
+
+### Batch 09: day 2 published 19 Dec (01:38 UTC)
+
+The 18 Dec 08:05 UTC run was cut short when the worker restarted: only 105 started, and the other four went out about 17 hours late after a retry. Short 106 arrived with no tags; its 6 tags were re-added. The other four kept their tags.
+
+| ID | Video |
+|---|---|
+| 105 | https://www.youtube.com/watch?v=lxS0Jbf8di0 |
+| 106 | https://www.youtube.com/watch?v=sNKoFcR4HXU |
+| lf08 (8:06) | https://www.youtube.com/watch?v=wqYosuZz4YI |
+| lf09 (8:26) | https://www.youtube.com/watch?v=YsWTrx0TI1A |
+| tp12 (8:06) | https://www.youtube.com/watch?v=G6wZ-SGCWjw |
+
+Batch 09 is complete: all 15 videos are public.
+
+## Batch 10: drafted 17 Dec 2026, waiting for approval
+
+10 Shorts (107–116, `videos/batch-10.json`) and 5 long-form videos (`videos/longform-07.json`: lf10 AI for small business, lf11 how AI agents work, lf12 recommendation algorithms; `videos/longform-08.json`: tp13 the Perceptron, tp14 Microsoft Tay). Every long-form script is 1,339–1,409 words, about 8:20–8:50 at roughly 160 words per minute.
+
+Proposed schedule once approved (18 Dec is taken by batch 09 day 2):
+- Day 1 (first day after approval): 107–114, lf10, tp13
+- Day 2: 115, 116, lf11, lf12, tp14
+
+### Batch 10: approved 19 Dec 2026, uploaded as drafts
+
+All 15 rendered and uploaded to vidIQ as public YouTube drafts (Science & Technology). The five long-form videos have thumbnails. Rendered lengths: Shorts 43–49 s; lf10 8:02, lf11 8:02, lf12 8:05, tp13 8:39, tp14 8:05. tp13's series list stops at Ep 13, because Ep 14 goes out a day later.
+
+Scheduled publishing:
+- 19 Dec 08:05 UTC: 107–114, lf10, tp13
+- 20 Dec 08:05 UTC: 115, 116, lf11, lf12, tp14
+
+### Batch 10: day 1 published 19 Dec (13:19 UTC)
+
+The 08:05 UTC run was cut short when the worker restarted: only 107 started. The other nine were retried and went out at about 13:19 UTC. All 10 kept their tags.
+
+| ID | Video |
+|---|---|
+| 107 | https://www.youtube.com/watch?v=omTUJof5wyg |
+| 108 | https://www.youtube.com/watch?v=YelpbY0lTaM |
+| 109 | https://www.youtube.com/watch?v=peIsyQkZ8KM |
+| 110 | https://www.youtube.com/watch?v=u--GkvZe5Xo |
+| 111 | https://www.youtube.com/watch?v=xC29wvnVg1U |
+| 112 | https://www.youtube.com/watch?v=gaIwf5p_S3E |
+| 113 | https://www.youtube.com/watch?v=NT1JMaF6Tw4 |
+| 114 | https://www.youtube.com/watch?v=i6kvB1CQbiE |
+| lf10 (8:02) | https://www.youtube.com/watch?v=DAccaFSQlwY |
+| tp13 (8:40) | https://www.youtube.com/watch?v=VE6BwU9TKro |
+
+### Batch 10: day 2 published 20 Dec (08:41 UTC)
+
+All five were published one at a time and went out on schedule. All kept their tags.
+
+| ID | Video |
+|---|---|
+| 115 | https://www.youtube.com/watch?v=1R_QLaG_ZZQ |
+| 116 | https://www.youtube.com/watch?v=zkesRM3uHyg |
+| lf11 (8:03) | https://www.youtube.com/watch?v=qq_-uLTrrRA |
+| lf12 (8:05) | https://www.youtube.com/watch?v=7uVeu1_sP2g |
+| tp14 (8:06) | https://www.youtube.com/watch?v=eE188rLiBRw |
+
+Batch 10 is complete: all 15 videos are public.
+
+## Batch 11: drafted 20 Dec 2026, waiting for approval
+
+10 Shorts (117–126, `videos/batch-11.json`) and 5 long-form videos (`videos/longform-09.json`: lf13 learn faster with AI, lf14 deepfakes and AI scams, lf15 the hardware behind AI; `videos/longform-10.json`: tp15 the Dartmouth workshop, tp16 Siri). Shorts are 127–140 words (about 45–50 s). Every long-form script is 1,370–1,397 words, so each should render at just over 8 minutes.
+
+Proposed schedule once approved:
+- Day 1 (first day after approval): 117–124, lf13, tp15
+- Day 2: 125, 126, lf14, lf15, tp16
+
+tp15's series list stops at Ep 15, and its outro previews Ep 16, which goes out the next day.
+
+### Batch 11: approved 20 Dec 2026, uploaded as drafts
+
+All 15 rendered and uploaded to vidIQ as public YouTube drafts (Science & Technology). The five long-form videos have thumbnails. lf13 first rendered at 7:59.9, so one segment was added to lf13 and lf14 and both were re-rendered. Rendered lengths: Shorts 49–55 s; lf13 8:14, lf14 8:16, lf15 8:10, tp15 8:32, tp16 8:16. tp15's series list stops at Ep 15, because Ep 16 goes out a day later.
+
+Scheduled publishing (today's 10-upload limit was already half used by batch 10 day 2):
+- 21 Dec 08:05 UTC: 117–124, lf13, tp15
+- 22 Dec 08:05 UTC: 125, 126, lf14, lf15, tp16
+
+## Batch 12: drafted 20 Dec 2026, waiting for approval
+
+10 Shorts (127–136, `videos/batch-12.json`) and 5 long-form videos (`videos/longform-11.json`: lf16 AI at work safely, lf17 how self-driving cars work, lf18 what AI still can't do; `videos/longform-12.json`: tp17 Google Translate goes neural, tp18 AlphaZero). Shorts are 111–138 words. Long-form scripts are 1,474–1,519 words, longer than batch 11, because the voice reads at about 175 words a minute and lf13 first came out under 8 minutes.
+
+Proposed schedule once approved (21 and 22 Dec are batch 11):
+- Day 1 (23 Dec): 127–134, lf16, tp17
+- Day 2 (24 Dec): 135, 136, lf17, lf18, tp18
+
+tp17's series list stops at Ep 17, and its outro previews Ep 18, which goes out the next day.
+
+### Batch 12: approved 20 Dec 2026, uploaded as drafts
+
+All 15 rendered and uploaded to vidIQ as public YouTube drafts (Science & Technology). The five long-form videos have thumbnails. Rendered lengths: Shorts 42–53 s; lf16 8:43, lf17 9:10, lf18 8:45, tp17 9:43, tp18 9:27.
+
+The owner chose to use the spare slots on 22 Dec, which batch 11 day 2 only half fills. This replaces the proposed 23/24 Dec schedule above:
+- 22 Dec about 08:20 UTC (after batch 11 day 2): lf16, tp17, 127, 128, 129
+- 23 Dec 08:05 UTC: 130–136, lf17, lf18, tp18
+
+tp17 still goes out a day ahead of tp18.
+
+## Batch 13: drafted 20 Dec 2026, waiting for approval
+
+10 Shorts (137–146, `videos/batch-13.json`) and 5 long-form videos (`videos/longform-13.json`: lf19 research with AI without getting fooled, lf20 AI in healthcare today, lf21 open source AI explained; `videos/longform-14.json`: tp19 GPT-2 "too dangerous to release", tp20 Stable Diffusion's open release). Shorts are 121–138 words. Long-form scripts are 1,487–1,505 words.
+
+Proposed schedule once approved (21–23 Dec are full):
+- 24 Dec 08:05 UTC: 137–144, lf19, tp19
+- 25 Dec 08:05 UTC: 145, 146, lf20, lf21, tp20
+
+tp19's series list stops at Ep 19, and its outro previews Ep 20, which goes out the next day.
+
+### Batch 13: approved 21 Dec 2026, uploaded as drafts
+
+The owner approved the scripts and the schedule. All 15 were rendered, uploaded to vidIQ (status ready) and saved as YouTube drafts, with custom thumbnails on the 5 long-form videos. Draft IDs are in `out/b13-drafts.txt`.
+
+| ID | Length |
+|---|---|
+| 137 | 0:49 |
+| 138 | 0:51 |
+| 139 | 0:47 |
+| 140 | 0:47 |
+| 141 | 0:50 |
+| 142 | 0:49 |
+| 143 | 0:57 |
+| 144 | 0:48 |
+| 145 | 0:49 |
+| 146 | 0:45 |
+| lf19 | 8:43 |
+| lf20 | 9:13 |
+| lf21 | 9:00 |
+| tp19 | 9:06 |
+| tp20 | 9:20 |
+
+Scheduled publishing (one at a time, tags checked after):
+- 24 Dec 08:05 UTC: 137–144, lf19, tp19
+- 25 Dec 08:05 UTC: 145, 146, lf20, lf21, tp20
+
+### Batch 11: day 1 published 21 Dec (09:08 UTC)
+
+The scheduled run started at 08:05 UTC. A worker restart slowed it down, but all 10 were published one at a time and went out at about 09:08 UTC. All kept their tags.
+
+| ID | Video |
+|---|---|
+| 117 | https://www.youtube.com/watch?v=ATUqjCQksFk |
+| 118 | https://www.youtube.com/watch?v=l2VqaVEUXF8 |
+| 119 | https://www.youtube.com/watch?v=9MKhU9n4UAE |
+| 120 | https://www.youtube.com/watch?v=tKvHmNHXgps |
+| 121 | https://www.youtube.com/watch?v=E8sq-J2h2f0 |
+| 122 | https://www.youtube.com/watch?v=fOmyrb6TsEU |
+| 123 | https://www.youtube.com/watch?v=EUKWczedtOc |
+| 124 | https://www.youtube.com/watch?v=ubBXmoiV17k |
+| lf13 (8:14) | https://www.youtube.com/watch?v=2WEr7-_Bzas |
+| tp15 (8:32) | https://www.youtube.com/watch?v=mSzdMdbQBXw |
+
+## Batch 14: drafted 21 Dec 2026, waiting for approval
+
+10 Shorts (147–156, `videos/batch-14.json`) and 5 long-form videos (`videos/longform-15.json`: lf22 write with AI and keep your voice, lf23 how AI is changing search, lf24 how AI understands images; `videos/longform-16.json`: tp21 DeepMind's Atari agent, tp22 the Google Brain cat experiment). Shorts are 119–138 words. Long-form scripts are 1,480–1,508 words.
+
+Proposed schedule once approved (21–25 Dec are full):
+- 26 Dec 08:05 UTC: 147–154, lf22, tp21
+- 27 Dec 08:05 UTC: 155, 156, lf23, lf24, tp22
+
+tp21's series list stops at Ep 21, and its outro previews Ep 22, which goes out the next day.
+
+### Batch 14: approved 21 Dec 2026, uploaded as drafts
+
+The owner approved the scripts and the schedule. All 15 were rendered, uploaded to vidIQ (status ready) and saved as YouTube drafts, with custom thumbnails on the 5 long-form videos. Draft IDs are in `out/b14-drafts.txt`.
+
+| ID | Length |
+|---|---|
+| 147 | 0:49 |
+| 148 | 0:51 |
+| 149 | 0:47 |
+| 150 | 0:49 |
+| 151 | 0:43 |
+| 152 | 0:47 |
+| 153 | 0:49 |
+| 154 | 0:48 |
+| 155 | 0:44 |
+| 156 | 0:47 |
+| lf22 | 8:44 |
+| lf23 | 8:43 |
+| lf24 | 9:18 |
+| tp21 | 8:56 |
+| tp22 | 8:54 |
+
+Scheduled publishing (one at a time, tags checked after):
+- 26 Dec 08:05 UTC: 147–154, lf22, tp21
+- 27 Dec 08:05 UTC: 155, 156, lf23, lf24, tp22
+
+## Batch 15: drafted 22 Dec 2026, waiting for approval
+
+10 Shorts (157–166, `videos/batch-15.json`) and 5 long-form videos (`videos/longform-17.json`: lf25 learn to code with AI, lf26 how voice assistants work, lf27 how AI video generators work; `videos/longform-18.json`: tp23 word2vec, tp24 Libratus and poker AI). Shorts are 111–135 words. Long-form scripts are 1,475–1,509 words.
+
+Proposed schedule once approved (fills the spare slots on 25 and 27 Dec):
+- 25 Dec 08:20 UTC: 157, 158, 159, lf25, tp23
+- 27 Dec 08:20 UTC: 160, 161, 162, lf26, tp24
+- 28 Dec 08:05 UTC: 163, 164, 165, 166, lf27
+
+tp24's series list stops at Ep 24, and tp23's outro previews Ep 24.

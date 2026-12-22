@@ -1,0 +1,299 @@
+[
+  {
+    "id": "tp15-dartmouth-1956",
+    "format": "landscape",
+    "pillar": "AI Turning Points",
+    "footer": "AI Turning Points · Episode 15 · Narrated with an AI voice",
+    "title": "The Summer Workshop That Named AI",
+    "thumbnail": {
+      "text": "Naming a new field",
+      "kicker": "AI Turning Points · Episode 15",
+      "tag": "Dartmouth, 1956"
+    },
+    "description": "In 1955, four researchers asked for funding to spend a summer working out how to make machines think, and in their proposal they used a new name: artificial intelligence. The Dartmouth workshop of 1956 didn't build a thinking machine, but it gave the field its name, its first community, and an optimism that shaped the next seventy years. This is the story of the summer that named AI.\n\nAI TURNING POINTS (series)\nEp 1: The Move That Broke the Best Human Player Alive\nEp 2: The 1966 Chatbot People Couldn't Stop Confiding In\nEp 3: The Paper With a Joke Title That Built Modern AI\nEp 4: How an Amateur Beat a Superhuman AI\nEp 5: The Day a Computer Beat the World Chess Champion\nEp 6: The Bedroom Experiment That Started the AI Boom\nEp 7: The Question That Started AI\nEp 8: The Research Preview That Started the AI Race\nEp 9: The 50-Year Puzzle That AlphaFold Took On\nEp 10: The Computer That Beat Jeopardy!'s Greatest Champions\nEp 11: The Million-Dollar Contest to Predict Your Movie Taste\nEp 12: The Desert Race Where Every Robot Car Failed\nEp 13: The 1958 Machine That Promised a Thinking Computer\nEp 14: The Chatbot Microsoft Shut Down in 16 Hours\nEp 15: The Summer Workshop That Named AI (this video)\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- McCarthy, Minsky, Rochester and Shannon, \"A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence\" (31 August 1955)\n- McCarthy, Minsky, Rochester and Shannon, reprinted in AI Magazine 27(4) (2006)\n- Moor, \"The Dartmouth College Artificial Intelligence Conference: The Next Fifty Years\", AI Magazine 27(4) (2006)\n- Newell and Simon, \"The logic theory machine: A complex information processing system\", IRE Transactions on Information Theory (1956)\n- Dartmouth College, Artificial Intelligence Coined at Dartmouth\n- McCorduck, Machines Who Think (2nd edition, 2004)\n\nSubscribe for the next AI Turning Points episode.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #AIhistory #ArtificialIntelligence",
+    "tags": [
+      "Dartmouth workshop 1956",
+      "who coined artificial intelligence",
+      "John McCarthy",
+      "Marvin Minsky",
+      "Claude Shannon",
+      "Logic Theorist",
+      "history of AI",
+      "birth of AI",
+      "AI history",
+      "AI Turning Points"
+    ],
+    "segments": [
+      {
+        "chapter": "A funding request",
+        "screen": "Summer, 1955",
+        "say": "In the summer of 1955, a young maths professor at Dartmouth College in New Hampshire sat down to write a funding request. He wanted money to bring a small group of scientists together for a summer. And to describe what they'd work on, he used a phrase almost nobody had heard before: artificial intelligence."
+      },
+      {
+        "screen": "The name",
+        "say": "That professor was John McCarthy. The proposal was dated the thirty first of August, 1955. The workshop happened the following summer. It didn't produce a thinking machine. But it gave a new field its name, brought its founders into the same room, and set out an ambition that still drives AI today."
+      },
+      {
+        "screen": "This episode",
+        "say": "In this episode of AI Turning Points, we'll look at who wrote that proposal, what they hoped to achieve, what actually happened that summer, and why a workshop that missed its goals is still remembered as the birth of artificial intelligence."
+      },
+      {
+        "chapter": "The world in 1955",
+        "screen": "Giant calculators",
+        "say": "First, picture computing in 1955. Computers filled rooms, cost a fortune, and were used mainly for calculations: physics, code breaking, payroll. Only a handful of institutions had one. Most people thought of them as very fast adding machines, not as anything that might think."
+      },
+      {
+        "screen": "Ideas in the air",
+        "say": "But some ideas were in the air. In 1950, Alan Turing had asked whether machines could think, and proposed a test, which we covered in episode seven. Researchers were studying how brains might work like circuits. And a new field called information theory was showing that communication itself could be described with mathematics."
+      },
+      {
+        "screen": "Many names",
+        "say": "The trouble was that this work was scattered, with no shared name. People called it automata theory, cybernetics, complex information processing, or machine intelligence. McCarthy wanted a fresh label, and a fresh start, focused squarely on making machines do things that would need intelligence if a person did them."
+      },
+      {
+        "chapter": "Four organisers",
+        "screen": "The proposal",
+        "say": "McCarthy didn't write the proposal alone. His co-authors were Marvin Minsky, a young mathematician at Harvard, Nathaniel Rochester, who had designed IBM's first commercial scientific computer, and Claude Shannon of Bell Labs, the founder of information theory and already famous. Having Shannon's name on it helped open doors."
+      },
+      {
+        "screen": "The big claim",
+        "say": "The proposal made a bold claim. It said the study would proceed on the basis of the conjecture that every aspect of learning or any other feature of intelligence can in principle be so precisely described that a machine can be made to simulate it. That sentence is still quoted as the founding idea of AI."
+      },
+      {
+        "screen": "The topics",
+        "say": "It listed the problems they wanted to tackle: how to make computers use language, how machines might form abstractions and concepts, how a network of artificial neurons could be arranged, how machines could improve themselves, and the role of randomness and creativity. It reads a lot like a list of modern AI research areas."
+      },
+      {
+        "chapter": "One summer",
+        "screen": "A summer of optimism",
+        "say": "And then came the line that shows how optimistic they were. They wrote that they thought a significant advance could be made in one or more of these problems if a carefully selected group of scientists worked on it together for a summer. One summer, for problems that are still being worked on today."
+      },
+      {
+        "screen": "The budget",
+        "say": "They asked the Rockefeller Foundation for thirteen thousand five hundred dollars. The foundation was interested, but cautious. It granted seven thousand five hundred dollars, a little over half. So in the summer of 1956, the Dartmouth Summer Research Project on Artificial Intelligence went ahead on a smaller budget than planned."
+      },
+      {
+        "chapter": "Who came",
+        "screen": "The summer of 1956",
+        "say": "The workshop ran for several weeks in the summer of 1956. It wasn't a tidy conference where everyone arrived together. People came and went. McCarthy and Minsky were there, along with others including Ray Solomonoff, Oliver Selfridge, Trenchard More, and Arthur Samuel of IBM, who was teaching a computer to play checkers."
+      },
+      {
+        "screen": "Not a team",
+        "say": "The group never quite became the focused team McCarthy had imagined. Many attendees kept working on their own projects and came to discuss them. There was a lot of talk, argument and sharing of ideas, but not one big joint breakthrough. In that sense, the summer didn't deliver what the proposal promised."
+      },
+      {
+        "screen": "Real conversations",
+        "say": "Still, the conversations mattered. People who had worked alone, in different universities and companies, found others chasing the same questions. They argued about whether intelligence was best captured with logic and rules, or with networks that learn from examples, a debate that would shape AI for decades."
+      },
+      {
+        "chapter": "A working program",
+        "screen": "The Logic Theorist",
+        "say": "But two visitors brought something remarkable. Allen Newell and Herbert Simon, from what is now Carnegie Mellon University, working with programmer Cliff Shaw, had built a program called the Logic Theorist. It could prove theorems in mathematical logic, from Whitehead and Russell's famous book, Principia Mathematica."
+      },
+      {
+        "screen": "Reasoning as search",
+        "say": "The Logic Theorist proved dozens of those theorems, and for at least one it found a proof shorter than the one in the book. It worked by searching through possible steps, using rules of thumb to decide which paths looked promising. Search guided by such rules would become one of the core ideas of early AI."
+      },
+      {
+        "screen": "A quiet reception",
+        "say": "Surprisingly, the Logic Theorist didn't make a huge splash at the workshop itself. Accounts suggest others were more interested in their own approaches, and there was some disagreement about the name too. Newell and Simon preferred to talk about complex information processing. But artificial intelligence was the name that stuck."
+      },
+      {
+        "chapter": "What came next",
+        "screen": "Founding fathers",
+        "say": "The real impact came after the summer. The attendees went on to build the first major AI research labs. McCarthy and Minsky started an AI project at MIT. McCarthy later founded the Stanford AI Lab. Newell and Simon built a centre at Carnegie Mellon. For decades, these groups and their students shaped the field."
+      },
+      {
+        "screen": "New tools",
+        "say": "McCarthy also created the programming language Lisp in 1958, which became the main language of AI research for many years. Minsky became one of the most influential thinkers in the field. Samuel's checkers program helped popularise the term machine learning. And Shannon continued to shape how we think about information itself."
+      },
+      {
+        "screen": "Big promises",
+        "say": "The optimism spilled over. In the years after Dartmouth, leading researchers predicted that machines would soon match humans at many tasks, within a generation or less. Funding flowed in, especially from the US government. Early programs solved algebra problems, played games and proved theorems, and it seemed the predictions might come true."
+      },
+      {
+        "chapter": "Too hopeful",
+        "screen": "Reality check",
+        "say": "They didn't. Problems that looked easy, like understanding everyday language, recognising objects, or using common sense, turned out to be extraordinarily hard. Computers were slow and memory was tiny. When progress fell short of the promises, funding was cut, and the field went through periods of disappointment known as AI winters."
+      },
+      {
+        "screen": "Seventy years on",
+        "say": "And yet, look at that proposal's list of topics: language, concepts, neural networks, self-improvement, creativity. Today's AI systems work on almost every item on it. The methods turned out very different from what the founders expected, but the questions they wrote down in 1955 are still the questions that matter."
+      },
+      {
+        "chapter": "Fifty years later",
+        "screen": "AI at fifty",
+        "say": "In 2006, Dartmouth held a conference called AI at fifty to mark the anniversary. Several of the original attendees, including McCarthy and Minsky, returned to reflect on how far the field had come, and how much harder the problems had turned out to be than they imagined that first summer."
+      },
+      {
+        "screen": "Pioneers remembered",
+        "say": "By then, Claude Shannon and Allen Newell had died, and Herbert Simon too. McCarthy died in 2011 and Minsky in 2016. But they lived long enough to see computers beat the world chess champion, and to watch machine learning start to transform the field they had named."
+      },
+      {
+        "chapter": "The lesson",
+        "screen": "Why it matters",
+        "say": "So why does this summer matter? Because names matter. By calling it artificial intelligence, McCarthy gave scattered researchers a shared identity and a bold goal. That name attracted students, funding, and decades of effort. It also set expectations so high that disappointment was almost guaranteed."
+      },
+      {
+        "screen": "Hope and humility",
+        "say": "That tension, between huge ambition and the stubborn difficulty of intelligence, has followed AI ever since. Every new wave, from expert systems to today's chatbots, has brought predictions that the big goal is just around the corner. The Dartmouth story is a reminder to be excited, and humble, at the same time."
+      },
+      {
+        "screen": "A summer's legacy",
+        "say": "One summer, a small budget, a handful of researchers, and a lot of conversation. They didn't build a thinking machine. But they named the dream, and gave it the people who would spend their lives chasing it. That's why the summer of 1956 is a true turning point."
+      },
+      {
+        "screen": "Subscribe",
+        "say": "Sources are in the description. Next time on AI Turning Points: the phone assistant that put AI in your pocket. Subscribe so you don't miss it. Thanks for watching."
+      }
+    ]
+  },
+  {
+    "id": "tp16-siri",
+    "format": "landscape",
+    "pillar": "AI Turning Points",
+    "footer": "AI Turning Points · Episode 16 · Narrated with an AI voice",
+    "title": "The Phone Assistant That Put AI in Your Pocket",
+    "thumbnail": {
+      "text": "AI in your pocket",
+      "kicker": "AI Turning Points · Episode 16",
+      "tag": "Siri, 2011"
+    },
+    "description": "In October 2011, Apple showed a phone you could talk to. Siri began as part of a huge US military-funded research project, became a small start-up app, and was bought by Apple within weeks of launch. It put a voice assistant into millions of pockets, kicked off a race between tech giants, and set expectations that took over a decade to meet. This is the story of Siri.\n\nAI TURNING POINTS (series)\nEp 1: The Move That Broke the Best Human Player Alive\nEp 2: The 1966 Chatbot People Couldn't Stop Confiding In\nEp 3: The Paper With a Joke Title That Built Modern AI\nEp 4: How an Amateur Beat a Superhuman AI\nEp 5: The Day a Computer Beat the World Chess Champion\nEp 6: The Bedroom Experiment That Started the AI Boom\nEp 7: The Question That Started AI\nEp 8: The Research Preview That Started the AI Race\nEp 9: The 50-Year Puzzle That AlphaFold Took On\nEp 10: The Computer That Beat Jeopardy!'s Greatest Champions\nEp 11: The Million-Dollar Contest to Predict Your Movie Taste\nEp 12: The Desert Race Where Every Robot Car Failed\nEp 13: The 1958 Machine That Promised a Thinking Computer\nEp 14: The Chatbot Microsoft Shut Down in 16 Hours\nEp 15: The Summer Workshop That Named AI\nEp 16: The Phone Assistant That Put AI in Your Pocket (this video)\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- SRI International, history of CALO (Cognitive Assistant that Learns and Organizes) and Siri\n- DARPA, Personalized Assistant that Learns (PAL) program\n- Apple Newsroom, \"Apple Launches iPhone 4S, iOS 5 & iCloud\" (4 October 2011)\n- Reporting on Apple's acquisition of Siri Inc. (April 2010)\n- Apple Newsroom, Apple Intelligence announcement (June 2024)\n\nSubscribe for the next AI Turning Points episode.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #Siri #AIhistory",
+    "tags": [
+      "history of Siri",
+      "Siri iPhone 4S",
+      "SRI International Siri",
+      "DARPA CALO",
+      "voice assistant history",
+      "Apple Siri acquisition",
+      "virtual assistants",
+      "first AI assistant",
+      "AI history",
+      "AI Turning Points"
+    ],
+    "segments": [
+      {
+        "chapter": "Talk to your phone",
+        "screen": "October 2011",
+        "say": "On the fourth of October, 2011, Apple held an event in California to show off a new iPhone. The hardware upgrade was modest. But near the end, an Apple executive picked up the phone and simply talked to it. He asked about the weather, set reminders, and got answers back in a spoken voice."
+      },
+      {
+        "screen": "Meet Siri",
+        "say": "The feature was called Siri. Apple labelled it a beta, an unfinished test version. Still, for many people it was the first time a computer they owned seemed to understand ordinary speech and do something useful with it. It put a kind of artificial intelligence into millions of pockets almost overnight."
+      },
+      {
+        "screen": "This episode",
+        "say": "In this episode of AI Turning Points, we'll trace Siri back to a giant research project funded by the US military, follow its brief life as an independent app, and see how it started a race between the world's biggest tech companies. We'll also look at why it didn't live up to the hype for a long time."
+      },
+      {
+        "chapter": "A military project",
+        "screen": "DARPA and CALO",
+        "say": "Siri's story begins in 2003. DARPA, the US Defense Advanced Research Projects Agency, launched a program called Personalized Assistant that Learns. Its goal was software that could help people, such as military officers, manage information and tasks, and get better by learning from experience."
+      },
+      {
+        "screen": "CALO",
+        "say": "A big part of the work was led by SRI International, a research institute in California. The project was called CALO, short for Cognitive Assistant that Learns and Organizes. It brought together hundreds of researchers from universities and companies, working on everything from understanding language to scheduling meetings."
+      },
+      {
+        "screen": "Why it mattered",
+        "say": "CALO was ambitious, and much of it stayed in the lab. But it produced ideas and technology for an assistant that could understand what you wanted, break it into tasks, and use different services to get it done. Some of the researchers saw that this could be useful to everyone, not just the military."
+      },
+      {
+        "screen": "Grand ambitions",
+        "say": "It's worth pausing on how big the goal was. The researchers weren't trying to build a chatbot. They wanted an assistant that could watch how you worked, learn your preferences, and take care of routine tasks on its own. In many ways, that's the same goal today's AI agents are chasing."
+      },
+      {
+        "chapter": "A start-up",
+        "screen": "Siri Inc.",
+        "say": "In 2007, a group spun out of SRI to start a company. Its co-founders included Dag Kittlaus, Adam Cheyer, who had worked on CALO, and Tom Gruber. They named the company Siri. Their idea was a virtual personal assistant on your phone that could take a spoken request and get things done by connecting to online services."
+      },
+      {
+        "screen": "Do, not search",
+        "say": "The key idea was do engines, not search engines. Instead of typing keywords and getting a list of links, you'd say what you wanted, like book a table for two tonight, and the assistant would figure out which service to use and complete the task. It was a different way to think about using the internet."
+      },
+      {
+        "screen": "Personality",
+        "say": "The team also gave Siri a personality. It answered with humour, sometimes teasing, and occasionally refused silly requests with a joke. That was a deliberate choice. A bit of character made people want to keep talking to it, and made the technology feel friendlier and less like a database."
+      },
+      {
+        "screen": "The app",
+        "say": "In February 2010, Siri launched as a free app for the iPhone. It connected to dozens of services for restaurants, movies, taxis and more. It got attention from tech reviewers for feeling like a glimpse of the future, and for its slightly cheeky personality."
+      },
+      {
+        "chapter": "A phone call",
+        "screen": "Apple buys Siri",
+        "say": "Then, within weeks, Siri got a phone call from Steve Jobs. According to the founders' later accounts, Jobs called personally, wanting to talk. In April 2010, Apple acquired the company. The independent app was eventually shut down, and the team went to work building Siri into the iPhone itself."
+      },
+      {
+        "screen": "Into the iPhone",
+        "say": "Building Siri into the phone changed what it could do. It could set alarms, send messages, add calendar events and make calls, all by voice. Its speech recognition was widely reported to come from the company Nuance, and for factual questions it could pull answers from Wolfram Alpha."
+      },
+      {
+        "chapter": "The launch",
+        "screen": "iPhone 4S",
+        "say": "That brings us back to the fourth of October, 2011, and the launch of the iPhone 4S. The next day, the fifth of October, Steve Jobs died. Siri became one of the last major products he had championed. The phone went on sale later that month, and Siri became its headline feature."
+      },
+      {
+        "screen": "Instant hit",
+        "say": "People loved trying it. They asked Siri jokes, trick questions and deep philosophical puzzles, and shared its witty replies online. Talking to your phone went from science fiction to something people did on the bus. Siri also became a pop culture character, appearing in TV shows, comedy and adverts."
+      },
+      {
+        "chapter": "The limits",
+        "screen": "Not so smart",
+        "say": "But the reality was more limited than the magic of the first demos. Siri often misheard people, especially with strong accents or background noise. It needed an internet connection, and it could struggle when servers were busy. Outside its set of supported tasks, it often just offered to search the web."
+      },
+      {
+        "screen": "Scripted skills",
+        "say": "That's because, under the hood, early Siri wasn't a general intelligence. It recognised speech, then matched your request to one of many carefully built categories, each connected to a particular action or service. If your request fit a category, it worked well. If it didn't, Siri was stuck."
+      },
+      {
+        "screen": "Mixed reviews",
+        "say": "Reviews reflected that mix. Many praised Siri as a glimpse of the future, while others found it frustrating for daily use. Over the following years, Apple added more languages, more tasks, and eventually a way for apps from other developers to connect to it, but the basic design stayed similar."
+      },
+      {
+        "chapter": "The race",
+        "screen": "Everyone wants one",
+        "say": "Still, Siri changed the industry. Competitors rushed to respond. Google launched Google Now in 2012. Microsoft introduced Cortana in 2014. And later in 2014, Amazon released the Echo, a speaker with an assistant called Alexa, bringing voice assistants into kitchens and living rooms."
+      },
+      {
+        "screen": "Smart speakers",
+        "say": "Over the next few years, hundreds of millions of devices shipped with voice assistants: phones, speakers, cars, TVs and watches. Setting timers, playing music and checking the weather by voice became normal. Siri had opened the door, even if others sometimes moved faster through it."
+      },
+      {
+        "screen": "Privacy questions",
+        "say": "Voice assistants also raised new questions. Devices listening for a wake word made people worry about what was being recorded. In 2019, reports revealed that several companies, including Apple, had contractors listening to some recordings to improve quality. Apple paused the program, and later made it opt in."
+      },
+      {
+        "chapter": "A new wave",
+        "screen": "Chatbots arrive",
+        "say": "Then, in late 2022, everything shifted again. Chatbots built on large language models, like ChatGPT, showed that software could hold flexible conversations on almost any topic. Compared with these, the classic voice assistants suddenly felt rigid. People started asking why their phone assistant couldn't do the same."
+      },
+      {
+        "screen": "Siri rebuilt",
+        "say": "In June 2024, Apple announced Apple Intelligence, a set of new AI features, including a redesigned Siri with better language understanding and an option to pass some questions to ChatGPT. Apple said some of the more advanced personal Siri features would take longer to arrive."
+      },
+      {
+        "screen": "Full circle",
+        "say": "In a way, this brings Siri full circle. The CALO researchers dreamed of an assistant that understood what you meant, learned about you, and handled tasks across many services. Large language models finally make parts of that dream look achievable, more than twenty years after the project began."
+      },
+      {
+        "chapter": "Why it matters",
+        "screen": "The turning point",
+        "say": "So why is Siri a turning point? Not because it was the smartest AI of its time. It wasn't. It matters because it moved AI out of research labs and into everyday life. It made talking to a computer feel normal, and it showed tech companies that people wanted an assistant in their pocket."
+      },
+      {
+        "screen": "Expectations",
+        "say": "It also set expectations that took over a decade to meet. Siri's first demos promised an assistant that understood anything you asked. The technology wasn't ready. That gap between the demo and daily use is a pattern you'll see again and again in AI history, including right now."
+      },
+      {
+        "screen": "The lesson",
+        "say": "From a military research project to a quirky start-up app, to the feature that sold the iPhone 4S, Siri's journey shows how AI really reaches people: years of quiet research, a small team with a clear product idea, and then the scale of a giant company."
+      },
+      {
+        "screen": "Subscribe",
+        "say": "Sources are in the description. Subscribe for the next AI Turning Points episode, and tell me in the comments which moment in AI history you'd like me to cover next. Thanks for watching."
+      }
+    ]
+  }
+]

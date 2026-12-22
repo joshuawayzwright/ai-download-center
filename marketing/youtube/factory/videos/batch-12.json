@@ -1,0 +1,402 @@
+[
+  {
+    "id": "127-what-is-a-loss-function",
+    "pillar": "AI Explained",
+    "title": "What is a loss function? How AI knows it got it wrong #Shorts",
+    "description": "A loss function is a score that tells an AI model how wrong its answer was. Training is the process of nudging the model, step by step, to make that score smaller. Narrated with an AI voice.\n\n#AI #MachineLearning #AIexplained #Shorts",
+    "tags": [
+      "what is a loss function",
+      "loss function explained",
+      "how AI learns",
+      "gradient descent",
+      "machine learning basics",
+      "AI explained"
+    ],
+    "segments": [
+      {
+        "screen": "Wrong by how much?",
+        "say": "Every AI model learns from its mistakes. But first it needs to know how wrong it was. That's the job of a loss function."
+      },
+      {
+        "screen": "A score for mistakes",
+        "say": "A loss function compares the model's answer with the right answer and turns the gap into one number. Big mistake, big number."
+      },
+      {
+        "screen": "Example",
+        "say": "Say a model guesses a house will sell for five hundred thousand, and it sells for six hundred thousand. The loss measures that gap."
+      },
+      {
+        "screen": "Walking downhill",
+        "say": "Training then nudges the model's internal numbers in whichever direction makes the loss smaller. It's called gradient descent: walking downhill in fog, one small step at a time."
+      },
+      {
+        "screen": "Choose carefully",
+        "say": "The choice of loss function matters. It defines what the model is really trying to get good at."
+      },
+      {
+        "screen": "Remember",
+        "say": "So training an AI means making one number smaller, over and over. Follow for more AI explained."
+      }
+    ]
+  },
+  {
+    "id": "128-what-is-an-epoch",
+    "pillar": "AI Explained",
+    "title": "Epochs, batches and steps: how long AI training really takes #Shorts",
+    "description": "AI training is measured in steps, batches and epochs. An epoch means the model has seen every example in its training data once. Here's what the terms mean, in plain English. Narrated with an AI voice.\n\n#AI #MachineLearning #AIexplained #Shorts",
+    "tags": [
+      "what is an epoch",
+      "epoch vs batch",
+      "AI training explained",
+      "how AI is trained",
+      "machine learning terms",
+      "AI explained"
+    ],
+    "segments": [
+      {
+        "screen": "Training jargon",
+        "say": "When people talk about training AI, you'll hear three words: batch, step and epoch. Here's what they mean."
+      },
+      {
+        "screen": "Batch",
+        "say": "Models don't learn from one example at a time. They take a small group of examples, called a batch, and check how wrong they were."
+      },
+      {
+        "screen": "Step",
+        "say": "Each time the model updates itself after a batch, that's one step. Big training runs take a huge number of steps."
+      },
+      {
+        "screen": "Epoch",
+        "say": "An epoch means the model has seen every example in its training data once. Smaller models are often trained for many epochs over the same data."
+      },
+      {
+        "screen": "Too many?",
+        "say": "More isn't always better. Go round too many times and a model can memorise its examples instead of learning patterns. That's overfitting."
+      },
+      {
+        "screen": "Remember",
+        "say": "Batch, step, epoch: a small group, one update, one full pass. Follow for more AI explained."
+      }
+    ]
+  },
+  {
+    "id": "129-ai-explain-a-confusing-letter",
+    "pillar": "Practical AI",
+    "title": "Use AI to explain a confusing letter or bill, safely #Shorts",
+    "description": "AI chatbots are good at turning confusing letters, bills and forms into plain English. Remove personal details first, and check anything important with the organisation that sent it. Narrated with an AI voice.\n\n#AI #PracticalAI #AItips #Shorts",
+    "tags": [
+      "explain a letter with AI",
+      "AI plain English",
+      "ChatGPT explain document",
+      "understand a bill",
+      "AI privacy tips",
+      "practical AI"
+    ],
+    "segments": [
+      {
+        "screen": "Confusing letter?",
+        "say": "Got a letter full of jargon from a bank, an insurer or a government office? An AI chatbot can help you understand it. Here's how to do it safely."
+      },
+      {
+        "screen": "Remove details",
+        "say": "First, remove personal details. Cover your name, address, account numbers and reference numbers before you take a photo or paste the text in."
+      },
+      {
+        "screen": "Ask for plain English",
+        "say": "Then ask: explain this in plain English. What is it asking me to do, by when, and what happens if I don't?"
+      },
+      {
+        "screen": "Ask for questions",
+        "say": "Next ask: what questions should I ask the sender? That gives you a short list to take to a phone call or reply."
+      },
+      {
+        "screen": "Check it",
+        "say": "Remember, the AI can misread a document or get rules wrong, especially for law, tax and benefits. For anything that matters, confirm with the organisation or an adviser."
+      },
+      {
+        "screen": "Remember",
+        "say": "Remove details, ask for plain English, then check. Follow for more practical AI."
+      }
+    ]
+  },
+  {
+    "id": "130-how-phone-night-mode-works",
+    "pillar": "AI in Everyday Life",
+    "title": "How your phone takes bright photos in the dark #Shorts",
+    "description": "Phone night modes capture several frames in a burst, line them up and merge them, using software including machine learning to cut noise and fix colour. It's called computational photography. Narrated with an AI voice.\n\n#AI #Smartphone #EverydayAI #Shorts",
+    "tags": [
+      "how night mode works",
+      "computational photography",
+      "phone camera AI",
+      "night sight",
+      "smartphone photography",
+      "everyday AI"
+    ],
+    "segments": [
+      {
+        "screen": "Dark room, bright photo",
+        "say": "Phone cameras have tiny sensors, but they can take surprisingly bright photos at night. The secret is mostly software."
+      },
+      {
+        "screen": "A burst of shots",
+        "say": "When you press the button in night mode, the phone captures a burst of frames over a second or more, not just one picture."
+      },
+      {
+        "screen": "Line them up",
+        "say": "Your hand moves a little, so software lines up the frames, then merges them. Combining many frames cancels out much of the grainy noise."
+      },
+      {
+        "screen": "Learned fixes",
+        "say": "Many phones also use machine learning to adjust colour and brightness, and to sharpen detail, based on what real scenes usually look like."
+      },
+      {
+        "screen": "A catch",
+        "say": "That's why night photos can look brighter than the scene really was, and moving people can look blurry or smudged."
+      },
+      {
+        "screen": "Remember",
+        "say": "Your phone isn't taking one photo. It's building one from many. Follow for more everyday AI."
+      }
+    ]
+  },
+  {
+    "id": "131-how-song-recognition-works",
+    "pillar": "AI in Everyday Life",
+    "title": "How do song recognition apps know what's playing? #Shorts",
+    "description": "Apps like Shazam match a short audio fingerprint, made from the strongest peaks in the sound, against a huge database of songs. Avery Wang described Shazam's approach in a 2003 paper. Narrated with an AI voice.\n\n#AI #Music #EverydayAI #Shorts",
+    "tags": [
+      "how Shazam works",
+      "song recognition",
+      "audio fingerprinting",
+      "how music recognition works",
+      "Avery Wang",
+      "everyday AI"
+    ],
+    "segments": [
+      {
+        "screen": "Name that tune",
+        "say": "You hold up your phone in a noisy cafe, and a few seconds later it names the song. How?"
+      },
+      {
+        "screen": "A sound map",
+        "say": "The app turns the sound into a map of frequencies over time. Then it picks out the strongest peaks, the loudest points in the music."
+      },
+      {
+        "screen": "A fingerprint",
+        "say": "Pairs of peaks, and the time between them, become a compact fingerprint. Background chatter rarely changes those loudest peaks much."
+      },
+      {
+        "screen": "The lookup",
+        "say": "That fingerprint is matched against a huge database of fingerprints from known songs. Shazam's co-founder Avery Wang described this approach in a 2003 paper."
+      },
+      {
+        "screen": "Is it AI?",
+        "say": "Interestingly, the classic method is clever signal processing and searching, not a neural network. Not every smart feature is machine learning."
+      },
+      {
+        "screen": "Remember",
+        "say": "Song recognition matches a fingerprint, not the whole song. Follow for more everyday AI."
+      }
+    ]
+  },
+  {
+    "id": "132-what-was-shrdlu",
+    "pillar": "AI History",
+    "title": "SHRDLU: the 1970 program you could talk to about blocks #Shorts",
+    "description": "SHRDLU was a program written by Terry Winograd at MIT around 1968 to 1970. It understood typed English commands about a simple world of blocks, and it showed both the promise and the limits of early AI. Narrated with an AI voice.\n\n#AI #AIhistory #NLP #Shorts",
+    "tags": [
+      "SHRDLU",
+      "Terry Winograd",
+      "blocks world",
+      "history of natural language processing",
+      "early AI programs",
+      "AI history"
+    ],
+    "segments": [
+      {
+        "screen": "Pick up a block",
+        "say": "Around 1970, you could type to a computer at MIT: pick up a big red block. And it would do it. The program was called SHRDLU."
+      },
+      {
+        "screen": "Who built it",
+        "say": "It was written by Terry Winograd, then a student at MIT. It lived in a simulated world of blocks, pyramids and boxes on a table."
+      },
+      {
+        "screen": "What it could do",
+        "say": "SHRDLU could follow commands, answer questions about the scene, and remember what it had done. It could even ask what you meant when you were unclear."
+      },
+      {
+        "screen": "Why it impressed",
+        "say": "For the time, its conversations felt astonishing. It looked like a computer that truly understood English."
+      },
+      {
+        "screen": "The catch",
+        "say": "But it only worked in its tiny blocks world. Hand-written rules couldn't scale to the messiness of the real world, and Winograd himself later became a critic of that approach."
+      },
+      {
+        "screen": "Remember",
+        "say": "SHRDLU showed how hard real understanding is. Follow for more AI history."
+      }
+    ]
+  },
+  {
+    "id": "133-yann-lecun-and-lenet",
+    "pillar": "AI History",
+    "title": "The AI that read handwritten cheques in the 1990s #Shorts",
+    "description": "In the late 1980s and 1990s, Yann LeCun and colleagues at Bell Labs built convolutional neural networks, known as LeNet, that read handwritten digits and were used to read cheques. LeCun shared the 2018 Turing Award with Geoffrey Hinton and Yoshua Bengio. Narrated with an AI voice.\n\n#AI #AIhistory #DeepLearning #Shorts",
+    "tags": [
+      "Yann LeCun",
+      "LeNet",
+      "convolutional neural network",
+      "history of deep learning",
+      "Turing Award 2018",
+      "AI history"
+    ],
+    "segments": [
+      {
+        "screen": "1990s banking",
+        "say": "Long before AI chatbots, a neural network was quietly reading handwritten numbers on bank cheques. Its main inventor was Yann LeCun."
+      },
+      {
+        "screen": "Bell Labs",
+        "say": "In the late 1980s, LeCun and his colleagues at Bell Labs built networks that learned to recognise handwritten digits, like zip codes and cheque amounts."
+      },
+      {
+        "screen": "Convolutions",
+        "say": "Their design scanned small patches of an image, looking for edges and shapes, then combined them. This is called a convolutional neural network, and the family became known as LeNet."
+      },
+      {
+        "screen": "Real use",
+        "say": "In the 1990s, systems built on this work were used to read cheques, a rare real-world success for neural networks at the time."
+      },
+      {
+        "screen": "Recognition",
+        "say": "Convolutional networks later powered the deep learning boom in images. In 2018, LeCun shared the Turing Award with Geoffrey Hinton and Yoshua Bengio."
+      },
+      {
+        "screen": "Remember",
+        "say": "Modern image AI has roots in reading cheques. Follow for more AI history."
+      }
+    ]
+  },
+  {
+    "id": "134-what-is-a-model-card",
+    "pillar": "AI Safety",
+    "title": "What is a model card? The nutrition label for AI #Shorts",
+    "description": "A model card is a short document that describes an AI model: what it's for, how it was tested, where it performs worse, and how it shouldn't be used. The idea was proposed by Margaret Mitchell and colleagues in 2019. Narrated with an AI voice.\n\n#AI #AISafety #ResponsibleAI #Shorts",
+    "tags": [
+      "what is a model card",
+      "model cards for model reporting",
+      "AI transparency",
+      "system card",
+      "responsible AI",
+      "AI safety"
+    ],
+    "segments": [
+      {
+        "screen": "AI labels",
+        "say": "Food comes with a nutrition label. Many AI models come with something similar, called a model card."
+      },
+      {
+        "screen": "What's inside",
+        "say": "A model card explains what a model is for, what data it learned from, how it was tested, and where it performs worse."
+      },
+      {
+        "screen": "The idea",
+        "say": "The idea was proposed in a 2019 research paper by Margaret Mitchell and colleagues, to make AI models more transparent and easier to judge."
+      },
+      {
+        "screen": "System cards",
+        "say": "Today, many big AI labs publish model cards or longer system cards with new models, including safety test results and known risks."
+      },
+      {
+        "screen": "How to use one",
+        "say": "If you're choosing an AI tool for something important, look for its card. Check what it was tested on and the uses it warns against."
+      },
+      {
+        "screen": "Remember",
+        "say": "A model card tells you what an AI is, and isn't, built for. Follow for more on AI safety."
+      }
+    ]
+  },
+  {
+    "id": "135-make-ai-write-like-you",
+    "pillar": "Practical AI",
+    "title": "How to make AI write in your own style #Shorts",
+    "description": "To get AI writing that sounds like you, give it a few samples of your own writing, describe your tone, and list words you'd never use. Then edit the result yourself. Narrated with an AI voice.\n\n#AI #Writing #PracticalAI #Shorts",
+    "tags": [
+      "make AI write like me",
+      "AI writing style",
+      "ChatGPT tone of voice",
+      "AI writing tips",
+      "prompt tips",
+      "practical AI"
+    ],
+    "segments": [
+      {
+        "screen": "Sounds like a robot",
+        "say": "AI writing often sounds generic. If you want it to sound like you, you need to show it how you write."
+      },
+      {
+        "screen": "Give samples",
+        "say": "Paste in two or three short pieces you've written yourself, like emails or posts. Then say: match the tone and style of these samples."
+      },
+      {
+        "screen": "Describe your voice",
+        "say": "Add a few words about your style. For example: short sentences, friendly, no jargon, a little humour."
+      },
+      {
+        "screen": "Ban words",
+        "say": "List words and phrases you never use. That stops the overused phrases AI likes to add."
+      },
+      {
+        "screen": "Edit it",
+        "say": "Treat the result as a first draft. Read it out loud, fix anything that doesn't sound like you, and check every fact."
+      },
+      {
+        "screen": "Remember",
+        "say": "Samples, style, banned words, then edit. Follow for more practical AI."
+      }
+    ]
+  },
+  {
+    "id": "136-how-much-ram-for-local-ai",
+    "pillar": "Run AI Privately",
+    "title": "How much memory do you need to run AI at home? #Shorts",
+    "description": "A rough rule for running a local AI model: in 4-bit form, it needs a little over half a gigabyte of memory per billion parameters, plus extra for the conversation. So a 7 or 8 billion parameter model fits in about 6 to 8 GB. Narrated with an AI voice.\n\n#AI #LocalAI #LLM #Shorts",
+    "tags": [
+      "how much RAM for local LLM",
+      "run AI locally",
+      "VRAM for AI models",
+      "7B model memory",
+      "quantized models",
+      "local LLM"
+    ],
+    "segments": [
+      {
+        "screen": "Will it run?",
+        "say": "Want to run an AI model on your own computer? The first question is memory. Here's a rough rule of thumb."
+      },
+      {
+        "screen": "Parameters",
+        "say": "A model's size is counted in parameters, like seven billion. Each parameter has to fit in memory while the model runs."
+      },
+      {
+        "screen": "Compressed models",
+        "say": "Most people use compressed, 4-bit versions. Those need a little over half a gigabyte per billion parameters."
+      },
+      {
+        "screen": "Rough numbers",
+        "say": "So a seven or eight billion model fits in about six to eight gigabytes, including room for your conversation. A seventy billion model needs around forty gigabytes or more."
+      },
+      {
+        "screen": "Where it lives",
+        "say": "Running it on a graphics card's memory is fastest. Running it from regular system memory works, but it's slower."
+      },
+      {
+        "screen": "Remember",
+        "say": "Half a gig per billion, plus some extra. Follow for more on running AI privately."
+      }
+    ]
+  }
+]

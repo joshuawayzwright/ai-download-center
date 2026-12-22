@@ -1,0 +1,402 @@
+[
+  {
+    "id": "147-what-is-a-small-language-model",
+    "pillar": "AI Explained",
+    "title": "What is a small language model? Big AI, shrunk down #Shorts",
+    "description": "Small language models have far fewer parameters than the giant chatbots, so they can run on phones and laptops. They're faster, cheaper and more private, but usually less capable on hard tasks. Narrated with an AI voice.\n\n#AI #SLM #AIexplained #Shorts",
+    "tags": [
+      "what is a small language model",
+      "SLM vs LLM",
+      "on device AI",
+      "small AI models",
+      "local AI models",
+      "AI explained"
+    ],
+    "segments": [
+      {
+        "screen": "Smaller AI",
+        "say": "Not every AI model needs to be huge. A growing group of models are called small language models."
+      },
+      {
+        "screen": "What small means",
+        "say": "The biggest chatbots use huge models running in data centres. Small models might have a few billion parameters or fewer, small enough for a laptop or a phone."
+      },
+      {
+        "screen": "How they get good",
+        "say": "They're often trained on carefully chosen, high-quality data, and sometimes taught by bigger models. Tech companies have released several, some with open weights."
+      },
+      {
+        "screen": "Why use them",
+        "say": "They're fast and cheap, and because they can run on your own device, your data doesn't have to leave it, even offline."
+      },
+      {
+        "screen": "The trade-off",
+        "say": "But they usually know less, and struggle more with complex reasoning and long tasks. Many apps use a small model for simple jobs and a big one for hard ones."
+      },
+      {
+        "screen": "Remember",
+        "say": "Small models trade some power for speed, cost and privacy. Follow for more AI explained."
+      }
+    ]
+  },
+  {
+    "id": "148-who-labels-ai-training-data",
+    "pillar": "AI Explained",
+    "title": "Who labels the data that trains AI? #Shorts",
+    "description": "Behind many AI systems are people who label images, rate chatbot answers and write example responses. This human work shapes how AI behaves. Narrated with an AI voice.\n\n#AI #MachineLearning #AIexplained #Shorts",
+    "tags": [
+      "data labelling",
+      "who trains AI",
+      "AI annotators",
+      "human feedback AI",
+      "RLHF explained",
+      "AI explained"
+    ],
+    "segments": [
+      {
+        "screen": "Hidden humans",
+        "say": "AI can seem fully automatic. But behind many AI systems are huge numbers of people doing careful, often invisible work."
+      },
+      {
+        "screen": "Labelling",
+        "say": "To teach an AI to spot a cat, a car or a tumour, people first label many examples by hand: this is a cat, this area looks suspicious."
+      },
+      {
+        "screen": "Rating answers",
+        "say": "Chatbots learn manners the same way. People compare pairs of answers and pick the better one, or write example replies. This is part of what's called learning from human feedback."
+      },
+      {
+        "screen": "Who does it",
+        "say": "This work is done by experts and online workers around the world, often through specialist companies. Pay and conditions vary widely, and some workers have raised concerns."
+      },
+      {
+        "screen": "Why it matters",
+        "say": "The labels shape the AI. If the labels are rushed, biased or inconsistent, the model learns those problems too."
+      },
+      {
+        "screen": "Remember",
+        "say": "Lots of AI is built on human judgement. Follow for more AI explained."
+      }
+    ]
+  },
+  {
+    "id": "149-write-a-complaint-letter-with-ai",
+    "pillar": "Practical AI",
+    "title": "Use AI to write a complaint that actually gets results #Shorts",
+    "description": "An AI chatbot can turn an angry rant into a clear, polite complaint with the facts, the problem and exactly what you want. Check every detail before you send it. Narrated with an AI voice.\n\n#AI #PracticalAI #AItips #Shorts",
+    "tags": [
+      "complaint letter with AI",
+      "AI write complaint email",
+      "ChatGPT complaint",
+      "get a refund",
+      "AI writing tips",
+      "practical AI"
+    ],
+    "segments": [
+      {
+        "screen": "Fed up?",
+        "say": "Faulty product, bad service, or a refund that never came? An AI chatbot can help you write a complaint that gets taken seriously."
+      },
+      {
+        "screen": "Dump the facts",
+        "say": "Type out what happened, even if it's messy: dates, order numbers, who you spoke to, and what went wrong."
+      },
+      {
+        "screen": "Ask for structure",
+        "say": "Then ask it to turn that into a short, polite complaint, with a clear timeline, the problem, and exactly what you want: a refund, a repair or a replacement."
+      },
+      {
+        "screen": "Add a deadline",
+        "say": "Ask it to add a reasonable deadline for a reply, and what you'll do next if it's ignored, like going to an ombudsman, where one exists."
+      },
+      {
+        "screen": "Check it",
+        "say": "Check every date and number. And be careful with legal claims: AI can get your rights wrong, so check them with an official consumer advice source."
+      },
+      {
+        "screen": "Remember",
+        "say": "Facts, a clear ask, and a deadline. Follow for more practical AI."
+      }
+    ]
+  },
+  {
+    "id": "150-how-number-plate-cameras-work",
+    "pillar": "AI in Everyday Life",
+    "title": "How cameras read car number plates #Shorts",
+    "description": "Automatic number plate recognition cameras find the plate in an image and read its characters using computer vision. They're used for car parks, tolls and policing. Narrated with an AI voice.\n\n#AI #ComputerVision #EverydayAI #Shorts",
+    "tags": [
+      "how ANPR works",
+      "number plate recognition",
+      "license plate recognition",
+      "computer vision",
+      "traffic cameras",
+      "everyday AI"
+    ],
+    "segments": [
+      {
+        "screen": "Ticketless parking",
+        "say": "You drive into a car park, there's no ticket, and when you leave, the barrier just opens. A camera read your number plate. How?"
+      },
+      {
+        "screen": "Find the plate",
+        "say": "First, software looks at the camera image and finds the rectangle that looks like a number plate, even if the car is moving or at an angle."
+      },
+      {
+        "screen": "Read the letters",
+        "say": "Then it reads each letter and number, a job called optical character recognition. Many systems use infrared cameras, so plates are readable at night."
+      },
+      {
+        "screen": "Check a list",
+        "say": "The result is checked against a database: has this car paid, is it allowed in, or is it on a list of interest to police."
+      },
+      {
+        "screen": "Mistakes happen",
+        "say": "Dirt, glare or an unusual font can cause misreads, which can mean a wrong fine. If that happens, it's worth challenging it with photo evidence."
+      },
+      {
+        "screen": "Remember",
+        "say": "Find the plate, read it, check a list. Follow for more everyday AI."
+      }
+    ]
+  },
+  {
+    "id": "151-why-streaming-thumbnails-differ",
+    "pillar": "AI in Everyday Life",
+    "title": "Why your Netflix thumbnails look different from your friend's #Shorts",
+    "description": "Some streaming services choose which artwork to show each person, based on what they've watched before. Netflix described this artwork personalisation in a 2017 tech blog post. Narrated with an AI voice.\n\n#AI #Netflix #EverydayAI #Shorts",
+    "tags": [
+      "Netflix thumbnails",
+      "artwork personalization",
+      "how Netflix recommends",
+      "recommendation algorithms",
+      "streaming AI",
+      "everyday AI"
+    ],
+    "segments": [
+      {
+        "screen": "Same show, new picture",
+        "say": "Ever noticed that the same show has a different picture on your friend's screen? That's often on purpose."
+      },
+      {
+        "screen": "Many images",
+        "say": "A streaming service can have several images for the same title: one showing the romance, one the action, one a famous actor."
+      },
+      {
+        "screen": "Picking for you",
+        "say": "Algorithms learn which image you're most likely to click, based on what you've watched before. Netflix described this artwork personalisation in a 2017 tech blog post."
+      },
+      {
+        "screen": "Learning by testing",
+        "say": "The system keeps trying different images with different viewers, and learns from what people actually choose to watch."
+      },
+      {
+        "screen": "The catch",
+        "say": "It can mean a picture highlights a small part of a show that matches your taste, so the thumbnail may not represent the whole thing."
+      },
+      {
+        "screen": "Remember",
+        "say": "Even the picture is chosen for you. Follow for more everyday AI."
+      }
+    ]
+  },
+  {
+    "id": "152-the-lighthill-report",
+    "pillar": "AI History",
+    "title": "The 1973 report that froze AI research in Britain #Shorts",
+    "description": "In 1973, the mathematician Sir James Lighthill wrote a report for the UK's Science Research Council that was highly critical of AI research. It led to deep cuts in British AI funding. Narrated with an AI voice.\n\n#AI #AIhistory #AIwinter #Shorts",
+    "tags": [
+      "Lighthill report",
+      "James Lighthill",
+      "AI winter",
+      "combinatorial explosion",
+      "history of AI in Britain",
+      "AI history"
+    ],
+    "segments": [
+      {
+        "screen": "A harsh review",
+        "say": "In 1973, one report helped shut down much of Britain's AI research. It was written by Sir James Lighthill."
+      },
+      {
+        "screen": "Who he was",
+        "say": "Lighthill was a leading applied mathematician. The UK's Science Research Council asked him to review the state of artificial intelligence."
+      },
+      {
+        "screen": "The verdict",
+        "say": "His report argued that AI had failed to deliver on its grand promises. Methods that worked on toy problems broke down on real ones, as the number of possibilities exploded."
+      },
+      {
+        "screen": "The debate",
+        "say": "It was so controversial that the BBC televised a debate about it, with Lighthill facing AI researchers including John McCarthy."
+      },
+      {
+        "screen": "The impact",
+        "say": "Funding for AI research in Britain was cut sharply. It became one of the events linked to the first AI winter."
+      },
+      {
+        "screen": "Remember",
+        "say": "Over-promising has real costs. Follow for more AI history."
+      }
+    ]
+  },
+  {
+    "id": "153-ai-nobel-prizes-2024",
+    "pillar": "AI History",
+    "title": "The year AI research won two Nobel Prizes #Shorts",
+    "description": "In 2024, the Nobel Prize in Physics went to John Hopfield and Geoffrey Hinton for foundational work on neural networks. The Chemistry prize went to David Baker, and to Demis Hassabis and John Jumper for AlphaFold. Narrated with an AI voice.\n\n#AI #AIhistory #NobelPrize #Shorts",
+    "tags": [
+      "Nobel Prize AI 2024",
+      "Geoffrey Hinton Nobel",
+      "John Hopfield",
+      "Demis Hassabis Nobel",
+      "AlphaFold Nobel",
+      "AI history"
+    ],
+    "segments": [
+      {
+        "screen": "Two prizes",
+        "say": "In October 2024, AI research won not one, but two Nobel Prizes, in physics and chemistry."
+      },
+      {
+        "screen": "Physics",
+        "say": "The physics prize went to John Hopfield and Geoffrey Hinton, for foundational discoveries that enable machine learning with artificial neural networks."
+      },
+      {
+        "screen": "Their work",
+        "say": "In 1982, Hopfield described a network that could store and recall patterns. Hinton built on ideas like this, and helped make deep learning work."
+      },
+      {
+        "screen": "Chemistry",
+        "say": "Half the chemistry prize went to Demis Hassabis and John Jumper of Google DeepMind, for AlphaFold, which predicts the shapes of proteins. The other half went to David Baker, for designing new proteins."
+      },
+      {
+        "screen": "Why it matters",
+        "say": "It was a sign that AI has become a serious tool for science, not just for chatbots and games."
+      },
+      {
+        "screen": "Remember",
+        "say": "2024: AI's Nobel year. Follow for more AI history."
+      }
+    ]
+  },
+  {
+    "id": "154-what-is-ai-interpretability",
+    "pillar": "AI Safety",
+    "title": "What is AI interpretability? Looking inside the black box #Shorts",
+    "description": "Interpretability research tries to understand what's happening inside AI models, which are made of billions of numbers rather than readable rules. It could help make AI safer and more trustworthy. Narrated with an AI voice.\n\n#AI #AISafety #Interpretability #Shorts",
+    "tags": [
+      "AI interpretability",
+      "mechanistic interpretability",
+      "AI black box",
+      "explainable AI",
+      "how AI models think",
+      "AI safety"
+    ],
+    "segments": [
+      {
+        "screen": "A black box",
+        "say": "Even the people who build AI models can't fully explain why they give a particular answer. That's why researchers study interpretability."
+      },
+      {
+        "screen": "Why it's hard",
+        "say": "A modern model isn't a list of rules. It's billions of numbers adjusted during training. Its knowledge is spread across all of them."
+      },
+      {
+        "screen": "Looking inside",
+        "say": "Interpretability researchers look for patterns in those numbers that match ideas, like a concept, a fact, or a step of reasoning."
+      },
+      {
+        "screen": "A finding",
+        "say": "Labs have found internal features linked to specific concepts, and shown that turning a feature up or down changes how the model behaves."
+      },
+      {
+        "screen": "Why it matters",
+        "say": "If we can see what a model is really doing, we may be able to spot hidden problems, like deception or bias, before they cause harm. But the field is still young."
+      },
+      {
+        "screen": "Remember",
+        "say": "Interpretability means opening the black box. Follow for more on AI safety."
+      }
+    ]
+  },
+  {
+    "id": "155-compare-products-with-ai",
+    "pillar": "Practical AI",
+    "title": "Use AI to compare products before you buy #Shorts",
+    "description": "AI chatbots with web search can summarise specs, reviews and trade-offs between products. Check prices and details on the seller's site, and look for independent reviews. Narrated with an AI voice.\n\n#AI #PracticalAI #ShoppingTips #Shorts",
+    "tags": [
+      "compare products with AI",
+      "AI shopping assistant",
+      "ChatGPT shopping",
+      "best product research",
+      "buying advice",
+      "practical AI"
+    ],
+    "segments": [
+      {
+        "screen": "Too many choices",
+        "say": "Trying to choose between three laptops, vacuums or phones? An AI chatbot can save you hours of tabs."
+      },
+      {
+        "screen": "Say what matters",
+        "say": "Tell it your budget and what you'll use it for, and what matters most: battery life, weight, noise, or price."
+      },
+      {
+        "screen": "Ask for a table",
+        "say": "Ask for a comparison table of the models you're considering, with pros, cons and who each one suits. Use a tool that can search the web, so details are current."
+      },
+      {
+        "screen": "Watch for gaps",
+        "say": "AI can mix up model versions, quote old prices or miss recent problems. And some results may lean on marketing rather than independent testing."
+      },
+      {
+        "screen": "Check it",
+        "say": "So confirm specs and prices on the seller's site, and read a few independent reviews before you buy."
+      },
+      {
+        "screen": "Remember",
+        "say": "Your needs, a table, then check. Follow for more practical AI."
+      }
+    ]
+  },
+  {
+    "id": "156-chat-with-your-documents-privately",
+    "pillar": "Run AI Privately",
+    "title": "How to chat with your own documents, privately #Shorts",
+    "description": "Local AI apps can search your own files and answer questions about them, using a model running on your computer, so the documents don't need to be uploaded to a cloud service. Narrated with an AI voice.\n\n#AI #LocalAI #Privacy #Shorts",
+    "tags": [
+      "chat with your documents",
+      "local AI documents",
+      "private AI",
+      "local RAG",
+      "offline AI",
+      "run AI locally"
+    ],
+    "segments": [
+      {
+        "screen": "Your files, your AI",
+        "say": "Want to ask an AI questions about your own notes, contracts or reports, without uploading them anywhere? You can do it locally."
+      },
+      {
+        "screen": "How it works",
+        "say": "Local apps can index your documents on your own computer. When you ask a question, the app finds the most relevant passages and gives them to a local model to answer."
+      },
+      {
+        "screen": "RAG",
+        "say": "This is called retrieval augmented generation, or RAG: find the right bits first, then write the answer from them."
+      },
+      {
+        "screen": "Privacy",
+        "say": "If both the app and the model run on your machine, your documents don't need to go to a cloud service. Check the app's settings to be sure."
+      },
+      {
+        "screen": "Limits",
+        "say": "Local models are smaller, so answers may be less polished. Ask the app to show which passages it used, and check them."
+      },
+      {
+        "screen": "Remember",
+        "say": "Your documents can stay on your machine. Follow for more on running AI privately."
+      }
+    ]
+  }
+]

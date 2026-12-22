@@ -1,0 +1,493 @@
+[
+  {
+    "id": "lf25-learn-to-code-with-ai",
+    "format": "landscape",
+    "pillar": "Practical AI",
+    "footer": "AI Field Notes · Learning to code with AI · Narrated with an AI voice",
+    "title": "How to Learn to Code With AI (Without Letting It Think for You)",
+    "thumbnail": {
+      "text": "Learn to code with AI",
+      "kicker": "Beginner's guide",
+      "tag": "Tutor · Debugger · Projects"
+    },
+    "description": "AI coding assistants can write whole programs in seconds, so is it still worth learning to code? This beginner's guide explains how to use AI as a patient coding tutor instead of a shortcut: picking a first language and project, asking AI to explain rather than just write, reading and debugging code, using AI to review your work, the traps beginners fall into, staying safe with code and secrets, and a simple learning plan you can start today.\n\nCHAPTERS\n{chapters}\n\nA SIMPLE LEARNING PLAN\n1. Pick one language and one small project you actually want.\n2. Ask AI to explain concepts with tiny examples, then type them yourself.\n3. Try each step on your own before asking for help.\n4. When stuck, paste the error and ask for hints, not the full answer.\n5. Ask AI to review your code and explain every suggestion.\n6. Rebuild small pieces from memory to check you understand.\n7. Never paste passwords, API keys or private data into a chatbot.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #LearnToCode #AItips",
+    "tags": [
+      "learn to code with AI",
+      "AI coding tutor",
+      "learn programming",
+      "ChatGPT for coding",
+      "coding for beginners",
+      "learn Python",
+      "AI coding assistant",
+      "debugging with AI",
+      "AI tips",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "Is it still worth it?",
+        "screen": "AI can write code",
+        "say": "AI can now write working code from a plain English request. Ask for a simple game, a website, or a script to rename your files, and you'll often get something that runs. So you might wonder: is there any point learning to code yourself any more?"
+      },
+      {
+        "screen": "Yes, and here's why",
+        "say": "There is. Even when AI writes the code, someone has to decide what to build, check that it works, spot when it's wrong, fix it when it breaks, and keep it safe. Those skills come from understanding code. And AI happens to be one of the best coding tutors ever available, if you use it the right way."
+      },
+      {
+        "screen": "This video",
+        "say": "In this video, we'll cover how to use AI to learn programming without letting it do your thinking for you. We'll look at choosing a first language and project, asking for explanations instead of answers, reading and debugging code, getting your work reviewed, the common traps, staying safe, and a simple plan to get started."
+      },
+      {
+        "chapter": "Start small",
+        "screen": "Pick one language",
+        "say": "First, pick one language and stick with it for a while. Python is a popular first choice, because it reads a bit like English and is used for everything from automation to data and AI. If you want to build websites, JavaScript is the other common starting point. Either is fine. Switching back and forth is what slows people down."
+      },
+      {
+        "screen": "Pick a project",
+        "say": "Next, pick a small project you actually care about. A tool that tracks your expenses. A quiz game for your kids. A script that tidies your downloads folder. A real goal keeps you motivated through the frustrating bits, and it gives you specific questions to ask the AI."
+      },
+      {
+        "screen": "Ask for a roadmap",
+        "say": "A good first prompt is: I'm a complete beginner learning Python. I want to build a simple expense tracker. Break this into small steps, and list the concepts I'll need to learn for each one. Don't write the code yet. That gives you a learning plan built around your own project."
+      },
+      {
+        "screen": "Set up",
+        "say": "AI can also help you set up. Ask it how to install the language on your computer, or which free online editor to use so you can start without installing anything. If you get stuck on setup, paste the exact error message and describe what you tried. Setup problems put lots of beginners off, and this is where AI saves real time."
+      },
+      {
+        "chapter": "Explain, don't write",
+        "screen": "Make it a tutor",
+        "say": "Here's the most important habit. Ask AI to explain, not just to write. Try prompts like: explain what a loop is, with a tiny example. Or: what does each line of this code do? Or: explain this like I'm twelve, then explain it again in more detail."
+      },
+      {
+        "screen": "Type it yourself",
+        "say": "When it shows you an example, don't copy and paste it. Type it out yourself, run it, and then change something to see what happens. Typing builds memory, and experimenting builds understanding. If your change breaks it, that's a great question to bring back to the AI."
+      },
+      {
+        "screen": "Set the rules",
+        "say": "You can tell the AI how to teach you. For example: you're a patient programming tutor. Don't give me full solutions. Give me hints, ask me questions, and let me try first. Many chatbots let you save instructions like this, so every session works the same way."
+      },
+      {
+        "screen": "Quiz yourself",
+        "say": "Ask the AI to test you. Give me three small exercises on loops, from easy to hard. Then check my answers. Or: here's my explanation of functions, what did I get wrong? Explaining something back in your own words is one of the fastest ways to find gaps in what you know."
+      },
+      {
+        "screen": "Learn the words",
+        "say": "Programming has lots of jargon: variables, functions, arrays, objects, libraries. Whenever a word confuses you, ask the AI for a one sentence definition and an everyday comparison. Keep a simple glossary of your own, in your own words. You'll be amazed how quickly the jargon stops feeling like a foreign language."
+      },
+      {
+        "chapter": "Reading code",
+        "screen": "Most code is read",
+        "say": "Professional programmers spend a lot of their time reading code, not writing it. So practise reading. Take a short program, from the AI or from a tutorial, and try to predict what it will do before you run it. Then ask the AI to check your prediction and explain anything you missed."
+      },
+      {
+        "screen": "Walk through it",
+        "say": "A useful exercise is to ask the AI to walk through a program step by step, showing the value of each variable as it runs. This is called tracing. It makes invisible things visible, and it's exactly how programmers find bugs in their heads."
+      },
+      {
+        "chapter": "Debugging",
+        "screen": "Errors are normal",
+        "say": "You will see a lot of error messages. That's normal, even for experts. When you get one, first read it carefully yourself. Then paste the error and the code into the AI and ask: what does this error mean, and where should I look? Ask for a hint before you ask for the fix."
+      },
+      {
+        "screen": "Understand the fix",
+        "say": "If you do get a fix, make sure you understand why it works. Ask: why did that change fix the problem? What would have prevented it? Otherwise, you'll hit the same bug again next week, and you won't have learned anything from this one."
+      },
+      {
+        "screen": "When AI is wrong",
+        "say": "AI makes coding mistakes too. It can use functions that don't exist, mix up versions of a library, or write code that runs but gives the wrong answer. If something seems off, test it, check the official documentation, or ask the AI to double check its own answer. Learning to doubt it is part of the skill."
+      },
+      {
+        "chapter": "Get reviewed",
+        "screen": "Code review",
+        "say": "Once you've written something that works, ask the AI to review it. Try: review this code like a friendly senior developer. What's confusing, what could break, and what would you name differently? Ask it to explain every suggestion, and only change what you agree with."
+      },
+      {
+        "screen": "Write tests",
+        "say": "You can also ask it to help you write simple tests: small bits of code that check your program gives the right answer. Testing is a habit that professional developers rely on, and it's much easier to learn early than to add later."
+      },
+      {
+        "screen": "Save your work",
+        "say": "It's also worth learning the basics of version control, usually a tool called Git. It saves snapshots of your code, so if you or the AI break something, you can go back to a version that worked. Ask the AI to explain the handful of commands beginners actually need."
+      },
+      {
+        "chapter": "The traps",
+        "screen": "Copy and paste",
+        "say": "Now the traps. The biggest one is copying whole programs you don't understand. It feels like progress, but when something breaks, or you need to change it, you're stuck. A good rule: never keep code you couldn't explain to someone else."
+      },
+      {
+        "screen": "Tutorial hell",
+        "say": "Another trap is endlessly asking for explanations without building anything. At some point, close the chat and try to write something on your own, even if it's messy. Then bring it back for feedback. Struggling a bit is where most of the learning happens."
+      },
+      {
+        "screen": "Vibe coding",
+        "say": "You may have heard of vibe coding: describing what you want and letting AI build it, without reading the code. It can be fun for quick experiments. But for anything that handles money, personal data or other people, someone needs to understand the code and check it properly."
+      },
+      {
+        "chapter": "Stay safe",
+        "screen": "Secrets and data",
+        "say": "Some safety basics. Never paste passwords, API keys or other secret credentials into a chatbot, or into code you share. Keep private data out of your prompts. And be careful running code you don't understand, especially anything that deletes files, sends messages or installs software."
+      },
+      {
+        "screen": "Packages",
+        "say": "AI sometimes suggests installing extra software packages. Check that a package actually exists and is the real, popular one before installing it. Researchers have shown that AI tools can suggest package names that don't exist, and attackers could publish fake packages using those names."
+      },
+      {
+        "screen": "Licences",
+        "say": "And if you use code from the internet or from AI in a project you share or sell, check the licence. Some code can be reused freely, some only with credit, and some not at all. Ask the AI to explain common licences, then check the details yourself."
+      },
+      {
+        "chapter": "Your plan",
+        "screen": "A simple routine",
+        "say": "Here's a simple plan. Pick one language and one small project. Ask AI for a step by step roadmap. For each step, ask for an explanation and a tiny example, type it yourself, and experiment. Try each step on your own before asking for help. When stuck, ask for hints. When it works, ask for a review."
+      },
+      {
+        "screen": "Check yourself",
+        "say": "Every so often, test yourself. Rebuild a small piece from memory, without the AI. If you can, you've learned it. If you can't, you know what to revisit. Do this for a few weeks, and you'll be surprised how much you understand."
+      },
+      {
+        "screen": "Find people",
+        "say": "Learning with AI can be lonely, so find people too. Online communities, local coding groups and friends who code can answer questions the AI gets wrong, share projects, and keep you going when it gets hard. Showing someone else what you built is a great motivator."
+      },
+      {
+        "chapter": "The big idea",
+        "screen": "You're the developer",
+        "say": "Here's the big idea. AI can type code faster than any human. But knowing what to build, judging whether it's right, and fixing it when it isn't, those are human skills, and they're more valuable than ever. Use AI to learn those skills faster, not to skip them."
+      },
+      {
+        "screen": "Your turn",
+        "say": "What would you build first if you learned to code? Tell me in the comments."
+      },
+      {
+        "screen": "Thanks for watching",
+        "say": "If this helped, subscribe to AI Field Notes for more practical guides to using AI well. Thanks for watching."
+      }
+    ]
+  },
+  {
+    "id": "lf26-how-voice-assistants-work",
+    "format": "landscape",
+    "pillar": "AI in Everyday Life",
+    "footer": "AI Field Notes · How voice assistants work · Narrated with an AI voice",
+    "title": "How Voice Assistants Actually Work: From Wake Word to Answer",
+    "thumbnail": {
+      "text": "What happens when you say 'Hey...'",
+      "kicker": "Everyday AI explained",
+      "tag": "Wake word · Speech · Answer"
+    },
+    "description": "You say a wake word, ask a question, and a few seconds later your phone or smart speaker answers. This plain-English explainer follows that request step by step: how the device listens for its wake word, how speech recognition turns your voice into text, how the assistant works out what you meant, how it finds an answer or takes an action, how it speaks back, how large language models are changing voice assistants, and what happens to your recordings.\n\nCHAPTERS\n{chapters}\n\nPRIVACY CHECKLIST\n1. Look up your assistant's privacy settings and voice history.\n2. Delete old recordings, or turn on automatic deletion if offered.\n3. Check whether recordings can be reviewed by people, and opt out if you prefer.\n4. Use the microphone mute button when you want privacy.\n5. Review which apps and smart home devices are linked.\n\nIMPORTANT\nEach assistant works differently, and features change often. Check your own device's settings for the details.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #VoiceAssistant #EverydayAI",
+    "tags": [
+      "how voice assistants work",
+      "how Alexa works",
+      "how Siri works",
+      "speech recognition",
+      "wake word",
+      "smart speaker privacy",
+      "voice AI",
+      "text to speech",
+      "everyday AI",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "A few seconds",
+        "screen": "Hey...",
+        "say": "You say a wake word, ask what the weather's like tomorrow, and a couple of seconds later a friendly voice tells you. It feels simple. But in those seconds, your request passes through a whole chain of AI systems, some running on the device in your hand, and some in data centres far away."
+      },
+      {
+        "screen": "This video",
+        "say": "In this video, we'll follow a single voice request from start to finish. We'll look at how the device listens for its wake word, how it turns your speech into text, how it works out what you meant, how it finds an answer or does something, how it talks back, how chatbots are changing all this, and what happens to your recordings."
+      },
+      {
+        "screen": "The chain",
+        "say": "Here's the chain we'll follow. Wake word. Speech recognition. Understanding. Action. And speech. Each step is a different kind of AI, and each one can go wrong in its own way, which explains a lot of the funny mistakes voice assistants make."
+      },
+      {
+        "chapter": "The wake word",
+        "screen": "Always listening?",
+        "say": "First, the wake word. Your device's microphone is on, but it's not sending everything you say to the internet. Instead, a small, efficient AI model runs locally on the device, listening for one specific sound pattern, like the assistant's name. It's tuned to use very little power, so it can run all the time."
+      },
+      {
+        "screen": "A short memory",
+        "say": "To do this, the device keeps a very short rolling buffer of audio, just a few seconds, which it constantly overwrites. Only when the wake word model is confident it heard the trigger does the device wake up properly, usually with a light or sound, and start processing what comes next."
+      },
+      {
+        "screen": "False wakes",
+        "say": "That model isn't perfect. Words that sound similar to the wake word, or voices on TV, can trigger it by accident. Researchers have studied these false wakes, and found they happen regularly. That's one reason privacy settings and the mute button matter, which we'll come back to."
+      },
+      {
+        "screen": "Local by design",
+        "say": "Running the wake word check on the device itself is a deliberate design choice. It means the assistant doesn't need to stream all your audio to the cloud just to notice its name. It also means the wake word works quickly, even on a slow connection, though the request itself may still need the internet."
+      },
+      {
+        "chapter": "Speech to text",
+        "screen": "Recognising words",
+        "say": "Once awake, the assistant needs to turn your speech into text. This is automatic speech recognition. Your voice is recorded as a sound wave, then turned into a kind of picture of which frequencies are present over time, called a spectrogram."
+      },
+      {
+        "screen": "The model",
+        "say": "A neural network trained on huge amounts of recorded speech, paired with transcripts, learns to map those sound patterns to words. Modern systems handle different accents, background noise and fast speech far better than older ones, though they still struggle more with some accents and voices than others."
+      },
+      {
+        "screen": "Device or cloud",
+        "say": "Speech recognition used to happen almost entirely in the cloud. Increasingly, phones and some speakers can do at least part of it on the device itself, using dedicated AI chips. That can be faster, and means less of your audio needs to leave the device, depending on the assistant and settings."
+      },
+      {
+        "screen": "Context helps",
+        "say": "The recogniser also uses context to pick between words that sound alike. If you've just been talking about the weather, the word rain is more likely than reign. It's predicting the most likely sentence, not just hearing individual sounds, which is why it sometimes confidently writes down the wrong thing."
+      },
+      {
+        "chapter": "Understanding",
+        "screen": "What did you mean?",
+        "say": "Now the assistant has text, like: what's the weather tomorrow in Leeds. Next, it has to work out what you want. Traditionally, this was done by sorting requests into intents, like get weather, set timer, or play music, and pulling out details, called slots, like the place and the day."
+      },
+      {
+        "screen": "Rigid rules",
+        "say": "This approach is reliable for common requests, but rigid. If you phrase something unusually, ask two things at once, or refer back to what you said earlier, older assistants often got confused and replied with something like: sorry, I didn't understand that."
+      },
+      {
+        "screen": "Following up",
+        "say": "Remembering context was a particular weakness. Ask what's the weather in Paris, then ask and what about tomorrow, and an older assistant might not know you still meant Paris. Handling follow ups, corrections and changes of mind is hard, and it's one of the areas where newer AI has improved most."
+      },
+      {
+        "chapter": "Taking action",
+        "screen": "Doing something",
+        "say": "Once the request is understood, the assistant does something. For a fact, it might look up a weather service or search engine. For a timer, it sets one on the device. For smart home requests, it sends a command to a linked light, plug or thermostat, often through the manufacturer's cloud service."
+      },
+      {
+        "screen": "Skills and apps",
+        "say": "Assistants also connect to third party apps, sometimes called skills or actions, so you can order a taxi, play a particular radio station, or control a specific brand of device. Each connection is another service that may receive your request, which is worth knowing for privacy."
+      },
+      {
+        "screen": "Routines",
+        "say": "Many assistants also support routines, where one phrase triggers several actions. Say good morning, and it might turn on the lights, read the weather, and start the news. Routines are really just pre-planned lists of actions, but they make the assistant feel far more capable than it is."
+      },
+      {
+        "screen": "Smart home",
+        "say": "Smart home control is a big part of what people use these assistants for. To make devices from different brands work together, many manufacturers have backed shared standards, such as one called Matter. The aim is that a light or plug can work with several assistants, instead of being locked to one."
+      },
+      {
+        "chapter": "Talking back",
+        "screen": "Text to speech",
+        "say": "Finally, the assistant replies. It writes a short text answer, then turns it into speech using text to speech. Modern neural text to speech produces natural-sounding voices, with realistic rhythm and emphasis, a huge leap from the robotic voices of the past."
+      },
+      {
+        "screen": "Fast enough",
+        "say": "All of this has to happen in about a second or two to feel natural. That's why assistants use a mix of local and cloud processing, and why a slow internet connection can make them feel sluggish, or fail entirely for requests that need the cloud."
+      },
+      {
+        "chapter": "Chatbots arrive",
+        "screen": "Large language models",
+        "say": "Now, a big shift. Large language models, the technology behind modern chatbots, are being built into voice assistants. Instead of matching your request to a fixed list of intents, a language model can handle messy, multi-part questions, follow up on what you said before, and hold a more natural conversation."
+      },
+      {
+        "screen": "Voice modes",
+        "say": "Many chatbot apps now also have voice modes, where you talk to the chatbot directly. Some newer models can work with audio more directly, rather than converting everything to text first, which helps them respond faster, pick up on tone, and handle interruptions more naturally."
+      },
+      {
+        "screen": "New problems",
+        "say": "But language models bring their own issues. They can make up facts, and that's harder to spot when you're only hearing an answer, with no sources on screen. They can also be slower and more expensive to run. And an assistant that can take actions, like sending messages or buying things, needs careful limits."
+      },
+      {
+        "screen": "Guard rails",
+        "say": "So companies combining assistants with language models usually add guard rails. Some actions need you to confirm them first. Purchases may need a PIN. And some requests are still handled by the older, more predictable system, with the language model used only where its flexibility really helps."
+      },
+      {
+        "chapter": "Your recordings",
+        "screen": "Where does the audio go?",
+        "say": "Now, privacy. When your request is sent to the cloud, the recording, or its transcript, is often stored in your account. Several big companies have said that, in the past, small samples of recordings were reviewed by human staff or contractors to improve accuracy, which caused controversy when it became public."
+      },
+      {
+        "screen": "Your controls",
+        "say": "Today, most assistants let you view and delete your voice history, turn on automatic deletion, and choose whether recordings can be reviewed by people. Settings differ between companies and countries, and they change, so it's worth checking yours. The microphone mute button is the simplest control of all."
+      },
+      {
+        "screen": "Other voices",
+        "say": "Remember that a smart speaker can respond to anyone, not just you. Guests, children and even voices on TV can trigger it. Many assistants let you set up voice recognition for individual users, and limit purchases or personal information to recognised voices, or require a PIN."
+      },
+      {
+        "chapter": "Accessibility",
+        "screen": "Why it matters",
+        "say": "It's worth saying that voice assistants matter a great deal to some people. For people with limited vision or mobility, being able to control a phone, lights or music by voice can make everyday life much easier. That's one reason improving them, and making them work for every voice and accent, really matters."
+      },
+      {
+        "screen": "Every voice",
+        "say": "Accuracy can vary between voices. Studies have found that some speech recognition systems made more errors for some groups of speakers than others. Training on a wider range of voices and accents helps close that gap."
+      },
+      {
+        "chapter": "The big idea",
+        "screen": "A relay race",
+        "say": "Here's the big idea. A voice assistant isn't one AI. It's a relay race: a tiny wake word model, a speech recogniser, an understanding system, a set of connected services, and a voice. Each handoff can go wrong. And now language models are making the middle of that race far more flexible, and a little less predictable."
+      },
+      {
+        "screen": "Your turn",
+        "say": "What's the funniest thing your voice assistant has misheard? Tell me in the comments."
+      },
+      {
+        "screen": "Thanks for watching",
+        "say": "If this helped, subscribe to AI Field Notes for more plain-English explainers about the AI in everyday life. Thanks for watching."
+      }
+    ]
+  },
+  {
+    "id": "lf27-how-ai-video-generators-work",
+    "format": "landscape",
+    "pillar": "AI Explained",
+    "footer": "AI Field Notes · How AI video generators work · Narrated with an AI voice",
+    "title": "How AI Video Generators Work (and Why Hands Still Go Wrong)",
+    "thumbnail": {
+      "text": "How AI makes video",
+      "kicker": "AI explained",
+      "tag": "Diffusion · Frames · Motion"
+    },
+    "description": "Type a sentence and get a realistic video clip. This plain-English explainer covers how AI video generators work: why video is so much harder than images, how diffusion models turn noise into pictures, how they keep frames consistent over time, what text-to-video, image-to-video and video editing models do, why physics, hands and text still go wrong, how sound is added, the debates over training data and deepfakes, and how to spot AI video.\n\nCHAPTERS\n{chapters}\n\nHOW TO CHECK A VIDEO\n1. Look for objects that change shape, appear or vanish between frames.\n2. Watch hands, text, reflections and shadows closely.\n3. Check whether motion follows real physics.\n4. Search for the original source, and other coverage of the event.\n5. Look for content credentials or an AI label where platforms show them.\n\nIMPORTANT\nAI video tools improve quickly. Signs that work today may not work for long, so checking the source matters most.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #AIvideo #AIexplained",
+    "tags": [
+      "how AI video generators work",
+      "text to video AI",
+      "AI video explained",
+      "diffusion models",
+      "AI video artifacts",
+      "spot AI video",
+      "image to video AI",
+      "deepfakes",
+      "AI explained",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "Video from words",
+        "screen": "Type, wait, watch",
+        "say": "A few years ago, AI-generated video was blurry, wobbly and lasted a couple of seconds. Now you can type a sentence like: a golden retriever surfing at sunset, slow motion, and get a short clip that looks surprisingly real. How does a computer make moving pictures from words?"
+      },
+      {
+        "screen": "This video",
+        "say": "In this video, we'll look at how AI video generators work. We'll cover why video is so much harder than still images, how diffusion models build pictures out of noise, how they keep things consistent from frame to frame, the different kinds of video tools, why things still go wrong, how sound gets added, the big debates, and how to spot AI video."
+      },
+      {
+        "chapter": "Why it's hard",
+        "screen": "Images times time",
+        "say": "First, why video is so hard. A video is just a series of still images, often twenty-four or more every second. So a ten-second clip is hundreds of images. But they can't just be any images. Each one has to follow on smoothly from the last, with the same people, the same lighting, and motion that makes sense."
+      },
+      {
+        "screen": "Consistency",
+        "say": "If you generated each frame separately, you'd get chaos: a dog that changes breed every frame, a background that flickers, objects popping in and out. The real challenge of AI video isn't making one good image. It's making hundreds that agree with each other."
+      },
+      {
+        "screen": "The cost",
+        "say": "Video is also enormous. A short clip contains vastly more data than a single image, which means training and running video models takes huge amounts of computing power. That's one reason AI video tools often limit clip length, charge more, and take longer to generate than image tools."
+      },
+      {
+        "chapter": "Diffusion",
+        "screen": "From noise to picture",
+        "say": "Most of today's leading video models build on an idea called diffusion. During training, the model is shown real images and videos, with random noise gradually added until they're pure static. It learns to reverse that process: to remove a little noise at a time, step by step, until a clear picture appears."
+      },
+      {
+        "screen": "Guided by words",
+        "say": "To generate something new, the model starts with pure random noise, and removes noise step by step, guided by your text prompt. A separate part of the system turns your words into numbers that capture their meaning, and that steers each step towards something matching the description."
+      },
+      {
+        "screen": "Many steps",
+        "say": "This step by step clean up can take dozens of steps for each clip, which is one reason video generation is slow. A lot of research goes into doing it in fewer steps, without losing quality, so videos can be made faster and more cheaply."
+      },
+      {
+        "screen": "Compressing first",
+        "say": "To make this practical, many models don't work on raw pixels. They first compress the video into a much smaller representation, sometimes called a latent space, do the diffusion there, and then decode the result back into full frames. This idea, known as latent diffusion, made image generators like Stable Diffusion possible, and video models use it too."
+      },
+      {
+        "chapter": "Across time",
+        "screen": "Patches of space and time",
+        "say": "So how do they keep frames consistent? A key idea is to treat a video not as separate images, but as one big block of space and time. The model breaks that block into small pieces, called patches, each covering a small area across a few frames."
+      },
+      {
+        "screen": "Transformers",
+        "say": "Many recent models use a transformer, the same kind of architecture behind chatbots, to process these patches. The transformer can pay attention to how every patch relates to every other one, across the whole clip at once. That helps it keep a character's face the same at the start and end, and make motion flow."
+      },
+      {
+        "screen": "Sora",
+        "say": "When OpenAI showed its Sora model in February 2024, it described this approach: a diffusion model using a transformer over patches of video. Other companies, including Google with its Veo models, and startups such as Runway, have released their own video generators, and the field has moved very quickly since."
+      },
+      {
+        "screen": "Learning the world",
+        "say": "By training on huge amounts of video, these models learn a lot about how the world looks and moves: how waves break, how fabric folds, how people walk. Some researchers describe them as learning a rough kind of world model. But it's learned from appearances, not from actually understanding the physics."
+      },
+      {
+        "chapter": "Kinds of tools",
+        "screen": "Text, images, video",
+        "say": "There are a few main kinds of video tools. Text-to-video creates a clip from a written prompt. Image-to-video takes a still image and animates it, which gives you more control over how the result looks. And video-to-video tools edit an existing clip, changing its style, replacing objects, or extending it."
+      },
+      {
+        "screen": "Extending clips",
+        "say": "Many tools generate only a few seconds at a time. To make longer videos, people extend clips by generating the next few seconds starting from the last frame, or stitch together many short shots. Keeping characters and settings consistent across shots is still one of the hardest parts."
+      },
+      {
+        "screen": "Camera control",
+        "say": "Some tools also let you control the camera, with instructions like slow zoom in, pan left or aerial shot, and some let you set a first and last frame and fill in the motion between them. These controls make AI video much more useful for real projects, where you need a specific shot rather than a lucky one."
+      },
+      {
+        "chapter": "Why things go wrong",
+        "screen": "Physics",
+        "say": "Now, why AI video still goes wrong. Physics is a big one. Because the model learns how things usually look, not the actual laws of physics, you'll see glasses that don't shatter properly, liquids that flow strangely, people walking through each other, or objects that change size as they move."
+      },
+      {
+        "screen": "Hands and text",
+        "say": "Hands are notoriously difficult, because they're complicated, move fast and are often partly hidden, so fingers can merge or multiply. Text in the scene, like signs and labels, often turns into gibberish or changes from frame to frame. Both have improved a lot, but they're still common giveaways."
+      },
+      {
+        "screen": "Too smooth",
+        "say": "AI video also often looks slightly too perfect. Skin that's unusually smooth, lighting that's always flattering, and camera moves that glide in a way real handheld footage doesn't. None of these prove a clip is AI, but together they can be a hint."
+      },
+      {
+        "screen": "Things that vanish",
+        "say": "Watch for continuity, too. A cup that disappears when a hand passes over it. A third arm that appears for a moment. A crowd where faces melt. These happen because the model is predicting what looks plausible in each moment, not keeping track of every object like a real camera would."
+      },
+      {
+        "chapter": "Adding sound",
+        "screen": "Audio",
+        "say": "Early AI videos were silent. Now some models generate sound effects, music and even speech that match the video, and some do it together with the picture. Others add a separate voiceover or music track afterwards. Lip sync, making speech match mouth movements, is a whole area of research on its own."
+      },
+      {
+        "chapter": "The debates",
+        "screen": "Training data",
+        "say": "AI video raises big questions. The first is training data. These models learn from enormous amounts of video, and there are disputes, including lawsuits, over whether creators' work was used without permission or payment. Companies say different things about what data they use, and the legal questions are still being argued."
+      },
+      {
+        "screen": "Deepfakes",
+        "say": "The second is misuse. Realistic AI video can be used to create fake news clips, scams, or non-consensual videos of real people. Most companies have rules and filters to block some of this, and many platforms require AI content to be labelled. But those protections aren't perfect, and not every tool has them."
+      },
+      {
+        "screen": "Labels and credentials",
+        "say": "One response is labelling. Some AI video tools add visible watermarks, invisible watermarks, or content credentials, which record that a file was made with AI. Some platforms also ask creators to label realistic AI content. These help, but watermarks can sometimes be removed, and not every tool adds them."
+      },
+      {
+        "screen": "Jobs and creativity",
+        "say": "There are also debates about what this means for people who make videos for a living, from animators to stock footage creators. Some are using AI tools to work faster. Others worry about being replaced, or about their style being copied. It's an open and very human debate."
+      },
+      {
+        "screen": "Copyright",
+        "say": "And who owns an AI video? In some places, including the United States, copyright offices have said that material generated entirely by AI, without enough human creative input, can't be protected by copyright. The rules differ between countries and are still developing."
+      },
+      {
+        "chapter": "Spotting AI video",
+        "screen": "What to look for",
+        "say": "So how can you spot AI video? Watch closely for objects that change shape or vanish, strange hands, garbled text, and motion that doesn't obey physics. Check whether shadows and reflections match. Be suspicious of short, perfect clips of dramatic events with no other footage from other angles."
+      },
+      {
+        "screen": "Check the source",
+        "say": "But the most reliable check isn't looking for glitches, because the glitches keep getting rarer. It's checking the source. Who posted it first? Is it covered by trusted news outlets? Is there a label or content credentials showing it was AI generated? A dramatic clip with no traceable source deserves serious doubt."
+      },
+      {
+        "chapter": "The big idea",
+        "screen": "Noise into motion",
+        "say": "Here's the big idea. AI video generators start from noise, and remove it step by step, guided by your words, while a transformer keeps every patch of space and time in agreement. They've learned how the world looks, not how it works, which is why they can be stunning and strange in the same clip."
+      },
+      {
+        "screen": "Your turn",
+        "say": "What's the most convincing AI video you've seen, and what gave it away? Tell me in the comments."
+      },
+      {
+        "screen": "Thanks for watching",
+        "say": "If this helped, subscribe to AI Field Notes for more plain-English explainers about how AI really works. Thanks for watching."
+      }
+    ]
+  }
+]
