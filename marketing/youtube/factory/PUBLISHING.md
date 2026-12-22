@@ -607,3 +607,14 @@ The owner approved the scripts and the schedule. All 15 were rendered, uploaded 
 Scheduled publishing (one at a time, tags checked after):
 - 26 Dec 08:05 UTC: 147–154, lf22, tp21
 - 27 Dec 08:05 UTC: 155, 156, lf23, lf24, tp22
+
+## Batch 15: drafted 22 Dec 2026, waiting for approval
+
+10 Shorts (157–166, `videos/batch-15.json`) and 5 long-form videos (`videos/longform-17.json`: lf25 learn to code with AI, lf26 how voice assistants work, lf27 how AI video generators work; `videos/longform-18.json`: tp23 word2vec, tp24 Libratus and poker AI). Shorts are 111–135 words. Long-form scripts are 1,475–1,509 words.
+
+Proposed schedule once approved (fills the spare slots on 25 and 27 Dec):
+- 25 Dec 08:20 UTC: 157, 158, 159, lf25, tp23
+- 27 Dec 08:20 UTC: 160, 161, 162, lf26, tp24
+- 28 Dec 08:05 UTC: 163, 164, 165, 166, lf27
+
+tp24's series list stops at Ep 24, and tp23's outro previews Ep 24.
