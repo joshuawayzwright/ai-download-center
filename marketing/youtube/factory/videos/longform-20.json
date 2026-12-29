@@ -1,0 +1,307 @@
+[
+  {
+    "id": "tp25-gpt-3",
+    "format": "landscape",
+    "pillar": "AI Turning Points",
+    "footer": "AI Turning Points · Episode 25 · Narrated with an AI voice",
+    "title": "The Giant Model That Learned From a Few Examples",
+    "thumbnail": {
+      "text": "175 billion parameters",
+      "kicker": "AI Turning Points · Episode 25",
+      "tag": "GPT-3, 2020"
+    },
+    "description": "In May 2020, OpenAI described GPT-3, a language model with 175 billion parameters, more than a hundred times bigger than GPT-2. Its surprise was that it could often do new tasks just from a few examples in the prompt, with no extra training. This is the story of GPT-3: the bet on scale, few-shot learning, the viral demos, the hype and the limits, the biases researchers found, and how it led to ChatGPT.\n\nAI TURNING POINTS (series)\nEp 1: The Move That Broke the Best Human Player Alive\nEp 2: The 1966 Chatbot People Couldn't Stop Confiding In\nEp 3: The Paper With a Joke Title That Built Modern AI\nEp 4: How an Amateur Beat a Superhuman AI\nEp 5: The Day a Computer Beat the World Chess Champion\nEp 6: The Bedroom Experiment That Started the AI Boom\nEp 7: The Question That Started AI\nEp 8: The Research Preview That Started the AI Race\nEp 9: The 50-Year Puzzle That AlphaFold Took On\nEp 10: The Computer That Beat Jeopardy!'s Greatest Champions\nEp 11: The Million-Dollar Contest to Predict Your Movie Taste\nEp 12: The Desert Race Where Every Robot Car Failed\nEp 13: The 1958 Machine That Promised a Thinking Computer\nEp 14: The Chatbot Microsoft Shut Down in 16 Hours\nEp 15: The Summer Workshop That Named AI\nEp 16: The Phone Assistant That Put AI in Your Pocket\nEp 17: The Day Google Translate Suddenly Got Good\nEp 18: The AI That Taught Itself Chess in Hours\nEp 19: The AI Its Makers Said Was Too Dangerous to Release\nEp 20: The Day Anyone Could Make AI Images at Home\nEp 21: The AI That Learned to Play Atari From the Screen\nEp 22: The Google Computer That Found Cats on Its Own\nEp 23: The Trick That Turned Words Into Numbers\nEp 24: The AI That Beat Poker Pros at Their Own Game\nEp 25: The Giant Model That Learned From a Few Examples (this video)\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- Brown et al., \"Language Models are Few-Shot Learners\" (arXiv, May 2020; NeurIPS 2020)\n- Kaplan et al., \"Scaling Laws for Neural Language Models\" (arXiv, January 2020)\n- Radford et al., \"Language Models are Unsupervised Multitask Learners\" (GPT-2, OpenAI, 2019)\n- OpenAI blog, \"OpenAI API\" (June 2020)\n- Microsoft blog announcing an exclusive GPT-3 licence (September 2020)\n- The Guardian, \"A robot wrote this entire article. Are you scared yet, human?\" (September 2020)\n- Abid, Farooqi and Zou, \"Persistent Anti-Muslim Bias in Large Language Models\" (2021)\n- Ouyang et al., \"Training language models to follow instructions with human feedback\" (InstructGPT, 2022)\n\nSubscribe for the next AI Turning Points episode.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #GPT3 #AIhistory",
+    "tags": [
+      "GPT-3",
+      "GPT-3 history",
+      "few-shot learning",
+      "in-context learning",
+      "175 billion parameters",
+      "OpenAI history",
+      "scaling laws",
+      "history of ChatGPT",
+      "AI history",
+      "AI Turning Points"
+    ],
+    "segments": [
+      {
+        "chapter": "A surprising paper",
+        "screen": "Just show it",
+        "say": "Imagine you could teach a computer a new task without any programming or training. You just show it a few examples, like this: sea otter, loutre de mer. Cheese, fromage. Then you write: peppermint. And it answers, in French, menthe poivrée. In 2020, an AI model did exactly this kind of thing, across dozens of tasks it was never specifically trained for."
+      },
+      {
+        "screen": "GPT-3",
+        "say": "That model was GPT-3, described by OpenAI in a paper released in May 2020 called Language Models are Few-Shot Learners. It had 175 billion parameters, more than a hundred times bigger than its predecessor. And it turned a bold bet, that simply making models bigger would unlock new abilities, into the direction much of the AI industry would follow."
+      },
+      {
+        "screen": "This episode",
+        "say": "In this episode of AI Turning Points, we'll look at where GPT-3 came from, the bet on scale, what few-shot learning means, the viral demos that followed, the hype and the limits, the biases researchers found, and how this giant model led, step by step, to ChatGPT."
+      },
+      {
+        "chapter": "Where it came from",
+        "screen": "The GPT family",
+        "say": "GPT stands for generative pre-trained transformer. It's built on the transformer, the design Google researchers introduced in 2017, which we covered in episode three. The idea was simple: train a model on huge amounts of text to predict the next word, or token, and see what it learns along the way."
+      },
+      {
+        "screen": "GPT-2",
+        "say": "OpenAI's first GPT appeared in 2018. Then came GPT-2 in 2019, with 1.5 billion parameters, which OpenAI initially held back over fears of misuse, a story we told in episode nineteen. GPT-2 could write surprisingly fluent paragraphs, but it was still easy to trip up, and it usually needed extra training to do specific tasks well."
+      },
+      {
+        "screen": "A different approach",
+        "say": "Many labs were focused on building smaller, specialised models, each fine-tuned for a single task. OpenAI was increasingly interested in a different question: what if one general model, trained on enough text, could do many tasks at once, without being specially trained for each one?"
+      },
+      {
+        "chapter": "The bet on scale",
+        "screen": "Bigger and bigger",
+        "say": "Around that time, OpenAI researchers were studying what happens as language models grow. In January 2020, a team led by Jared Kaplan published a paper on scaling laws. It found that, as models got bigger and were trained on more data with more computing power, their performance improved in a smooth and predictable way."
+      },
+      {
+        "screen": "A huge model",
+        "say": "That suggested a strategy: build something far bigger than anyone had before. GPT-3 had 175 billion parameters, the adjustable numbers inside the network. It was trained on around 300 billion tokens of text, drawn from a filtered version of a huge web crawl, a collection of web pages linked from Reddit, two collections of books, and English Wikipedia."
+      },
+      {
+        "screen": "The cost",
+        "say": "Training a model that size needed an enormous amount of computing power, using a supercomputer built with Microsoft. That alone made GPT-3 a turning point of a different kind: it showed that frontier AI was becoming something only a handful of very well-funded organisations could build."
+      },
+      {
+        "screen": "Why bigger helps",
+        "say": "Why would size matter so much? One way to think about it: predicting the next word well across billions of sentences means picking up grammar, facts, styles of writing and patterns of reasoning, because all of those help with the prediction. A bigger model has more room to store and combine those patterns."
+      },
+      {
+        "chapter": "Few-shot learning",
+        "screen": "No retraining",
+        "say": "The paper's headline finding was in its title. Until then, the usual way to get a language model to do a specific job, like translation or answering questions, was fine-tuning: training it further on thousands of labelled examples for that one task."
+      },
+      {
+        "screen": "Learning in the prompt",
+        "say": "GPT-3 often didn't need that. You could describe a task, or give just a few examples in the prompt, and it would continue the pattern. Researchers call this in-context learning. Zero-shot means just an instruction. One-shot means one example. Few-shot means a handful. The model's internal numbers don't change at all. It's picking up the task from the text in front of it."
+      },
+      {
+        "screen": "An example",
+        "say": "For example, you could write: the movie was brilliant, positive. The food was cold, negative. Then a new review, followed by the word sentiment. GPT-3 would often fill in the right label. Nobody had trained it on that exact task. It worked it out from the pattern on the page."
+      },
+      {
+        "screen": "Mixed results",
+        "say": "The paper tested GPT-3 on many tasks: translation, trivia questions, reading comprehension, unscrambling words, simple arithmetic and more. It wasn't the best at everything. Specialised, fine-tuned systems still beat it on many benchmarks. But one general model doing reasonably well on so many tasks, without task-specific training, was new, and bigger versions generally did better."
+      },
+      {
+        "screen": "Recognition",
+        "say": "The paper went on to win one of the best paper awards at NeurIPS 2020, one of the biggest AI research conferences. And the techniques it highlighted, writing instructions and examples in the prompt, became what we now call prompting."
+      },
+      {
+        "chapter": "The demos",
+        "screen": "An API, not a download",
+        "say": "Unlike earlier research models, GPT-3's full model wasn't released for people to download. Instead, in June 2020, OpenAI opened a private test of a paid service called the OpenAI API. Developers could send text to GPT-3 over the internet and get text back."
+      },
+      {
+        "screen": "Going viral",
+        "say": "That summer, developers with access shared demos that spread widely online. GPT-3 drafted emails, wrote poems in particular styles, answered questions, turned plain English into simple code, and generated basic web page layouts from a description. For many people, it was their first glimpse of what a large language model could do."
+      },
+      {
+        "screen": "A platform",
+        "say": "Hundreds of apps were soon built on top of the API, from writing assistants for marketing copy to tools that summarised documents or answered customer questions. It was one of the first times a single AI model became a platform that many other businesses relied on."
+      },
+      {
+        "screen": "The robot op-ed",
+        "say": "In September 2020, The Guardian published an opinion piece headlined: A robot wrote this entire article. Are you scared yet, human? It was written with GPT-3, but the editors explained that they had chosen and combined parts from eight different outputs, which is a reminder that impressive AI writing was often curated by people."
+      },
+      {
+        "chapter": "The hype and limits",
+        "screen": "Too much hype",
+        "say": "The excitement grew so fast that OpenAI's own chief executive, Sam Altman, publicly said the GPT-3 hype was way too much, and that it still had serious weaknesses. He was right. GPT-3 could write a confident paragraph that was completely wrong. It could lose track of an argument over long passages, repeat itself, and fail at multi-step arithmetic."
+      },
+      {
+        "screen": "No understanding?",
+        "say": "Critics, including researchers like Gary Marcus, showed that GPT-3 could give absurd answers to simple questions of common sense or reasoning. The debate over whether models like this really understand anything, or are very sophisticated pattern-completers, began in earnest around GPT-3, and it hasn't gone away, even as models have become far more capable."
+      },
+      {
+        "screen": "Made-up facts",
+        "say": "GPT-3 also showed a problem that still affects chatbots today: it would invent facts, names and references with complete confidence. It was trained to produce plausible text, not true text. So checking its claims mattered just as much as admiring how fluent it sounded."
+      },
+      {
+        "chapter": "Bias",
+        "screen": "Learned from the internet",
+        "say": "GPT-3 had learned from a huge slice of the internet, including its prejudices. The original paper included its own analysis of gender, race and religion bias. A 2021 study by researchers at Stanford found that GPT-3 often completed prompts about Muslims with violent language, far more than for other religious groups."
+      },
+      {
+        "screen": "Safety rules",
+        "say": "OpenAI used its API to control access, with rules about what developers could build, and filters to catch some harmful outputs. That model of releasing AI as a service, with usage policies, rather than publishing the full model, became a common approach for the most capable systems, and it still is today."
+      },
+      {
+        "chapter": "What came next",
+        "screen": "Microsoft and Codex",
+        "say": "In September 2020, Microsoft announced an exclusive licence to GPT-3, deepening a partnership that would grow much larger. In 2021, OpenAI introduced Codex, a descendant of GPT-3 trained further on code, which powered the first version of GitHub Copilot, an AI assistant for programmers."
+      },
+      {
+        "screen": "Following instructions",
+        "say": "Then OpenAI tackled one of GPT-3's biggest problems: it was good at continuing text, but not at following instructions or being helpful and honest. In early 2022, it described InstructGPT, which used human feedback to train the model to follow requests. That approach, refined further, became the basis of ChatGPT, released in November 2022."
+      },
+      {
+        "chapter": "The turning point",
+        "screen": "Why it matters",
+        "say": "So why is GPT-3 a turning point? Because it showed that a single, very large model could pick up new tasks from a few examples in a prompt, without retraining. It turned prompting into a skill, made scale the industry's central bet, and was offered as a service any developer could build on. Much of the AI you use today traces back to that moment."
+      },
+      {
+        "screen": "Next time",
+        "say": "Next time on AI Turning Points: the strange, wonderful avocado armchair. We'll look at the day in 2021 when OpenAI showed an AI that could draw almost anything you described, and how it set off the AI image boom."
+      },
+      {
+        "screen": "Subscribe",
+        "say": "Sources are in the description. Subscribe so you don't miss the next episode, and tell me in the comments: when did you first realise AI could write, and what did it write for you? Thanks for watching."
+      }
+    ]
+  },
+  {
+    "id": "tp26-dall-e",
+    "format": "landscape",
+    "pillar": "AI Turning Points",
+    "footer": "AI Turning Points · Episode 26 · Narrated with an AI voice",
+    "title": "The Avocado Armchair That Taught AI to Draw",
+    "thumbnail": {
+      "text": "An avocado armchair",
+      "kicker": "AI Turning Points · Episode 26",
+      "tag": "DALL·E, 2021"
+    },
+    "description": "In January 2021, OpenAI showed DALL·E, an AI that could create images from almost any description, from an armchair shaped like an avocado to a radish walking a dog. On the same day, it revealed CLIP, a model that connected words and pictures. This is the story of how AI learned to draw: the early text-to-image experiments, how DALL·E and CLIP worked, the rush of DALL·E 2, Midjourney and Stable Diffusion, the art prize that sparked a backlash, and the fight over artists' work.\n\nAI TURNING POINTS (series)\nEp 1: The Move That Broke the Best Human Player Alive\nEp 2: The 1966 Chatbot People Couldn't Stop Confiding In\nEp 3: The Paper With a Joke Title That Built Modern AI\nEp 4: How an Amateur Beat a Superhuman AI\nEp 5: The Day a Computer Beat the World Chess Champion\nEp 6: The Bedroom Experiment That Started the AI Boom\nEp 7: The Question That Started AI\nEp 8: The Research Preview That Started the AI Race\nEp 9: The 50-Year Puzzle That AlphaFold Took On\nEp 10: The Computer That Beat Jeopardy!'s Greatest Champions\nEp 11: The Million-Dollar Contest to Predict Your Movie Taste\nEp 12: The Desert Race Where Every Robot Car Failed\nEp 13: The 1958 Machine That Promised a Thinking Computer\nEp 14: The Chatbot Microsoft Shut Down in 16 Hours\nEp 15: The Summer Workshop That Named AI\nEp 16: The Phone Assistant That Put AI in Your Pocket\nEp 17: The Day Google Translate Suddenly Got Good\nEp 18: The AI That Taught Itself Chess in Hours\nEp 19: The AI Its Makers Said Was Too Dangerous to Release\nEp 20: The Day Anyone Could Make AI Images at Home\nEp 21: The AI That Learned to Play Atari From the Screen\nEp 22: The Google Computer That Found Cats on Its Own\nEp 23: The Trick That Turned Words Into Numbers\nEp 24: The AI That Beat Poker Pros at Their Own Game\nEp 25: The Giant Model That Learned From a Few Examples\nEp 26: The Avocado Armchair That Taught AI to Draw (this video)\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- OpenAI blog, \"DALL·E: Creating Images from Text\" (5 January 2021)\n- Ramesh et al., \"Zero-Shot Text-to-Image Generation\" (arXiv, February 2021)\n- Radford et al., \"Learning Transferable Visual Models From Natural Language Supervision\" (CLIP, 2021)\n- Reed et al., \"Generative Adversarial Text to Image Synthesis\", ICML (2016)\n- Ramesh et al., \"Hierarchical Text-Conditional Image Generation with CLIP Latents\" (DALL·E 2, April 2022)\n- OpenAI, DALL·E 3 announcement (September 2023)\n- Reporting on the 2022 Colorado State Fair digital art prize, including The New York Times (September 2022)\n\nSubscribe for the next AI Turning Points episode.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #DALLE #AIhistory",
+    "tags": [
+      "DALL-E",
+      "DALL-E history",
+      "avocado armchair",
+      "OpenAI CLIP",
+      "text to image AI",
+      "history of AI art",
+      "DALL-E 2",
+      "AI art copyright",
+      "AI history",
+      "AI Turning Points"
+    ],
+    "segments": [
+      {
+        "chapter": "An odd request",
+        "screen": "An armchair shaped like an avocado",
+        "say": "Picture an armchair in the shape of an avocado. Green, with the stone as a round cushion. Now picture a baby radish in a tutu, walking a dog. In January 2021, OpenAI showed an AI that could draw both, and hundreds more images like them, from nothing but a sentence. It was called DALL·E."
+      },
+      {
+        "screen": "The name",
+        "say": "The name blended the surrealist painter Salvador Dalí with Pixar's robot WALL·E. The images were small and often a little odd. But they made something clear to millions of people: AI could now take a description in ordinary words and create a brand new picture that had never existed."
+      },
+      {
+        "screen": "This episode",
+        "say": "In this episode of AI Turning Points, we'll look at the early attempts to make pictures from text, how DALL·E and its partner model CLIP worked, the explosion of AI image tools that followed, an art prize that caused an uproar, and the fight over artists' work that's still going on."
+      },
+      {
+        "chapter": "Before DALL·E",
+        "screen": "Blurry beginnings",
+        "say": "Researchers had been trying to generate images from text for years. In 2015 and 2016, early systems could produce small, blurry pictures of things like birds and flowers from short captions. One well-known approach used generative adversarial networks, or GANs, where one network creates images and another tries to spot fakes."
+      },
+      {
+        "screen": "Limited",
+        "say": "Those results were impressive for their time, but limited. A system trained on birds could only make birds. Asking for an unusual combination, like a snail made of a harp, was far beyond them. Nobody had shown a model that could handle almost any idea you threw at it."
+      },
+      {
+        "screen": "Why it was hard",
+        "say": "Making images from text is hard because a picture has to get thousands of details right at once: shapes, lighting, perspective and texture. And language is endlessly flexible. A model has to understand that a red cube on a blue sphere is different from a blue cube on a red sphere."
+      },
+      {
+        "chapter": "How DALL·E worked",
+        "screen": "A language model for pictures",
+        "say": "DALL·E took a different route, building on the ideas behind GPT-3, which we covered in the last episode. OpenAI described it as a twelve billion parameter version of GPT-3, trained on pairs of text and images. Images were broken into a grid of small codes, a bit like words. The model learned to predict the image codes that should follow a caption."
+      },
+      {
+        "screen": "Combining ideas",
+        "say": "That meant DALL·E could combine concepts it had seen separately. It knew what avocados looked like, and what armchairs looked like, and it could blend them in sensible ways. It could also change styles, add text in some cases, and show the same object from different angles, though it often made mistakes."
+      },
+      {
+        "screen": "The examples",
+        "say": "OpenAI's examples became famous: a snail made of a harp, a shop front with a word written on its sign, a baby daikon radish in a tutu walking a dog. Some results were charming, some were nonsense, and the ones shown were picked from many attempts."
+      },
+      {
+        "screen": "Not released",
+        "say": "At first, DALL·E wasn't released to the public. OpenAI shared a blog post full of examples, and a research paper the following month. Even so, the avocado armchair spread widely online, and became a symbol of a new kind of AI."
+      },
+      {
+        "chapter": "CLIP",
+        "screen": "Connecting words and pictures",
+        "say": "On the same day, OpenAI announced a second model, CLIP, which turned out to be just as important. CLIP was trained on about 400 million images paired with text from the internet. It learned to match pictures with descriptions, placing words and images in a shared space of numbers, so that a photo of a dog lands close to the words a photo of a dog."
+      },
+      {
+        "screen": "Why CLIP mattered",
+        "say": "OpenAI used CLIP to rank DALL·E's outputs, picking the images that best matched each caption. But CLIP was useful far beyond that. Researchers and hobbyists soon used it to steer other image generators, and the idea of linking text and images became a core part of many AI image tools that followed."
+      },
+      {
+        "screen": "Zero-shot vision",
+        "say": "CLIP could also recognise things in images it was never specifically trained to classify. Give it a photo and a list of possible labels in plain words, and it could pick the best match. That flexibility surprised many researchers, who were used to vision models that only knew a fixed list of categories."
+      },
+      {
+        "chapter": "DALL·E 2",
+        "screen": "Sharper and stranger",
+        "say": "In April 2022, OpenAI announced DALL·E 2. It used a different technique called diffusion, which starts from random noise and removes it step by step, guided by the text. The images were much sharper and larger, and the tool could also edit parts of an existing image, or extend a picture beyond its edges."
+      },
+      {
+        "screen": "Access",
+        "say": "DALL·E 2 was first offered to a limited group of testers, then opened more widely through a waitlist. Images of astronauts riding horses and teddy bears doing science flooded social media. For many people, it was the moment AI art went from curiosity to something they wanted to try themselves."
+      },
+      {
+        "screen": "Rules and filters",
+        "say": "OpenAI also put rules in place. DALL·E 2 blocked many violent and sexual requests, and at first restricted realistic images of real people. Those limits were part of a debate that would keep growing: how much should an AI company control what people can create?"
+      },
+      {
+        "chapter": "The boom",
+        "screen": "A crowded summer",
+        "say": "Then the field exploded. In mid-2022, Midjourney opened its image generator to the public through the chat app Discord. In August 2022, Stability AI released Stable Diffusion, which anyone could download and run on their own computer, a story we told in episode twenty. Within months, AI image tools went from research to everyday apps."
+      },
+      {
+        "screen": "Better and better",
+        "say": "Each new version improved on the last: more realistic faces, better hands, more control over style and composition. By 2023, OpenAI built DALL·E 3 into ChatGPT, so people could describe an image in conversation and refine it step by step. Later, image generation became part of OpenAI's newer models directly."
+      },
+      {
+        "screen": "Everyday tools",
+        "say": "Image generation soon appeared inside everyday software, from design apps and photo editors to presentation tools and phone galleries. Removing objects from photos, extending backgrounds, or making a quick illustration became something ordinary people did without thinking about the AI behind it."
+      },
+      {
+        "chapter": "The art prize",
+        "screen": "A blue ribbon",
+        "say": "In September 2022, a piece called Théâtre D'opéra Spatial won first place in the digital art category at the Colorado State Fair. Its creator, Jason Allen, had made it with Midjourney and then edited and printed it. When that became widely known, it sparked a fierce argument about what counts as art, and whether using AI is like using a camera or like hiring someone else to paint."
+      },
+      {
+        "screen": "Copyright questions",
+        "say": "Later, the US Copyright Office declined to register the image, saying the parts generated by AI weren't the product of human authorship. Allen challenged the decision. It became one of several cases testing how copyright law treats AI-made work."
+      },
+      {
+        "chapter": "The artists' fight",
+        "screen": "Trained on whose work?",
+        "say": "The biggest controversy was about training data. Image models learned from huge collections of images scraped from the internet, including the work of living artists, often without permission or payment. Some found their names being used as prompts to copy their style."
+      },
+      {
+        "screen": "Lawsuits and opt-outs",
+        "say": "In early 2023, a group of artists sued several AI image companies, and the photo agency Getty Images sued Stability AI. When OpenAI announced DALL·E 3, it said the model would decline requests to imitate the style of a living artist, and that artists could ask for their images to be excluded from future training. The legal questions are still being worked out."
+      },
+      {
+        "screen": "Different views",
+        "say": "Supporters compare it to how human artists learn by looking at other work. Critics say copying millions of images to build a commercial product is different, and that artists should be asked and paid. Many artists also worry about losing commissions to cheap, instant imitations."
+      },
+      {
+        "chapter": "Fakes and labels",
+        "screen": "Images that fool people",
+        "say": "As the images became more realistic, another risk grew: fake photos that people believed were real. AI images of public figures in made-up situations spread widely online. In response, some companies, including OpenAI, began adding content credentials, a kind of digital label recording that an image was made with AI, though these can be removed, and not every tool adds them."
+      },
+      {
+        "screen": "Spotting them",
+        "say": "Early AI images had tell-tale signs, like garbled text and extra fingers. Those are rarer now. Checking where an image came from, and whether trusted sources show the same thing, is often more reliable than hunting for glitches."
+      },
+      {
+        "chapter": "The turning point",
+        "screen": "Why it matters",
+        "say": "So why is DALL·E a turning point? Because it showed, in a way anyone could understand, that AI could create images from ordinary language, combining ideas it had never seen together. Together with CLIP, it laid the groundwork for the AI image boom that changed design, art, advertising, and how we judge what's real online."
+      },
+      {
+        "screen": "The lesson",
+        "say": "It also showed a pattern we've seen throughout this series. The same core ideas, transformers, large amounts of data, and connecting different kinds of information, kept unlocking new abilities. And each leap raised hard questions about credit, consent and trust that technology alone can't answer."
+      },
+      {
+        "screen": "Subscribe",
+        "say": "Sources are in the description. Subscribe for the next AI Turning Points episode, and tell me in the comments: what was the first AI image that really surprised you, and where did you see it? Thanks for watching."
+      }
+    ]
+  }
+]

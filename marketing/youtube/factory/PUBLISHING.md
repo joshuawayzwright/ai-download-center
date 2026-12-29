@@ -608,7 +608,7 @@ Scheduled publishing (one at a time, tags checked after):
 - 26 Dec 08:05 UTC: 147–154, lf22, tp21
 - 27 Dec 08:05 UTC: 155, 156, lf23, lf24, tp22
 
-## Batch 15: drafted 22 Dec 2026, waiting for approval
+## Batch 15: drafted 22 Dec 2026, approved 29 Dec 2026 (rendering)
 
 10 Shorts (157–166, `videos/batch-15.json`) and 5 long-form videos (`videos/longform-17.json`: lf25 learn to code with AI, lf26 how voice assistants work, lf27 how AI video generators work; `videos/longform-18.json`: tp23 word2vec, tp24 Libratus and poker AI). Shorts are 111–135 words. Long-form scripts are 1,475–1,509 words.
 
@@ -655,3 +655,13 @@ Still to publish, 10 a day from 30 Dec 08:05 UTC:
 - **31 Dec:** 141, 142, 143, 144, 145, 146, lf19, lf20, lf21, tp19
 - **1 Jan:** tp20, 147, 148, 149, 150, 151, 152, 153, 154, lf22
 - **2 Jan:** tp21, 155, 156, lf23, lf24, tp22 (finishes batch 14)
+
+## Batch 16: drafted 29 Dec 2026, waiting for approval
+
+10 Shorts (167–176, `videos/batch-16.json`) and 5 long-form videos (`videos/longform-19.json`: lf28 AI and your kids, lf29 how AI music generators work, lf30 10 AI myths; `videos/longform-20.json`: tp25 GPT-3, tp26 DALL·E). Shorts are 116–132 words. Long-form scripts are 1,467–1,474 words, so each should render at just over 8 minutes. The AI Turning Points series list now runs to Ep 26, and tp25's outro previews Ep 26.
+
+Proposed schedule, after batch 15 (3–4 Jan), at 08:05 UTC:
+
+- **4 Jan** (the 5 slots batch 15 leaves free): 167, 168, 169, 170, lf28
+- **5 Jan:** 171–176, lf29, lf30, tp25
+- **6 Jan:** tp26, plus batch 17 if it's approved by then
