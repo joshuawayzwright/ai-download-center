@@ -656,7 +656,7 @@ Still to publish, 10 a day from 30 Dec 08:05 UTC:
 - **1 Jan:** tp20, 147, 148, 149, 150, 151, 152, 153, 154, lf22
 - **2 Jan:** tp21, 155, 156, lf23, lf24, tp22 (finishes batch 14)
 
-## Batch 16: drafted 29 Dec 2026, approved 29 Dec 2026 (rendering)
+## Batch 16: approved 29 Dec 2026, uploaded as drafts
 
 10 Shorts (167–176, `videos/batch-16.json`) and 5 long-form videos (`videos/longform-19.json`: lf28 AI and your kids, lf29 how AI music generators work, lf30 10 AI myths; `videos/longform-20.json`: tp25 GPT-3, tp26 DALL·E). Shorts are 116–132 words. Long-form scripts are 1,467–1,474 words, so each should render at just over 8 minutes. The AI Turning Points series list now runs to Ep 26, and tp25's outro previews Ep 26.
 
