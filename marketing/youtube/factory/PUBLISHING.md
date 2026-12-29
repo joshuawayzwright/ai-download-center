@@ -618,3 +618,40 @@ Proposed schedule once approved (fills the spare slots on 25 and 27 Dec):
 - 28 Dec 08:05 UTC: 163, 164, 165, 166, lf27
 
 tp24's series list stops at Ep 24, and tp23's outro previews Ep 24.
+
+## Catch-up after missed runs: 22–29 Dec 2026
+
+The scheduled runs for 22–27 Dec were missed or stopped partway. Each time, the session's worker restarted mid-run and the run was not picked back up. The 46 approved videos still waiting as drafts are now being published at the 10-a-day limit, in the original order, so the AI Turning Points episodes stay in sequence. All published videos below were checked with vidIQ and kept all their tags.
+
+### Batch 11: day 2 (published 24 Dec, about 04:55 UTC, and 29 Dec)
+
+| ID | Video |
+|---|---|
+| 125 | https://www.youtube.com/watch?v=HeLmbQU2Df0 |
+| 126 | https://www.youtube.com/watch?v=3-NAyn_yLng |
+| lf14 | https://www.youtube.com/watch?v=oDa4zOBGjZs |
+| lf15 | https://www.youtube.com/watch?v=JhktA1xo7Wk |
+| tp16 | https://www.youtube.com/watch?v=RKDyVqsO5_I (29 Dec) |
+
+Batch 11 is complete.
+
+### Batch 12 (published 29 Dec, about 11:12–11:20 UTC)
+
+| ID | Video |
+|---|---|
+| lf16 | https://www.youtube.com/watch?v=Y2zjiphC97c |
+| tp17 | https://www.youtube.com/watch?v=0ebAIC9343M |
+| 127 | https://www.youtube.com/watch?v=jg5bkF0j7ZU |
+| 128 | https://www.youtube.com/watch?v=PQrZ_pDuyHc |
+| 129 | https://www.youtube.com/watch?v=vPiSGI8NGPw |
+| 130 | https://www.youtube.com/watch?v=-FESYkOGpTQ |
+| 131 | https://www.youtube.com/watch?v=_pCImBi5BPo |
+| 132 | https://www.youtube.com/watch?v=pK5xGnCXDbU |
+| 133 | https://www.youtube.com/watch?v=wWh6CvfCRdI |
+
+Still to publish, 10 a day from 30 Dec 08:05 UTC:
+
+- **30 Dec:** 134, 135, 136, lf17, lf18, tp18 (finishes batch 12), then 137, 138, 139, 140
+- **31 Dec:** 141, 142, 143, 144, 145, 146, lf19, lf20, lf21, tp19
+- **1 Jan:** tp20, 147, 148, 149, 150, 151, 152, 153, 154, lf22
+- **2 Jan:** tp21, 155, 156, lf23, lf24, tp22 (finishes batch 14)
