@@ -1,0 +1,306 @@
+[
+  {
+    "id": "tp27-alphastar",
+    "format": "landscape",
+    "pillar": "AI Turning Points",
+    "footer": "AI Turning Points · Episode 27 · Narrated with an AI voice",
+    "title": "The Video Game AI That Reached Grandmaster",
+    "thumbnail": {
+      "text": "10 games. 10 wins.",
+      "kicker": "AI Turning Points · Episode 27",
+      "tag": "AlphaStar, 2019"
+    },
+    "description": "In January 2019, DeepMind revealed that its AI, AlphaStar, had beaten two professional StarCraft II players ten games to nil. StarCraft is a fast real-time strategy game with hidden information, hundreds of units and long-term planning, far messier than chess or Go. This is the story of AlphaStar: why StarCraft was such a hard test, how the AI learned from human games and then from a league of copies of itself, the live match it lost, the debate over fairness, and the grandmaster rating it reached later that year.\n\nAI TURNING POINTS (series)\nEp 1: The Move That Broke the Best Human Player Alive\nEp 2: The 1966 Chatbot People Couldn't Stop Confiding In\nEp 3: The Paper With a Joke Title That Built Modern AI\nEp 4: How an Amateur Beat a Superhuman AI\nEp 5: The Day a Computer Beat the World Chess Champion\nEp 6: The Bedroom Experiment That Started the AI Boom\nEp 7: The Question That Started AI\nEp 8: The Research Preview That Started the AI Race\nEp 9: The 50-Year Puzzle That AlphaFold Took On\nEp 10: The Computer That Beat Jeopardy!'s Greatest Champions\nEp 11: The Million-Dollar Contest to Predict Your Movie Taste\nEp 12: The Desert Race Where Every Robot Car Failed\nEp 13: The 1958 Machine That Promised a Thinking Computer\nEp 14: The Chatbot Microsoft Shut Down in 16 Hours\nEp 15: The Summer Workshop That Named AI\nEp 16: The Phone Assistant That Put AI in Your Pocket\nEp 17: The Day Google Translate Suddenly Got Good\nEp 18: The AI That Taught Itself Chess in Hours\nEp 19: The AI Its Makers Said Was Too Dangerous to Release\nEp 20: The Day Anyone Could Make AI Images at Home\nEp 21: The AI That Learned to Play Atari From the Screen\nEp 22: The Google Computer That Found Cats on Its Own\nEp 23: The Trick That Turned Words Into Numbers\nEp 24: The AI That Beat Poker Pros at Their Own Game\nEp 25: The Giant Model That Learned From a Few Examples\nEp 26: The Avocado Armchair That Taught AI to Draw\nEp 27: The Video Game AI That Reached Grandmaster (this video)\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- DeepMind blog, \"AlphaStar: Mastering the Real-Time Strategy Game StarCraft II\" (January 2019)\n- Vinyals et al., \"Grandmaster level in StarCraft II using multi-agent reinforcement learning\", Nature (October 2019)\n- Vinyals et al., \"StarCraft II: A New Challenge for Reinforcement Learning\" (arXiv, 2017)\n- OpenAI, \"OpenAI Five Defeats Dota 2 World Champions\" (April 2019)\n\nSubscribe for the next AI Turning Points episode.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #StarCraft #AIhistory",
+    "tags": [
+      "AlphaStar",
+      "StarCraft II AI",
+      "DeepMind AlphaStar",
+      "AlphaStar vs MaNa",
+      "reinforcement learning",
+      "game AI history",
+      "multi-agent learning",
+      "OpenAI Five",
+      "AI history",
+      "AI Turning Points"
+    ],
+    "segments": [
+      {
+        "chapter": "Ten nil",
+        "screen": "A new kind of game",
+        "say": "In January 2019, DeepMind livestreamed something unusual. It showed recordings of its AI playing StarCraft II against two professional players. The AI won all ten games. StarCraft isn't a calm board game like chess. It's fast, chaotic, and full of hidden information. For many researchers, it was one of the toughest games left for AI to master."
+      },
+      {
+        "screen": "AlphaStar",
+        "say": "The AI was called AlphaStar. Later that year, a version of it reached the top league of StarCraft II's online rankings, rated above the vast majority of active players. Along the way, it sparked a lively debate about what it really means for an AI to beat humans fairly."
+      },
+      {
+        "screen": "This episode",
+        "say": "In this episode of AI Turning Points, we'll look at what StarCraft is, why it was such a hard test, how AlphaStar learned, the matches against the pros, the one game it lost live on stream, the arguments about fairness, and what this kind of research taught AI more broadly."
+      },
+      {
+        "chapter": "The game",
+        "screen": "What is StarCraft?",
+        "say": "StarCraft II is a real-time strategy game, released by Blizzard Entertainment in 2010. Two players each build a base, gather resources, construct buildings, train armies, and try to destroy the other side. There are three very different factions, or races, each with its own units and strategies. It became one of the biggest competitive video games in the world."
+      },
+      {
+        "screen": "Real time",
+        "say": "Unlike chess or Go, players don't take turns. Everything happens at once, continuously. Professional players make hundreds of actions a minute, managing their economy at home while commanding battles on the other side of the map. A single game can last anywhere from a few minutes to well over half an hour."
+      },
+      {
+        "chapter": "Why it's hard",
+        "screen": "Fog of war",
+        "say": "For AI, StarCraft is hard in several ways at once. First, hidden information. Much of the map is covered by fog of war, so you can't see what your opponent is doing unless you send a unit to scout. You have to guess their plans from incomplete clues, a bit like poker, which we covered in episode twenty-four."
+      },
+      {
+        "screen": "Huge choices",
+        "say": "Second, the number of possible actions is enormous. At any moment, a player can select any combination of units and order them to move, attack or build almost anywhere on the map. Compared with the few hundred possible moves in a Go position, the options in StarCraft are vastly larger."
+      },
+      {
+        "screen": "Long-term planning",
+        "say": "Third, long-term planning. A decision made in the first few minutes, like which buildings to construct, may only pay off, or backfire, twenty minutes later. The AI has to connect early choices to much later outcomes, across thousands of steps. That's one of the hardest problems in reinforcement learning."
+      },
+      {
+        "screen": "A research platform",
+        "say": "In 2017, DeepMind and Blizzard released tools that let researchers connect AI programs directly to StarCraft II. Early results were humbling. Simple AI agents struggled even to play a sensible game, let alone beat a strong human. It looked like a challenge that might take many years."
+      },
+      {
+        "chapter": "How it learned",
+        "screen": "Copying humans first",
+        "say": "AlphaStar learned in two main stages. First, it learned by imitation. DeepMind trained its neural network on a large collection of anonymised game replays from human players, released by Blizzard. By predicting what humans did in each situation, AlphaStar picked up the basics: how to build a base, manage workers, and fight."
+      },
+      {
+        "screen": "A league of its own",
+        "say": "The second stage was reinforcement learning, but with a twist. Instead of one AI simply playing against itself, DeepMind created what it called the AlphaStar League. Many different versions of the AI played each other constantly, each trying to win. New versions branched off and developed their own strategies."
+      },
+      {
+        "screen": "Exploiters",
+        "say": "Some agents in the league had a special job: to find weaknesses in the main agents, even if they weren't good all-round players themselves. These exploiters forced the main agents to fix their blind spots. The idea was to avoid a common trap, where an AI gets very good at beating itself, but falls for strategies it has never seen."
+      },
+      {
+        "screen": "Years of practice",
+        "say": "Training ran on Google's specialised AI chips. In the time it took, each agent experienced the equivalent of up to around two hundred years of real-time StarCraft play. That's far more practice than any human could manage in a lifetime."
+      },
+      {
+        "chapter": "The matches",
+        "screen": "Against the pros",
+        "say": "In December 2018, DeepMind privately invited two professional players to play AlphaStar: Dario Wünsch, known as TLO, and Grzegorz Komincz, known as MaNa, both from the team Liquid. Each played five games. AlphaStar won all ten. DeepMind revealed the results, with recordings of the games, in a livestream in January 2019."
+      },
+      {
+        "screen": "Surprising play",
+        "say": "Viewers noticed AlphaStar doing unusual things. It sometimes built far more of certain workers than human pros usually do, and it handled its units in battle with remarkable precision, splitting and retreating damaged units at just the right moment. Some of its choices looked strange to experts, but they often worked."
+      },
+      {
+        "chapter": "The live game",
+        "screen": "One loss on stream",
+        "say": "Then, during the livestream, MaNa played one more game, live, against a new version of AlphaStar. This time, he won. He found a weakness: the AI kept reacting clumsily to a small harassing force, moving its army back and forth instead of dealing with the problem decisively. It was a reminder that even a strong AI can have strange blind spots."
+      },
+      {
+        "chapter": "The fairness debate",
+        "screen": "Seeing the whole map?",
+        "say": "The matches also started a debate. The versions that won the recorded games could see the visible parts of the whole map at once, rather than looking through a camera view and moving it around like a human. The version that played the live game used a camera view, more like a person, and lost."
+      },
+      {
+        "screen": "Speed",
+        "say": "There were questions about speed too. DeepMind had limited how many actions AlphaStar could take per minute, to keep it within a range similar to professional players. But critics pointed out that its average speed hid short bursts of extremely fast, precise clicking during fights, which no human could match. Was it winning by strategy, or by superhuman reflexes?"
+      },
+      {
+        "chapter": "A fairer test",
+        "screen": "Grandmaster",
+        "say": "DeepMind responded by tightening the rules. The next version of AlphaStar had to use a camera view like humans, with stricter limits on its actions, and learned to play all three races. In 2019, it played anonymously on Blizzard's public online servers in Europe, against real players who didn't know they were facing an AI."
+      },
+      {
+        "screen": "The result",
+        "say": "In October 2019, DeepMind published the results in the journal Nature. AlphaStar had reached Grandmaster level, the top tier of the online ladder, with all three races. It was rated above 99.8 percent of officially ranked human players on that server. It was the first AI to reach the top league of a major esports game without simplified rules."
+      },
+      {
+        "screen": "Not the best",
+        "say": "That didn't mean it was the best player in the world. Top professionals could still beat it, and some found ways to exploit its habits. But reaching Grandmaster under conditions much closer to a human's was a major achievement."
+      },
+      {
+        "screen": "Humans learning",
+        "say": "Some professional players studied AlphaStar's games for ideas, much as Go players studied AlphaGo. Its unusual choices, like building extra workers, prompted discussion in the StarCraft community about whether conventional wisdom was really the best way to play."
+      },
+      {
+        "chapter": "Other games",
+        "screen": "Dota and beyond",
+        "say": "AlphaStar wasn't alone. Around the same time, OpenAI built OpenAI Five, a team of AI agents that played the complex team game Dota 2. In April 2019, it beat the reigning world champion team, OG, in a best-of-three match. Both projects showed that self-play and large-scale reinforcement learning could handle messy, real-time games."
+      },
+      {
+        "chapter": "What it taught",
+        "screen": "Lessons for AI",
+        "say": "Why does this matter beyond video games? StarCraft forced AI researchers to deal with hidden information, enormous numbers of choices, real-time decisions and long-term planning, all at once. Those are features of many real-world problems, from logistics to robotics."
+      },
+      {
+        "screen": "Leagues and imitation",
+        "say": "Its methods also mattered. Starting by imitating humans, then improving through competition, is a pattern that appears again and again in modern AI. Chatbots, for example, first learn from human writing, then are improved with feedback. And the league idea, training against many varied opponents, is a useful way to avoid narrow, brittle skills."
+      },
+      {
+        "screen": "Fair comparisons",
+        "say": "The fairness debate taught a lesson too. When AI is compared with people, the rules of the comparison matter. Speed, information and conditions all shape the result. Headlines that say AI beats humans are only meaningful when you know what the AI was allowed to do."
+      },
+      {
+        "chapter": "The turning point",
+        "screen": "Why it matters",
+        "say": "So why is AlphaStar a turning point? Because it took AI from turn-based board games into a fast, chaotic, real-time world with hidden information, and reached the top tier of human play under human-like limits. It showed that learning from people, then from relentless competition, could master something messier than any board game."
+      },
+      {
+        "screen": "Next time",
+        "say": "Next time on AI Turning Points, we leave the virtual world for real roads. We'll tell the story of the blind passenger who took a ride alone in a car with no steering wheel, and the long, bumpy road to driverless taxis."
+      },
+      {
+        "screen": "Subscribe",
+        "say": "Sources are in the description. Subscribe so you don't miss the next episode, and tell me in the comments: which game do you think AI should try to master next, and would you want to play against it? Thanks for watching."
+      }
+    ]
+  },
+  {
+    "id": "tp28-first-driverless-ride",
+    "format": "landscape",
+    "pillar": "AI Turning Points",
+    "footer": "AI Turning Points · Episode 28 · Narrated with an AI voice",
+    "title": "The Blind Passenger Who Rode Alone in a Driverless Car",
+    "thumbnail": {
+      "text": "No driver. No wheel.",
+      "kicker": "AI Turning Points · Episode 28",
+      "tag": "Austin, 2015"
+    },
+    "description": "In October 2015, Steve Mahan, who is legally blind, rode alone through the streets of Austin, Texas, in a small Google car with no steering wheel and no pedals. Google later described it as the world's first fully driverless ride on public roads. This is the story of how Google's self-driving project grew out of the DARPA challenges, the little Firefly car, why driverless cars took so much longer than promised, the crashes and setbacks across the industry, and how robotaxis finally began carrying paying passengers.\n\nAI TURNING POINTS (series)\nEp 1: The Move That Broke the Best Human Player Alive\nEp 2: The 1966 Chatbot People Couldn't Stop Confiding In\nEp 3: The Paper With a Joke Title That Built Modern AI\nEp 4: How an Amateur Beat a Superhuman AI\nEp 5: The Day a Computer Beat the World Chess Champion\nEp 6: The Bedroom Experiment That Started the AI Boom\nEp 7: The Question That Started AI\nEp 8: The Research Preview That Started the AI Race\nEp 9: The 50-Year Puzzle That AlphaFold Took On\nEp 10: The Computer That Beat Jeopardy!'s Greatest Champions\nEp 11: The Million-Dollar Contest to Predict Your Movie Taste\nEp 12: The Desert Race Where Every Robot Car Failed\nEp 13: The 1958 Machine That Promised a Thinking Computer\nEp 14: The Chatbot Microsoft Shut Down in 16 Hours\nEp 15: The Summer Workshop That Named AI\nEp 16: The Phone Assistant That Put AI in Your Pocket\nEp 17: The Day Google Translate Suddenly Got Good\nEp 18: The AI That Taught Itself Chess in Hours\nEp 19: The AI Its Makers Said Was Too Dangerous to Release\nEp 20: The Day Anyone Could Make AI Images at Home\nEp 21: The AI That Learned to Play Atari From the Screen\nEp 22: The Google Computer That Found Cats on Its Own\nEp 23: The Trick That Turned Words Into Numbers\nEp 24: The AI That Beat Poker Pros at Their Own Game\nEp 25: The Giant Model That Learned From a Few Examples\nEp 26: The Avocado Armchair That Taught AI to Draw\nEp 27: The Video Game AI That Reached Grandmaster\nEp 28: The Blind Passenger Who Rode Alone in a Driverless Car (this video)\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- Waymo, \"Waymo's journey\" and company history pages\n- Google, Self-Driving Car Project monthly reports (2015–2016)\n- US National Transportation Safety Board, report on the March 2018 Uber test vehicle crash in Tempe, Arizona (2019)\n- California Department of Motor Vehicles, order suspending Cruise's driverless permits (October 2023)\n- Waymo blog, announcements of fully driverless public rides in the Phoenix area (October 2020)\n\nIMPORTANT\nRobotaxi services, rules and safety records change quickly and differ between cities and countries. Check current information for your area.\n\nSubscribe for the next AI Turning Points episode.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #SelfDrivingCars #AIhistory",
+    "tags": [
+      "Waymo history",
+      "first driverless ride",
+      "Steve Mahan",
+      "Google self-driving car",
+      "Firefly car",
+      "robotaxi history",
+      "self-driving cars",
+      "autonomous vehicles",
+      "AI history",
+      "AI Turning Points"
+    ],
+    "segments": [
+      {
+        "chapter": "A ride alone",
+        "screen": "No wheel, no pedals",
+        "say": "In October 2015, a man named Steve Mahan climbed into a small, round car in Austin, Texas. It had no steering wheel and no pedals. There was no safety driver beside him and no police escort. Mahan is legally blind. The car drove him through ordinary city streets on its own."
+      },
+      {
+        "screen": "The first",
+        "say": "Google later described it as the world's first fully driverless ride on public roads. It was a single, carefully planned trip. But it was a powerful image: a person who couldn't drive, travelling independently, thanks to a car that drove itself. It's a moment that captures both the promise of self-driving cars, and how long that promise would take to arrive."
+      },
+      {
+        "screen": "This episode",
+        "say": "In this episode of AI Turning Points, we'll look at where Google's self-driving project came from, the little car Mahan rode in, why driverless cars proved so much harder than expected, the crashes and setbacks across the industry, and how robotaxis finally began carrying paying passengers in a handful of cities."
+      },
+      {
+        "chapter": "Where it came from",
+        "screen": "From the desert",
+        "say": "The story starts with the DARPA challenges, which we covered in episode twelve. In 2004, the US military research agency held a race for robot cars across the desert, and every vehicle failed. In 2005, five finished. The winner was Stanley, built by a Stanford team led by Sebastian Thrun."
+      },
+      {
+        "screen": "Google starts",
+        "say": "In 2009, Google quietly started its own self-driving car project, with Thrun among its leaders and several veterans of the DARPA challenges on the team. Within a few years, its modified cars had driven hundreds of thousands of miles on public roads in California, always with trained safety drivers ready to take over."
+      },
+      {
+        "screen": "An earlier video",
+        "say": "In 2012, Google released a video of Steve Mahan, then the head of a centre for blind and visually impaired people in California, riding in one of its modified cars to pick up tacos and dry cleaning. A safety driver was on board for that trip. But it showed exactly who might benefit most from cars that could drive themselves."
+      },
+      {
+        "chapter": "The little car",
+        "screen": "Firefly",
+        "say": "In 2014, Google unveiled a car of its own design. It was small, rounded, and friendly-looking, with a top speed limited to about twenty-five miles an hour. Inside, there was no steering wheel and no pedals, just seats, a start button, and a screen. Its prototype was nicknamed Firefly."
+      },
+      {
+        "screen": "Why no wheel?",
+        "say": "Removing the controls was a bold decision. Google's engineers had found that people quickly became too relaxed in partly automated cars, and weren't ready to take over in an emergency. So instead of aiming for a car that sometimes needed a human, they aimed for one that never did. That's the car Mahan rode in Austin."
+      },
+      {
+        "chapter": "How it drove",
+        "screen": "Seeing the world",
+        "say": "How did it drive itself? The car used a spinning laser sensor called lidar on its roof to measure distances all around it, along with cameras and radar. Software combined all of that into a picture of the world: other cars, cyclists, pedestrians, kerbs and traffic lights. It also compared what it saw with detailed maps of the area."
+      },
+      {
+        "screen": "Predicting",
+        "say": "Then it predicted what everyone else would do next, and planned a safe path. Would that cyclist turn? Will that pedestrian step out? Much of this relied on machine learning trained on millions of miles of driving data. We explored how this works in more detail in our video on how self-driving cars work."
+      },
+      {
+        "screen": "Rules of the road",
+        "say": "The car also had to follow traffic laws and behave in ways other drivers expect: stopping smoothly, signalling, and not hesitating too long at junctions. Early test cars were sometimes too cautious, waiting politely while human drivers edged forward and took advantage."
+      },
+      {
+        "chapter": "Harder than promised",
+        "screen": "Always five years away",
+        "say": "Around the time of Mahan's ride, many people expected driverless cars to be common within a few years. Car companies and tech firms made bold predictions. But it turned out to be much harder than that. Driving in a quiet suburb on a sunny day is one thing. Handling every strange situation on real roads is another."
+      },
+      {
+        "screen": "The long tail",
+        "say": "Engineers call it the long tail: the endless list of rare situations a car must handle safely. A police officer waving traffic through a red light. A plastic bag blowing across the road. A child chasing a ball. Roadworks that change overnight. Each is uncommon, but over millions of miles, they happen all the time."
+      },
+      {
+        "screen": "Edge cases",
+        "say": "Every one of those situations has to be found, tested and handled, usually through a mix of real-world driving, simulation, and engineers studying the moments when a safety driver had to take over. It's slow, expensive work, and there's no simple point at which it's finished."
+      },
+      {
+        "chapter": "Waymo",
+        "screen": "A new company",
+        "say": "In December 2016, Google's project became a separate company under Google's parent, Alphabet. It was named Waymo. In 2017, it began offering rides to selected members of the public in the Phoenix area of Arizona, at first with safety drivers on board. Later that year, it started testing some cars with no one in the driver's seat."
+      },
+      {
+        "screen": "A first service",
+        "say": "In December 2018, Waymo launched Waymo One, a commercial ride service in the Phoenix area, though most rides still had a safety driver. Then, in October 2020, it opened fully driverless rides to the public there. For the first time, ordinary people could book a robotaxi with nobody at the wheel."
+      },
+      {
+        "chapter": "Setbacks",
+        "screen": "A fatal crash",
+        "say": "The industry also suffered serious setbacks. In March 2018, a self-driving test car operated by Uber struck and killed Elaine Herzberg as she walked her bicycle across a road in Tempe, Arizona. It was the first known pedestrian death involving a self-driving test vehicle. Investigators found failures in the software and in safety oversight, and a distracted safety driver."
+      },
+      {
+        "screen": "The aftermath",
+        "say": "The crash shook public trust and led to tighter scrutiny. Uber paused and later sold its self-driving unit. Other companies reviewed their own testing. It was a stark reminder that testing on public roads puts real people at risk, and that safety drivers can't simply be trusted to stay alert for hours."
+      },
+      {
+        "screen": "Driver assistance",
+        "say": "Other approaches developed in parallel. Many carmakers added driver assistance features that steer and brake on highways, while still requiring a human to pay attention. Those systems are not driverless, and regulators have investigated crashes where drivers relied on them too heavily."
+      },
+      {
+        "screen": "Cruise",
+        "say": "Another major company, Cruise, owned by General Motors, launched driverless rides in San Francisco. But in October 2023, one of its cars dragged a pedestrian who had been hit by another vehicle. California regulators suspended its driverless permits. In December 2024, General Motors announced it would stop funding Cruise's robotaxi business."
+      },
+      {
+        "chapter": "Robotaxis arrive",
+        "screen": "Slowly, then faster",
+        "say": "Meanwhile, Waymo expanded carefully. It opened driverless rides to the public in San Francisco and Los Angeles, and later in other US cities, sometimes through partnerships with ride-hailing apps. Other companies, including several in China, also run robotaxi services in some cities. For many riders, it has gone from science fiction to an ordinary way to get around."
+      },
+      {
+        "screen": "How safe?",
+        "say": "Waymo has published studies comparing its crash rates with human drivers in the same areas, reporting fewer injury crashes. Independent experts generally welcome the data, but note that comparisons are complicated, and that robotaxis still make strange mistakes, like blocking emergency vehicles or getting confused by unusual situations. Safety is judged over many millions of miles, not single rides."
+      },
+      {
+        "chapter": "Still limited",
+        "screen": "Where and when",
+        "say": "Even now, robotaxis only operate in certain areas, often in cities with good weather and well-mapped roads, and they rely on remote support teams who can help when a car gets stuck. Heavy snow, unusual road layouts and complex city centres remain tough challenges. Fully self-driving cars that you can buy and take anywhere are still not available."
+      },
+      {
+        "screen": "Costs",
+        "say": "Cost is another hurdle. The sensors and computers in a robotaxi are expensive, and so are the mapping, testing and remote support behind it. Companies are working to bring those costs down, and that will help decide how widely robotaxis can spread."
+      },
+      {
+        "chapter": "Who it helps",
+        "screen": "Back to Mahan",
+        "say": "That brings us back to Steve Mahan. For people who can't drive, because of blindness, disability, age or illness, a car that drives itself could mean real independence. That hope is one of the strongest arguments for self-driving technology. But it only works if the cars are safe, affordable and available where people actually live."
+      },
+      {
+        "chapter": "The turning point",
+        "screen": "Why it matters",
+        "say": "So why is that 2015 ride a turning point? Because it was the first time, by Google's account, that a car with no steering wheel and no pedals carried a member of the public alone on real roads. It showed what the technology was for. And the decade that followed showed how hard it is to turn one great demo into something safe enough for everyone."
+      },
+      {
+        "screen": "The lesson",
+        "say": "It's a lesson that applies across AI. A stunning demonstration can arrive years before the technology is ready for everyday life. The last few percent of reliability, the long tail of rare problems, is often the hardest part, and the part that matters most when lives are involved."
+      },
+      {
+        "screen": "Subscribe",
+        "say": "Sources are in the description. Subscribe for the next AI Turning Points episode, and tell me in the comments: would you ride in a car with no driver? Thanks for watching."
+      }
+    ]
+  }
+]

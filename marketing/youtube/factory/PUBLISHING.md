@@ -608,7 +608,7 @@ Scheduled publishing (one at a time, tags checked after):
 - 26 Dec 08:05 UTC: 147–154, lf22, tp21
 - 27 Dec 08:05 UTC: 155, 156, lf23, lf24, tp22
 
-## Batch 15: drafted 22 Dec 2026, approved 29 Dec 2026 (rendering)
+## Batch 15: approved 29 Dec 2026, uploaded as drafts
 
 10 Shorts (157–166, `videos/batch-15.json`) and 5 long-form videos (`videos/longform-17.json`: lf25 learn to code with AI, lf26 how voice assistants work, lf27 how AI video generators work; `videos/longform-18.json`: tp23 word2vec, tp24 Libratus and poker AI). Shorts are 111–135 words. Long-form scripts are 1,475–1,509 words.
 
@@ -665,3 +665,20 @@ Proposed schedule, after batch 15 (3–4 Jan), at 08:05 UTC:
 - **4 Jan** (the 5 slots batch 15 leaves free): 167, 168, 169, 170, lf28
 - **5 Jan:** 171–176, lf29, lf30, tp25
 - **6 Jan:** tp26, plus batch 17 if it's approved by then
+
+### Batch 15: uploaded 29 Dec
+
+All 15 rendered with no failures, uploaded to vidIQ and drafted as public YouTube posts (Science & Technology). The five long-form videos have thumbnails. Rendered lengths: Shorts about 44–50 s; lf25 8:33, lf26 8:46, lf27 8:52, tp23 9:06, tp24 8:46. Draft IDs are in `factory/out/b15-drafts.txt` (gitignored). A scheduled task publishes day A at 08:05 UTC on 3 Jan:
+
+- **3 Jan:** 157–163, lf25, lf26, tp23
+- **4 Jan:** 164, 165, 166, lf27, tp24, plus batch 16 day A
+
+## Batch 17: drafted 29 Dec 2026, waiting for approval
+
+10 Shorts (177–186, `videos/batch-17.json`) and 5 long-form videos (`videos/longform-21.json`: lf31 AI for beginners over 60, lf32 what happens after you press send, lf33 why robots are getting smarter; `videos/longform-22.json`: tp27 AlphaStar, tp28 the first fully driverless ride). Shorts are 123–138 words. Long-form scripts are 1,468–1,473 words. The AI Turning Points series list now runs to Ep 28, and tp27's outro previews Ep 28.
+
+Proposed schedule, after batch 16, at 08:05 UTC:
+
+- **6 Jan** (with tp26): 177–185
+- **7 Jan:** 186, lf31, lf32, lf33, tp27
+- **8 Jan:** tp28, plus batch 18 if it's approved by then
