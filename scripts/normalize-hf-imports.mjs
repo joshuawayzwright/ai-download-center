@@ -9,7 +9,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const { classify, describe } = require('../hf-classify.js');
-const { isTestFixture } = require('./hf-fixtures.cjs');
+const { isTestFixture, isSafetyStripped } = require('./hf-fixtures.cjs');
 
 const WRITE = process.argv.includes('--write');
 const file = new URL('../data/tools.json', import.meta.url);
@@ -54,7 +54,7 @@ const next = [];
 for (const tool of data.tools) {
   if (!isImport(tool)) { next.push(tool); continue; }
   const model = results.get(tool.name) || {};
-  if (isTestFixture(tool.name, model)) { changes.removedFixture.push(tool.name); continue; }
+  if (isTestFixture(tool.name, model) || isSafetyStripped(tool.name, model)) { changes.removedFixture.push(tool.name); continue; }
   if (model.missing) { changes.removedMissing.push(`${tool.name} (HTTP ${model.missing})`); continue; }
   if (model.error) { changes.errors.push(`${tool.name}: ${model.error}`); next.push(tool); continue; }
 
@@ -80,7 +80,7 @@ for (const tool of data.tools) {
 
 console.log(`\nRecategorized: ${changes.recategorized.length}`);
 Object.entries(moves).sort((a, b) => b[1] - a[1]).forEach(([k, n]) => console.log(`  ${String(n).padStart(4)}  ${k}`));
-console.log(`Removed test/CI fixtures: ${changes.removedFixture.length}`);
+console.log(`Removed test/CI fixtures and safety-stripped models: ${changes.removedFixture.length}`);
 changes.removedFixture.forEach((n) => console.log(`  - ${n}`));
 console.log(`Removed (no longer on Hugging Face): ${changes.removedMissing.length}`);
 changes.removedMissing.forEach((n) => console.log(`  - ${n}`));

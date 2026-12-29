@@ -56,10 +56,29 @@ if (moved.length) {
   lines.push('');
 }
 if (blocked.length) {
+  // Grouped by host and capped, because Hugging Face rate limits can make this list hundreds
+  // long, and GitHub rejects issue bodies over 65,536 characters.
+  const byHost = new Map();
+  blocked.forEach((r) => {
+    const host = new URL(r.tool.url).host;
+    byHost.set(host, [...(byHost.get(host) || []), r]);
+  });
   lines.push(`<details><summary>${blocked.length} sites couldn't be verified automatically (usually fine in a browser)</summary>`, '');
-  blocked.forEach((r) => lines.push(`- ${r.tool.name}: ${r.tool.url} (${r.code})`));
+  [...byHost].sort((a, b) => b[1].length - a[1].length).forEach(([host, rows]) => {
+    if (rows.length > 3) {
+      const codes = [...new Set(rows.map((r) => r.code))].join(', ');
+      lines.push(`- ${host}: ${rows.length} links (${codes})`);
+    } else {
+      rows.forEach((r) => lines.push(`- ${r.tool.name}: ${r.tool.url} (${r.code})`));
+    }
+  });
   lines.push('', '</details>');
 }
 
-writeFileSync('link-report.md', lines.join('\n') + '\n');
+const MAX_REPORT = 60000;
+let report = lines.join('\n') + '\n';
+if (report.length > MAX_REPORT) {
+  report = `${report.slice(0, MAX_REPORT)}\n\n_Report cut at ${MAX_REPORT} characters; run \`node scripts/check-links.mjs\` for the full list._\n`;
+}
+writeFileSync('link-report.md', report);
 console.log(lines[0]);
