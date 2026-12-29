@@ -671,7 +671,15 @@ Proposed schedule, after batch 15 (3–4 Jan), at 08:05 UTC:
 All 15 rendered with no failures, uploaded to vidIQ and drafted as public YouTube posts (Science & Technology). The five long-form videos have thumbnails. Rendered lengths: Shorts 41–52 s; lf25 8:33, lf26 8:46, lf27 8:52, tp23 9:06, tp24 8:46. Draft IDs are in `factory/out/b15-drafts.txt` (gitignored). A scheduled task publishes day A at 08:05 UTC on 3 Jan:
 
 - **3 Jan:** 157–163, lf25, lf26, tp23
-- **4 Jan:** 164, 165, 166, lf27, tp24, plus batch 16 day A
+- **4 Jan:** 164, 165, 166, lf27, tp24, plus batch 16's 167–170 and lf28
+
+### Batch 16: uploaded 29 Dec
+
+All 15 rendered with no failures, uploaded to vidIQ and drafted as public YouTube posts (Science & Technology). The five long-form videos have thumbnails. Rendered lengths: Shorts 45–52 s; lf28 8:21, lf29 8:35, lf30 8:56, tp25 9:24, tp26 8:39. Draft IDs are in `factory/out/b16-drafts.txt` (gitignored). Scheduled tasks publish at 08:05 UTC:
+
+- **4 Jan:** batch 15's 164, 165, 166, lf27, tp24, then 167–170 and lf28
+- **5 Jan:** 171–176, lf29, lf30, tp25 (plus the first batch 17 video, if batch 17 is approved by then)
+- **6 Jan:** tp26, plus batch 17 if it's approved by then
 
 ## Batch 17: drafted 29 Dec 2026, waiting for approval
 
