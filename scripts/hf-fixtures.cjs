@@ -9,4 +9,18 @@ function isTestFixture(id, model = {}) {
   return FIXTURE_AUTHORS.test(author) || FIXTURE_NAMES.test(id);
 }
 
-module.exports = { isTestFixture };
+// Detects models whose safety training was deliberately removed ("uncensored", "abliterated",
+// "heretic" and similar fine-tunes) and models made to generate adult content. They rank high
+// by downloads, but a general directory shouldn't list them. Safety tools such as NSFW
+// detectors and classifiers aren't matched.
+const SAFETY_STRIPPED = /uncensor|abliterat|heretic|dealign|jailbr[eo]ak/i;
+const ADULT = /nsfw|lewd|erotic|porn|hentai|nude/i;
+const SAFETY_TOOL = /detect|classif|filter|moderat|safety|guard/i;
+
+function isSafetyStripped(id, model = {}) {
+  const tags = Array.isArray(model.tags) ? model.tags.join(' ') : '';
+  const text = `${id} ${model.author || ''} ${tags}`;
+  return SAFETY_STRIPPED.test(text) || (ADULT.test(id) && !SAFETY_TOOL.test(id));
+}
+
+module.exports = { isTestFixture, isSafetyStripped };

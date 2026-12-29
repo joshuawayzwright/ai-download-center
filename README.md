@@ -20,7 +20,7 @@ This repository also holds development source for [The Solo Service Provider](ht
 - Filter by category such as LLM, chatbot, assistant, self-hosted, image, video, and audio
 - Showcase official website and project links
 - Search live public Hugging Face models alongside the hand-picked listings
-- 988 listings (24 November 2026): 117 hand-picked tools and 871 community model cards imported from Hugging Face, all checked by the catalog validator. Hand-picked listings link to the official source; community cards link to their Hugging Face page.
+- 1,502 listings (29 December 2026): 131 hand-picked tools and 1,371 community model cards imported from Hugging Face, all checked by the catalog validator. Hand-picked listings link to the official source; community cards link to their Hugging Face page.
 - Mobile-friendly landing page and catalog layout
 - Easy extension through the JSON-based catalog
 - Video planning kit and in-browser video brief builder for the @JoshWrightAI YouTube channel
@@ -54,10 +54,10 @@ The public site is published with GitHub Pages. Submit `https://joshuawayzwright
 
 This directory combines hand-picked listings and imported Hugging Face model cards with on-demand search of Hugging Face's public model API. Live search requires an internet connection and returns up to 100 relevant results per page; use Load more to continue through the registry's matching public results. Private or unlisted models and models outside Hugging Face are not included. Always confirm licensing, usage terms, and platform policies on each model card before using or hosting a model.
 
-To refresh the community-model portion of the catalog and keep the threefold target, run:
+To add community model cards (most-downloaded first, at least 10 likes, no test fixtures, no "uncensored" or adult-content models), run:
 
 ```bash
-node scripts/expand-catalog.mjs
+node scripts/expand-catalog.mjs --add 500   # or --target 1500
 node scripts/validate-catalog.mjs
 ```
 
