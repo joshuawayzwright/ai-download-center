@@ -8,6 +8,11 @@ const collectionCards = document.querySelectorAll('[data-collection]');
 const liveSearchStatus = document.getElementById('liveSearchStatus');
 const loadMoreModels = document.getElementById('loadMoreModels');
 const searchLiveButton = document.getElementById('searchLiveModels');
+const showMoreTools = document.getElementById('showMoreTools');
+// Cards are drawn in pages so typing stays fast with 1,500+ entries.
+const CARD_PAGE = 120;
+let filteredTools = [];
+let shownCount = 0;
 
 let currentFilter = filterFromUrl();
 let tools = [];
@@ -202,23 +207,30 @@ function renderTools() {
         <p>Try a different search term or switch back to the full catalog.</p>
       </div>
     `;
+    if (showMoreTools) showMoreTools.hidden = true;
     return;
   }
 
-  const makeLogo = (company) => {
-    const initials = String(company)
-      .split(/\s+|[\-&]/)
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((part) => part[0]?.toUpperCase() || '')
-      .join('') || 'AI';
+  filteredTools = filtered;
+  shownCount = 0;
+  toolGrid.innerHTML = '';
+  showMoreCards();
+}
 
-    return `<span class="company-logo" aria-label="${escapeHtml(company)} logo">${escapeHtml(initials)}</span>`;
-  };
+function makeLogo(company) {
+  const initials = String(company)
+    .split(/\s+|[\-&]/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || '')
+    .join('') || 'AI';
 
-  toolGrid.innerHTML = filtered
-    .map(
-      (tool) => `
+  return `<span class="company-logo" aria-label="${escapeHtml(company)} logo">${escapeHtml(initials)}</span>`;
+}
+
+
+function cardHtml(tool) {
+  return `
         <article class="tool-card${tool.sponsored ? ' is-sponsored' : ''}">
           <div class="card-top">
             <span class="card-badges">
@@ -252,9 +264,18 @@ function renderTools() {
               <a class="card-link" href="${escapeHtml(tool.affiliateUrl || tool.url)}" target="_blank" rel="${tool.affiliateUrl || tool.sponsored ? 'sponsored noopener' : 'noopener'}" aria-label="${escapeHtml(tool.name)} ${tool.source === 'hugging-face' ? 'model card' : tool.category === 'android' ? 'APK download page' : 'official site'} (opens in a new tab)">${tool.source === 'hugging-face' ? 'Model card' : tool.category === 'android' ? 'Download APK' : 'Official source'}</a>
           </div>
         </article>
-      `
-    )
-    .join('');
+      `;
+}
+
+function showMoreCards() {
+  const next = filteredTools.slice(shownCount, shownCount + CARD_PAGE);
+  toolGrid.insertAdjacentHTML('beforeend', next.map(cardHtml).join(''));
+  shownCount += next.length;
+  const remaining = filteredTools.length - shownCount;
+  if (showMoreTools) {
+    showMoreTools.hidden = remaining <= 0;
+    showMoreTools.textContent = `Show ${Math.min(remaining, CARD_PAGE)} more of ${remaining.toLocaleString('en-US')}`;
+  }
 }
 
 async function searchLiveModels(query, pageUrl = null) {
@@ -389,6 +410,7 @@ if (new URLSearchParams(window.location.search).has('q')) {
 }
 setupListingLinks();
 searchInput.addEventListener('input', handleSearchInput);
+showMoreTools?.addEventListener('click', showMoreCards);
 searchLiveButton?.addEventListener('click', () => {
   const query = searchInput.value.trim();
   if (query.length < 2) { setLiveSearchStatus('Enter at least two characters to search Hugging Face.'); return; }
