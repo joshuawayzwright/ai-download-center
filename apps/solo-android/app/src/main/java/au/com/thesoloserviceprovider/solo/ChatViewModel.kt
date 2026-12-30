@@ -211,6 +211,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
     val card = _state.value.messages.firstOrNull { it.id == messageId }?.actions?.firstOrNull { it.token == token } ?: return
     if (card.state != ActionState.PENDING) return
     if (card.provider == "phone_sms") { openMessage(messageId, card); return }
+    if (card.open != null) { openPhoneApp(messageId, card); return }
     updateAction(messageId, token) { it.copy(state = ActionState.RUNNING) }
     viewModelScope.launch(Dispatchers.IO) {
       val access = currentAccessToken()
@@ -244,6 +245,28 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
     val app = if (card.messageChannel == "whatsapp") "WhatsApp" else "your messages app"
     updateAction(messageId, card.token) {
       if (opened) it.copy(state = ActionState.DONE, result = "Opened $app. Check the message, then press send.")
+      else it.copy(state = ActionState.FAILED, result = "Couldn't open $app on this phone.")
+    }
+    saveCurrent(_state.value.messages)
+    if (opened) goodMoment()
+  }
+
+  /**
+   * A phone app card never goes through the server: Confirm opens the phone's own phone, maps,
+   * email or calendar app with the details filled in, and the user finishes there.
+   */
+  private fun openPhoneApp(messageId: String, card: ActionCard) {
+    val open = card.open ?: return
+    val intent = PhoneIntents.build(open)
+    val opened = intent != null && try {
+      getApplication<Application>().startActivity(intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+      true
+    } catch (_: android.content.ActivityNotFoundException) {
+      false
+    }
+    val (app, next) = PhoneIntents.describe(open)
+    updateAction(messageId, card.token) {
+      if (opened) it.copy(state = ActionState.DONE, result = "Opened $app. $next")
       else it.copy(state = ActionState.FAILED, result = "Couldn't open $app on this phone.")
     }
     saveCurrent(_state.value.messages)
@@ -585,7 +608,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
         requestId = if (signedIn) sent.requestId else null, truncated = r.truncated,
         sources = r.sources.map { Source(it.title, it.url) }, connectors = r.connectors.toList(),
         actions = r.actions.map { ActionCard(it.token, it.provider, it.title, it.lines.toList(), it.confirmLabel, body = it.body,
-          messageTo = it.messageTo, messageChannel = it.messageChannel) })
+          messageTo = it.messageTo, messageChannel = it.messageChannel, open = it.open) })
       val messages = current + reply
       _state.update {
         it.copy(messages = messages, sending = false, streamingText = "", toolNote = null,

@@ -54,6 +54,8 @@ data class ActionCard(
   /** A text message card: the number, and "sms" or "whatsapp". */
   val messageTo: String? = null,
   val messageChannel: String? = null,
+  /** A phone app card (call, directions, email, calendar): what to open, as checked JSON. */
+  val open: String? = null,
   /** The server's error code after a failed Confirm, e.g. "pro_required". */
   val code: String? = null,
 )
@@ -77,6 +79,11 @@ object Connectors {
     "google_drive" -> "Opened your Google Drive files"
     "google_maps" -> "Checked Google Maps"
     "google_business" -> "Checked your Google reviews"
+    "weather" -> "Checked the weather"
+    "phone_call" -> "Got a call ready"
+    "phone_directions" -> "Got directions ready"
+    "phone_email" -> "Prepared an email"
+    "phone_calendar" -> "Prepared a calendar booking"
     else -> "Checked a connected app"
   }
 }

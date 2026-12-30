@@ -295,6 +295,61 @@ public class SoloApiTest {
     assertTrue(SoloApi.parseActions(new JSONObject().put("actions", cards)).isEmpty());
   }
 
+  private static JSONObject phoneCard(String provider, JSONObject open) throws Exception {
+    return new JSONObject().put("token", "v1.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA").put("provider", provider)
+        .put("title", "Card").put("confirmLabel", "Open").put("lines", new org.json.JSONArray().put("server line")).put("open", open);
+  }
+
+  @Test public void phoneAppCardsAreRebuiltFromCheckedFields() throws Exception {
+    org.json.JSONArray cards = new org.json.JSONArray()
+        .put(phoneCard("phone_call", new JSONObject().put("kind", "call").put("to", "0412 345 678").put("name", "Sam")))
+        .put(phoneCard("phone_email", new JSONObject().put("kind", "email")
+            .put("to", new org.json.JSONArray().put("jo@example.com").put("not an email"))
+            .put("subject", "Quote").put("body", "Hi Jo,\nQuote attached.")))
+        .put(phoneCard("phone_calendar", new JSONObject().put("kind", "calendar").put("title", "Bathroom quote")
+            .put("date", "2026-12-18").put("start", "09:30").put("end", "10:30").put("location", "Robina")));
+    java.util.List<SoloApi.Action> out = SoloApi.parseActions(new JSONObject().put("actions", cards));
+    assertEquals(3, out.size());
+    assertEquals(java.util.Arrays.asList("Sam (0412345678)"), out.get(0).lines);
+    JSONObject call = new JSONObject(out.get(0).open);
+    assertEquals("call", call.getString("kind"));
+    assertEquals("0412345678", call.getString("to"));
+    assertEquals("Sam", call.getString("name"));
+    assertEquals(3, call.length());
+    assertEquals(java.util.Arrays.asList("To: jo@example.com", "Subject: Quote"), out.get(1).lines);
+    assertEquals("Hi Jo,\nQuote attached.", out.get(1).body);
+    assertEquals(java.util.Arrays.asList("Bathroom quote", "Fri 18 Dec 2026, 09:30–10:30", "Robina"), out.get(2).lines);
+    assertNull(out.get(2).body);
+  }
+
+  @Test public void phoneAppCardsThatDontMatchOrAreUnsafeAreDropped() throws Exception {
+    org.json.JSONArray cards = new org.json.JSONArray()
+        .put(phoneCard("phone_call", new JSONObject().put("kind", "directions").put("destination", "Robina")))
+        .put(phoneCard("phone_call", new JSONObject().put("kind", "call").put("to", "tel:000")))
+        .put(phoneCard("phone_directions", new JSONObject().put("kind", "directions").put("destination", " ")))
+        .put(phoneCard("phone_email", new JSONObject().put("kind", "email").put("to", new org.json.JSONArray()).put("body", "x")))
+        .put(phoneCard("phone_calendar", new JSONObject().put("kind", "calendar").put("title", "X").put("date", "2026-02-30")))
+        .put(phoneCard("phone_calendar", new JSONObject().put("kind", "calendar").put("title", "X").put("date", "2026-12-18")
+            .put("start", "10:00").put("end", "09:00")))
+        .put(phoneCard("phone_directions", null));
+    assertTrue(SoloApi.parseActions(new JSONObject().put("actions", cards)).isEmpty());
+  }
+
+  @Test public void directionsDefaultToDrivingAndAllDayBookingsSaySo() throws Exception {
+    org.json.JSONArray cards = new org.json.JSONArray()
+        .put(phoneCard("phone_directions", new JSONObject().put("kind", "directions").put("destination", "12 Smith St").put("mode", "jet")))
+        .put(phoneCard("phone_calendar", new JSONObject().put("kind", "calendar").put("title", "Leave").put("date", "2026-12-24")));
+    java.util.List<SoloApi.Action> out = SoloApi.parseActions(new JSONObject().put("actions", cards));
+    assertEquals(java.util.Arrays.asList("12 Smith St", "Driving"), out.get(0).lines);
+    assertEquals(java.util.Arrays.asList("Leave", "Thu 24 Dec 2026 (all day)"), out.get(1).lines);
+  }
+
+  @Test public void newBuiltInConnectorsAreKnown() {
+    for (String p : new String[] {"weather", "phone_call", "phone_directions", "phone_email", "phone_calendar"}) {
+      assertTrue(p, SoloApi.KNOWN_CONNECTORS.contains(p));
+    }
+  }
+
   @Test public void phoneNumbersAreCleaned() {
     assertEquals("0412345678", SoloApi.cleanPhone("0412 345 678"));
     assertEquals("+61755551234", SoloApi.cleanPhone("+61 (7) 5555-1234"));

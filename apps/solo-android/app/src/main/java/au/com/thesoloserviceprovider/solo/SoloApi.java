@@ -75,7 +75,13 @@ public final class SoloApi {
       // Planned (1.5.0 onwards).
       "microsoft_mail_send", "microsoft_mail_read", "microsoft_onedrive", "google_sheets", "google_docs",
       "google_business", "phone_sms", "xero", "myob", "quickbooks", "stripe", "square", "hubspot",
-      "calendly", "notion", "slack", "dropbox", "mailchimp", "servicem8", "canva", "meta_pages"));
+      "calendly", "notion", "slack", "dropbox", "mailchimp", "servicem8", "canva", "meta_pages",
+      // Built in from 1.9.1: weather, and four that open the phone's own apps.
+      "weather", "phone_call", "phone_directions", "phone_email", "phone_calendar"));
+
+  /** Connectors whose card opens one of the phone's own apps instead of going back to the server. */
+  static final java.util.List<String> PHONE_APPS = java.util.Collections.unmodifiableList(java.util.Arrays.asList(
+      "phone_call", "phone_directions", "phone_email", "phone_calendar"));
 
   /** Longest email body a Confirm card carries (the server refuses longer emails). */
   static final int MAX_EMAIL_BODY = 20000;
@@ -92,6 +98,8 @@ public final class SoloApi {
     /** A text message card: the number, and "sms" or "whatsapp". Null for other cards. */
     public final String messageTo;
     public final String messageChannel;
+    /** A phone app card: what to open, as checked JSON (see {@link #cleanOpen}). Null for other cards. */
+    public final String open;
 
     public Action(String token, String provider, String title, java.util.List<String> lines, String confirmLabel) {
       this(token, provider, title, lines, confirmLabel, null);
@@ -103,6 +111,12 @@ public final class SoloApi {
 
     public Action(String token, String provider, String title, java.util.List<String> lines, String confirmLabel, String body,
         String messageTo, String messageChannel) {
+      this(token, provider, title, lines, confirmLabel, body, messageTo, messageChannel, null);
+    }
+
+    public Action(String token, String provider, String title, java.util.List<String> lines, String confirmLabel, String body,
+        String messageTo, String messageChannel, String open) {
+      this.open = open;
       this.messageTo = messageTo;
       this.messageChannel = messageChannel;
       this.token = token;
@@ -162,7 +176,15 @@ public final class SoloApi {
       String messageChannel = null;
       JSONObject email = a.optJSONObject("email");
       JSONObject message = a.optJSONObject("message");
-      if ("phone_sms".equals(provider)) {
+      String open = null;
+      if (PHONE_APPS.contains(provider)) {
+        // Opens the phone's own phone, maps, email or calendar app with the details filled in.
+        // The card is rebuilt from the checked fields, so it shows exactly what will open.
+        JSONObject checked = cleanOpen(provider, a.optJSONObject("open"));
+        if (checked == null) continue;
+        open = checked.toString();
+        body = openLines(checked, lines);
+      } else if ("phone_sms".equals(provider)) {
         // A text message opens the phone's own messages app (or WhatsApp) ready to send; the
         // user presses send there. Without a usable number and text the card is dropped.
         if (message == null) continue;
@@ -190,9 +212,121 @@ public final class SoloApi {
           if (!line.isEmpty()) lines.add(line);
         }
       }
-      out.add(new Action(token, provider, title, lines, label.isEmpty() ? "Confirm" : label, body, messageTo, messageChannel));
+      out.add(new Action(token, provider, title, lines, label.isEmpty() ? "Confirm" : label, body, messageTo, messageChannel, open));
     }
     return out;
+  }
+
+  private static final java.util.regex.Pattern EMAIL =
+      java.util.regex.Pattern.compile("[A-Za-z0-9._%+'-]{1,64}@[A-Za-z0-9-]{1,63}(\\.[A-Za-z0-9-]{1,63})+");
+  private static final java.util.regex.Pattern DAY = java.util.regex.Pattern.compile("\\d{4}-\\d{2}-\\d{2}");
+  private static final java.util.regex.Pattern CLOCK = java.util.regex.Pattern.compile("([01]\\d|2[0-3]):[0-5]\\d");
+
+  /**
+   * The fields of a phone app card, checked and rebuilt: {kind: call|directions|email|calendar, ...}.
+   * Null when the kind does not match the connector or a required field is missing or unsafe.
+   */
+  static JSONObject cleanOpen(String provider, JSONObject open) {
+    if (open == null) return null;
+    String kind = open.optString("kind", "");
+    try {
+      JSONObject out = new JSONObject().put("kind", kind);
+      switch (kind) {
+        case "call": {
+          if (!"phone_call".equals(provider)) return null;
+          String to = cleanPhone(open.optString("to", ""));
+          if (to == null) return null;
+          String name = cleanLine(open.optString("name", ""), 80);
+          out.put("to", to);
+          if (!name.isEmpty()) out.put("name", name);
+          return out;
+        }
+        case "directions": {
+          if (!"phone_directions".equals(provider)) return null;
+          String destination = cleanLine(open.optString("destination", ""), 200);
+          String mode = open.optString("mode", "driving");
+          if (destination.isEmpty()) return null;
+          return out.put("destination", destination).put("mode",
+              java.util.Arrays.asList("walking", "transit", "cycling").contains(mode) ? mode : "driving");
+        }
+        case "email": {
+          if (!"phone_email".equals(provider)) return null;
+          org.json.JSONArray to = emails(open.optJSONArray("to"));
+          org.json.JSONArray cc = emails(open.optJSONArray("cc"));
+          String subject = cleanLine(open.optString("subject", ""), 300);
+          String body = cleanBody(open.optString("body", ""), MAX_EMAIL_BODY);
+          if (to.length() == 0 || body.isEmpty()) return null;
+          return out.put("to", to).put("cc", cc).put("subject", subject).put("body", body);
+        }
+        case "calendar": {
+          if (!"phone_calendar".equals(provider)) return null;
+          String eventTitle = cleanLine(open.optString("title", ""), 150);
+          String date = open.optString("date", "");
+          String start = open.optString("start", "");
+          String end = open.optString("end", "");
+          if (eventTitle.isEmpty() || !DAY.matcher(date).matches()) return null;
+          java.time.LocalDate.parse(date);
+          out.put("title", eventTitle).put("date", date);
+          if (!start.isEmpty() || !end.isEmpty()) {
+            if (!CLOCK.matcher(start).matches() || !CLOCK.matcher(end).matches() || end.compareTo(start) <= 0) return null;
+            out.put("start", start).put("end", end);
+          }
+          String location = cleanLine(open.optString("location", ""), 150);
+          String notes = cleanBody(open.optString("notes", ""), 1000);
+          if (!location.isEmpty()) out.put("location", location);
+          if (!notes.isEmpty()) out.put("notes", notes);
+          return out;
+        }
+        default:
+          return null;
+      }
+    } catch (Exception e) {
+      return null;
+    }
+  }
+
+  private static org.json.JSONArray emails(org.json.JSONArray array) {
+    org.json.JSONArray out = new org.json.JSONArray();
+    for (int i = 0; array != null && i < array.length() && out.length() < 10; i++) {
+      String address = array.optString(i, "").trim();
+      if (EMAIL.matcher(address).matches() && address.length() <= 254) out.put(address);
+    }
+    return out;
+  }
+
+  /** The card's lines for a phone app, from the checked fields. Returns the full text to show (an email's body), or null. */
+  private static String openLines(JSONObject open, java.util.List<String> lines) {
+    switch (open.optString("kind")) {
+      case "call": {
+        String name = open.optString("name", "");
+        lines.add(name.isEmpty() ? open.optString("to") : name + " (" + open.optString("to") + ")");
+        return null;
+      }
+      case "directions": {
+        String mode = open.optString("mode", "driving");
+        lines.add(open.optString("destination"));
+        lines.add(Character.toUpperCase(mode.charAt(0)) + mode.substring(1));
+        return null;
+      }
+      case "email": {
+        lines.add("To: " + joinAddresses(open.optJSONArray("to")));
+        String cc = joinAddresses(open.optJSONArray("cc"));
+        if (!cc.isEmpty()) lines.add("Cc: " + cc);
+        String subject = open.optString("subject", "");
+        lines.add("Subject: " + (subject.isEmpty() ? "(no subject)" : subject));
+        return open.optString("body");
+      }
+      default: {
+        lines.add(open.optString("title"));
+        java.time.LocalDate day = java.time.LocalDate.parse(open.optString("date"));
+        String when = day.format(java.time.format.DateTimeFormatter.ofPattern("EEE d MMM yyyy", java.util.Locale.ENGLISH));
+        String start = open.optString("start", "");
+        lines.add(start.isEmpty() ? when + " (all day)" : when + ", " + start + "–" + open.optString("end"));
+        String location = open.optString("location", "");
+        if (!location.isEmpty()) lines.add(location);
+        return null;
+      }
+    }
   }
 
   private static String joinAddresses(org.json.JSONArray array) {
