@@ -5,55 +5,65 @@ listing**). Use these only once the conditions in "Before you upload" are met.
 
 | Field | Value | Limit |
 | --- | --- | --- |
-| App name | SOLO AI | 30 |
-| Short description | AI assistant for sole traders: quotes, follow-ups, GST, job notes and answers. | 80 (78) |
+| App name | SOLO AI: Sole Trader Assistant (live until now: SOLO AI: Business Assistant) | 30 (30) |
+| Short description | Quotes, follow-ups, job notes & GST. The AI assistant for Aussie sole traders. | 80 (78) |
 | Category | Productivity | |
 | Contact email | hello@thesoloserviceprovider.com.au | |
 | Website | https://thesoloserviceprovider.com.au/solo-ai.html | |
 | Privacy policy | https://thesoloserviceprovider.com.au/privacy.html | |
 
-## Full description (2,144 / 4,000 characters, describes 1.8.0)
+## Full description (2,462 / 4,000 characters, describes 1.9.0)
+
+Rewritten 17 Dec 2026 for downloads: the first lines answer who it's for and what it does, sole-trader search terms are up front, and the 1.9.0 Pro features (job photos, Meet links, Docs & Sheets) are listed.
 
 ```
-SOLO AI is the AI assistant from The Solo Service Provider, built for Australian sole traders, freelancers and small teams who want practical help and clear answers without the noise.
+Less time on admin, more time on the job. SOLO AI is the AI assistant built for Australian sole traders, tradies and freelancers. Write a quote, follow up a payment, tidy your job notes or work out GST, straight from your phone.
 
-TOOLS FOR SOLE TRADERS
-• Quote writer, invoice wording, follow-up messages and job notes, ready to check and send
+Free to start: 10 messages a day.
+
+BUILT FOR SOLE TRADER ADMIN
+• Quotes: describe the job and get clear, professional wording ready to check and send
+• Follow-ups: polite messages for quotes that went quiet and overdue payments
+• Invoice wording, job notes and emails to customers
+• Job notes by voice: talk it through and SOLO tidies it into a clear summary
 • GST calculator: add or remove 10% GST in one tap, works offline
-• Dictate job notes by voice and have SOLO tidy them into a clear summary
-• Set a reminder on any reply so follow-ups don't slip
+• Reminders: set one on any reply so follow-ups don't slip
+• Job photos (Pro): take or choose a photo and SOLO describes what it sees, so you can quote faster
 
 ASK ANYTHING, GET CLEAR ANSWERS
 • Plan your week, your jobs and your priorities
-• Draft emails, quotes, follow-ups and social posts
+• Draft social posts and replies to reviews
 • Think through problems and decisions step by step
 • When a question needs current information, SOLO searches the web and shows the pages it used
+
+CONNECT YOUR GOOGLE APPS (PRO)
+• Google Calendar: add jobs and appointments, with a Google Meet link for video calls
+• Google Contacts, Tasks, Drive, Docs & Sheets
+• Gmail: send emails from your own account
+• SOLO always asks first. It never sends an email or changes your calendar without your OK
 
 WORKS THE WAY YOU DO
 • Share text from any app straight into SOLO
 • Home-screen widget and shortcuts for a new chat or voice
 • Export a conversation as text, email or PDF
 • Pin important chats to the top
-• Speak your question and have answers read aloud in a clear, professional voice
+• Speak your question and have answers read aloud in a natural voice
 • Light, dark or follow your phone's setting
-• Example questions and a short introduction to get you started
 
 HONEST AND IN YOUR CONTROL
-• SOLO says when it isn't sure, and never sends an email or changes your calendar without your OK
+• SOLO says when it isn't sure
 • Report any reply that's harmful or wrong, right inside the app
-• Ask before deleting a chat, or undo a delete
 • Delete one conversation or all of them, and delete your account from Settings
-• Reminders, settings and pinned chats stay on your phone
 • No ads in the app
 
 FREE TO START, PRO WHEN YOU NEED MORE
 • Free: 10 messages a day
-• SOLO AI Pro: unlimited messages (fair use), plus connect Google Calendar, Contacts, Tasks and Drive, and send emails from Gmail after you confirm. A$18.99 a month or A$189.99 a year, including GST. 7-day free trial for new subscribers; cancel anytime in Google Play.
+• SOLO AI Pro: unlimited messages (fair use), job photos, and your connected Google apps. A$18.99 a month or A$189.99 a year, including GST. 7-day free trial for new subscribers; cancel anytime in Google Play.
 
 AI replies can be wrong, so check anything important. Don't share passwords, payment details or other sensitive information.
 
 Privacy: https://thesoloserviceprovider.com.au/privacy.html#solo-ai
-The Solo Service Provider · Gold Coast, Queensland
+Made on the Gold Coast, Queensland, by The Solo Service Provider
 ```
 
 ## Graphics
