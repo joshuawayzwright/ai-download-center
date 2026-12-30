@@ -20,7 +20,7 @@ This repository also holds development source for [The Solo Service Provider](ht
 - Filter by category such as LLM, chatbot, assistant, self-hosted, image, video, and audio
 - Showcase official website and project links
 - Search live public Hugging Face models alongside the hand-picked listings
-- 1,502 listings (29 December 2026): 131 hand-picked tools and 1,371 community model cards imported from Hugging Face, all checked by the catalog validator. Hand-picked listings link to the official source; community cards link to their Hugging Face page.
+- 1,503 listings (31 December 2026): 132 hand-picked tools and 1,371 community model cards imported from Hugging Face, all checked by the catalog validator. Hand-picked listings link to the official source; community cards link to their Hugging Face page.
 - Mobile-friendly landing page and catalog layout
 - Easy extension through the JSON-based catalog
 - Video planning kit and in-browser video brief builder for the @JoshWrightAI YouTube channel
