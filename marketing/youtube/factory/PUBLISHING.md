@@ -608,6 +608,23 @@ Scheduled publishing (one at a time, tags checked after):
 - 26 Dec 08:05 UTC: 147–154, lf22, tp21
 - 27 Dec 08:05 UTC: 155, 156, lf23, lf24, tp22
 
+## Catch-up day 1: published 30 Dec
+
+The worker restarted three times during this run; each time it resumed from the progress log, so nothing was skipped or published twice. 134 waited a few minutes on a YouTube rate limit. Tags are intact on all 10.
+
+| ID | Title | Link |
+|---|---|---|
+| 134 | What is a model card? The nutrition label for AI | https://youtu.be/WrRmvhQ38HE |
+| 135 | How to make AI write in your own style | https://youtu.be/7AZpmZYsbFc |
+| 136 | How much memory do you need to run AI at home? | https://youtu.be/yWsol76zaho |
+| lf17 | How Self-Driving Cars Actually Work | https://youtu.be/5S5ONN5Y0DA |
+| lf18 | What AI Still Can't Do: The Honest Limits | https://youtu.be/dhWhmsQtHYY |
+| tp18 | The AI That Taught Itself Chess in Hours | https://youtu.be/pc4tb8C8AZo |
+| 137 | What is a learning rate? | https://youtu.be/spX75E-JZ9c |
+| 138 | Why some AI test scores can't be trusted | https://youtu.be/eVQNxo7HPBY |
+| 139 | Use AI to plan meals from what's already in your fridge | https://youtu.be/44AR4-WjSMU |
+| 140 | How your phone finds every photo of your dog | https://youtu.be/ZkoVE4KXlv0 |
+
 ## Batch 15: approved 29 Dec 2026, uploaded as drafts
 
 10 Shorts (157–166, `videos/batch-15.json`) and 5 long-form videos (`videos/longform-17.json`: lf25 learn to code with AI, lf26 how voice assistants work, lf27 how AI video generators work; `videos/longform-18.json`: tp23 word2vec, tp24 Libratus and poker AI). Shorts are 111–135 words. Long-form scripts are 1,475–1,509 words.
