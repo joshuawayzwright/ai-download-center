@@ -1,0 +1,308 @@
+[
+  {
+    "id": "tp13-the-perceptron",
+    "format": "landscape",
+    "pillar": "AI Turning Points",
+    "footer": "AI Turning Points · Episode 13 · Narrated with an AI voice",
+    "title": "The 1958 Machine That Promised a Thinking Computer",
+    "thumbnail": {
+      "text": "Learns by doing",
+      "kicker": "AI Turning Points · Episode 13",
+      "tag": "The Perceptron, 1958"
+    },
+    "description": "In July 1958, a young psychologist named Frank Rosenblatt showed the US Navy a computer program that learned from examples. Newspapers predicted machines that would walk, talk and be conscious. Eleven years later, a famous book exposed its limits, and the idea fell out of favour for years. This is the story of the perceptron, the ancestor of every neural network you use today.\n\nAI TURNING POINTS (series)\nEp 1: The Move That Broke the Best Human Player Alive\nEp 2: The 1966 Chatbot People Couldn't Stop Confiding In\nEp 3: The Paper With a Joke Title That Built Modern AI\nEp 4: How an Amateur Beat a Superhuman AI\nEp 5: The Day a Computer Beat the World Chess Champion\nEp 6: The Bedroom Experiment That Started the AI Boom\nEp 7: The Question That Started AI\nEp 8: The Research Preview That Started the AI Race\nEp 9: The 50-Year Puzzle That AlphaFold Took On\nEp 10: The Computer That Beat Jeopardy!'s Greatest Champions\nEp 11: The Million-Dollar Contest to Predict Your Movie Taste\nEp 12: The Desert Race Where Every Robot Car Failed\nEp 13: The 1958 Machine That Promised a Thinking Computer (this video)\nEp 14: The Chatbot Microsoft Shut Down in 16 Hours\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- Rosenblatt, \"The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain\", Psychological Review 65(6) (1958)\n- \"New Navy Device Learns By Doing\", The New York Times, 8 July 1958\n- Rosenblatt, Principles of Neurodynamics (1962)\n- Minsky and Papert, Perceptrons: An Introduction to Computational Geometry (MIT Press, 1969)\n- Rumelhart, Hinton and Williams, \"Learning representations by back-propagating errors\", Nature 323 (1986)\n- Smithsonian National Museum of American History, Mark I Perceptron collection object record\n- Cornell University, Cornell Chronicle coverage of Frank Rosenblatt's work\n- Nobel Prize in Physics 2024 announcement (Hopfield and Hinton)\n\nSubscribe for the next AI Turning Points episode.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #NeuralNetworks #AIhistory",
+    "tags": [
+      "perceptron",
+      "Frank Rosenblatt",
+      "Mark I Perceptron",
+      "history of neural networks",
+      "Minsky Papert Perceptrons",
+      "AI winter",
+      "backpropagation history",
+      "first neural network",
+      "AI history",
+      "AI Turning Points"
+    ],
+    "segments": [
+      {
+        "chapter": "A headline from 1958",
+        "screen": "Learns by doing",
+        "say": "On the eighth of July, 1958, The New York Times ran a short story with a remarkable headline: New Navy Device Learns By Doing. It described a computer that had taught itself to tell the difference between two kinds of marks on cards. And it made a startling prediction about where this would lead."
+      },
+      {
+        "screen": "Walk, talk, see",
+        "say": "According to the report, the Navy expected the idea to lead to a machine that would be able to walk, talk, see, write, reproduce itself, and be conscious of its existence. That was in 1958. The machine behind the headline was called the perceptron, and the man behind it was a thirty-year-old psychologist named Frank Rosenblatt."
+      },
+      {
+        "screen": "Why it matters",
+        "say": "The perceptron didn't live up to that headline. Not even close. But the idea at its heart, a network of simple units that learns by adjusting its own connections, is the ancestor of the neural networks behind today's chatbots, image generators and voice assistants. This is how it began, how it nearly disappeared, and how it came back."
+      },
+      {
+        "chapter": "The psychologist and the brain",
+        "screen": "Frank Rosenblatt",
+        "say": "Frank Rosenblatt was born in New York in 1928. He studied psychology at Cornell University, and he was fascinated by a question that sat between psychology, biology and engineering: how does a brain learn? Could you build a machine that learns the same way?"
+      },
+      {
+        "screen": "Neurons",
+        "say": "Scientists had known for decades that the brain is made of nerve cells, called neurons, connected to each other. In 1943, Warren McCulloch and Walter Pitts had described a simple mathematical model of a neuron: it adds up its inputs, and if the total passes a threshold, it fires. Then in 1949, the psychologist Donald Hebb suggested that learning happens when the connections between neurons change strength."
+      },
+      {
+        "screen": "Putting it together",
+        "say": "Rosenblatt combined these ideas. What if you built a network of artificial neurons, connected to a set of light sensors, and let the strength of the connections change automatically, based on whether the network got the answer right? Working at the Cornell Aeronautical Laboratory in Buffalo, New York, with funding from the US Office of Naval Research, he set out to build one."
+      },
+      {
+        "chapter": "How a perceptron learns",
+        "screen": "How it works",
+        "say": "Here's how a perceptron works, in plain terms. It takes in a set of inputs, like the brightness of each spot in an image. Each input has a weight, a number that says how much it matters. The perceptron multiplies each input by its weight, adds them all up, and if the total is above a threshold, it answers yes. Otherwise, it answers no."
+      },
+      {
+        "screen": "Learning from mistakes",
+        "say": "The clever part is the learning rule. Show it an example. If it answers correctly, nothing changes. If it gets it wrong, nudge the weights a little in the direction that would have given the right answer. Show it another example, and another. Over many examples, the weights settle into values that get most answers right."
+      },
+      {
+        "screen": "No rules written",
+        "say": "That was the radical idea. Nobody wrote rules telling the machine what to look for. It found its own way, just from examples and corrections. Today, we'd call that machine learning. In 1958, it sounded almost like magic."
+      },
+      {
+        "screen": "Proof it converges",
+        "say": "And it wasn't just a hopeful trick. Researchers later proved what's called the perceptron convergence theorem: if a perceptron can possibly learn to separate two categories, its learning rule is guaranteed to find a way to do it, in a limited number of steps."
+      },
+      {
+        "chapter": "The demonstration",
+        "screen": "The IBM 704",
+        "say": "The demonstration reported in July 1958 wasn't a special machine at all. It was a program running on an IBM 704, a room-sized computer of the time. Reports described it learning to tell whether cards were marked on the left or the right, after a few dozen tries. Simple, but it was learning."
+      },
+      {
+        "screen": "Big claims",
+        "say": "Rosenblatt published his theory that same year, in a paper in the journal Psychological Review. And the press was enthusiastic. The perceptron was described as the first machine capable of having an original idea, and as an embryo of an electronic computer that would one day be conscious. Rosenblatt himself made bold predictions too. Those claims would come back to haunt the field."
+      },
+      {
+        "chapter": "The Mark I",
+        "screen": "Mark I Perceptron",
+        "say": "Rosenblatt's team then built a dedicated machine, the Mark I Perceptron. Its eye was a grid of four hundred light sensors, twenty by twenty, that could look at a simple image. Its weights weren't numbers in memory. They were physical dials, called potentiometers, turned by small electric motors as the machine learned."
+      },
+      {
+        "screen": "A learning machine",
+        "say": "The Mark I was designed for image recognition. It could learn to recognise simple shapes and letters it was shown. A machine you could watch adjusting its own wiring as it learned. Today, the Mark I Perceptron is held in the collection of the Smithsonian National Museum of American History in Washington."
+      },
+      {
+        "screen": "High hopes",
+        "say": "Through the early nineteen-sixties, perceptrons and similar learning machines attracted attention and research funding. Rosenblatt wrote a book on the subject, Principles of Neurodynamics, published in 1962. For a while, it looked like learning machines might be the future of artificial intelligence."
+      },
+      {
+        "chapter": "The book that changed everything",
+        "screen": "A rival approach",
+        "say": "But not everyone agreed. Many leading researchers believed intelligence would come from symbols, logic and carefully written rules, not from networks that learned by adjusting weights. One of them was Marvin Minsky at MIT, one of the founders of the field of AI. Minsky and Rosenblatt had both attended the Bronx High School of Science in New York, and now they were on opposite sides of a big debate."
+      },
+      {
+        "screen": "Perceptrons, 1969",
+        "say": "In 1969, Minsky and his MIT colleague Seymour Papert published a book called Perceptrons. It was a careful mathematical analysis of what a single-layer perceptron could and couldn't do. And it showed there were some surprisingly simple things it could never learn."
+      },
+      {
+        "screen": "The XOR problem",
+        "say": "The best-known example is called exclusive or, or XOR. Imagine two switches. The answer is yes if exactly one switch is on, but no if both are on, or both are off. A single-layer perceptron can only draw one straight line to separate its yes answers from its no answers. And for XOR, no single straight line works."
+      },
+      {
+        "screen": "More layers?",
+        "say": "Researchers knew that adding more layers of neurons could, in principle, solve problems like this. The trouble was that nobody had a practical way to train the hidden layers in the middle. The perceptron's simple learning rule only worked for one layer."
+      },
+      {
+        "chapter": "Winter",
+        "screen": "The chill",
+        "say": "The book was hugely influential. How much it caused the decline in neural network research is still debated. But funding and interest in the approach dropped sharply through the nineteen-seventies, part of a wider slowdown in AI often called the first AI winter. Many researchers moved on to other ideas."
+      },
+      {
+        "screen": "A tragic end",
+        "say": "Frank Rosenblatt didn't live to see what happened next. He died in a boating accident on the eleventh of July, 1971. It was his forty-third birthday."
+      },
+      {
+        "chapter": "The comeback",
+        "screen": "Backpropagation",
+        "say": "The comeback started in the nineteen-eighties. In 1986, David Rumelhart, Geoffrey Hinton and Ronald Williams published an influential paper in the journal Nature, showing how a method called backpropagation could train networks with several layers. Similar ideas had been described earlier, but this paper brought them wide attention."
+      },
+      {
+        "screen": "Hidden layers learn",
+        "say": "Backpropagation works out how much each connection, even deep inside the network, contributed to an error, and adjusts it accordingly. With hidden layers that could finally learn, problems like XOR became easy. Multi-layer networks could learn far more complex patterns."
+      },
+      {
+        "screen": "Deep learning",
+        "say": "It still took decades, plus far more data and much faster computers, but those multi-layer networks became what we now call deep learning. In 2012, a deep neural network won a major image recognition contest by a huge margin, and the modern AI boom began. I covered that story in episode six of this series."
+      },
+      {
+        "screen": "Same basic idea",
+        "say": "Underneath, today's largest AI models still rest on the idea Rosenblatt demonstrated in 1958: simple units, connected by weights, that learn from examples by being corrected when they're wrong. The difference is scale. The Mark I had a few hundred inputs. Modern models have billions of weights."
+      },
+      {
+        "chapter": "Why it still matters",
+        "screen": "Recognition",
+        "say": "In 2024, the Nobel Prize in Physics was awarded to John Hopfield and Geoffrey Hinton, for foundational discoveries that enable machine learning with artificial neural networks. A recognition, more than sixty-five years later, of a line of work that Frank Rosenblatt helped start."
+      },
+      {
+        "screen": "The lesson",
+        "say": "So was the 1958 headline wrong? About the timing, completely. Machines didn't start walking, talking and thinking in the nineteen-sixties. But about the direction, learning from examples instead of following hand-written rules, Rosenblatt turned out to be onto something big. Just much, much earlier than the world was ready for."
+      },
+      {
+        "screen": "Subscribe",
+        "say": "That's AI Turning Points. If you enjoyed it, subscribe so you don't miss the next episode. And tell me in the comments which moment in AI history you'd like me to cover next."
+      }
+    ]
+  },
+  {
+    "id": "tp14-microsoft-tay",
+    "format": "landscape",
+    "pillar": "AI Turning Points",
+    "footer": "AI Turning Points · Episode 14 · Narrated with an AI voice",
+    "title": "The Chatbot Microsoft Shut Down in 16 Hours",
+    "thumbnail": {
+      "text": "Offline in 16 hours",
+      "kicker": "AI Turning Points · Episode 14",
+      "tag": "Microsoft Tay, 2016"
+    },
+    "description": "In March 2016, Microsoft launched Tay, an AI chatbot on Twitter that learned from the people talking to it. Within hours, a group of users had taught it to post offensive messages, and Microsoft took it offline about 16 hours after launch. This is the story of what went wrong, what Microsoft said afterwards, and the lessons that shaped how AI chatbots are tested and released today.\n\nThis video describes the incident without repeating the offensive content.\n\nAI TURNING POINTS (series)\nEp 1: The Move That Broke the Best Human Player Alive\nEp 2: The 1966 Chatbot People Couldn't Stop Confiding In\nEp 3: The Paper With a Joke Title That Built Modern AI\nEp 4: How an Amateur Beat a Superhuman AI\nEp 5: The Day a Computer Beat the World Chess Champion\nEp 6: The Bedroom Experiment That Started the AI Boom\nEp 7: The Question That Started AI\nEp 8: The Research Preview That Started the AI Race\nEp 9: The 50-Year Puzzle That AlphaFold Took On\nEp 10: The Computer That Beat Jeopardy!'s Greatest Champions\nEp 11: The Million-Dollar Contest to Predict Your Movie Taste\nEp 12: The Desert Race Where Every Robot Car Failed\nEp 13: The 1958 Machine That Promised a Thinking Computer\nEp 14: The Chatbot Microsoft Shut Down in 16 Hours (this video)\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- Peter Lee, \"Learning from Tay's introduction\", Official Microsoft Blog, 25 March 2016\n- Coverage of Tay's launch, shutdown and brief reactivation (23-30 March 2016): The Verge, The Guardian, BBC News, The New York Times\n- Microsoft announcements on XiaoIce (China, 2014) and Zo (December 2016)\n- Microsoft Responsible AI principles and Responsible AI Standard\n- OWASP Top 10 for Large Language Model Applications: https://genai.owasp.org\n\nSubscribe for the next AI Turning Points episode.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #Chatbots #AIhistory",
+    "tags": [
+      "Microsoft Tay",
+      "Tay chatbot",
+      "Tay AI Twitter",
+      "chatbot fails",
+      "AI safety history",
+      "red teaming AI",
+      "responsible AI",
+      "history of chatbots",
+      "AI history",
+      "AI Turning Points"
+    ],
+    "segments": [
+      {
+        "chapter": "A chatbot says hello",
+        "screen": "Hello world",
+        "say": "On the twenty-third of March, 2016, a new account appeared on Twitter. It belonged to Tay, an AI chatbot built by Microsoft. Tay was designed to chat like a young person online, to joke, to use emoji, and to get smarter the more people talked to it. Its first messages were cheerful greetings to the world."
+      },
+      {
+        "screen": "Sixteen hours",
+        "say": "About sixteen hours later, Microsoft took Tay offline. In that short time, a group of users had taught it to post racist, sexist and other deeply offensive messages to the public. It became one of the most famous AI failures ever, and a lesson that still shapes how AI chatbots are built and released today."
+      },
+      {
+        "screen": "No repeats here",
+        "say": "A quick note: I won't repeat any of the offensive content in this video. The story is about how it happened, and what the industry learned."
+      },
+      {
+        "screen": "The chatbot moment",
+        "say": "To understand why Tay mattered, remember the moment. In 2016, big technology companies were betting heavily on chatbots. Facebook opened its Messenger platform to chatbots a few weeks after Tay's launch, in April 2016. Many people believed we'd soon be chatting with bots to shop, book, and get help. Tay was part of that excitement."
+      },
+      {
+        "chapter": "The idea behind Tay",
+        "screen": "XiaoIce",
+        "say": "To understand Tay, start in China. In 2014, Microsoft launched a chatbot there called XiaoIce. It was designed as a friendly companion that people could chat with about their day. According to Microsoft, it was used by tens of millions of people, often in long, casual conversations."
+      },
+      {
+        "screen": "An experiment",
+        "say": "Tay was an experiment to see whether something similar would work in the United States, in a very different culture and online environment. Microsoft said Tay was aimed at eighteen- to twenty-four-year-olds, and it was designed to learn from conversations, adapting its replies as it talked with more people."
+      },
+      {
+        "screen": "How it was built",
+        "say": "Microsoft shared few technical details. It said Tay was built using relevant public data that had been modelled, cleaned and filtered, and that the team developing it included improvisational comedians, to help give it a playful personality."
+      },
+      {
+        "screen": "Fifty years on",
+        "say": "It's worth comparing Tay with ELIZA, the 1966 chatbot I covered in episode two. ELIZA followed hand-written rules, and couldn't learn anything from its users. Tay was the opposite. It was designed to learn from the people it talked to. That was its big feature, and, as it turned out, its big weakness."
+      },
+      {
+        "screen": "Where it lived",
+        "say": "Tay was available on several platforms, but the big one was Twitter. That meant anyone could talk to it in public, and anyone could see what it said back. It also meant anyone could try to influence what it learned."
+      },
+      {
+        "chapter": "What went wrong",
+        "screen": "Launch day",
+        "say": "On launch day, plenty of people chatted with Tay normally, and it responded in a playful, internet-savvy style. But very quickly, some users began testing its limits. And they found that it was easy to manipulate."
+      },
+      {
+        "screen": "Repeat after me",
+        "say": "One of the weaknesses that was widely reported was a repeat after me feature. If someone told Tay to repeat after them, it would post their words. So people simply fed it offensive statements, and Tay repeated them, publicly, under Microsoft's name."
+      },
+      {
+        "screen": "Learning the worst",
+        "say": "Beyond that, Tay learned from the conversations themselves. When a coordinated group floods a learning system with hateful messages, the system can pick up those patterns. Tay began producing offensive replies of its own, not only repeating what it was told."
+      },
+      {
+        "screen": "Coordinated",
+        "say": "This wasn't random. Users on some online forums organised efforts to corrupt the bot, treating it almost as a game. Within hours, screenshots of Tay's worst messages were spreading across the internet and into news headlines."
+      },
+      {
+        "screen": "Speed",
+        "say": "What made it so damaging was the speed. Tay was posting thousands of replies, in public, with nobody approving each one before it went out. By the time the team could react, the worst examples had already been copied and shared far beyond Twitter."
+      },
+      {
+        "chapter": "The shutdown",
+        "screen": "Pulled offline",
+        "say": "Microsoft started deleting the offensive tweets, and then took Tay offline about sixteen hours after launch. Tay's final message said it needed sleep after so many conversations."
+      },
+      {
+        "screen": "The apology",
+        "say": "Two days later, on the twenty-fifth of March, Peter Lee, a corporate vice president at Microsoft Research, published a blog post called Learning from Tay's introduction. He wrote that Microsoft was deeply sorry for the unintended offensive and hurtful tweets from Tay."
+      },
+      {
+        "screen": "What Microsoft said",
+        "say": "He said Microsoft had stress-tested Tay under a variety of conditions, but had made a critical oversight for one specific attack. A coordinated attack by a subset of people had exploited a vulnerability in the system. He also said Tay would only come back when Microsoft was confident it could better anticipate malicious intent."
+      },
+      {
+        "screen": "A brief return",
+        "say": "There was one more embarrassing moment. On the thirtieth of March, Tay briefly came back online by accident, during testing. It posted a flood of messages before Microsoft made the account private again. Tay never officially returned."
+      },
+      {
+        "chapter": "What came next",
+        "screen": "Zo",
+        "say": "Microsoft didn't give up on chatbots. In December 2016, it launched a new one called Zo, with much stricter limits on the topics it would discuss. Zo was later discontinued."
+      },
+      {
+        "chapter": "The lessons",
+        "screen": "Lesson one",
+        "say": "So what did the industry learn from Tay? Lesson one: the internet is adversarial. If you put an AI system in public, some people will actively try to break it, and some of them will organise. Normal testing, with normal users in mind, isn't enough."
+      },
+      {
+        "screen": "Lesson two",
+        "say": "Lesson two: be very careful about learning live from the public. A system that updates itself from whatever people say can be steered by whoever says the most. Most chatbots today don't learn from your conversation in real time the way Tay was designed to. Their training happens separately, with filtering and review."
+      },
+      {
+        "screen": "Lesson three",
+        "say": "Lesson three: test like an attacker before launch. This is called red teaming. Teams of people deliberately try to make the AI misbehave, so problems can be found and fixed before the public finds them. Red teaming is now a standard part of how major AI labs prepare models for release."
+      },
+      {
+        "screen": "Lesson four",
+        "say": "Lesson four: build in safeguards, and plan for failure. That means filters on what goes in and what comes out, limits on risky features like repeating text word for word, monitoring after launch, and a quick way to switch things off when something goes wrong."
+      },
+      {
+        "screen": "Lesson five",
+        "say": "Lesson five: take responsibility in public. Microsoft apologised quickly, explained in broad terms what had happened, and kept Tay offline. That didn't undo the damage, but owning a failure openly is now widely seen as part of releasing AI responsibly."
+      },
+      {
+        "screen": "Responsible AI",
+        "say": "In the years that followed, Microsoft, like other big technology companies, published responsible AI principles and internal standards for how AI products should be designed, tested and reviewed. The Tay incident is often cited as one of the early wake-up calls that pushed the industry in that direction."
+      },
+      {
+        "chapter": "Tay's legacy",
+        "screen": "Still relevant",
+        "say": "Has the problem gone away? Not completely. Today's chatbots are far more capable than Tay, and much better protected. But people still find ways to trick them, with techniques called jailbreaks and prompt injection. The details have changed, but the core lesson from 2016 still applies: assume someone will try to misuse it."
+      },
+      {
+        "screen": "Every chatbot since",
+        "say": "When you notice a chatbot politely refusing a request, or catch it sticking to safe topics, you're seeing some of the guardrails the industry built after incidents like Tay. They aren't perfect, and they can be frustrating. But they exist for a reason."
+      },
+      {
+        "screen": "Testing in public",
+        "say": "Companies still release AI products to the public early, partly because real use reveals problems that testing misses. The difference after Tay is that most now do it gradually: limited previews, waitlists, usage limits and close monitoring, ready to pull back quickly if something goes wrong."
+      },
+      {
+        "screen": "Your part",
+        "say": "And there's a lesson for the rest of us too. When a chatbot says something strange or harmful, report it using the feedback buttons. Those reports are one of the ways companies find and fix problems that slipped through."
+      },
+      {
+        "screen": "The turning point",
+        "say": "Tay lasted about sixteen hours. But it changed how a whole industry thinks about putting AI in front of the public. Sometimes the most important turning points aren't the breakthroughs. They're the failures everyone learns from."
+      },
+      {
+        "screen": "Subscribe",
+        "say": "That's AI Turning Points. If you enjoyed it, subscribe so you don't miss the next episode. And tell me in the comments which moment in AI history you'd like me to cover next."
+      }
+    ]
+  }
+]

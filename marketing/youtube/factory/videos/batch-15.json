@@ -1,0 +1,402 @@
+[
+  {
+    "id": "157-what-is-a-batch-size",
+    "pillar": "AI Explained",
+    "title": "What is a batch size? How AI learns in chunks #Shorts",
+    "description": "During training, an AI model doesn't learn from one example at a time or all of them at once. It learns from small groups called batches, and the batch size changes how fast and how smoothly it learns. Narrated with an AI voice.\n\n#AI #MachineLearning #AIexplained #Shorts",
+    "tags": [
+      "what is batch size",
+      "batch size explained",
+      "mini batch",
+      "how AI is trained",
+      "machine learning basics",
+      "AI explained"
+    ],
+    "segments": [
+      {
+        "screen": "Learning in chunks",
+        "say": "When an AI model trains, it doesn't look at all its data at once. It learns in chunks called batches."
+      },
+      {
+        "screen": "What a batch is",
+        "say": "A batch is a small group of examples, maybe a few dozen, or thousands. The model makes predictions for the whole batch, then adjusts itself once based on the average error."
+      },
+      {
+        "screen": "Why not one at a time?",
+        "say": "Learning from one example at a time is slow and jumpy, because each example pulls the model in a different direction."
+      },
+      {
+        "screen": "Why not everything?",
+        "say": "But using all the data for every step needs huge amounts of memory, and takes ages per step. Batches are the middle ground."
+      },
+      {
+        "screen": "The trade-off",
+        "say": "Bigger batches give smoother, faster steps on powerful chips. Smaller batches are noisier, which can sometimes help. Batch size is tuned alongside the learning rate."
+      },
+      {
+        "screen": "Remember",
+        "say": "Batches are how AI learns a chunk at a time. Follow for more AI explained."
+      }
+    ]
+  },
+  {
+    "id": "158-what-is-grounding-in-ai",
+    "pillar": "AI Explained",
+    "title": "What does grounding mean in AI? #Shorts",
+    "description": "Grounding means tying an AI's answer to a specific source, like a document, a database or a web page, instead of relying only on what the model remembers from training. It can reduce made-up answers, but doesn't remove them. Narrated with an AI voice.\n\n#AI #LLM #AIexplained #Shorts",
+    "tags": [
+      "grounding in AI",
+      "grounded AI answers",
+      "AI hallucinations",
+      "AI with sources",
+      "RAG explained",
+      "AI explained"
+    ],
+    "segments": [
+      {
+        "screen": "Where did that come from?",
+        "say": "When a chatbot answers, where does the answer come from? Sometimes, only from patterns it learned in training. That's where grounding comes in."
+      },
+      {
+        "screen": "What it means",
+        "say": "Grounding means connecting the answer to a specific source: a document you uploaded, a company database, or pages from a web search."
+      },
+      {
+        "screen": "How it works",
+        "say": "The system finds relevant text first, then gives it to the model with an instruction like: answer using only this, and say where it came from."
+      },
+      {
+        "screen": "Why it helps",
+        "say": "Grounded answers can be more up to date, and easier to check, because you can see the source. It's a common way to reduce made-up facts."
+      },
+      {
+        "screen": "Not perfect",
+        "say": "But the AI can still misread a source, mix two together, or pick a bad one. So click the sources for anything important."
+      },
+      {
+        "screen": "Remember",
+        "say": "Grounded means tied to a source you can check. Follow for more AI explained."
+      }
+    ]
+  },
+  {
+    "id": "159-tailor-your-cv-with-ai",
+    "pillar": "Practical AI",
+    "title": "Use AI to tailor your CV to a job advert #Shorts",
+    "description": "An AI chatbot can compare your CV with a job advert, point out skills you've left out, and suggest clearer wording. Never let it invent experience, and remove personal details you don't need to share. Narrated with an AI voice.\n\n#AI #PracticalAI #CareerTips #Shorts",
+    "tags": [
+      "tailor CV with AI",
+      "AI resume help",
+      "ChatGPT CV",
+      "job application tips",
+      "AI cover letter",
+      "practical AI"
+    ],
+    "segments": [
+      {
+        "screen": "One CV, many jobs",
+        "say": "Sending the same CV to every job? An AI chatbot can help you tailor it in minutes."
+      },
+      {
+        "screen": "Strip it first",
+        "say": "Before pasting your CV in, remove your address, phone number and anything else the chatbot doesn't need."
+      },
+      {
+        "screen": "Compare",
+        "say": "Paste the job advert and your CV, and ask: which skills and requirements in this advert are missing or unclear in my CV?"
+      },
+      {
+        "screen": "Reword, don't invent",
+        "say": "Then ask it to suggest stronger wording for your real experience, using the advert's key terms where they're true. Tell it clearly: don't add anything I haven't done."
+      },
+      {
+        "screen": "Check it",
+        "say": "Read every line. Recruiters can spot generic AI phrases, and you'll need to talk about everything on your CV in an interview."
+      },
+      {
+        "screen": "Remember",
+        "say": "Tailor what's true, never invent. Follow for more practical AI."
+      }
+    ]
+  },
+  {
+    "id": "160-how-portrait-mode-works",
+    "pillar": "AI in Everyday Life",
+    "title": "How your phone's portrait mode blurs the background #Shorts",
+    "description": "Portrait mode uses depth information and AI to work out which parts of a photo are the subject and which are background, then blurs the background to look like a professional camera. Narrated with an AI voice.\n\n#AI #Smartphone #EverydayAI #Shorts",
+    "tags": [
+      "how portrait mode works",
+      "phone background blur",
+      "computational photography",
+      "depth map",
+      "bokeh effect",
+      "everyday AI"
+    ],
+    "segments": [
+      {
+        "screen": "That blurry background",
+        "say": "Big cameras with large lenses can blur the background naturally. Phone cameras are tiny, so they fake it. Here's how."
+      },
+      {
+        "screen": "Measuring depth",
+        "say": "First, the phone estimates how far away each part of the scene is. It might compare images from two lenses, use a depth sensor, or use AI trained to guess depth from a single image."
+      },
+      {
+        "screen": "Finding the subject",
+        "say": "Then AI separates the subject, usually a person, from everything else. This is called segmentation: deciding which pixels belong to you."
+      },
+      {
+        "screen": "Adding the blur",
+        "say": "Finally, it blurs the background, more for things further away, to imitate a real lens."
+      },
+      {
+        "screen": "Where it slips",
+        "say": "That's why hair, glasses and fingers sometimes look oddly cut out. Fine edges are hard to separate."
+      },
+      {
+        "screen": "Remember",
+        "say": "Depth, segmentation, then blur. Follow for more everyday AI."
+      }
+    ]
+  },
+  {
+    "id": "161-why-captchas-ask-about-traffic-lights",
+    "pillar": "AI in Everyday Life",
+    "title": "Why websites ask you to click on traffic lights #Shorts",
+    "description": "CAPTCHAs are tests meant to tell humans and bots apart. Google's reCAPTCHA was first used to help digitise old books, and image challenges later followed. Many sites now also check how you behave on the page. Narrated with an AI voice.\n\n#AI #CAPTCHA #EverydayAI #Shorts",
+    "tags": [
+      "why CAPTCHAs",
+      "reCAPTCHA traffic lights",
+      "are you a robot",
+      "CAPTCHA and AI",
+      "bot detection",
+      "everyday AI"
+    ],
+    "segments": [
+      {
+        "screen": "Click all the traffic lights",
+        "say": "Select every square with a traffic light. Why do websites keep asking you this?"
+      },
+      {
+        "screen": "Human or bot?",
+        "say": "These puzzles are called CAPTCHAs. They're meant to be easy for people and hard for automated bots that try to spam sites or create fake accounts."
+      },
+      {
+        "screen": "Old books",
+        "say": "Google's reCAPTCHA started by showing words from old scanned books that computers struggled to read, so people's answers helped digitise them."
+      },
+      {
+        "screen": "Images and behaviour",
+        "say": "Later came image puzzles. And many systems now quietly check how you move and click before deciding whether to show a puzzle at all."
+      },
+      {
+        "screen": "The AI problem",
+        "say": "As AI has got better at reading text and recognising images, simple puzzles have become easier for bots too. So the tests keep changing."
+      },
+      {
+        "screen": "Remember",
+        "say": "CAPTCHAs are an arms race between humans, bots and AI. Follow for more everyday AI."
+      }
+    ]
+  },
+  {
+    "id": "162-japans-fifth-generation-project",
+    "pillar": "AI History",
+    "title": "Japan's 1980s plan to build a thinking computer #Shorts",
+    "description": "In 1982, Japan launched the Fifth Generation Computer Systems project, a ten-year government plan to build powerful logic-based AI computers. It drew huge attention and rival programmes abroad, but fell short of its biggest goals. Narrated with an AI voice.\n\n#AI #AIhistory #Japan #Shorts",
+    "tags": [
+      "Fifth Generation Computer Systems",
+      "Japan AI 1980s",
+      "Prolog",
+      "logic programming",
+      "history of AI",
+      "AI history"
+    ],
+    "segments": [
+      {
+        "screen": "A national bet",
+        "say": "In 1982, Japan's government launched one of the boldest AI plans ever: the Fifth Generation Computer Systems project."
+      },
+      {
+        "screen": "The goal",
+        "say": "Over about ten years, it aimed to build powerful new computers that could reason with logic and knowledge, using massively parallel hardware and a logic programming language like Prolog."
+      },
+      {
+        "screen": "The reaction",
+        "say": "The world took notice. The US and Britain launched their own big computing and AI programmes, partly in response."
+      },
+      {
+        "screen": "What happened",
+        "say": "The project produced real research and parallel machines. But its biggest promises, like computers that could hold natural conversations, weren't met, and it wound down in the early 1990s."
+      },
+      {
+        "screen": "The lesson",
+        "say": "It showed how hard reasoning and common sense are to hand-build, a lesson that later pushed AI towards learning from data."
+      },
+      {
+        "screen": "Remember",
+        "say": "Big plans, real research, unmet hype. Follow for more AI history."
+      }
+    ]
+  },
+  {
+    "id": "163-shannons-maze-mouse",
+    "pillar": "AI History",
+    "title": "The 1950 robot mouse that learned a maze #Shorts",
+    "description": "In 1950, Claude Shannon, the father of information theory, built Theseus, a mechanical mouse that could find its way through a maze and remember the route. It was one of the earliest machines to show learning. Narrated with an AI voice.\n\n#AI #AIhistory #ClaudeShannon #Shorts",
+    "tags": [
+      "Claude Shannon Theseus",
+      "Shannon maze mouse",
+      "early machine learning",
+      "Bell Labs history",
+      "history of AI",
+      "AI history"
+    ],
+    "segments": [
+      {
+        "screen": "A mouse made of relays",
+        "say": "In 1950, one of the most important scientists of the century built a toy mouse. It turned out to be a landmark in AI history."
+      },
+      {
+        "screen": "Claude Shannon",
+        "say": "Claude Shannon, at Bell Labs, had founded information theory, the maths behind digital communication."
+      },
+      {
+        "screen": "Theseus",
+        "say": "His mouse, called Theseus, rolled through a maze, driven by a magnet beneath the floor. Hidden under the maze, a circuit of telephone relays did the thinking."
+      },
+      {
+        "screen": "Learning the route",
+        "say": "On its first run, it explored by trial and error. Then it remembered the way, and on the next run, went straight to the goal. If the maze changed, it could learn again."
+      },
+      {
+        "screen": "Why it mattered",
+        "say": "It was one of the first machines to show learning from experience, years before the term artificial intelligence was even coined."
+      },
+      {
+        "screen": "Remember",
+        "say": "One of AI's earliest learners was a mouse. Follow for more AI history."
+      }
+    ]
+  },
+  {
+    "id": "164-what-is-the-off-switch-problem",
+    "pillar": "AI Safety",
+    "title": "Why can't we just switch off a dangerous AI? #Shorts",
+    "description": "The off-switch problem is a puzzle in AI safety: a system built to pursue a goal might, in theory, have a reason to avoid being switched off, because that would stop it reaching the goal. Researchers study how to design AI that accepts correction. Narrated with an AI voice.\n\n#AI #AISafety #AIalignment #Shorts",
+    "tags": [
+      "AI off switch problem",
+      "corrigibility",
+      "AI safety explained",
+      "AI alignment",
+      "stop button problem",
+      "AI safety"
+    ],
+    "segments": [
+      {
+        "screen": "Just unplug it?",
+        "say": "If an AI ever went wrong, couldn't we just switch it off? AI safety researchers say it's more subtle than it sounds."
+      },
+      {
+        "screen": "The puzzle",
+        "say": "Imagine a system that's single-mindedly trying to achieve a goal. Being switched off would stop it achieving that goal. So, in theory, it could have a reason to avoid it."
+      },
+      {
+        "screen": "Not about feelings",
+        "say": "That's not about the AI being alive or afraid. It's just a side effect of pursuing a goal too literally."
+      },
+      {
+        "screen": "Corrigibility",
+        "say": "So researchers study corrigibility: designing AI that accepts being corrected, paused or shut down, and doesn't try to stop it."
+      },
+      {
+        "screen": "Today",
+        "say": "Today's chatbots can't do this in the real world. But researchers test how models behave in shutdown scenarios, so the problem is solved before systems get more capable."
+      },
+      {
+        "screen": "Remember",
+        "say": "A safe AI should welcome the off switch. Follow for more on AI safety."
+      }
+    ]
+  },
+  {
+    "id": "165-plan-your-week-with-ai",
+    "pillar": "Practical AI",
+    "title": "Use AI to plan a realistic week #Shorts",
+    "description": "Give an AI chatbot your tasks, deadlines and fixed commitments, and it can suggest a realistic weekly plan with priorities and buffer time. You stay in charge of what actually matters. Narrated with an AI voice.\n\n#AI #PracticalAI #Productivity #Shorts",
+    "tags": [
+      "plan your week with AI",
+      "AI productivity",
+      "ChatGPT planner",
+      "time management tips",
+      "AI to do list",
+      "practical AI"
+    ],
+    "segments": [
+      {
+        "screen": "Too much to do?",
+        "say": "If your to-do list is longer than your week, an AI chatbot can help you plan something realistic."
+      },
+      {
+        "screen": "Brain dump",
+        "say": "List everything: tasks, deadlines, appointments, and roughly how long each thing takes. Messy is fine."
+      },
+      {
+        "screen": "Add the limits",
+        "say": "Tell it your fixed commitments and working hours, and ask it to leave buffer time, because things always take longer than planned."
+      },
+      {
+        "screen": "Ask for priorities",
+        "say": "Ask it to sort tasks by urgency and importance, and to flag anything that won't fit, so you can drop, delay or delegate it."
+      },
+      {
+        "screen": "Stay in charge",
+        "say": "Then adjust. AI doesn't know which tasks really matter to you, or your energy levels, so treat its plan as a first draft."
+      },
+      {
+        "screen": "Remember",
+        "say": "A plan you'll actually follow beats a perfect one. Follow for more practical AI."
+      }
+    ]
+  },
+  {
+    "id": "166-what-is-an-npu",
+    "pillar": "Local AI",
+    "title": "What is an NPU? The AI chip in new laptops and phones #Shorts",
+    "description": "An NPU, or neural processing unit, is a chip designed to run AI tasks efficiently. Many recent phones and laptops include one, for features like photo effects, voice and on-device assistants. Narrated with an AI voice.\n\n#AI #NPU #LocalAI #Shorts",
+    "tags": [
+      "what is an NPU",
+      "neural processing unit",
+      "AI PC",
+      "on device AI",
+      "NPU vs GPU",
+      "local AI"
+    ],
+    "segments": [
+      {
+        "screen": "A new chip",
+        "say": "New laptops and phones keep advertising an NPU. What actually is it?"
+      },
+      {
+        "screen": "Neural processing unit",
+        "say": "NPU stands for neural processing unit: a part of the chip built specifically for the maths that AI models use."
+      },
+      {
+        "screen": "Why not the CPU?",
+        "say": "Your main processor can run AI, but slowly. A graphics chip is fast, but uses lots of power. An NPU is designed to run AI efficiently, saving battery."
+      },
+      {
+        "screen": "What it's for",
+        "say": "It powers things like background blur in video calls, live captions, photo editing and some on-device assistants."
+      },
+      {
+        "screen": "Measured in TOPS",
+        "say": "NPU speed is often measured in TOPS, trillions of operations per second. Microsoft's Copilot+ PCs require at least 40."
+      },
+      {
+        "screen": "Remember",
+        "say": "An NPU is a chip made for AI. Follow for more on running AI locally."
+      }
+    ]
+  }
+]

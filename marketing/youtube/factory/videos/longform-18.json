@@ -1,0 +1,322 @@
+[
+  {
+    "id": "tp23-word2vec",
+    "format": "landscape",
+    "pillar": "AI Turning Points",
+    "footer": "AI Turning Points · Episode 23 · Narrated with an AI voice",
+    "title": "The Trick That Turned Words Into Numbers",
+    "thumbnail": {
+      "text": "King − man + woman = ?",
+      "kicker": "AI Turning Points · Episode 23",
+      "tag": "word2vec, 2013"
+    },
+    "description": "In 2013, a small team at Google released word2vec, a fast way to turn every word into a list of numbers that captured its meaning. The vectors could even do a kind of arithmetic: king minus man plus woman landed close to queen. This is the story of word embeddings, the old idea behind them, why word2vec spread so quickly, the biases researchers found hidden inside, and how it paved the way for the language models behind today's chatbots.\n\nAI TURNING POINTS (series)\nEp 1: The Move That Broke the Best Human Player Alive\nEp 2: The 1966 Chatbot People Couldn't Stop Confiding In\nEp 3: The Paper With a Joke Title That Built Modern AI\nEp 4: How an Amateur Beat a Superhuman AI\nEp 5: The Day a Computer Beat the World Chess Champion\nEp 6: The Bedroom Experiment That Started the AI Boom\nEp 7: The Question That Started AI\nEp 8: The Research Preview That Started the AI Race\nEp 9: The 50-Year Puzzle That AlphaFold Took On\nEp 10: The Computer That Beat Jeopardy!'s Greatest Champions\nEp 11: The Million-Dollar Contest to Predict Your Movie Taste\nEp 12: The Desert Race Where Every Robot Car Failed\nEp 13: The 1958 Machine That Promised a Thinking Computer\nEp 14: The Chatbot Microsoft Shut Down in 16 Hours\nEp 15: The Summer Workshop That Named AI\nEp 16: The Phone Assistant That Put AI in Your Pocket\nEp 17: The Day Google Translate Suddenly Got Good\nEp 18: The AI That Taught Itself Chess in Hours\nEp 19: The AI Its Makers Said Was Too Dangerous to Release\nEp 20: The Day Anyone Could Make AI Images at Home\nEp 21: The AI That Learned to Play Atari From the Screen\nEp 22: The Google Computer That Found Cats on Its Own\nEp 23: The Trick That Turned Words Into Numbers (this video)\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- Mikolov, Chen, Corrado and Dean, \"Efficient Estimation of Word Representations in Vector Space\" (arXiv, 2013)\n- Mikolov, Sutskever, Chen, Corrado and Dean, \"Distributed Representations of Words and Phrases and their Compositionality\", NeurIPS (2013)\n- Bengio et al., \"A Neural Probabilistic Language Model\", Journal of Machine Learning Research (2003)\n- Pennington, Socher and Manning, \"GloVe: Global Vectors for Word Representation\", EMNLP (2014)\n- Bolukbasi et al., \"Man is to Computer Programmer as Woman is to Homemaker? Debiasing Word Embeddings\", NeurIPS (2016)\n- Caliskan, Bryson and Narayanan, \"Semantics derived automatically from language corpora contain human-like biases\", Science (2017)\n\nSubscribe for the next AI Turning Points episode.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #word2vec #AIhistory",
+    "tags": [
+      "word2vec",
+      "word embeddings",
+      "Tomas Mikolov",
+      "king minus man plus woman",
+      "word vectors explained",
+      "history of NLP",
+      "embedding bias",
+      "language model history",
+      "AI history",
+      "AI Turning Points"
+    ],
+    "segments": [
+      {
+        "chapter": "Words as numbers",
+        "screen": "A strange sum",
+        "say": "Here's a strange sum. Take the word king. Subtract man. Add woman. What do you get? In 2013, a computer program answered: queen. Not because anyone taught it about royalty or gender, but because it had read billions of words, and turned each one into a list of numbers that captured something about its meaning."
+      },
+      {
+        "screen": "The tool",
+        "say": "The program was called word2vec, released by a small team at Google led by Tomas Mikolov. It wasn't the first attempt to represent words as numbers. But it was fast, simple, free to use, and it worked surprisingly well. Within a few years, it was everywhere."
+      },
+      {
+        "screen": "This episode",
+        "say": "In this episode of AI Turning Points, we'll look at why computers need words as numbers, the old idea word2vec was built on, how it actually learned, the famous word arithmetic, the hidden biases researchers found inside, and how this idea led, step by step, to the language models behind today's chatbots."
+      },
+      {
+        "chapter": "The problem",
+        "screen": "Computers and words",
+        "say": "First, the problem. Computers work with numbers. To a computer, the word cat is just a string of letters, no more similar to kitten than to carburettor. For decades, many language programs treated every word as a separate symbol, with no built-in sense that some words are related."
+      },
+      {
+        "screen": "One-hot",
+        "say": "One simple approach gave every word in the vocabulary its own position in a very long list, with a one in that position and zeros everywhere else. It's called one-hot encoding. It works, but every word is equally different from every other word. The computer has no idea that hotel and motel have anything in common."
+      },
+      {
+        "screen": "Why it matters",
+        "say": "That's a real problem. If a program learns something about hotels, it can't apply it to motels. It has to learn every word separately, from scratch, which needs vast amounts of examples, and still fails on rare words."
+      },
+      {
+        "chapter": "An old idea",
+        "screen": "Know a word by its company",
+        "say": "The fix came from an idea in linguistics. In 1957, the British linguist John Rupert Firth wrote a line that's quoted constantly in AI: you shall know a word by the company it keeps. Words that appear in similar contexts tend to have similar meanings."
+      },
+      {
+        "screen": "Context",
+        "say": "Think about it. Coffee appears near words like cup, drink, morning and hot. So does tea. Without anyone defining either word, you could guess they're similar, just from their neighbours. This is called the distributional hypothesis, and it's the foundation of word embeddings."
+      },
+      {
+        "screen": "Earlier attempts",
+        "say": "Researchers had used this idea for decades. In the late 1980s and 1990s, methods like latent semantic analysis compressed huge tables of which words appear with which, into shorter lists of numbers. And in 2003, Yoshua Bengio and colleagues trained a neural network language model that learned word vectors along the way."
+      },
+      {
+        "screen": "Too slow",
+        "say": "But neural approaches were slow. Training them on really large amounts of text took a very long time with the computers of the day. That limited how much they could learn, and how widely they were used."
+      },
+      {
+        "chapter": "word2vec",
+        "screen": "Simple and fast",
+        "say": "In 2013, Mikolov and his colleagues at Google published two papers describing a much simpler approach. Instead of a big, complicated network, they used a very shallow one, trained on a single, simple task, which made it fast enough to learn from billions of words."
+      },
+      {
+        "screen": "The task",
+        "say": "The task was a kind of word guessing game. In one version, called skip-gram, the model looks at a word, and tries to predict the words that appear around it. In another, called continuous bag of words, it does the reverse: it sees the surrounding words, and guesses the one in the middle."
+      },
+      {
+        "screen": "The vectors",
+        "say": "Nobody actually cares about the guesses. The useful part is what the model learns along the way: for each word, a list of a few hundred numbers, called a vector. Words that appear in similar contexts end up with similar vectors, close together in a kind of space with hundreds of dimensions."
+      },
+      {
+        "screen": "Tricks",
+        "say": "The team added clever tricks to speed things up, like only checking the correct answer against a handful of random wrong ones, instead of the whole vocabulary. That made training dramatically cheaper. Google released the code as open source, along with vectors trained on a large collection of Google News text."
+      },
+      {
+        "screen": "Phrases too",
+        "say": "The second paper also handled phrases. Some phrases mean something different from their parts: New York isn't just new plus York. So the team found common phrases automatically and gave them their own vectors, which made the results much more useful for real text."
+      },
+      {
+        "chapter": "Word arithmetic",
+        "screen": "King minus man",
+        "say": "Then came the result that made headlines. The researchers found that the directions between vectors meant something. The direction from man to woman was similar to the direction from king to queen. So if you take king, subtract man and add woman, the nearest word is queen."
+      },
+      {
+        "screen": "More examples",
+        "say": "It worked for many relationships: Paris minus France plus Italy came out near Rome. Walking minus walk plus swim came out near swimming. Nobody had programmed these relationships. They emerged from patterns in ordinary text."
+      },
+      {
+        "screen": "Similar words",
+        "say": "Even without arithmetic, the vectors were useful. Ask for the words closest to any word, and you'd get a list of related ones: for a city, other cities; for a drink, other drinks. That made it easy to build search and suggestion tools that understood that different words could mean similar things."
+      },
+      {
+        "screen": "A caveat",
+        "say": "It's worth adding a caveat. The analogies don't always work, and the way they're usually tested quietly ignores the input words, which flatters the results. Later researchers pointed out that the famous examples were among the best cases. But the core finding, that the space had meaningful structure, held up."
+      },
+      {
+        "chapter": "Everywhere",
+        "screen": "A building block",
+        "say": "Word2vec spread incredibly quickly. It was free, fast, and easy to use, and it made almost any language task better. Search engines, recommendation systems, translation, spam filters and chatbots started using word vectors as a starting point, instead of raw words."
+      },
+      {
+        "screen": "Beyond words",
+        "say": "People soon applied the same idea to things that weren't words. Products bought together, songs played in sequence, even genes and proteins. Anything that comes in sequences can be turned into vectors this way. In 2014, a Stanford team released a related method called GloVe, and embeddings became a standard tool."
+      },
+      {
+        "screen": "Cheap to run",
+        "say": "Part of the appeal was cost. Once trained, using word vectors was cheap: just look up a list of numbers for each word. A small company or a student could download ready made vectors and improve their own project in an afternoon, without needing a supercomputer."
+      },
+      {
+        "chapter": "Hidden bias",
+        "screen": "What the vectors learned",
+        "say": "But word vectors learned more than meaning. They learned whatever patterns were in the text, including human prejudices. In 2016, researchers showed that analogies in a popular set of word2vec vectors could reproduce gender stereotypes. The title of their paper put it bluntly: Man is to Computer Programmer as Woman is to Homemaker?"
+      },
+      {
+        "screen": "Measuring bias",
+        "say": "In 2017, a study in the journal Science showed that word embeddings contained many of the same biases that psychologists find in people, including associations about gender and race. The vectors weren't inventing prejudice. They were absorbing it from the text, and that mattered, because these vectors were being used in real systems."
+      },
+      {
+        "screen": "Fixing it",
+        "say": "Researchers proposed ways to reduce these biases, and the work started a major research field on fairness in language AI. It also taught a lasting lesson: an AI trained on human writing will reflect human writing, flaws included, unless people deliberately check and correct for it."
+      },
+      {
+        "chapter": "The limits",
+        "screen": "One word, one vector",
+        "say": "Word2vec had another limit. It gave each word exactly one vector. But many words have several meanings. A bank can be where you keep money, or the side of a river. Word2vec squashed all of those meanings into one list of numbers."
+      },
+      {
+        "screen": "Context arrives",
+        "say": "The fix was to give words different vectors depending on their context. In 2018, models like ELMo and then BERT did exactly that, using much bigger neural networks that read the whole sentence. BERT was built on the transformer, which we covered in episode three."
+      },
+      {
+        "screen": "To chatbots",
+        "say": "Today's large language models still start by turning each piece of text into a vector, called an embedding, and refining it through many layers. And embeddings power modern search tools that find documents by meaning, not just keywords. In a real sense, every chatbot conversation begins with an idea that word2vec made popular."
+      },
+      {
+        "screen": "Recognition",
+        "say": "A decade later, the research community recognised word2vec's impact. At the NeurIPS conference in 2023, the second word2vec paper received the test of time award, given to work that has had a lasting influence on the field."
+      },
+      {
+        "chapter": "Why it matters",
+        "screen": "The turning point",
+        "say": "So why is word2vec a turning point? Because it made a simple, powerful idea practical at scale: that meaning can be learned from context, and stored as numbers a computer can calculate with. That idea is at the heart of modern language AI, from search to translation to chatbots."
+      },
+      {
+        "screen": "The lesson",
+        "say": "And it came with a warning that still matters: what a model learns depends entirely on what it reads. The same vectors that knew Paris goes with France also absorbed society's stereotypes. Every language model since has had to grapple with that."
+      },
+      {
+        "screen": "Subscribe",
+        "say": "Sources are in the description. Subscribe for the next AI Turning Points episode, and tell me in the comments: what word arithmetic would you like to try? Next time: the AI that beat poker pros at their own game. Thanks for watching."
+      }
+    ]
+  },
+  {
+    "id": "tp24-libratus-poker",
+    "format": "landscape",
+    "pillar": "AI Turning Points",
+    "footer": "AI Turning Points · Episode 24 · Narrated with an AI voice",
+    "title": "The AI That Beat Poker Pros at Their Own Game",
+    "thumbnail": {
+      "text": "An AI that could bluff",
+      "kicker": "AI Turning Points · Episode 24",
+      "tag": "Libratus, 2017"
+    },
+    "description": "In January 2017, four top professional poker players sat down in a Pittsburgh casino for twenty days and 120,000 hands of heads-up no-limit Texas hold'em against an AI called Libratus. The AI won decisively. Poker had long been considered a much harder challenge than chess, because players can't see each other's cards. This is the story of Libratus, how it learned to bluff without being taught to, the six-player AI that followed, and why games of hidden information matter for real-world AI.\n\nAI TURNING POINTS (series)\nEp 1: The Move That Broke the Best Human Player Alive\nEp 2: The 1966 Chatbot People Couldn't Stop Confiding In\nEp 3: The Paper With a Joke Title That Built Modern AI\nEp 4: How an Amateur Beat a Superhuman AI\nEp 5: The Day a Computer Beat the World Chess Champion\nEp 6: The Bedroom Experiment That Started the AI Boom\nEp 7: The Question That Started AI\nEp 8: The Research Preview That Started the AI Race\nEp 9: The 50-Year Puzzle That AlphaFold Took On\nEp 10: The Computer That Beat Jeopardy!'s Greatest Champions\nEp 11: The Million-Dollar Contest to Predict Your Movie Taste\nEp 12: The Desert Race Where Every Robot Car Failed\nEp 13: The 1958 Machine That Promised a Thinking Computer\nEp 14: The Chatbot Microsoft Shut Down in 16 Hours\nEp 15: The Summer Workshop That Named AI\nEp 16: The Phone Assistant That Put AI in Your Pocket\nEp 17: The Day Google Translate Suddenly Got Good\nEp 18: The AI That Taught Itself Chess in Hours\nEp 19: The AI Its Makers Said Was Too Dangerous to Release\nEp 20: The Day Anyone Could Make AI Images at Home\nEp 21: The AI That Learned to Play Atari From the Screen\nEp 22: The Google Computer That Found Cats on Its Own\nEp 23: The Trick That Turned Words Into Numbers\nEp 24: The AI That Beat Poker Pros at Their Own Game (this video)\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- Brown and Sandholm, \"Superhuman AI for heads-up no-limit poker: Libratus beats top professionals\", Science (2018)\n- Brown and Sandholm, \"Superhuman AI for multiplayer poker\", Science (2019)\n- Moravčík et al., \"DeepStack: Expert-level artificial intelligence in heads-up no-limit poker\", Science (2017)\n- Bowling, Burch, Johanson and Tammelin, \"Heads-up limit hold'em poker is solved\", Science (2015)\n- Zinkevich et al., \"Regret Minimization in Games with Incomplete Information\", NeurIPS (2007)\n- Carnegie Mellon University, Brains vs. Artificial Intelligence: Upping the Ante announcements (January 2017)\n\nSubscribe for the next AI Turning Points episode.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #Poker #AIhistory",
+    "tags": [
+      "Libratus",
+      "poker AI",
+      "Brains vs AI",
+      "Noam Brown",
+      "Tuomas Sandholm",
+      "Pluribus",
+      "imperfect information games",
+      "counterfactual regret minimization",
+      "AI history",
+      "AI Turning Points"
+    ],
+    "segments": [
+      {
+        "chapter": "The challenge",
+        "screen": "Twenty days",
+        "say": "January 2017. A casino in Pittsburgh. Four of the best professional poker players in the world take turns playing against a computer. For twenty days, they play, ten hours a day. One hundred and twenty thousand hands. At the end, the computer is ahead by a huge margin. Its name is Libratus."
+      },
+      {
+        "screen": "Why poker",
+        "say": "By then, computers had already beaten the world's best at chess, and, a year earlier, at Go. So why was poker such a big deal? Because in poker, you can't see your opponent's cards. You have to make decisions with missing information, and your opponent can lie to you, by bluffing. That makes it a very different kind of problem."
+      },
+      {
+        "screen": "This episode",
+        "say": "In this episode of AI Turning Points, we'll look at why hidden information makes games so hard, the long road to a poker-playing AI, how Libratus actually worked, the human players who tried to find its weaknesses, the AI that later beat five pros at once, and why all of this matters far beyond the card table."
+      },
+      {
+        "chapter": "Hidden cards",
+        "screen": "Perfect versus imperfect",
+        "say": "First, the key difference. Chess and Go are games of perfect information. Both players can see the whole board. The best move depends only on the position in front of you. Hard, but in principle, everything you need to know is visible."
+      },
+      {
+        "screen": "Poker is different",
+        "say": "Poker is a game of imperfect information. You know your cards, but not your opponent's. So the best move depends on what your opponent might be holding, and what they think you might be holding, and what they think you think. Each decision depends on a whole web of possibilities and beliefs."
+      },
+      {
+        "screen": "Bluffing",
+        "say": "And then there's bluffing: betting big with a weak hand to make your opponent fold. A good player has to bluff sometimes, or opponents can read them too easily. But not too often, or they'll get caught. Finding the right balance is the heart of poker strategy, and it's not something you can simply calculate from the cards."
+      },
+      {
+        "screen": "The game",
+        "say": "The specific game was heads-up no-limit Texas hold'em: two players, where you can bet any amount of your chips at any time. That no-limit rule makes the number of possible situations astronomically large. The Libratus researchers put it at around ten to the power of one hundred and sixty one decision points, a number with a hundred and sixty two digits."
+      },
+      {
+        "chapter": "The road",
+        "screen": "Decades of work",
+        "say": "Researchers had worked on poker AI for decades. A group at the University of Alberta led much of the early progress. In 2015, they announced that their program, Cepheus, had essentially solved a simpler version of the game, heads-up limit hold'em, where bet sizes are fixed. No-limit was the bigger prize."
+      },
+      {
+        "screen": "A first attempt",
+        "say": "At Carnegie Mellon University, Professor Tuomas Sandholm had been building poker AIs for years. In 2015, his team's program, called Claudico, played a match against top professionals, and fell short. The humans came out ahead. The team went back to work, led by Sandholm and his PhD student, Noam Brown."
+      },
+      {
+        "chapter": "How it worked",
+        "screen": "Regret",
+        "say": "Libratus was built on a family of methods called counterfactual regret minimisation. The basic idea is simple. The program plays against itself, many, many times. After each hand, it looks back at each decision and asks: how much better would I have done if I'd made a different choice here? That's its regret."
+      },
+      {
+        "screen": "Learning from regret",
+        "say": "Over billions of simulated hands, it shifts towards choices it would have regretted not making. Mathematically, this process moves towards a balanced strategy that's very hard to exploit, one where no opponent can do much better by changing their own play. Crucially, nobody told it when to bluff. Bluffing emerged as part of the best strategy."
+      },
+      {
+        "screen": "Mixed strategies",
+        "say": "That strategy is also random in a careful way. In the same situation, Libratus might bet sometimes and check other times, in exact proportions. That makes it impossible to predict, which is exactly what a strong poker player wants."
+      },
+      {
+        "screen": "Not reading faces",
+        "say": "Notice what Libratus didn't do. It didn't look at faces, listen to voices or notice nervous habits. The match was played online, through screens. Everything it did came from the cards, the bets and the mathematics of the game itself."
+      },
+      {
+        "chapter": "Three parts",
+        "screen": "Blueprint and refinement",
+        "say": "Libratus had three main parts. First, a blueprint strategy, computed in advance using a supercomputer at the Pittsburgh Supercomputing Center. Because the full game is far too big, the blueprint used a simplified version, grouping similar hands and bet sizes together."
+      },
+      {
+        "screen": "Thinking in the moment",
+        "say": "Second, during play, especially later in a hand when fewer possibilities remain, Libratus recalculated a more detailed strategy for the exact situation in front of it. This real-time solving let it respond precisely to unusual bet sizes, rather than rounding them to the nearest thing in its blueprint."
+      },
+      {
+        "screen": "Patching holes",
+        "say": "Third, it improved itself during the match. Each night, it looked at the bet sizes the human players had used that it handled least precisely, and computed better responses for them. The pros would try to find a weakness, and the next day, that weakness was often gone."
+      },
+      {
+        "screen": "Not adapting to people",
+        "say": "Interestingly, Libratus didn't try to spot and exploit individual players' habits, the way human pros often do. Instead, it aimed to play a strategy that was very hard to beat, whoever sat across from it. Being unexploitable turned out to be enough."
+      },
+      {
+        "chapter": "The match",
+        "screen": "Brains versus AI",
+        "say": "The match was called Brains versus Artificial Intelligence: Upping the Ante. The four professionals were Jason Les, Dong Kim, Daniel McAulay and Jimmy Chou. To reduce luck, hands were mirrored: the same cards were dealt in reverse in a separate game, so a lucky deal for the AI in one game was a lucky deal for a human in the other."
+      },
+      {
+        "screen": "The players' view",
+        "say": "The players worked as a team, comparing notes each evening, hunting for patterns. They later described how hard it was. The AI made bets of unusual sizes, including very large overbets, that humans rarely use. And whenever they thought they'd found a weakness, it seemed to disappear."
+      },
+      {
+        "screen": "The result",
+        "say": "After twenty days, Libratus was ahead by about one point seven million dollars in chips. The players weren't betting their own money; there was a prize pool shared between them based on how well each did. But by any measure, the AI had won clearly, and the result was statistically significant, not just luck."
+      },
+      {
+        "screen": "DeepStack",
+        "say": "Around the same time, the Alberta team published another poker AI, DeepStack, which also beat professional players in heads-up no-limit hold'em, using a different approach that relied on neural networks to estimate the value of situations. It was a big year for poker AI."
+      },
+      {
+        "screen": "Reactions",
+        "say": "The result drew wide attention, in the poker world and beyond. Some players said it changed how they thought about the game, and in the years that followed, many serious players began studying with computer tools that suggest balanced, solver-style strategies."
+      },
+      {
+        "chapter": "Six players",
+        "screen": "Pluribus",
+        "say": "But heads-up means just two players. Real poker games often have six or more, and that's much harder in theory, because the neat mathematical guarantees for two-player games don't apply. In 2019, Brown and Sandholm, now working with Facebook AI, unveiled Pluribus."
+      },
+      {
+        "screen": "Beating five pros",
+        "say": "Pluribus played six-player no-limit hold'em against elite professionals, and won. Remarkably, its strategy was computed using fairly modest computing power, far less than many headline AI systems. The results were published in the journal Science, as Libratus's had been the year before."
+      },
+      {
+        "chapter": "Beyond cards",
+        "screen": "Why it matters",
+        "say": "Why does any of this matter beyond poker? Because much of real life involves hidden information. Negotiations, auctions, cybersecurity, and many business and military decisions all involve opponents who know things you don't, and who may try to mislead you. Poker is a clean, testable version of that problem."
+      },
+      {
+        "screen": "A mixed legacy",
+        "say": "That also raises questions. AI that is very good at strategy under hidden information could be used for bargaining, but also for manipulation. Researchers have since built AI systems that negotiate in natural language, and the same skills of reasoning about what others believe become more powerful, and more sensitive, as AI gets more capable."
+      },
+      {
+        "screen": "Search matters",
+        "say": "Noam Brown later joined OpenAI, where he worked on reasoning models. One lesson he has often highlighted from poker is the power of letting an AI think, or search, longer at the moment of decision, rather than relying only on what it learned in advance. That idea has become central to modern reasoning models."
+      },
+      {
+        "chapter": "Why it matters",
+        "screen": "The turning point",
+        "say": "So why is Libratus a turning point? Because it showed that AI could master a game of deception and missing information, not just games where everything is visible. And it learned to bluff, not because anyone taught it, but because bluffing is part of playing well when others can't see your cards."
+      },
+      {
+        "screen": "The lesson",
+        "say": "It's also a reminder that game-playing AI has often shown the way. Checkers, backgammon, chess, Go, Atari and poker each pushed AI to solve a new kind of problem. And many of the ideas they produced, from self-play to search, are now part of the AI systems we use every day."
+      },
+      {
+        "screen": "Subscribe",
+        "say": "Sources are in the description. Subscribe for the next AI Turning Points episode, and tell me in the comments: would you sit down at a poker table against an AI? Thanks for watching."
+      }
+    ]
+  }
+]

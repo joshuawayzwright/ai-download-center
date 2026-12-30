@@ -1,0 +1,406 @@
+[
+  {
+    "id": "177-what-is-function-calling",
+    "pillar": "AI Explained",
+    "title": "What is function calling? How chatbots use tools #Shorts",
+    "description": "Function calling lets a language model ask another program to do something, like check the weather, search a database or run a calculation. The model writes a structured request, the app runs the tool, and the result goes back to the model. Narrated with an AI voice.\n\n#AI #LLM #AIexplained #Shorts",
+    "tags": [
+      "what is function calling",
+      "AI tool use",
+      "LLM tools explained",
+      "how AI agents work",
+      "chatbot plugins",
+      "AI explained"
+    ],
+    "segments": [
+      {
+        "screen": "It checked the weather",
+        "say": "Ask some chatbots for today's weather and you get a live answer. But the model can't see outside. So how?"
+      },
+      {
+        "screen": "Tools",
+        "say": "Developers give the model a list of tools it may use, like a weather lookup, a calendar or a search engine, with a description of each."
+      },
+      {
+        "screen": "Asking for help",
+        "say": "When a question needs a tool, the model doesn't answer straight away. It writes a structured request, like: get weather, city Brisbane. That's called function calling, or tool use."
+      },
+      {
+        "screen": "The app does the work",
+        "say": "The app runs the real tool, gets the result, and hands it back to the model, which turns it into a normal answer."
+      },
+      {
+        "screen": "Why it matters",
+        "say": "This is how AI agents book, search and calculate. It's also why tool permissions matter: an AI should only get the tools it really needs."
+      },
+      {
+        "screen": "Remember",
+        "say": "The model asks, the app acts. Follow for more AI explained."
+      }
+    ]
+  },
+  {
+    "id": "178-why-ai-answers-appear-word-by-word",
+    "pillar": "AI Explained",
+    "title": "Why chatbot answers appear word by word #Shorts",
+    "description": "Language models generate text one token at a time, each based on everything before it. Chat apps usually stream those tokens to your screen as they're made, which is why answers seem to type themselves. Narrated with an AI voice.\n\n#AI #LLM #AIexplained #Shorts",
+    "tags": [
+      "why ChatGPT types word by word",
+      "streaming responses",
+      "how LLMs generate text",
+      "tokens explained",
+      "chatbot speed",
+      "AI explained"
+    ],
+    "segments": [
+      {
+        "screen": "Is it typing?",
+        "say": "Ever noticed a chatbot's answer appearing a few words at a time? That's not just a visual effect."
+      },
+      {
+        "screen": "One token at a time",
+        "say": "Language models really do write one piece at a time. Each piece, called a token, is often a word or part of one, chosen based on everything before it."
+      },
+      {
+        "screen": "Streaming",
+        "say": "Most chat apps send each token to your screen as soon as it's ready, instead of waiting for the whole answer. It's called streaming, so you can start reading sooner."
+      },
+      {
+        "screen": "Why some are slower",
+        "say": "Bigger models, longer answers and busy servers all take more time per token. Reasoning models may also think before they start writing."
+      },
+      {
+        "screen": "One consequence",
+        "say": "Because it writes as it goes, a model can't easily rewrite earlier sentences. That's one reason asking it to check its answer can help."
+      },
+      {
+        "screen": "Remember",
+        "say": "It's not typing, it's predicting, one token at a time. Follow for more AI explained."
+      }
+    ]
+  },
+  {
+    "id": "179-write-alt-text-with-ai",
+    "pillar": "Practical AI",
+    "title": "Use AI to write alt text for your images #Shorts",
+    "description": "Alt text describes an image for people who use screen readers. AI can draft it quickly, but you should check it's accurate and describes what matters in your image, not just what's visible. Narrated with an AI voice.\n\n#AI #Accessibility #PracticalAI #Shorts",
+    "tags": [
+      "alt text with AI",
+      "image descriptions",
+      "accessibility tips",
+      "screen reader alt text",
+      "AI for accessibility",
+      "practical AI"
+    ],
+    "segments": [
+      {
+        "screen": "Images everyone can use",
+        "say": "When you post a photo online, people who are blind or have low vision may rely on a screen reader to describe it. That description is called alt text."
+      },
+      {
+        "screen": "AI can draft it",
+        "say": "Many AI chatbots can look at an image and write a description in seconds. Some apps and social platforms now suggest alt text automatically."
+      },
+      {
+        "screen": "Ask for the right thing",
+        "say": "Try: write short alt text for this image, under 125 characters, focusing on what matters for this post. Tell it the context, like, this is a product photo, or a chart showing sales growth."
+      },
+      {
+        "screen": "Check it",
+        "say": "AI can misidentify people, misread charts, or miss the point of the image. Fix anything wrong, and add details only you know, like who's in the photo."
+      },
+      {
+        "screen": "Keep it useful",
+        "say": "Skip phrases like image of. Screen readers already announce that it's an image."
+      },
+      {
+        "screen": "Remember",
+        "say": "AI drafts, you check. Follow for more practical AI."
+      }
+    ]
+  },
+  {
+    "id": "180-how-smartwatch-fall-detection-works",
+    "pillar": "AI in Everyday Life",
+    "title": "How your smartwatch knows you've fallen #Shorts",
+    "description": "Smartwatch fall detection uses motion sensors and software trained on movement data to recognise the pattern of a hard fall. Apple added fall detection to the Apple Watch Series 4 in 2018, and other brands offer similar features. Narrated with an AI voice.\n\n#AI #Wearables #EverydayAI #Shorts",
+    "tags": [
+      "how fall detection works",
+      "Apple Watch fall detection",
+      "smartwatch safety features",
+      "wearable tech",
+      "motion sensors",
+      "everyday AI"
+    ],
+    "segments": [
+      {
+        "screen": "It asked if I was okay",
+        "say": "Some smartwatches can tell when you've had a hard fall, and call for help. Here's how."
+      },
+      {
+        "screen": "Motion sensors",
+        "say": "The watch has an accelerometer and a gyroscope, which measure movement and rotation many times a second."
+      },
+      {
+        "screen": "A pattern",
+        "say": "A real fall has a typical pattern: a sudden drop, a hard impact, and then often stillness. Software trained on movement data looks for that pattern, while trying to ignore things like clapping or sitting down quickly."
+      },
+      {
+        "screen": "Then what?",
+        "say": "If it detects a fall, it asks if you're okay. On some watches, if you don't respond for about a minute, it can contact emergency services."
+      },
+      {
+        "screen": "Not perfect",
+        "say": "Apple added this to the Apple Watch Series 4 in 2018, and other brands followed. It can miss falls or trigger by mistake, so it's a backup, not a guarantee."
+      },
+      {
+        "screen": "Remember",
+        "say": "Sensors spot the pattern, software decides. Follow for more everyday AI."
+      }
+    ]
+  },
+  {
+    "id": "181-how-translation-earbuds-work",
+    "pillar": "AI in Everyday Life",
+    "title": "How translation earbuds work #Shorts",
+    "description": "Live translation features chain three AI steps: speech recognition turns speech into text, machine translation converts the text, and text-to-speech reads it out. Each step adds a small delay and a chance of error. Narrated with an AI voice.\n\n#AI #Translation #EverydayAI #Shorts",
+    "tags": [
+      "how translation earbuds work",
+      "live translation",
+      "real time translation AI",
+      "speech recognition",
+      "machine translation",
+      "everyday AI"
+    ],
+    "segments": [
+      {
+        "screen": "A universal translator?",
+        "say": "Earbuds and phones that translate a conversation sound like science fiction. Here's what's actually happening."
+      },
+      {
+        "screen": "Step one: listen",
+        "say": "First, speech recognition turns what the other person says into text."
+      },
+      {
+        "screen": "Step two: translate",
+        "say": "Then machine translation converts that text into your language. Modern systems use neural networks that read whole sentences, not word by word."
+      },
+      {
+        "screen": "Step three: speak",
+        "say": "Finally, text-to-speech reads the translation into your ear. Some newer systems combine these steps into one model, which can be faster."
+      },
+      {
+        "screen": "Where it struggles",
+        "say": "Each step takes a moment, so there's a delay. Accents, background noise, slang and people talking over each other all cause mistakes. And it may need an internet connection."
+      },
+      {
+        "screen": "Use it wisely",
+        "say": "It's great for travel and simple conversations. For medical, legal or important conversations, use a qualified interpreter."
+      },
+      {
+        "screen": "Remember",
+        "say": "Listen, translate, speak. Follow for more everyday AI."
+      }
+    ]
+  },
+  {
+    "id": "182-what-was-mycin",
+    "pillar": "AI History",
+    "title": "MYCIN: the 1970s AI that recommended antibiotics #Shorts",
+    "description": "MYCIN was an expert system developed at Stanford in the 1970s to help identify bacterial infections and suggest antibiotics. In a 1979 study its advice compared well with specialists, but it was never used routinely in hospitals. Narrated with an AI voice.\n\n#AI #AIhistory #ExpertSystems #Shorts",
+    "tags": [
+      "MYCIN expert system",
+      "Edward Shortliffe",
+      "expert systems history",
+      "AI in medicine history",
+      "rule based AI",
+      "AI history"
+    ],
+    "segments": [
+      {
+        "screen": "A doctor's assistant in the 70s",
+        "say": "In the 1970s, a computer program at Stanford was giving advice on serious infections. It was called MYCIN."
+      },
+      {
+        "screen": "How it worked",
+        "say": "MYCIN was an expert system, developed largely by Edward Shortliffe. It used hundreds of if-then rules, written with the help of infection specialists."
+      },
+      {
+        "screen": "Asking questions",
+        "say": "It asked a doctor questions about a patient and test results, then suggested which bacteria might be responsible and which antibiotics to consider. It could also explain its reasoning."
+      },
+      {
+        "screen": "Promising results",
+        "say": "In a study published in 1979, experts judged MYCIN's recommendations to compare well with those of infectious disease specialists."
+      },
+      {
+        "screen": "Never used",
+        "say": "But it was never used routinely in hospitals. Computers were hard to access, and there were big questions about responsibility if it was wrong. Those questions still matter for AI in medicine today."
+      },
+      {
+        "screen": "Remember",
+        "say": "Rules, reasons and real limits. Follow for more AI history."
+      }
+    ]
+  },
+  {
+    "id": "183-what-was-nettalk",
+    "pillar": "AI History",
+    "title": "NETtalk: the 1980s network that learned to read aloud #Shorts",
+    "description": "NETtalk, built by Terry Sejnowski and Charles Rosenberg in the mid-1980s, was a neural network that learned to turn written English into speech sounds. Recordings of it learning sounded like a baby babbling. Narrated with an AI voice.\n\n#AI #AIhistory #NeuralNetworks #Shorts",
+    "tags": [
+      "NETtalk",
+      "Terry Sejnowski",
+      "history of neural networks",
+      "early speech AI",
+      "neural network learning",
+      "AI history"
+    ],
+    "segments": [
+      {
+        "screen": "Listening to a network learn",
+        "say": "In the 1980s, you could listen to a neural network learning to read aloud. It started out sounding like a baby babbling."
+      },
+      {
+        "screen": "What it was",
+        "say": "It was called NETtalk, built by Terry Sejnowski and Charles Rosenberg. It learned to turn written English letters into the sounds of speech."
+      },
+      {
+        "screen": "Why that's hard",
+        "say": "English spelling is messy. The letters o-u-g-h sound different in through, though and rough. Instead of hand-written rules, NETtalk learned from examples."
+      },
+      {
+        "screen": "Training",
+        "say": "Its output drove a speech synthesiser. At first it made random sounds, then simple patterns, then increasingly understandable words, as it adjusted its connections using backpropagation."
+      },
+      {
+        "screen": "Why it mattered",
+        "say": "NETtalk was a vivid demonstration that neural networks could learn complicated skills from data, at a time when many in AI favoured rules."
+      },
+      {
+        "screen": "Remember",
+        "say": "It learned to speak from examples, not rules. Follow for more AI history."
+      }
+    ]
+  },
+  {
+    "id": "184-what-is-data-poisoning",
+    "pillar": "AI Safety",
+    "title": "What is data poisoning in AI? #Shorts",
+    "description": "Data poisoning means deliberately adding misleading or harmful examples to the data an AI model learns from, so it behaves badly in specific situations. It's a growing security concern as models train on huge amounts of public data. Narrated with an AI voice.\n\n#AI #AISafety #Cybersecurity #Shorts",
+    "tags": [
+      "what is data poisoning",
+      "AI security",
+      "poisoned training data",
+      "AI backdoor",
+      "machine learning attacks",
+      "AI safety"
+    ],
+    "segments": [
+      {
+        "screen": "Bad ingredients",
+        "say": "An AI model is only as good as the data it learns from. So what if someone sneaks bad data in on purpose?"
+      },
+      {
+        "screen": "Data poisoning",
+        "say": "That's called data poisoning: deliberately adding misleading or harmful examples to a model's training data."
+      },
+      {
+        "screen": "What it can do",
+        "say": "It might make a spam filter let certain spam through, or plant a hidden trigger, sometimes called a backdoor, so the model misbehaves only when it sees a special word or image."
+      },
+      {
+        "screen": "Why it's a worry",
+        "say": "Many models learn from huge amounts of public web data. That makes it hard to check everything, and research has suggested that only a small number of poisoned examples can sometimes have an effect."
+      },
+      {
+        "screen": "Defences",
+        "say": "Developers filter and track their data sources, test for odd behaviour, and monitor models after release. It's an active area of security research."
+      },
+      {
+        "screen": "Remember",
+        "say": "Garbage in, harm out. Follow for more on AI safety."
+      }
+    ]
+  },
+  {
+    "id": "185-use-ai-to-prepare-to-negotiate-a-bill",
+    "pillar": "Practical AI",
+    "title": "Use AI to prepare for a call about your bill #Shorts",
+    "description": "An AI chatbot can help you prepare to ask your phone, internet or insurance provider for a better deal: what to say, which questions to ask, and how to respond if they say no. Check prices and offers yourself. Narrated with an AI voice.\n\n#AI #PracticalAI #MoneyTips #Shorts",
+    "tags": [
+      "negotiate a bill with AI",
+      "save money with AI",
+      "ChatGPT money tips",
+      "call your provider",
+      "lower your bills",
+      "practical AI"
+    ],
+    "segments": [
+      {
+        "screen": "Paying too much?",
+        "say": "Lots of people stay on an old plan and pay more than new customers. An AI chatbot can help you prepare to ask for a better deal."
+      },
+      {
+        "screen": "Get the facts",
+        "say": "First, look up your current plan, what you pay, and what competitors offer. Check those yourself, because AI can be out of date on prices."
+      },
+      {
+        "screen": "Write a script",
+        "say": "Then ask: help me prepare a polite phone script to ask my internet provider for a lower price. I've been a customer for four years, and a competitor offers this deal. Leave out account numbers."
+      },
+      {
+        "screen": "Practise the no",
+        "say": "Ask it: what might they say, and how should I respond? You can even role-play the call."
+      },
+      {
+        "screen": "Stay calm and clear",
+        "say": "On the call, be friendly, specific and ready to walk away. Get any new deal confirmed in writing."
+      },
+      {
+        "screen": "Remember",
+        "say": "Research first, then let AI help you rehearse. Follow for more practical AI."
+      }
+    ]
+  },
+  {
+    "id": "186-cpu-vs-gpu-for-local-ai",
+    "pillar": "Local AI",
+    "title": "CPU or GPU: what do you need to run AI at home? #Shorts",
+    "description": "You can run small language models on an ordinary processor, but a graphics card with plenty of its own memory is usually much faster. Apple Silicon Macs share memory between the processor and graphics, which helps with bigger models. Narrated with an AI voice.\n\n#AI #LocalAI #PCbuilding #Shorts",
+    "tags": [
+      "CPU vs GPU for AI",
+      "run AI locally",
+      "local LLM hardware",
+      "VRAM for AI",
+      "Apple Silicon AI",
+      "local AI"
+    ],
+    "segments": [
+      {
+        "screen": "Do I need a graphics card?",
+        "say": "Want to run AI on your own computer? First question: do I need a graphics card?"
+      },
+      {
+        "screen": "CPU only",
+        "say": "Not always. Small models can run on an ordinary processor, the CPU, with tools like llama.cpp. It works, but slowly."
+      },
+      {
+        "screen": "GPU",
+        "say": "A graphics card, or GPU, is built to do lots of maths at once, so it's usually much faster. What matters most is its own memory, called VRAM. The model needs to fit inside it to run at full speed."
+      },
+      {
+        "screen": "Macs",
+        "say": "Apple Silicon Macs share one pool of memory between the processor and graphics, so a Mac with lots of memory can load surprisingly large models."
+      },
+      {
+        "screen": "Start small",
+        "say": "Try a small, quantised model on what you already have before buying anything. You might find it's enough."
+      },
+      {
+        "screen": "Remember",
+        "say": "CPU works, GPU is faster, and memory is king. Follow for more on running AI locally."
+      }
+    ]
+  }
+]

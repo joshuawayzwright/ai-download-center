@@ -1,0 +1,459 @@
+[
+  {
+    "id": "lf13-use-ai-to-learn-faster",
+    "format": "landscape",
+    "pillar": "Practical AI",
+    "footer": "AI Field Notes · Learn faster with AI · Narrated with an AI voice",
+    "title": "How to Use AI to Learn Anything Faster",
+    "thumbnail": {
+      "text": "Learn faster with AI",
+      "kicker": "Study guide",
+      "tag": "Recall · Space · Explain"
+    },
+    "description": "AI can make you learn faster, or it can make you feel like you're learning while nothing sticks. This guide shows how to use an AI chatbot with study methods that have strong research behind them: retrieval practice (testing yourself), spaced repetition, explaining ideas in your own words, and interleaving. It covers prompts for quizzes, flashcards and study plans, how to check the AI's answers, and the habits that quietly undo your learning.\n\nCHAPTERS\n{chapters}\n\nPROMPTS FROM THIS VIDEO\n1. \"Quiz me on [topic], one question at a time. Wait for my answer before giving feedback.\"\n2. \"Here's my explanation of [idea]. Point out anything wrong, missing or vague. Don't rewrite it for me.\"\n3. \"Turn these notes into 15 flashcards with one fact per card.\"\n4. \"Make a four-week study plan for [goal] with short reviews spaced out over time.\"\n\nSOURCES\n- Roediger and Karpicke, \"Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention\", Psychological Science 17(3) (2006)\n- Ebbinghaus, Memory: A Contribution to Experimental Psychology (1885; English translation 1913)\n- Dunlosky, Rawson, Marsh, Nathan and Willingham, \"Improving Students' Learning With Effective Learning Techniques\", Psychological Science in the Public Interest 14(1) (2013)\n- Cepeda, Pashler, Vul, Wixted and Rohrer, \"Distributed practice in verbal recall tasks: A review and quantitative synthesis\", Psychological Bulletin 132(3) (2006)\n\nIMPORTANT\nAI chatbots make mistakes. Check important facts against a textbook, course material or another reliable source, and follow your school's or employer's rules on AI use.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #StudyTips #LearnWithAI",
+    "tags": [
+      "how to learn faster",
+      "AI for studying",
+      "ChatGPT for studying",
+      "retrieval practice",
+      "spaced repetition",
+      "study tips",
+      "how to study effectively",
+      "AI study tools",
+      "learn with AI",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "The trap",
+        "screen": "Learn faster?",
+        "say": "You can ask an AI chatbot to explain almost anything, any time, as many times as you like. That sounds like the perfect study partner. But there's a trap. Used the wrong way, AI makes learning feel easy while very little actually sticks. Used the right way, it can make you learn faster than you ever have."
+      },
+      {
+        "screen": "Feeling vs learning",
+        "say": "Here's the problem. When you read a clear explanation, it feels like you understand it. The words make sense, so your brain says, got it. But recognising an idea when you see it is very different from being able to recall it and use it later, on your own, without the explanation in front of you."
+      },
+      {
+        "screen": "This video",
+        "say": "In this video, we'll look at study methods with strong research behind them, and how to turn an AI chatbot into a tool for each one. Testing yourself, spacing your reviews, explaining in your own words, and mixing topics. Plus how to check the AI's answers, and the habits that quietly undo your progress."
+      },
+      {
+        "chapter": "Testing beats rereading",
+        "screen": "The testing effect",
+        "say": "Let's start with the most powerful idea. In 2006, psychologists Henry Roediger and Jeffrey Karpicke published a study in the journal Psychological Science. Students read short passages about science topics. Some reread the passage several times. Others read it once, then practised recalling as much as they could, with the text taken away."
+      },
+      {
+        "screen": "The result",
+        "say": "Right after studying, the rereading group did slightly better. But a week later, the picture flipped. The students who had practised recalling remembered clearly more. The act of pulling information out of your memory strengthens it. Researchers call this retrieval practice, or the testing effect, and it has been replicated many times since."
+      },
+      {
+        "screen": "Rereading is weak",
+        "say": "In 2013, a large review led by John Dunlosky looked at ten popular study techniques. Practice testing and spaced practice were rated the most useful. Highlighting and rereading, which many of us rely on, were rated low. They feel productive, but they don't build the memory you need on the day it counts."
+      },
+      {
+        "screen": "AI as quizmaster",
+        "say": "This is where AI shines. Paste in your notes or name a topic, and ask: quiz me on this, one question at a time, and wait for my answer before giving feedback. That last part matters. If the AI shows the answer straight away, you skip the effort of recalling, and the effort is the point."
+      },
+      {
+        "screen": "Make it harder",
+        "say": "Then push it further. Ask for questions that make you apply the idea, not just repeat a definition. Ask it to mix question types: short answers, examples, and explain why. When you get one wrong, ask for a short hint first instead of the full answer, and have another go."
+      },
+      {
+        "screen": "Confidence check",
+        "say": "Before each answer, rate how sure you are, from one to five. Then compare that with how you actually did. The questions you felt sure about but got wrong are the most valuable ones to review, because they're the gaps you didn't know you had."
+      },
+      {
+        "chapter": "Space it out",
+        "screen": "The forgetting curve",
+        "say": "The second big idea is spacing. In the 1880s, the German psychologist Hermann Ebbinghaus spent years memorising lists of nonsense syllables and testing himself. He found that memory fades quickly at first, then more slowly. This became known as the forgetting curve. And reviewing at the right moments flattens it."
+      },
+      {
+        "screen": "Spaced repetition",
+        "say": "Since then, many studies have found the same thing. A 2006 review by Nicholas Cepeda and colleagues pulled together hundreds of experiments. Spreading your study over several sessions beats cramming the same hours into one, especially for remembering things weeks or months later. Short reviews, spread over time, win."
+      },
+      {
+        "screen": "AI flashcards",
+        "say": "AI makes spacing much easier to set up. Ask it to turn your notes into flashcards, with one fact per card. Then load them into a spaced repetition app, which shows you each card just before you're likely to forget it. Or ask the AI for a study plan with short reviews after one day, a few days, and a week."
+      },
+      {
+        "screen": "Check the cards",
+        "say": "One warning. Read every card the AI makes before you study it. Make sure it matches your course material, and rewrite anything vague. A flashcard with a wrong fact is worse than no flashcard, because you'll practise the mistake until it sticks."
+      },
+      {
+        "chapter": "Explain it simply",
+        "screen": "Teach it back",
+        "say": "The third method is explaining an idea in your own words, as if you were teaching it to someone new. People often call this the Feynman technique, after the physicist Richard Feynman, who was famous for clear explanations. If you can't explain it simply, you've found the exact part you don't understand yet."
+      },
+      {
+        "screen": "AI as a student",
+        "say": "Here's how to use AI for this. Write or say your explanation first, without looking anything up. Then paste it in and ask: point out anything that's wrong, missing or vague, but don't rewrite it for me. The AI becomes a patient listener that spots the gaps, while you still do the thinking."
+      },
+      {
+        "screen": "Ask why",
+        "say": "You can also flip it. Ask the AI to play a curious beginner who keeps asking why. Each question forces you one level deeper. It's a bit like having a study partner who never gets bored, and who doesn't mind asking the obvious questions you might skip on your own."
+      },
+      {
+        "chapter": "Mix it up",
+        "screen": "Interleaving",
+        "say": "The fourth method is called interleaving. Instead of practising one type of problem twenty times in a row, you mix different types together. It feels harder and slower. But studies, especially in maths, suggest it helps you learn to choose the right method, because real tests don't tell you which chapter a question comes from."
+      },
+      {
+        "screen": "AI mixed sets",
+        "say": "Ask the AI to build mixed practice sets. For example: give me ten problems that mix fractions, percentages and ratios, in random order, and don't tell me which type each one is. Then check your working, not just your final answers, and ask it to explain any step you got wrong."
+      },
+      {
+        "chapter": "Trust, but check",
+        "screen": "AI makes mistakes",
+        "say": "Now, a big caution. AI chatbots can be confidently wrong. They can invent facts, mix up dates, or give a formula that's slightly off. For anything important, check the answer against your textbook, your course notes, or another reliable source. Treat the AI as a helpful tutor, not the final authority."
+      },
+      {
+        "screen": "Ground it",
+        "say": "One way to reduce mistakes is to give the AI your own material. Paste in the lecture notes or the chapter, and ask it to quiz you only on what's in that text. That keeps it focused on what you actually need to know, and makes errors easier to spot."
+      },
+      {
+        "screen": "Follow the rules",
+        "say": "And if you're a student, check your school's or university's rules on AI. Many allow it for studying and practice, but not for writing work you hand in. Using AI to test yourself is very different from using it to do the assignment for you."
+      },
+      {
+        "chapter": "Habits that backfire",
+        "screen": "The shortcut trap",
+        "say": "So what quietly undoes your learning? The biggest one is asking the AI for the answer before you've tried. It saves a minute, but it skips the struggle that builds memory. Make a rule: attempt first, then ask. Even a wrong guess helps, because you'll pay more attention to the right answer."
+      },
+      {
+        "screen": "Summaries aren't study",
+        "say": "The second trap is collecting AI summaries. A neat summary of a chapter feels like progress, but reading summaries is just rereading in a new outfit. If you use one, turn it straight into questions and test yourself on it."
+      },
+      {
+        "screen": "Too much at once",
+        "say": "The third trap is long, unfocused chats. If you jump between ten topics in one session, it's hard to remember any of them. Pick one small goal for each study session, test yourself on it, and stop while you can still recall the key points."
+      },
+      {
+        "chapter": "Your study plan",
+        "screen": "A simple routine",
+        "say": "Let's put it together into a simple routine. Before a session, ask the AI for a short quiz on what you covered last time. That's retrieval and spacing at once. Then learn something new, and explain it back in your own words. Finish by turning the key points into a few flashcards."
+      },
+      {
+        "screen": "Over the week",
+        "say": "Across the week, mix in practice sets that combine topics. Review your flashcards for a few minutes each day. And every so often, ask the AI to give you a mixed test on everything so far, under exam conditions, with your notes closed."
+      },
+      {
+        "screen": "Track progress",
+        "say": "Keep a simple list of the questions you keep getting wrong. At the start of each week, paste that list into the chat and ask for a fresh quiz built around those weak spots. Your mistakes become your study guide, and they slowly disappear from the list."
+      },
+      {
+        "chapter": "The big idea",
+        "screen": "Effort is the point",
+        "say": "Here's the big idea to take away. Learning sticks when you make your brain work to pull information back out. AI can't do that work for you. But it can make the work easier to start, easier to repeat, and much easier to aim at the right things."
+      },
+      {
+        "screen": "Thanks for watching",
+        "say": "The prompts from this video and the research sources are in the description. If this helped, subscribe to AI Field Notes for more practical, plain-English AI guides. Thanks for watching."
+      }
+    ]
+  },
+  {
+    "id": "lf14-deepfakes-and-ai-scams",
+    "format": "landscape",
+    "pillar": "AI Safety",
+    "footer": "AI Field Notes · Deepfake scam safety · Narrated with an AI voice",
+    "title": "Deepfakes and AI Scams: How to Protect Yourself",
+    "thumbnail": {
+      "text": "Is it really them?",
+      "kicker": "Scam safety guide",
+      "tag": "Voice clones · Deepfakes"
+    },
+    "description": "A plain-English guide to AI-powered scams: cloned voices on the phone, deepfake video calls, fake celebrity investment ads and AI-written phishing. It covers the case of the Arup employee in Hong Kong who paid out about HK$200 million after a deepfake video call, why spotting fakes by eye is getting harder, and the habits that still work: a family safe word, calling back on a number you already know, slowing down, and reporting.\n\nCHAPTERS\n{chapters}\n\nPROTECT YOURSELF\n1. Agree a secret word or phrase with close family.\n2. Hang up and call back on a number you already know.\n3. Treat urgency, secrecy and unusual payment methods as red flags.\n4. Use two people and a second channel to approve payments at work.\n5. Report scams to your national scam or fraud agency.\n\nSOURCES\n- Hong Kong Police Force, press briefing on a deepfake video conference fraud case (February 2024)\n- Arup, statement confirming it was the company targeted, reported by CNN and the Financial Times (May 2024)\n- US Federal Trade Commission consumer alert, \"Scammers use AI to enhance their family emergency schemes\" (March 2023)\n- FBI Internet Crime Complaint Center public service announcement on criminals using generative AI to facilitate fraud (December 2024)\n- Australian Government, Scamwatch (scamwatch.gov.au)\n\nIMPORTANT\nIf you think you've been scammed, contact your bank straight away, then report it. In Australia, use Scamwatch and ReportCyber; in the US, the FTC at ReportFraud.ftc.gov and the FBI's IC3; in the UK, Report Fraud. This video is general information, not legal or financial advice.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #Deepfakes #ScamAwareness",
+    "tags": [
+      "deepfake scams",
+      "AI voice cloning scam",
+      "how to spot a deepfake",
+      "AI scams",
+      "family safe word",
+      "deepfake video call",
+      "scam protection",
+      "AI safety",
+      "online safety tips",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "The call",
+        "screen": "A familiar voice",
+        "say": "Your phone rings. It's your son, or your mum, or your boss. The voice is exactly right. They're upset, something has gone wrong, and they need money sent now. Don't tell anyone, they say. A few years ago, that voice would almost certainly have been real. Today, it might not be."
+      },
+      {
+        "screen": "What changed",
+        "say": "AI tools can now copy a person's voice from a short recording, and swap or generate faces in video. Criminals have noticed. In this video, we'll look at how AI-powered scams work, a real case that cost one company about twenty-five million US dollars, and the simple habits that protect you, even when you can't tell real from fake."
+      },
+      {
+        "screen": "Why eyes fail",
+        "say": "Here's the honest starting point. Advice like look for blurry edges or odd blinking is going out of date fast. The tools keep improving. So the best protection isn't spotting the fake. It's having habits that work whether the voice or face is real or not. Let's see what scammers are doing first."
+      },
+      {
+        "chapter": "The Hong Kong case",
+        "screen": "A video call",
+        "say": "In early 2024, police in Hong Kong described an unusual fraud. A finance employee at a multinational company received a message that appeared to come from the company's chief financial officer, based in the UK, about a secret transaction. The employee was suspicious at first. So there was a video call."
+      },
+      {
+        "screen": "Everyone was fake",
+        "say": "On the call, the employee saw the chief financial officer and several colleagues. They looked and sounded like the real people. Reassured, the employee made fifteen transfers, totalling about two hundred million Hong Kong dollars, roughly twenty-five million US dollars. Police said the other people on the call were deepfakes."
+      },
+      {
+        "screen": "Arup confirms",
+        "say": "In May 2024, the British engineering firm Arup confirmed it was the company involved. The lesson isn't that the employee was careless. They did what many of us would do: they had a doubt, and they checked by video. The problem was that the check itself had been faked."
+      },
+      {
+        "chapter": "Voice cloning",
+        "screen": "Clone a voice",
+        "say": "Now let's look at the most common version, which targets families. Voice cloning tools can learn to imitate someone from recordings, and many of us post our voices online in videos and social media. In 2023, the US Federal Trade Commission warned that scammers were using voice cloning to make family emergency scams more convincing."
+      },
+      {
+        "screen": "The script",
+        "say": "The script is usually the same. A loved one is in trouble: an accident, an arrest, being stranded overseas. They need money right now, by gift cards, crypto or a bank transfer. And please don't tell anyone. Sometimes a second voice joins, pretending to be a lawyer or police officer, to add pressure."
+      },
+      {
+        "screen": "Why it works",
+        "say": "These scams work because they hit us where we're most vulnerable. When someone we love sounds frightened, we want to help, fast. Fear and urgency switch off the careful part of the brain. The cloned voice only has to be good enough to get past the first few seconds of panic."
+      },
+      {
+        "chapter": "Fake endorsements",
+        "screen": "Other AI scams",
+        "say": "Deepfakes also show up in ads. Fake videos of celebrities, business leaders and TV presenters appear to recommend investment schemes, crypto platforms or miracle products. They're often run as social media ads or sponsored posts. If a famous person seems to be promising easy money, assume it's fake until proven otherwise."
+      },
+      {
+        "screen": "Better phishing",
+        "say": "AI also writes convincing messages. Phishing emails and texts used to be easy to spot because of strange grammar and spelling. Now chatbots can write clean, personalised messages in any language. So a well written message is no longer a sign it's genuine. Judge the request, not the writing."
+      },
+      {
+        "screen": "Romance scams",
+        "say": "And in romance and friendship scams, AI can help criminals keep up many conversations at once, and create profile photos of people who don't exist. The pattern is the same as always: a relationship that moves fast, then a crisis or an investment opportunity that needs your money."
+      },
+      {
+        "chapter": "Red flags",
+        "screen": "The pattern",
+        "say": "Notice what all these scams share. They create urgency, so you act before you think. They ask for secrecy, so you don't check with anyone. And they want payment in ways that are hard to reverse: gift cards, crypto, or a new bank account. Those three signs matter more than how real the voice sounds."
+      },
+      {
+        "screen": "Pause",
+        "say": "So rule one is simple: slow down. Real emergencies can survive a two minute check. Scammers are the ones who need you to act immediately. If someone is pressuring you to move fast and keep it quiet, that pressure is your signal to stop."
+      },
+      {
+        "screen": "Pressure tactics",
+        "say": "Watch for tricks that keep you on the line. A caller who says don't hang up, or stay on the phone while you go to the bank, is trying to stop you checking. A real person in trouble will understand if you call them straight back in a minute."
+      },
+      {
+        "chapter": "A family safe word",
+        "screen": "Safe word",
+        "say": "Rule two: agree a secret word or phrase with your close family. Something that isn't on social media and wouldn't be easy to guess. If someone calls in an emergency, ask for the word. A cloned voice can copy how a person sounds, but not something only your family knows. The FBI has publicly recommended this."
+      },
+      {
+        "screen": "How to set it up",
+        "say": "Set it up today, in person or on a call you started yourself. Keep it simple, and make sure older relatives and kids know it too. Explain that a real family member will never be upset when you ask for it. And if the caller can't give it, hang up."
+      },
+      {
+        "chapter": "Call back",
+        "screen": "Hang up, call back",
+        "say": "Rule three: hang up and call back on a number you already know. Not the number that called you, and not one in the message. Call the person directly, or call another family member. Caller ID can be faked, so a familiar name on the screen doesn't prove anything."
+      },
+      {
+        "screen": "At work",
+        "say": "For businesses, this means building verification into the process. Any request to move money, change bank details or buy gift cards gets checked through a second channel, like calling back on a known number. Large payments need approval from two people. Make it a rule everyone follows, so nobody feels awkward checking."
+      },
+      {
+        "screen": "Ask a question",
+        "say": "If you're unsure during a call or video meeting, ask something only the real person would know, and that isn't online. You can also end the call and start a new one yourself. A scammer controlling the conversation is much weaker when you take control of how you get back in touch."
+      },
+      {
+        "chapter": "Lower your exposure",
+        "screen": "Protect your voice",
+        "say": "You can also make cloning a little harder. Think about who can see videos where you talk, and consider making accounts private. Be careful with unknown callers who keep you talking for no reason. You can't hide completely, so this helps, but the safe word and call back habits matter more."
+      },
+      {
+        "screen": "Check before you invest",
+        "say": "For investment ads, check whether the company is licensed with your financial regulator before sending a cent. Search the company name with the word scam. And remember, a video of someone famous recommending something is no longer evidence that they actually did."
+      },
+      {
+        "chapter": "If it happens",
+        "screen": "Act fast",
+        "say": "If you think you've sent money to a scammer, act fast. Contact your bank or payment provider straight away. They may be able to stop or recover the payment, but speed matters. Change any passwords you shared, and turn on two step verification for your important accounts."
+      },
+      {
+        "screen": "Report it",
+        "say": "Then report it. In Australia, report to Scamwatch, and to ReportCyber for cybercrime. In the US, report to the Federal Trade Commission and the FBI's Internet Crime Complaint Center. In the UK, report fraud to the national reporting service. Reports help authorities warn others and spot patterns."
+      },
+      {
+        "screen": "Warn others",
+        "say": "If a scam message is still circulating, for example a fake ad or a fake profile, report it to the platform where you saw it too. Social media sites and app stores have reporting buttons, and every report helps them take down the account before it reaches the next person."
+      },
+      {
+        "screen": "No shame",
+        "say": "And talk about it. Many people stay quiet because they feel embarrassed. But these scams are designed by professionals to fool smart, careful people. Telling family and friends what happened is one of the best ways to stop it happening to them."
+      },
+      {
+        "chapter": "Recap",
+        "screen": "Your checklist",
+        "say": "Let's recap. Expect that voices and faces can be faked. Watch for urgency, secrecy and hard to reverse payments. Agree a family safe word. Hang up and call back on a number you know. At work, use a second channel and two approvers. And if it happens, call your bank, then report it."
+      },
+      {
+        "screen": "Pass it on",
+        "say": "If you only do one thing after this video, set up that family safe word today. And share this with someone who might get one of these calls. Five minutes of planning now can stop a very expensive mistake later."
+      },
+      {
+        "screen": "Thanks for watching",
+        "say": "Sources and reporting links are in the description. Subscribe to AI Field Notes for more plain-English guides to living safely with AI. Thanks for watching."
+      }
+    ]
+  },
+  {
+    "id": "lf15-the-hardware-behind-ai",
+    "format": "landscape",
+    "pillar": "AI Explained",
+    "footer": "AI Field Notes · AI hardware explained · Narrated with an AI voice",
+    "title": "The Hardware Behind AI: GPUs, TPUs and Data Centres",
+    "thumbnail": {
+      "text": "What powers AI",
+      "kicker": "AI hardware explained",
+      "tag": "GPUs · TPUs · Data centres"
+    },
+    "description": "Every AI chatbot answer runs on physical hardware somewhere. This plain-English explainer covers why AI needs so much maths, how graphics chips built for video games became the engine of the AI boom, what CUDA and AlexNet changed, why Google built its own TPU chips, what's inside an AI data centre, and how much electricity data centres use, according to the International Energy Agency.\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- Krizhevsky, Sutskever and Hinton, \"ImageNet Classification with Deep Convolutional Neural Networks\", NeurIPS (2012)\n- NVIDIA, CUDA platform documentation and release history\n- Google Cloud blog, \"Google supercharges machine learning tasks with TPU custom chip\" (May 2016)\n- Jouppi et al., \"In-Datacenter Performance Analysis of a Tensor Processing Unit\", ISCA (2017)\n- International Energy Agency, Energy and AI (April 2025)\n\nIMPORTANT\nEnergy figures are estimates and projections from the IEA's April 2025 report and may be revised. Hardware changes quickly; this video explains the general ideas.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #GPU #DataCentres",
+    "tags": [
+      "AI hardware explained",
+      "GPU vs CPU",
+      "what is a TPU",
+      "AI data centres",
+      "why AI needs GPUs",
+      "Nvidia CUDA",
+      "AI energy use",
+      "how AI works",
+      "AI explained",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "A physical machine",
+        "screen": "Where AI lives",
+        "say": "When you ask a chatbot a question, it can feel like the answer comes from nowhere. But every reply is worked out by real chips, in real buildings, using real electricity. Somewhere, a machine did billions of calculations to write that sentence for you. So what is that machine, and why does AI need so much of it?"
+      },
+      {
+        "screen": "This video",
+        "say": "In this video, we'll look at why AI is mostly maths, how chips built for video games ended up powering the AI boom, why Google designed its own AI chips, what happens inside an AI data centre, and how much energy all of this uses."
+      },
+      {
+        "chapter": "AI is maths",
+        "screen": "Multiply and add",
+        "say": "Start with what a neural network actually does. It takes numbers in, multiplies them by millions or billions of other numbers called weights, adds the results, and passes them on to the next layer. Do that layer after layer, and you get an answer. At its heart, it's a huge amount of multiplying and adding."
+      },
+      {
+        "screen": "Matrices",
+        "say": "Mathematicians organise these numbers into grids called matrices. Training and running AI comes down mostly to multiplying big matrices together, over and over. The good news is that each little multiplication is simple. The challenge is that there are an enormous number of them."
+      },
+      {
+        "chapter": "CPUs",
+        "screen": "CPU: a few fast workers",
+        "say": "A regular computer processor, the CPU, is built to be flexible. It has a handful of powerful cores that can handle almost any task, one step after another, very quickly. That's ideal for running your operating system and apps. But for billions of simple, identical sums, a few workers isn't enough, however fast they are."
+      },
+      {
+        "chapter": "Built for games",
+        "screen": "GPU: thousands of workers",
+        "say": "Enter the graphics processing unit, or GPU. GPUs were designed for video games. To draw a scene, a computer has to work out the colour of millions of pixels, many times a second, and each pixel's maths is similar. So GPUs have thousands of smaller cores that do lots of simple calculations at the same time."
+      },
+      {
+        "screen": "A happy accident",
+        "say": "Researchers noticed that the maths of graphics looks a lot like the maths of neural networks. Both need huge numbers of multiplications that can happen in parallel. So a chip built to make games look good turned out to be very good at training AI. It's one of the great happy accidents in computing history."
+      },
+      {
+        "chapter": "CUDA",
+        "screen": "Opening the door",
+        "say": "There was a catch. Early GPUs were hard to program for anything except graphics. In 2006, Nvidia announced CUDA, a platform that let programmers use its GPUs for general calculations, and released it the following year. Scientists could now write code that ran on thousands of GPU cores without pretending it was graphics."
+      },
+      {
+        "chapter": "AlexNet",
+        "screen": "The 2012 moment",
+        "say": "The big moment came in 2012. A team from the University of Toronto, Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton, entered a famous image recognition competition called ImageNet. Their neural network, later known as AlexNet, beat the other entries by a wide margin."
+      },
+      {
+        "screen": "Two gaming cards",
+        "say": "How did they train it? On two Nvidia GTX 580 graphics cards, consumer hardware you could buy for a gaming PC. Their paper describes training over several days. That result helped convince researchers everywhere that deep learning plus GPUs was the way forward. Demand for AI chips has grown ever since."
+      },
+      {
+        "chapter": "Specialised chips",
+        "screen": "Google's TPU",
+        "say": "GPUs are good at AI, but they still carry features designed for graphics. So some companies built chips just for neural networks. In 2016, Google announced the Tensor Processing Unit, or TPU, a custom chip designed for machine learning. Google said it had already been running TPUs in its data centres for over a year."
+      },
+      {
+        "screen": "Why specialise",
+        "say": "A specialised chip can drop the parts AI doesn't need and pack in more of the parts it does, especially units that multiply matrices. That can mean more work done for the same amount of power. Google has since built several generations of TPUs, and other big tech companies are designing their own AI chips too."
+      },
+      {
+        "chapter": "Memory matters",
+        "screen": "Feeding the chips",
+        "say": "It's not just about calculating. AI models are huge, and their weights have to be stored in memory close to the chip. If the chip waits for data, it sits idle. That's why modern AI chips use very fast memory stacked right next to the processor, and why memory is often the real bottleneck."
+      },
+      {
+        "chapter": "Training vs inference",
+        "screen": "Two jobs",
+        "say": "There are two main jobs for this hardware. Training is when a model learns, by processing huge amounts of data and adjusting its weights. It can take weeks on thousands of chips. Inference is when a trained model answers your question. Each answer is much cheaper, but it happens millions of times a day."
+      },
+      {
+        "screen": "Thinking takes compute",
+        "say": "Newer models that reason step by step before answering use more computation for each reply, because they generate more text behind the scenes. So as AI gets more capable and more popular, the demand for inference hardware keeps growing, not just the demand for training."
+      },
+      {
+        "chapter": "Inside a data centre",
+        "screen": "Racks of chips",
+        "say": "So where do all these chips live? In data centres: large buildings filled with rows of racks, each holding servers packed with processors. For big AI models, thousands of chips are linked by very fast networks, so they can work together as if they were one giant computer."
+      },
+      {
+        "screen": "Heat",
+        "say": "All that work produces heat, a lot of it. Data centres use powerful cooling, from fans and air conditioning to liquid cooling that runs close to the chips. Some systems also use water for cooling. Keeping chips cool is a big part of the cost, and a big part of the energy use."
+      },
+      {
+        "screen": "Power",
+        "say": "Data centres also need a reliable power supply, around the clock. That's why new AI data centres are often built where electricity is available, and why tech companies are signing deals for new power from many sources, including solar, wind, gas and nuclear."
+      },
+      {
+        "screen": "Water and land",
+        "say": "Building these sites also brings local questions: how much water the cooling uses, the noise and land involved, and whether the local grid can cope. Those questions are now part of planning debates in many places where new data centres are proposed."
+      },
+      {
+        "chapter": "How much energy",
+        "screen": "The IEA numbers",
+        "say": "So how much electricity are we talking about? In April 2025, the International Energy Agency published a major report called Energy and AI. It estimated that data centres around the world used about four hundred and fifteen terawatt hours of electricity in 2024. That's around one and a half percent of global electricity use."
+      },
+      {
+        "screen": "Growth",
+        "say": "The IEA projected that this could roughly double to around nine hundred and forty five terawatt hours by 2030, with AI a major reason for the growth. Those are projections, not certainties. Chips are getting more efficient, and the report looks at several possible futures. But the direction is clear: AI needs more power."
+      },
+      {
+        "screen": "Context",
+        "say": "That's still a small share of the world's electricity compared with industry, homes or transport. But data centres tend to cluster in particular places, so in some regions they can take a large share of local supply. That's why AI's energy use is a big topic for power grids and planners."
+      },
+      {
+        "chapter": "Your device",
+        "screen": "AI on your phone",
+        "say": "Not all AI runs in data centres. Many new phones and laptops include a chip section often called a neural processing unit, or NPU, built to run smaller AI models on the device itself. That can be faster, work offline, and keep more of your data on your device instead of sending it away."
+      },
+      {
+        "screen": "Local AI",
+        "say": "And if you have a gaming PC, its graphics card can run open AI models at home. It's the same idea as AlexNet in 2012: consumer gaming hardware doing serious AI work. Smaller models, compressed to fit into less memory, are making this more practical every year."
+      },
+      {
+        "chapter": "Why it matters",
+        "screen": "Chips shape AI",
+        "say": "Why should you care about any of this? Because hardware shapes what AI can do, who can build it, and how much it costs. The companies with the most chips can train the biggest models. And the price and energy cost of each answer affects what AI products are offered to you, and at what price."
+      },
+      {
+        "screen": "The big picture",
+        "say": "So here's the big picture. AI is mostly multiplying huge grids of numbers. GPUs, built for games, turned out to be great at it. CUDA made them programmable, and AlexNet proved the point. Specialised chips like TPUs followed. And all of it runs in data centres that need a lot of electricity."
+      },
+      {
+        "screen": "Next time",
+        "say": "Next time a chatbot answers you in a second, remember the warehouse of humming chips that made it possible. Behind every clever sentence is a lot of very simple maths, done very, very fast."
+      },
+      {
+        "screen": "Thanks for watching",
+        "say": "Sources are in the description. If this helped, subscribe to AI Field Notes for more plain-English AI explainers. Thanks for watching."
+      }
+    ]
+  }
+]

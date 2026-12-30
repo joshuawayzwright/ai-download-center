@@ -1,0 +1,470 @@
+[
+  {
+    "id": "lf28-ai-and-your-kids",
+    "format": "landscape",
+    "pillar": "Practical AI",
+    "footer": "AI Field Notes · A parent's guide to AI · Narrated with an AI voice",
+    "title": "AI and Your Kids: A Practical Guide for Parents",
+    "thumbnail": {
+      "text": "AI and your kids",
+      "kicker": "A parent's guide",
+      "tag": "Homework · Safety · Talking"
+    },
+    "description": "Children and teenagers are already using AI chatbots, image tools and AI features built into apps and games. This practical guide for parents and carers explains what kids are actually using, the age rules, how AI can help with learning and how it can get in the way, AI companions and why they need extra care, fake images and scams, privacy, family rules that work, and how to talk to your kids about AI without a lecture.\n\nCHAPTERS\n{chapters}\n\nA SIMPLE FAMILY PLAN\n1. Find out which AI tools your kids use, and try them yourself.\n2. Check each service's age rules and any parental or teen settings.\n3. Agree when AI is fine for homework, and when it isn't.\n4. Keep names, photos, school and location details out of chatbots.\n5. Treat AI companion apps with extra care, especially for younger kids.\n6. Teach them to check facts and question surprising images and videos.\n7. Keep talking, and make it safe to come to you when something goes wrong.\n\nWHERE TO GET HELP\nIn Australia, the eSafety Commissioner (esafety.gov.au) has guides for parents and a way to report serious online harm. Other countries have similar online safety services. If a child is in immediate danger, contact emergency services.\n\nThis video is general information, not professional advice.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #Parenting #OnlineSafety",
+    "tags": [
+      "AI for parents",
+      "kids and AI",
+      "AI safety for kids",
+      "ChatGPT for kids",
+      "AI homework help",
+      "AI companions kids",
+      "online safety parents",
+      "teens and AI",
+      "AI tips",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "They're already using it",
+        "screen": "A new part of growing up",
+        "say": "If you have kids or teenagers, there's a good chance they've already used AI. Maybe a chatbot for homework, an image tool for a school project, a voice assistant on a smart speaker, or AI features built into the apps and games they use every day. For many young people, it's simply part of the internet now."
+      },
+      {
+        "screen": "Why this matters",
+        "say": "That brings real opportunities, and some real risks. AI can be a patient tutor that never gets tired of questions. It can also hand over answers that skip the learning, make things up with total confidence, or become a little too good at being a friend. As a parent or carer, you don't need to be an expert to help. You just need a plan."
+      },
+      {
+        "screen": "This video",
+        "say": "In this video, we'll cover what kids are actually using, the age rules, the good side and the tricky side of AI for schoolwork, AI companions, fake images and scams, privacy, family rules that work, and how to talk about all of this without it turning into a lecture."
+      },
+      {
+        "chapter": "What they use",
+        "screen": "More than chatbots",
+        "say": "First, it helps to know what we mean by AI. There are general chatbots, which answer questions and write text. There are image and video generators. There are AI features hidden inside other apps: filters in photo apps, assistants in messaging apps, characters in games, and homework helpers in study tools. Kids often don't think of these as AI at all."
+      },
+      {
+        "screen": "Try it yourself",
+        "say": "The best first step is simple. Ask your kids which ones they use, and try them yourself. Spend twenty minutes asking a chatbot the kinds of questions your child might ask. You'll quickly see what it's good at, where it gets things wrong, and what it says when you push the boundaries."
+      },
+      {
+        "screen": "Ages and stages",
+        "say": "What suits a seven-year-old is very different from what suits a sixteen-year-old. Younger children usually need an adult nearby when they use AI, and tools designed for their age. Older teens may use the same tools as adults, and need more trust and better judgement rather than more rules."
+      },
+      {
+        "chapter": "Age rules",
+        "screen": "Check the minimum age",
+        "say": "Most AI services have age rules in their terms. Many popular chatbots set a minimum age, often thirteen, and some ask for a parent's permission for teenagers. The rules differ between services and countries, and they do change, so check the terms for each app your child uses."
+      },
+      {
+        "screen": "Settings",
+        "say": "Some services now offer teen accounts, parental controls, or family settings. These might filter certain content, limit features, or let you link your account to your child's. They're worth switching on, but no filter is perfect, and they work best alongside conversations, not instead of them."
+      },
+      {
+        "chapter": "Schoolwork",
+        "screen": "A tutor, not a shortcut",
+        "say": "Now, homework. Used well, AI can be a great tutor. It can explain a maths step in five different ways, quiz a child before a test, or suggest how to structure an essay. Used badly, it simply writes the essay, and the child learns nothing except how to copy and paste."
+      },
+      {
+        "screen": "Ask for explanations",
+        "say": "One helpful family rule is: AI can help you understand, but it can't do the work for you. Encourage prompts like: explain this like I'm ten, give me a hint, not the answer, or ask me three questions to check I understand. Many chatbots will happily teach this way if asked."
+      },
+      {
+        "screen": "School rules",
+        "say": "Schools have very different rules about AI. Some allow it for brainstorming, some ban it for assessments, and many are still working it out. Help your child check what their teacher allows for each piece of work. Using AI where it isn't allowed can be treated as cheating, even if it felt like getting help."
+      },
+      {
+        "screen": "Wrong answers",
+        "say": "Kids also need to know that AI can be wrong. Chatbots sometimes invent facts, quotes, or sources that don't exist, and they sound just as confident when they're wrong as when they're right. A good habit is to check anything important against a textbook, a trusted website, or a teacher."
+      },
+      {
+        "screen": "Show them",
+        "say": "A fun way to teach this is to catch the AI out together. Ask a chatbot about your town, your family's favourite book, or a made-up animal, and see what it says. When kids watch it confidently invent something, the lesson sticks far better than any warning."
+      },
+      {
+        "chapter": "AI companions",
+        "screen": "When AI becomes a friend",
+        "say": "Next, something that deserves extra care: AI companions. These are apps or characters designed to chat like a friend, a partner, or a favourite character. They remember things, they're always available, and they never get bored. For a lonely or anxious young person, that can feel incredibly appealing."
+      },
+      {
+        "screen": "The concerns",
+        "say": "Online safety experts have raised concerns about these apps. Some have exposed young users to sexual or harmful content. Some are designed to keep people chatting for as long as possible. And an AI can't truly care about someone, even when it says it does. Several services have tightened their rules for younger users after public criticism and legal cases."
+      },
+      {
+        "screen": "What to do",
+        "say": "So treat companion apps with extra caution, especially for younger kids. Check the age rating, look at the settings, and talk openly about the difference between a program that's designed to agree with you and real friends who care about you. If your child seems to be relying on an AI for emotional support, that's a sign to gently check in."
+      },
+      {
+        "screen": "Mental health",
+        "say": "If a child is struggling, a chatbot is not a substitute for a trusted adult or a professional. Make sure they know who they can talk to, at home, at school, or through a helpline in your country, and that reaching out is a strength, not a weakness."
+      },
+      {
+        "chapter": "Fakes and scams",
+        "screen": "Seeing isn't believing",
+        "say": "AI also makes fake content easy to create. Kids will see realistic AI images, videos, and voices online, some harmless and some designed to mislead. Teach them to pause before sharing something shocking, and to ask: who posted this, and can I find it from a trusted source?"
+      },
+      {
+        "screen": "Fake images of real people",
+        "say": "There's a more serious side too. AI tools have been misused to create fake sexual images of real people, including students. In many countries, creating or sharing that kind of image can be a crime. Make sure your kids know it's never a joke, and that if it happens to them or a friend, they can tell you without getting in trouble."
+      },
+      {
+        "screen": "Reporting",
+        "say": "If it does happen, save evidence, report it to the platform, and contact your school and, where appropriate, the police or your country's online safety regulator. In Australia, that's the eSafety Commissioner, which can help get harmful images removed."
+      },
+      {
+        "chapter": "Privacy",
+        "screen": "What not to share",
+        "say": "Then there's privacy. Anything typed into a chatbot may be stored, and on some services may be used to improve the AI. Teach kids to keep personal details out: full names, school, address, phone numbers, and photos of themselves or friends. A simple rule is: don't tell a chatbot anything you wouldn't put on a public poster."
+      },
+      {
+        "chapter": "Family rules",
+        "screen": "Agree them together",
+        "say": "Family rules work best when they're agreed together, not just handed down. You might agree which apps are fine, when AI is allowed for homework, that companion apps need a parent's okay, and that nobody shares personal details or photos with an AI. Write them down and revisit them as kids get older."
+      },
+      {
+        "screen": "Lead by example",
+        "say": "Kids notice how adults use technology. If you use AI yourself, talk about it out loud. I asked a chatbot for ideas, but I checked the facts. Or: I didn't put our address in there. Modelling good habits is often more effective than any rule."
+      },
+      {
+        "screen": "Screen time",
+        "say": "AI doesn't change the basics of healthy screen use. Sleep, exercise, friends and time offline still matter most. If AI tools are pulling a child away from those, the same approach you'd use for games or social media applies: limits, routines, and plenty of conversation."
+      },
+      {
+        "chapter": "Talking about it",
+        "screen": "Curious, not scared",
+        "say": "Finally, how do you talk about AI without a lecture? Start with curiosity. Ask what they like using, what's impressive, and what's weird. Ask them to show you something cool. Kids are much more likely to come to you with problems if AI isn't a forbidden topic."
+      },
+      {
+        "screen": "Good questions",
+        "say": "A few questions that spark good conversations: how do you think the chatbot knows that? Can it be wrong? Who made this image, and why? Would you trust a stranger who always agreed with you? Questions like these build the critical thinking that will help them long after today's apps are gone."
+      },
+      {
+        "screen": "Keep the door open",
+        "say": "Most importantly, make sure they know they can come to you if something online upsets them, even if they broke a rule to get there. A child who feels safe telling you is much better protected than one who's afraid of losing their phone."
+      },
+      {
+        "chapter": "Recap",
+        "screen": "The short version",
+        "say": "So, to recap. Find out what they use, and try it yourself. Check age rules and settings. Make AI a tutor, not a shortcut. Treat companion apps with care. Teach them to question fakes and protect their privacy. Agree rules together, and keep talking."
+      },
+      {
+        "screen": "Your turn",
+        "say": "Parents and carers, what's your family's rule for AI? Share it in the comments, it might help someone else. And if this was useful, subscribe to AI Field Notes for more practical guides. Thanks for watching."
+      }
+    ]
+  },
+  {
+    "id": "lf29-how-ai-music-generators-work",
+    "format": "landscape",
+    "pillar": "AI Explained",
+    "footer": "AI Field Notes · How AI music works · Narrated with an AI voice",
+    "title": "How AI Music Generators Actually Work",
+    "thumbnail": {
+      "text": "How AI makes music",
+      "kicker": "AI explained",
+      "tag": "Tokens · Diffusion · Copyright"
+    },
+    "description": "Type a sentence and get a complete song, with vocals, in under a minute. This plain-English explainer covers how AI music generators work: why music is so hard for computers, the long history of computer music, how sound is turned into tokens or spectrograms, how models learn to continue and create audio, how lyrics and vocals are added, why results sometimes go wrong, and the big copyright fight between record labels and AI music companies.\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- Hiller and Isaacson, Illiac Suite for string quartet (1957)\n- OpenAI, \"Jukebox\" research release (April 2020)\n- Agostinelli et al., \"MusicLM: Generating Music From Text\", Google (arXiv, January 2023)\n- Copet et al., \"Simple and Controllable Music Generation\" (MusicGen), Meta (arXiv, June 2023)\n- Défossez et al., \"High Fidelity Neural Audio Compression\" (EnCodec), Meta (2022)\n- RIAA announcement of lawsuits against Suno and Udio on behalf of major record labels (June 2024)\n\nIMPORTANT\nThe law on AI training and copyright is still developing, and differs between countries. This video is general information, not legal advice.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #AImusic #AIexplained",
+    "tags": [
+      "how AI music works",
+      "AI music generator",
+      "AI song generator",
+      "Suno AI",
+      "Udio",
+      "MusicGen",
+      "AI music copyright",
+      "text to music AI",
+      "AI explained",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "A song from a sentence",
+        "screen": "Type it, hear it",
+        "say": "Type a sentence like: an upbeat country song about a dog who loves road trips. Press a button, and within a minute you can have a full song, with drums, guitar, a melody, and a singer performing lyrics that didn't exist a moment ago. For many people, hearing it for the first time is genuinely startling."
+      },
+      {
+        "screen": "The questions",
+        "say": "So how does that actually work? Is the AI stitching together pieces of real songs? Does it understand music theory? And why is it at the centre of one of the biggest copyright fights in the music industry? Let's go through it, step by step, in plain English."
+      },
+      {
+        "chapter": "Why music is hard",
+        "screen": "A lot of numbers",
+        "say": "First, why is music so hard for computers? Digital audio is stored as a long list of numbers measuring the sound wave. CD-quality audio uses about forty-four thousand numbers per second, per channel. A three-minute song is millions of numbers, and every one has to fit together for the result to sound right."
+      },
+      {
+        "screen": "Many layers",
+        "say": "And music has structure at many levels at once. Individual notes last fractions of a second. Rhythms repeat every few seconds. Choruses come back every minute or so. A good song has to get all of these right together, and humans are very good at noticing when something is even slightly off."
+      },
+      {
+        "screen": "Easy to notice",
+        "say": "That's why music was such a tough test for AI. A single wrong note, a drum hit slightly out of time, or a voice that wobbles in an unnatural way can ruin the whole effect. Our brains are extremely sensitive to rhythm and pitch."
+      },
+      {
+        "chapter": "A long history",
+        "screen": "Computers and composers",
+        "say": "Computers have been making music for a long time. In 1957, Lejaren Hiller and Leonard Isaacson used the ILLIAC computer at the University of Illinois to help compose a piece for string quartet, known as the Illiac Suite. Over the following decades, researchers built programs that followed rules of music theory, or learned patterns from written scores."
+      },
+      {
+        "screen": "Notes versus sound",
+        "say": "But most of those early systems produced notes, like sheet music or MIDI files, which then had to be played by instruments or synthesisers. Generating the actual sound, including realistic voices, was a much harder problem, and it's only in recent years that AI has made it convincing."
+      },
+      {
+        "chapter": "Turning sound into tokens",
+        "screen": "Compressing audio",
+        "say": "One key breakthrough was finding better ways to represent audio. Researchers built neural audio codecs, AI systems that squeeze sound into a much smaller set of codes and then rebuild it. Examples include Google's SoundStream and Meta's EnCodec. Each short slice of sound becomes a handful of numbers called tokens."
+      },
+      {
+        "screen": "Like language",
+        "say": "Once audio is turned into tokens, a music model can work a bit like a language model. A chatbot predicts the next word. A music model can predict the next chunk of sound tokens, then the next, then the next, and the codec turns those tokens back into audio you can hear."
+      },
+      {
+        "screen": "Early examples",
+        "say": "OpenAI showed an early version of this idea in 2020 with a research project called Jukebox, which could generate songs in different styles, including rough singing. It was impressive, but slow and noisy. In 2023, Google described MusicLM, and Meta released MusicGen, both able to create music from a text description."
+      },
+      {
+        "screen": "Open models",
+        "say": "Some of these models were shared openly for research. That let developers and hobbyists experiment with AI music on their own computers, and helped push the field forward quickly. Commercial song generators such as Suno and Udio became widely known in 2024, and made full songs with vocals available to anyone."
+      },
+      {
+        "chapter": "The diffusion approach",
+        "screen": "Another route",
+        "say": "There's also a second approach, borrowed from image generators. Sound can be drawn as a picture called a spectrogram, which shows which frequencies are loud at each moment. Diffusion models, which start from random noise and refine it step by step, can create these sound pictures, or compressed versions of the audio, guided by a text prompt."
+      },
+      {
+        "screen": "Mix and match",
+        "say": "Many modern systems combine ideas, and companies don't always publish exactly how their commercial models work. But the big picture is similar. Turn sound into a form a neural network can handle, train it on huge amounts of music, then guide it with your prompt."
+      },
+      {
+        "chapter": "Learning from music",
+        "screen": "Training",
+        "say": "So where does the skill come from? From training on very large amounts of recorded music, often paired with descriptions like genre, mood, instruments, and tempo. Over millions of examples, the model learns which sounds tend to go together, what a chorus sounds like, and how a drum beat usually fits with a bass line."
+      },
+      {
+        "screen": "Words and sound",
+        "say": "To follow your prompt, the model needs to connect words with sounds. Some systems use a separate model trained to match text descriptions with audio, so that a phrase like moody synthwave lands near the right kind of music. That's how your sentence steers the result."
+      },
+      {
+        "chapter": "Lyrics and vocals",
+        "screen": "Making it sing",
+        "say": "Then there are vocals. Many song generators first write or accept lyrics, often using a language model. The music model then generates singing that follows those words, along with the backing track. Getting the words clear and timed to the beat is one of the hardest parts, which is why lyrics are sometimes slurred or skipped."
+      },
+      {
+        "screen": "Building a song",
+        "say": "Some tools generate a short section at a time, then extend it, so a full song is built in pieces: an intro, a verse, a chorus. Users can often regenerate a part they don't like, or ask for a different style, before stitching it all together."
+      },
+      {
+        "screen": "Controls",
+        "say": "Many tools also offer extra controls. You can set a genre, describe the mood, ask for an instrumental, upload your own lyrics, or sometimes hum a melody for the AI to build on. The more specific the description, the closer the result usually is to what you imagined."
+      },
+      {
+        "chapter": "Where it goes wrong",
+        "screen": "The tell-tale signs",
+        "say": "AI music can still go wrong in recognisable ways. Lyrics that make little sense. Vocals that sound slightly metallic or smeared. Songs that wander without a clear structure, or end abruptly. Instruments that blur together. These problems are shrinking quickly, but careful listeners can often still spot them."
+      },
+      {
+        "screen": "Not really understanding",
+        "say": "That's because these models learn patterns in sound, not the meaning behind music. They don't know why a key change feels uplifting, or what a song is really about. They've learned what tends to come next, which can be remarkably convincing, but it isn't the same as a musician's intention."
+      },
+      {
+        "screen": "Copying risk",
+        "say": "Because they learn from real recordings, there's also a risk that a model produces something very close to music it was trained on, like a familiar melody or a recognisable voice. Developers try to prevent this with filters, but it's one reason the question of training data matters so much."
+      },
+      {
+        "chapter": "The copyright fight",
+        "screen": "Trained on whose songs?",
+        "say": "Now the big controversy. To learn to make songs, models need to be trained on songs. Some AI music companies have not said exactly what they trained on. In June 2024, the major record labels, through the Recording Industry Association of America, sued two prominent AI music companies, Suno and Udio, alleging they trained on copyrighted recordings without permission."
+      },
+      {
+        "screen": "Two arguments",
+        "say": "The AI companies argued that training on music to learn general patterns is fair use, much as a human musician learns by listening. The labels argued that copying vast numbers of recordings to build a competing product isn't fair at all. Since then, some labels have announced settlements and licensing deals with AI music companies, and the legal picture is still developing."
+      },
+      {
+        "screen": "Who owns the output?",
+        "say": "There's also the question of who owns an AI-generated song. In some places, including the United States, copyright authorities have said that material generated entirely by AI, without enough human creative input, can't be protected by copyright. Each service also has its own terms about how you can use what it creates."
+      },
+      {
+        "chapter": "Impact on musicians",
+        "screen": "What it means for music",
+        "say": "For musicians, the reaction is mixed. Some use AI tools to sketch ideas, create demos, separate tracks, or clean up recordings. Others worry about a flood of cheap AI tracks competing for attention and royalties, or about their voice and style being imitated without consent."
+      },
+      {
+        "screen": "Streaming and labels",
+        "say": "Streaming services are also adapting. Some have reported large numbers of fully AI-generated tracks being uploaded, and at least one, Deezer, has started labelling them for listeners. Rules on AI voice clones of real singers are also tightening in some places."
+      },
+      {
+        "chapter": "Using it well",
+        "screen": "Tips if you try it",
+        "say": "If you want to try an AI music generator, read the service's terms first, especially if you plan to use the music commercially. Don't try to copy a specific artist's voice. Be open about AI involvement if you share the song. And think of it as a sketchpad, not a replacement for real musicians."
+      },
+      {
+        "chapter": "The big idea",
+        "screen": "Patterns in sound",
+        "say": "Here's the big idea. AI music generators turn sound into a form a neural network can predict, learn the patterns of music from huge amounts of recordings, and use your words to steer what comes out. The technology is impressive, but who should be paid for the music it learned from is still being decided."
+      },
+      {
+        "screen": "Your turn",
+        "say": "Have you heard an AI song you actually liked? Or one that gave itself away? Tell me in the comments. And if this helped, subscribe to AI Field Notes for more plain-English explainers. Thanks for watching."
+      }
+    ]
+  },
+  {
+    "id": "lf30-ai-myths-busted",
+    "format": "landscape",
+    "pillar": "AI Explained",
+    "footer": "AI Field Notes · AI myths busted · Narrated with an AI voice",
+    "title": "10 AI Myths That Just Won't Die",
+    "thumbnail": {
+      "text": "10 AI myths",
+      "kicker": "Busted",
+      "tag": "What's true · What's not"
+    },
+    "description": "AI is surrounded by hype, fear and confusion. This video takes ten of the most common myths about AI and explains what's actually true: whether chatbots understand you, whether AI is always right, whether it's conscious, whether it's neutral, whether AI detectors work, whether it remembers everything, whether it's brand new, whether bigger is always better, whether it will take every job, and whether you need to be technical to use it.\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- OpenAI, notice withdrawing its AI text classifier due to low accuracy (July 2023)\n- McCarthy, Minsky, Rochester and Shannon, Dartmouth summer research project proposal (1955)\n- Buolamwini and Gebru, \"Gender Shades\", Proceedings of Machine Learning Research (2018)\n- Weizenbaum, \"ELIZA: A Computer Program for the Study of Natural Language Communication Between Man and Machine\", Communications of the ACM (1966)\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #AImyths #AIexplained",
+    "tags": [
+      "AI myths",
+      "AI misconceptions",
+      "is AI conscious",
+      "does AI understand",
+      "AI detectors accuracy",
+      "AI bias",
+      "will AI take my job",
+      "AI facts",
+      "AI explained",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "Myths everywhere",
+        "screen": "Hype and fear",
+        "say": "AI is everywhere in the news, and so are myths about it. Some make AI sound like a genie that knows everything. Others make it sound like a monster about to take over. Most of the truth sits somewhere in the middle, and it's a lot more interesting than either extreme."
+      },
+      {
+        "screen": "This video",
+        "say": "In this video, we'll go through ten of the most common AI myths, one by one, and look at what's actually true. Some of these you may have heard from friends, some from headlines, and a few might even be things you've believed yourself. No judgement. Let's get into it, starting with the big one."
+      },
+      {
+        "chapter": "Myth 1",
+        "screen": "It understands you",
+        "say": "Myth number one, and probably the most common: AI chatbots understand you the way a person does. Chatbots are built on language models, which are trained to predict the next word, or token, in a piece of text. By learning from enormous amounts of writing, they become remarkably good at producing replies that fit."
+      },
+      {
+        "screen": "What's true",
+        "say": "Whether that counts as understanding is genuinely debated by researchers. But it's clearly different from human understanding. A chatbot has no lived experience, no body, and no personal stake in the conversation. It can explain grief beautifully without ever having felt it. It's useful to think of it as a very capable pattern machine, not a person."
+      },
+      {
+        "screen": "The ELIZA effect",
+        "say": "People have been reading too much into chatbots for a long time. In the 1960s, users of a simple program called ELIZA, which mostly turned their own words back into questions, became emotionally attached to it, to the surprise of its creator, Joseph Weizenbaum. This tendency is now called the ELIZA effect."
+      },
+      {
+        "chapter": "Myth 2",
+        "screen": "It's always right",
+        "say": "Myth two: computers don't make mistakes, so AI is always right. In fact, AI chatbots regularly make things up. They can invent facts, quotes, statistics, and even sources that don't exist, and they say it all with exactly the same confidence as when they're correct. These made-up answers are often called hallucinations."
+      },
+      {
+        "screen": "What's true",
+        "say": "That happens because the model is generating likely sounding text, not looking facts up in a database, unless it's connected to a search tool or documents. So the rule is simple: the more important the answer, the more you should check it against a reliable source."
+      },
+      {
+        "screen": "A quick test",
+        "say": "You can see this for yourself. Ask a chatbot for the sources behind a claim, then click them. Sometimes they're real and helpful. Sometimes the article doesn't exist, or says something different. Tools that search the web and show links make checking easier, but they can still misread what they find."
+      },
+      {
+        "chapter": "Myth 3",
+        "screen": "It's conscious",
+        "say": "Myth three: AI is conscious, or secretly alive, and just hiding it. Chatbots sometimes say they have feelings, which can be unsettling. But they've been trained on human writing, which is full of people describing feelings. Saying I feel sad doesn't show there's an experience behind the words. Most researchers do not think today's AI systems are conscious."
+      },
+      {
+        "screen": "What's true",
+        "say": "That said, consciousness is hard to define, and some scientists and philosophers think the question deserves careful study as AI becomes more capable. What's clear today is that a chatbot claiming feelings is not, by itself, evidence of them."
+      },
+      {
+        "chapter": "Myth 4",
+        "screen": "It's neutral",
+        "say": "Myth four: AI is neutral and objective, because it's maths. AI learns from data made by people, and that data contains human biases. In 2018, researchers Joy Buolamwini and Timnit Gebru found that several commercial face analysis systems were much less accurate at classifying the gender of darker-skinned women than lighter-skinned men."
+      },
+      {
+        "screen": "What's true",
+        "say": "Bias can show up in hiring tools, image generators, language models, and more. Companies work to reduce it, but it's hard to remove completely. So AI decisions that affect people's lives, like jobs, loans or policing, need careful testing and human oversight."
+      },
+      {
+        "screen": "Bias in images",
+        "say": "Image generators show bias too. Asked for a picture of a doctor or a company boss, some have tended to show mostly men, while other jobs skewed towards women. Developers have tried to correct this, sometimes clumsily. It's a reminder that AI reflects its training data unless people deliberately step in."
+      },
+      {
+        "chapter": "Myth 5",
+        "screen": "AI detectors work",
+        "say": "Myth five: AI detectors can reliably tell if something was written by AI. Many tools claim to, but their accuracy is limited. In July 2023, OpenAI withdrew its own AI text classifier, citing its low rate of accuracy. Detectors can miss AI writing, and worse, they can wrongly flag human writing, including work by people writing in a second language."
+      },
+      {
+        "screen": "What's true",
+        "say": "A detector score on its own isn't proof of anything. Teachers and employers are increasingly looking at drafts, conversations about the work, and other evidence, rather than relying on a single number from a single tool."
+      },
+      {
+        "chapter": "Myth 6",
+        "screen": "It remembers everything",
+        "say": "Myth six: AI remembers everything you've ever said to it, or, the opposite, it forgets everything instantly. The truth depends on the service. Within a conversation, a chatbot can only consider a limited amount of text, called its context window. Some services add memory features that save details between chats, and many store your conversations on their servers."
+      },
+      {
+        "screen": "What's true",
+        "say": "So the practical advice is: check the privacy and memory settings of the tools you use, and don't type anything into a chatbot you wouldn't be comfortable having stored. For work, use the tools your employer has approved."
+      },
+      {
+        "screen": "Deleting chats",
+        "say": "Deleting a chat from your screen doesn't always delete it straight away from the company's servers, either. Many services explain how long they keep data, and some offer temporary chats that aren't saved to your history. It's worth a few minutes to read those settings once."
+      },
+      {
+        "chapter": "Myth 7",
+        "screen": "It's brand new",
+        "say": "Myth seven: AI is brand new. ChatGPT's launch in late 2022 made AI feel sudden, but the field is about seventy years old. The term artificial intelligence was coined in a 1955 proposal for a summer workshop at Dartmouth College, held in 1956. Since then, AI has gone through booms, busts called AI winters, and steady progress in the background."
+      },
+      {
+        "screen": "What's true",
+        "say": "Many things you've used for years already rely on AI: spam filters, recommendation feeds, voice assistants, translation, and phone cameras. What changed recently is that AI became good at language, and suddenly anyone could talk to it."
+      },
+      {
+        "chapter": "Myth 8",
+        "screen": "Bigger is always better",
+        "say": "Myth eight: bigger models are always better. Larger models trained on more data have often been more capable, and that's driven a lot of progress. But size isn't everything. Smaller models can be faster, cheaper, more private when run on your own device, and excellent at focused tasks. Training methods and data quality matter enormously too."
+      },
+      {
+        "screen": "What's true",
+        "say": "The best model is the one that fits the job. For a quick summary on your phone, a small model might be perfect. For complex reasoning, a larger one might be worth the cost."
+      },
+      {
+        "chapter": "Myth 9",
+        "screen": "It'll take every job",
+        "say": "Myth nine: AI will take every job, very soon. AI is changing work, and some tasks and roles are being automated. But technology has historically changed jobs more often than it has simply erased them, and many jobs involve physical work, judgement, trust, and human relationships that AI still handles poorly."
+      },
+      {
+        "screen": "What's true",
+        "say": "Economists disagree about how big and how fast the effects will be, and honest forecasts come with wide uncertainty. What seems clear is that learning to use AI tools well, and understanding their limits, is becoming a useful skill in many jobs."
+      },
+      {
+        "screen": "Tasks, not jobs",
+        "say": "A helpful way to think about it is tasks rather than jobs. Most jobs are bundles of many different tasks. AI might take over some of them, like drafting routine emails, while making others more important, like checking work, making decisions and dealing with people."
+      },
+      {
+        "chapter": "Myth 10",
+        "screen": "You need to be technical",
+        "say": "And myth ten: you need to be a programmer to use AI. Not any more. Most modern AI tools work in plain language. If you can describe what you want clearly, you can use them. The most useful skills are being specific, giving context, and checking the results carefully, not writing code."
+      },
+      {
+        "screen": "Where to start",
+        "say": "Start with something small and real: summarising a long email, planning a week of meals, or explaining a confusing letter. Try the same question in a couple of different tools and compare. You'll learn more from twenty minutes of practice than from hours of reading about AI."
+      },
+      {
+        "chapter": "Bonus myth",
+        "screen": "Useless or magic",
+        "say": "And a quick bonus: AI is either useless or magic. Neither is true. It's a tool that's brilliant at some things, bad at others, and changing fast. The people who get the most out of it are the ones who test it, learn its limits, and keep their own judgement switched on."
+      },
+      {
+        "chapter": "Recap",
+        "screen": "The truth in short",
+        "say": "So, to recap. AI predicts patterns, it doesn't think like us. It can be confidently wrong. It isn't shown to be conscious. It isn't neutral. Detectors aren't reliable proof. Memory depends on the service. It isn't new. Bigger isn't always better. It changes jobs more than it erases them. And you don't need to be technical."
+      },
+      {
+        "screen": "Your turn",
+        "say": "Which AI myth have you heard the most? Or is there one I missed? Tell me in the comments, and I might cover it in a future video. If this helped, subscribe to AI Field Notes for more plain-English explainers. Thanks for watching."
+      }
+    ]
+  }
+]

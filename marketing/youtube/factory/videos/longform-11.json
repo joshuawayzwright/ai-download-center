@@ -1,0 +1,502 @@
+[
+  {
+    "id": "lf16-use-ai-at-work-safely",
+    "format": "landscape",
+    "pillar": "Practical AI",
+    "footer": "AI Field Notes · AI at work · Narrated with an AI voice",
+    "title": "How to Use AI at Work Without Getting in Trouble",
+    "thumbnail": {
+      "text": "AI at work, safely",
+      "kicker": "Workplace guide",
+      "tag": "Policy · Privacy · Checks"
+    },
+    "description": "AI tools can save hours at work, but they can also leak confidential information, put wrong facts in front of clients, or break your employer's rules. This practical guide covers checking your company's AI policy, what never to paste into a chatbot, work accounts versus personal accounts, checking AI output, being open about AI use, copyright and ownership questions, and a simple checklist for using AI at work with confidence.\n\nCHAPTERS\n{chapters}\n\nCHECKLIST\n1. Read your organisation's AI policy, or ask for one.\n2. Use approved tools and work accounts, not personal ones.\n3. Never paste confidential, client or personal data into an unapproved tool.\n4. Check every fact, number, name and quote before it leaves your hands.\n5. Be open with your manager about how you use AI.\n6. Keep a human decision on anything that affects people.\n\nIMPORTANT\nThis is general information, not legal or employment advice. Rules differ by country, industry and employer. When in doubt, ask your manager, IT or legal team.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #WorkTips #AIatWork",
+    "tags": [
+      "AI at work",
+      "using ChatGPT at work",
+      "AI workplace policy",
+      "AI privacy at work",
+      "is it OK to use AI at work",
+      "AI for office work",
+      "AI productivity tips",
+      "responsible AI use",
+      "AI tips",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "The temptation",
+        "screen": "Hours saved",
+        "say": "You've got a report due, a pile of emails, and a meeting summary to write. An AI chatbot could do a first draft of all of it in minutes. It's tempting to just paste everything in and get on with your day. But at work, that shortcut can land you in real trouble."
+      },
+      {
+        "screen": "What can go wrong",
+        "say": "Across many workplaces, the same few mistakes keep coming up. Confidential information pasted into a public chatbot. A confident but wrong fact sent to a client. A document that someone believed a person had checked, when nobody had. None of these need bad intentions. They happen because people are busy."
+      },
+      {
+        "screen": "This video",
+        "say": "In this video, we'll go through how to use AI at work in a way that saves time without risking your job, your clients or your company. We'll cover policies, privacy, accounts, checking, being open about it, and ownership. And we'll finish with a simple checklist you can use every day."
+      },
+      {
+        "chapter": "Start with the rules",
+        "screen": "Check the policy",
+        "say": "Step one is boring but essential. Find out what your organisation's rules are. Many employers now have an AI policy, or AI rules inside their IT or data policies. Some ban public chatbots completely. Some allow approved tools only. Some are happy for you to use anything, with care."
+      },
+      {
+        "screen": "No policy?",
+        "say": "If you can't find a policy, ask. Send a short message to your manager or IT team: which AI tools are we allowed to use, and what data can go into them? That one question protects you. If something goes wrong later, you can show you asked first."
+      },
+      {
+        "screen": "Why rules differ",
+        "say": "Rules differ for good reasons. A hospital, a law firm or a bank handles information that's protected by strict laws and contracts. A small marketing team might have far fewer limits. So don't assume what was fine at your last job, or what your friend does, is fine where you are now."
+      },
+      {
+        "screen": "Contracts too",
+        "say": "Your clients may have rules as well. Many contracts say exactly how their information can be stored and shared. Putting a client's documents into an AI tool they haven't agreed to could break that contract, even if your own company is relaxed about AI. If in doubt, check with whoever manages that client."
+      },
+      {
+        "chapter": "Protect the data",
+        "screen": "What not to paste",
+        "say": "Step two is about data. The simplest rule is this: don't paste anything into an AI tool that you wouldn't be comfortable emailing to a stranger, unless your organisation has approved that tool for that kind of data."
+      },
+      {
+        "screen": "The danger list",
+        "say": "That usually rules out customer names and contact details, health or financial information, passwords and access keys, unreleased product plans, legal matters, salary and HR information, and anything covered by a confidentiality agreement. If you're not sure whether something is sensitive, treat it as sensitive."
+      },
+      {
+        "screen": "Make it generic",
+        "say": "You can often still get help by removing the sensitive parts. Replace real names with placeholders like Client A. Swap exact figures for rough ones. Describe the situation in general terms. The AI rarely needs the real details to help you write, structure or brainstorm."
+      },
+      {
+        "screen": "Where it goes",
+        "say": "Why does this matter? Depending on the tool and your settings, what you type may be stored, reviewed for safety, or used to improve future models. Enterprise versions often promise not to train on your data, and give your employer more control. Free personal accounts usually offer fewer guarantees."
+      },
+      {
+        "screen": "Check settings",
+        "say": "If you do use a personal tool for general, non-sensitive tasks, check its settings. Many chatbots let you turn off the use of your chats for training, or use a temporary chat that isn't saved to your history. It takes a minute, and it's worth knowing where those settings are."
+      },
+      {
+        "chapter": "Accounts matter",
+        "screen": "Work vs personal",
+        "say": "That brings us to step three: use the right account. If your employer provides an approved AI tool, use that, signed in with your work account. Avoid putting work material into your personal chatbot account, even on your own phone, even after hours. That's often where leaks happen."
+      },
+      {
+        "screen": "Shadow AI",
+        "say": "Using unapproved AI tools at work is sometimes called shadow AI. It's very common, and usually well meant. But it means your company can't see where its data has gone, or delete it later. If the approved tools aren't good enough, say so, and push for better ones, rather than working around them."
+      },
+      {
+        "chapter": "Check the output",
+        "screen": "Trust, but verify",
+        "say": "Step four: check everything AI gives you before it leaves your hands. AI tools can invent facts, misread documents, get numbers wrong and quote sources that don't exist. And they sound just as confident when they're wrong as when they're right."
+      },
+      {
+        "screen": "What to check",
+        "say": "Check every name, number, date, quote and claim against the original source. If the AI summarised a document, spot check the summary against the document. If it wrote code, test it. If it gave legal, tax or medical information, have a qualified person look at it."
+      },
+      {
+        "screen": "You own it",
+        "say": "Here's the key mindset. If your name is on it, you're responsible for it. Your manager, your client or a court won't accept the AI made a mistake as an excuse. There have been real cases where professionals were criticised for submitting AI-written work with made-up references."
+      },
+      {
+        "screen": "A second look",
+        "say": "For important work, build in a second pair of eyes. Ask a colleague to review anything client facing that AI helped create, just as you would for any other draft. Fresh eyes catch the confident mistakes that you've stopped noticing after reading something five times."
+      },
+      {
+        "chapter": "Be open",
+        "screen": "Say how you use it",
+        "say": "Step five: be open about using AI. You don't need to announce every time you used a chatbot to fix a sentence. But if AI did a large part of a piece of work, especially analysis or advice, it's good practice to say so, and some employers and clients require it."
+      },
+      {
+        "screen": "Build trust",
+        "say": "Being open also protects you. If your manager knows you use AI to draft reports and that you check them carefully, it's a skill. If they discover it later, by surprise, it can look like a shortcut you were hiding. Talk about how you use it, and share what works."
+      },
+      {
+        "screen": "People decisions",
+        "say": "Be especially careful when AI touches decisions about people: hiring, performance reviews, customer complaints, or anything about someone's money or health. Many laws and policies expect a human to make those decisions, and to be able to explain them. Use AI to help you think, not to decide."
+      },
+      {
+        "chapter": "Who owns it?",
+        "screen": "Ownership",
+        "say": "Step six is about ownership. Work you create as an employee usually belongs to your employer, and that generally includes work you made with AI's help. But copyright rules for AI-generated material are still developing, and they differ between countries."
+      },
+      {
+        "screen": "Copyright care",
+        "say": "Be careful with AI-generated images, logos and long passages of text that will be published or sold. Check your company's guidance, and avoid asking AI to copy a particular brand, artist or competitor. For anything important, like a logo or product name, get proper legal advice."
+      },
+      {
+        "chapter": "Where AI helps",
+        "screen": "The good uses",
+        "say": "So where does AI really help at work, safely? First drafts of emails and documents, with your own details added afterwards. Rewriting for tone or clarity. Summarising long documents you're allowed to share. Brainstorming ideas and headlines. Turning rough notes into a tidy plan."
+      },
+      {
+        "screen": "More good uses",
+        "say": "It's also great for learning. Ask it to explain a spreadsheet formula, a technical term, or a process in your industry. Use it to practise a difficult conversation or a presentation. These uses rarely need sensitive data, and they make you better at your job, not just faster."
+      },
+      {
+        "screen": "Time it",
+        "say": "Try timing yourself. Pick one repetitive task, like writing meeting notes, and do it with AI for a week, checking everything. If it saves real time and the quality holds up, keep it. If you spend longer fixing the output than writing it yourself, that's useful to know too."
+      },
+      {
+        "screen": "Save your prompts",
+        "say": "When you find prompts that work well, save them. A shared document of good prompts for your team, with your company's tone and standard details already written in, can save everyone time and make results more consistent. Just make sure the saved prompts don't contain confidential information themselves."
+      },
+      {
+        "chapter": "Your checklist",
+        "screen": "Six steps",
+        "say": "Let's recap the checklist. One: know your organisation's AI rules, or ask. Two: use approved tools and your work account. Three: never paste confidential or personal data into an unapproved tool. Four: check every fact before it leaves your hands."
+      },
+      {
+        "screen": "The last two",
+        "say": "Five: be open about how you use AI, especially for big pieces of work. Six: keep a human making the decisions that affect people. Follow those six steps and you'll get most of the benefits, with far less risk."
+      },
+      {
+        "screen": "For managers",
+        "say": "If you're a manager, help your team. Write down simple rules, choose approved tools, and make it safe for people to ask questions. A clear policy and a few examples of good and bad use will do more than a ban that everyone quietly ignores."
+      },
+      {
+        "screen": "The big idea",
+        "say": "Here's the big idea. AI at work is like a very fast, very confident new assistant who sometimes makes things up and doesn't understand confidentiality. Give it the right jobs, keep it away from secrets, and always check its work."
+      },
+      {
+        "screen": "Thanks for watching",
+        "say": "The checklist is in the description. If this helped, subscribe to AI Field Notes for more practical, plain-English AI guides. Thanks for watching."
+      }
+    ]
+  },
+  {
+    "id": "lf17-how-self-driving-cars-work",
+    "format": "landscape",
+    "pillar": "AI in Everyday Life",
+    "footer": "AI Field Notes · Self-driving cars explained · Narrated with an AI voice",
+    "title": "How Self-Driving Cars Actually Work",
+    "thumbnail": {
+      "text": "No one driving?",
+      "kicker": "Self-driving explained",
+      "tag": "Sense · Predict · Plan"
+    },
+    "description": "How does a car drive itself? This plain-English explainer covers the sensors self-driving cars use (cameras, radar and lidar), how AI turns that data into a picture of the road, how it predicts what other people will do, how it plans a safe path, the SAE levels of driving automation, why driver-assist is not self-driving, robotaxis, and the hard problems that are still unsolved.\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- SAE International, J3016: Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles\n- US National Highway Traffic Safety Administration, automated vehicles safety information\n- Waymo, public information on its driverless ride-hailing service\n\nIMPORTANT\nIf your car has driver-assist features, read the manual and stay in control. Most cars on sale today are not self-driving, even if a feature's name suggests otherwise.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #SelfDrivingCars #EverydayAI",
+    "tags": [
+      "how self driving cars work",
+      "autonomous vehicles explained",
+      "lidar vs cameras",
+      "levels of driving automation",
+      "SAE levels explained",
+      "robotaxi",
+      "Waymo",
+      "driver assist vs self driving",
+      "AI explained",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "No one at the wheel",
+        "screen": "Empty seat",
+        "say": "In a few cities, you can now book a taxi, get in the back, and ride across town with nobody in the driver's seat. The steering wheel turns on its own. The car stops for pedestrians, waits at junctions and changes lanes. It looks like magic. But it's a lot of engineering and AI working together."
+      },
+      {
+        "screen": "The big question",
+        "say": "So how does a car drive itself? Driving feels easy to us because we've practised for years. But think about everything you do without noticing: spotting a cyclist, guessing whether someone will step off the kerb, judging a gap in traffic. A self-driving car has to do all of that, every fraction of a second."
+      },
+      {
+        "screen": "This video",
+        "say": "In this video, we'll break self-driving into four jobs: sensing the world, understanding what it sees, predicting what others will do, and planning what to do next. Then we'll look at the levels of automation, why driver-assist isn't self-driving, and what's still hard."
+      },
+      {
+        "chapter": "Job one: sensing",
+        "screen": "Cameras",
+        "say": "Let's start with the sensors. Most self-driving systems use cameras, often many of them, pointing in every direction. Cameras see colour and detail, so they can read traffic lights, road signs and lane markings. But on their own, they don't directly measure distance, and they struggle in glare and darkness."
+      },
+      {
+        "screen": "Radar",
+        "say": "Radar sends out radio waves and measures the echoes. It's good at measuring how far away things are and how fast they're moving, and it works in rain, fog and darkness. But it gives a blurry picture, so it's hard to tell exactly what an object is."
+      },
+      {
+        "screen": "Lidar",
+        "say": "Lidar works like radar, but with laser light. It fires many laser pulses and times how long each takes to bounce back, building a detailed three-dimensional map of points around the car. That gives precise shapes and distances. Lidar has historically been expensive, though costs have been falling."
+      },
+      {
+        "screen": "Combining them",
+        "say": "Different companies make different choices. Some, like Waymo, combine cameras, radar and lidar, so each sensor covers the others' weaknesses. Others, like Tesla, rely mainly on cameras, betting that AI can learn to judge distance from images, as humans do. Combining sensors is called sensor fusion."
+      },
+      {
+        "screen": "Maps and position",
+        "say": "Many systems also use detailed maps, recorded in advance, showing lanes, kerbs and traffic lights. The car compares what its sensors see with the map to work out exactly where it is, often down to a few centimetres. GPS alone isn't nearly precise enough for that."
+      },
+      {
+        "screen": "Many eyes",
+        "say": "A robotaxi can carry a large number of sensors at once, mounted on the roof, bumpers and sides, so there are no blind spots. Together they can see in every direction at the same time, something no human driver can do, even with mirrors."
+      },
+      {
+        "chapter": "Job two: understanding",
+        "screen": "Perception",
+        "say": "Next comes perception: turning raw sensor data into an understanding of the scene. This is where machine learning does a lot of the work. Neural networks trained on huge amounts of labelled driving data learn to recognise cars, trucks, cyclists, pedestrians, cones, and the edges of the road."
+      },
+      {
+        "screen": "Labelled data",
+        "say": "To train these networks, companies collect enormous amounts of driving footage. People, and increasingly software, label what's in each frame. Over time, the model learns what a pedestrian looks like from many angles, at night, in the rain, partly hidden behind a parked car."
+      },
+      {
+        "screen": "Rare events",
+        "say": "The hard part is rare events. A person in a costume. A mattress falling off a truck. A police officer waving traffic through a red light. Engineers call these edge cases, and handling them well is one of the biggest challenges in self-driving. Simulations help create many more of these situations safely."
+      },
+      {
+        "chapter": "Job three: predicting",
+        "screen": "What happens next",
+        "say": "Seeing a pedestrian isn't enough. The car needs to guess what they'll do next. Are they about to cross? Is that car going to pull out? Prediction models look at speed, direction, body position and context, and estimate several possible futures, each with a probability."
+      },
+      {
+        "screen": "Thinking ahead",
+        "say": "Good human drivers do this all the time. If a ball rolls into the road, you slow down because a child might follow it. Self-driving systems try to capture the same kind of reasoning, by learning from millions of examples of how people and vehicles actually behave."
+      },
+      {
+        "screen": "Being predictable",
+        "say": "Prediction works both ways. A self-driving car also needs to behave in ways other road users expect. If it brakes too suddenly or hesitates too long at a junction, human drivers may get confused or frustrated. So companies tune their cars to drive smoothly and clearly, not just safely."
+      },
+      {
+        "chapter": "Job four: planning",
+        "screen": "Choosing a path",
+        "say": "Finally, planning. Given what it sees and predicts, the car must choose what to do: speed up, slow down, change lanes, wait. The planner looks for a path that is safe, follows the rules, gets to the destination, and feels comfortable to passengers."
+      },
+      {
+        "screen": "Control",
+        "say": "Then the control system turns that plan into precise steering, braking and acceleration. All four jobs, sensing, perception, prediction and planning, run in a loop many times every second. Increasingly, some companies use larger AI models that handle several of these steps together, learned from data."
+      },
+      {
+        "screen": "Learning from miles",
+        "say": "Every mile a fleet drives can produce new data. When a car hesitates or a safety driver takes over, engineers can study that moment, add it to training data, and test the fix in simulation before updating the whole fleet. That cycle of learning is a big part of how these systems improve."
+      },
+      {
+        "chapter": "Levels of automation",
+        "screen": "Level 0 to 5",
+        "say": "You'll often hear about levels of automation. They come from a standard by SAE International, called J3016. Level 0 means no automation. Levels 1 and 2 are driver assistance, like adaptive cruise control and lane keeping. At those levels, you are driving, and you must supervise at all times."
+      },
+      {
+        "screen": "Levels 3 to 5",
+        "say": "At Level 3, the car drives itself in certain conditions, but the driver must take over when asked. Level 4 means the car can drive itself completely within a defined area or conditions, with no one needed to take over. Level 5 would be a car that can drive anywhere a human could. Nobody sells that today."
+      },
+      {
+        "chapter": "Driver-assist confusion",
+        "screen": "Not self-driving",
+        "say": "This is where a lot of confusion comes from. Many cars sold today have impressive Level 2 features with names that sound like full self-driving. But they still require a human driver paying attention, hands ready, eyes on the road. Safety regulators have repeatedly warned drivers not to treat them as autonomous."
+      },
+      {
+        "screen": "Level 3 cars",
+        "say": "A few carmakers have approval for limited Level 3 systems in some places, usually in slow motorway traffic and good conditions. In those situations, the driver can take their eyes off the road, but must be ready to take back control when the car asks."
+      },
+      {
+        "chapter": "Robotaxis",
+        "screen": "Level 4 today",
+        "say": "The most advanced systems today are robotaxis, which operate at Level 4 in specific areas. Waymo, which started as Google's self-driving project, runs driverless rides for the public in several US cities. Other companies are testing similar services in the US and China."
+      },
+      {
+        "screen": "Geofenced",
+        "say": "These robotaxis only drive in carefully mapped and tested areas, called their operating domain. They may avoid some weather or roads. And there are teams of remote assistants who can help if a car gets stuck, though they typically give guidance rather than steer the car directly."
+      },
+      {
+        "screen": "Expanding slowly",
+        "say": "Each new city takes time. The company maps the streets, tests with safety drivers, then runs driverless trips with employees, before opening to the public. Local laws and permits matter too. That's why robotaxis have spread city by city, rather than everywhere at once."
+      },
+      {
+        "chapter": "Is it safe?",
+        "screen": "The safety question",
+        "say": "So are self-driving cars safe? Companies publish safety data, and some studies suggest their robotaxis have fewer injury crashes than human drivers in the same areas. But comparisons are tricky, the miles driven are still small compared with human driving, and incidents do happen and are investigated."
+      },
+      {
+        "chapter": "Still hard",
+        "screen": "What's left",
+        "say": "The hardest remaining problems include rare and strange situations, bad weather like heavy snow, unusual roads, and understanding human signals like a wave or eye contact. There are also big questions about cost, regulation, insurance, and who is responsible when something goes wrong."
+      },
+      {
+        "screen": "Jobs and cities",
+        "say": "Self-driving also raises social questions. What happens to people who drive for a living? Will robotaxis reduce car ownership, or add more vehicles to busy streets? Different cities are making different choices, and the answers will shape how quickly this technology spreads."
+      },
+      {
+        "screen": "Your car",
+        "say": "For most people, the most relevant automation is already in their own car: automatic emergency braking, lane keeping and adaptive cruise control. These features can help prevent crashes. But they work best when you understand their limits, so it's worth reading what yours can and can't do."
+      },
+      {
+        "chapter": "Recap",
+        "screen": "The four jobs",
+        "say": "Let's recap. Self-driving cars sense the world with cameras, radar and often lidar. AI turns that data into an understanding of the scene. Prediction models guess what others will do. And a planner chooses a safe path, many times a second."
+      },
+      {
+        "screen": "The takeaway",
+        "say": "Most cars on sale today are driver-assist, not self-driving, so you're still the driver. True driverless cars exist, but only in limited areas so far. The technology is real and improving, but getting from most situations to every situation is the hardest part."
+      },
+      {
+        "screen": "Thanks for watching",
+        "say": "Sources are in the description. If this helped, subscribe to AI Field Notes for more plain-English explainers on the AI around you. Thanks for watching."
+      }
+    ]
+  },
+  {
+    "id": "lf18-what-ai-cant-do-yet",
+    "format": "landscape",
+    "pillar": "AI Explained",
+    "footer": "AI Field Notes · AI's limits explained · Narrated with an AI voice",
+    "title": "What AI Still Can't Do: The Honest Limits",
+    "thumbnail": {
+      "text": "What AI can't do",
+      "kicker": "AI's limits explained",
+      "tag": "Honest · Plain English"
+    },
+    "description": "AI can write, code, translate and pass tough exams, so it's easy to assume it can do anything. This honest, plain-English guide covers the real limits of today's AI: making things up, uneven reasoning, knowledge cutoffs, no real memory or understanding of you, the physical world, long and open-ended tasks, reliability, and judgement. It also explains why these limits matter for how you use AI every day, and which are starting to change.\n\nCHAPTERS\n{chapters}\n\nIMPORTANT\nAI is changing quickly, and some of these limits are shrinking. This video describes common limits of today's widely available AI tools, not any single product.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #AIexplained #ArtificialIntelligence",
+    "tags": [
+      "what AI can't do",
+      "limits of AI",
+      "AI limitations",
+      "AI hallucinations",
+      "can AI think",
+      "AI reasoning",
+      "how smart is AI",
+      "AI myths",
+      "AI explained",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "Impressive, but",
+        "screen": "It can do so much",
+        "say": "AI chatbots can write essays, debug code, summarise long reports, translate between dozens of languages, and pass hard professional exams. It's easy to come away thinking AI can do anything. But anyone who uses it every day also knows the moments when it fails in strange and surprising ways."
+      },
+      {
+        "screen": "Why limits matter",
+        "say": "Knowing the limits isn't about being negative. It's the key to using AI well. If you know where it's strong, you can lean on it. If you know where it's weak, you can check, or do that part yourself. The people who get the most from AI are usually the ones who understand both."
+      },
+      {
+        "screen": "This video",
+        "say": "In this video, we'll walk through the honest limits of today's AI: making things up, uneven reasoning, out of date knowledge, memory, understanding you, the physical world, long tasks, reliability and judgement. And for each one, what it means for you."
+      },
+      {
+        "chapter": "Making things up",
+        "screen": "Hallucinations",
+        "say": "The most famous limit is that AI can make things up. It can invent facts, quotes, book titles, legal cases, and links that go nowhere. This is often called hallucination. And the AI usually sounds just as confident when it's wrong as when it's right."
+      },
+      {
+        "screen": "Why it happens",
+        "say": "It happens because a language model works by predicting likely next words, based on patterns in its training data. It's very good at producing text that sounds right. But sounding right and being right aren't the same thing, and the model doesn't always know the difference."
+      },
+      {
+        "screen": "Getting better",
+        "say": "Hallucinations have become less common, especially when AI tools can search the web or look at your documents and show their sources. But they haven't gone away. So the rule stays the same: for anything that matters, check the claim against a reliable source."
+      },
+      {
+        "screen": "Fake sources",
+        "say": "Be especially careful with references. If you ask AI for sources, it may give you real looking titles, authors and links that don't exist, or real sources that don't say what it claims. Always open the link and find the actual sentence before you rely on it."
+      },
+      {
+        "chapter": "Uneven reasoning",
+        "screen": "Jagged skills",
+        "say": "The second limit is that AI's abilities are uneven. Researchers sometimes call it a jagged frontier. A model might solve a hard maths problem, then fail a simple puzzle that a child could do. It might write excellent code, then make a basic logic slip in the next answer."
+      },
+      {
+        "screen": "Reasoning models",
+        "say": "Newer reasoning models, which work through a problem step by step before answering, have improved a lot on maths, science and coding. But they can still go wrong, and longer reasoning doesn't guarantee a correct answer. Treat a confident chain of logic as a draft to check, not proof."
+      },
+      {
+        "screen": "Counting and letters",
+        "say": "Some failures come from how AI reads text. Models see words broken into chunks called tokens, not individual letters. That's one reason they've struggled with tasks like counting letters in a word. Many tools now handle maths and counting by running a calculator or code behind the scenes."
+      },
+      {
+        "screen": "Easy to miss",
+        "say": "The tricky part is that these mistakes are hard to predict. Because the AI is right so often, it's easy to stop checking. Then the one wrong answer slips through. That's why checking matters most for work where a single mistake would be costly."
+      },
+      {
+        "chapter": "Out of date",
+        "screen": "Knowledge cutoff",
+        "say": "The third limit is time. A model learns from data collected up to a certain date, called its knowledge cutoff. Ask about events after that, and it may not know, or may confidently describe an old situation as current. Tools that search the web help, but only if they actually search."
+      },
+      {
+        "screen": "Check freshness",
+        "say": "So for anything that changes, like prices, laws, product features, news, or who holds a job, check whether the answer is based on a current source. A good habit is to ask: what's your source for this, and how recent is it?"
+      },
+      {
+        "chapter": "Memory",
+        "screen": "It forgets",
+        "say": "The fourth limit is memory. Within a conversation, a model can only consider a certain amount of text at once, called its context window. In very long chats, it may lose track of earlier details. Some chatbots now have memory features that save facts between conversations, but they're selective and imperfect."
+      },
+      {
+        "screen": "It doesn't know you",
+        "say": "That also means AI doesn't really know you, your situation, or your goals, unless you tell it. It fills gaps with typical assumptions. That's why vague questions get generic answers. Give context: who you are, what you're trying to do, and what good looks like."
+      },
+      {
+        "screen": "Too agreeable",
+        "say": "Many chatbots also tend to agree with you, praise your ideas, or change their answer when you push back, even when they were right. It's called sycophancy. If you want honest feedback, ask for it directly: tell me the weaknesses, or argue the other side."
+      },
+      {
+        "screen": "Your instructions",
+        "say": "AI can also follow instructions too literally, or ignore one part of a long request. If you ask for ten things and get eight, it may not tell you. Number your requests, and check that each one was done."
+      },
+      {
+        "chapter": "The physical world",
+        "screen": "Moravec's paradox",
+        "say": "The fifth limit is the physical world. AI can write a recipe, but it can't cook dinner. Robots are improving, but tasks that feel easy to us, like folding laundry, tidying a room or walking over rough ground, remain very hard for machines. This is sometimes called Moravec's paradox."
+      },
+      {
+        "screen": "Real-world sense",
+        "say": "Language models also lack direct experience of the world. They learned about rain, heat and weight from text and images, not from feeling them. That can lead to odd mistakes about how physical things work, especially in unusual situations that weren't well covered in their training data."
+      },
+      {
+        "screen": "Common sense",
+        "say": "Common sense is still patchy too. Most of the time, models handle everyday situations well because they've read about so many. But ask about an unusual combination, like an odd household problem or a rare medical situation, and they can give advice that sounds sensible but misses something obvious."
+      },
+      {
+        "chapter": "Long tasks",
+        "screen": "Staying on track",
+        "say": "The sixth limit is long, open-ended tasks. AI agents can now browse the web, use apps and complete multi-step jobs. But the longer the task, the more chances for a small error to snowball. They can get stuck in loops, lose the goal, or confidently report success when they've failed."
+      },
+      {
+        "screen": "Keep it short",
+        "say": "So break big jobs into smaller steps, and check in between. Give the agent clear goals and limits, and review what it actually did, not just its summary. The best results today come from people and AI working together, step by step."
+      },
+      {
+        "chapter": "Reliability",
+        "screen": "Same question, new answer",
+        "say": "The seventh limit is reliability. Ask the same question twice and you may get two different answers. That randomness helps with creative writing, but it's a problem when you need consistency. Small changes in wording can also change the answer a lot."
+      },
+      {
+        "screen": "Hard to explain",
+        "say": "It's also hard to know why a model gave a particular answer. Its decisions come from billions of internal numbers, not rules you can read. Researchers are working on understanding what happens inside, but for now, we mostly judge AI by testing its outputs."
+      },
+      {
+        "screen": "Different tools",
+        "say": "It's worth remembering that AI isn't one thing. Different chatbots, models and settings have different strengths. One may be better at writing, another at coding, another at searching. If one tool fails at a task, it doesn't always mean all AI can't do it."
+      },
+      {
+        "chapter": "Judgement",
+        "screen": "Values and responsibility",
+        "say": "The eighth limit is judgement. AI can list options and arguments, but it doesn't carry responsibility for decisions, and it doesn't share your values unless you spell them out. For decisions about health, money, law, or people's lives, AI can inform you, but a human should decide."
+      },
+      {
+        "screen": "Bias",
+        "say": "AI can also reflect biases in its training data, about gender, race, age, accents, or cultures. Companies work to reduce this, but it can still show up in subtle ways. Be extra careful when AI is used to judge or sort people."
+      },
+      {
+        "screen": "Creativity",
+        "say": "What about creativity? AI can produce endless ideas, poems and images, and some are genuinely good. But it tends to drift towards the most typical answer. Truly original work still usually comes from a person with taste, experience and something to say, using AI as one tool among many."
+      },
+      {
+        "chapter": "What's changing",
+        "screen": "Moving targets",
+        "say": "Some of these limits are shrinking fast. Search tools reduce outdated answers. Reasoning models are better at maths and logic. Memory and agents are improving every year. That's why it's worth retesting AI on tasks it failed at a year ago. Your old assumptions may be out of date too."
+      },
+      {
+        "chapter": "How to use this",
+        "screen": "Practical rules",
+        "say": "So what does this mean for you? Use AI for drafts, ideas, explanations and first passes. Check facts, numbers and sources. Give plenty of context. Break big jobs into steps. Ask for criticism, not just praise. And keep the important decisions for yourself."
+      },
+      {
+        "screen": "The big idea",
+        "say": "Here's the big idea. Today's AI is extremely capable and genuinely useful, but it isn't a reliable expert or a thinking person. It's a powerful tool with uneven skills. Respect what it can do, know where it fails, and you'll be ahead of most people using it."
+      },
+      {
+        "screen": "Your turn",
+        "say": "What's the strangest mistake you've seen an AI make? Tell me in the comments, and I might cover it in a future video."
+      },
+      {
+        "screen": "Thanks for watching",
+        "say": "If this helped, subscribe to AI Field Notes for more honest, plain-English AI explainers. Thanks for watching."
+      }
+    ]
+  }
+]

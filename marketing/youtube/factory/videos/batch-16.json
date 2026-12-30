@@ -1,0 +1,402 @@
+[
+  {
+    "id": "167-what-is-a-hyperparameter",
+    "pillar": "AI Explained",
+    "title": "What is a hyperparameter? The settings humans choose #Shorts",
+    "description": "A model's parameters are learned during training. Hyperparameters are the settings people choose before training starts, like the learning rate, batch size and number of layers, and they can make or break a model. Narrated with an AI voice.\n\n#AI #MachineLearning #AIexplained #Shorts",
+    "tags": [
+      "what is a hyperparameter",
+      "hyperparameter tuning",
+      "parameters vs hyperparameters",
+      "machine learning basics",
+      "how AI is trained",
+      "AI explained"
+    ],
+    "segments": [
+      {
+        "screen": "Two kinds of numbers",
+        "say": "An AI model is full of numbers. But there are two very different kinds, and only one of them is learned."
+      },
+      {
+        "screen": "Parameters",
+        "say": "Parameters are the numbers the model learns by itself during training. A seven billion parameter model has seven billion of them, adjusted bit by bit."
+      },
+      {
+        "screen": "Hyperparameters",
+        "say": "Hyperparameters are the settings people choose before training starts. How big the steps are, called the learning rate. How many examples per batch. How many layers the network has. How long to train."
+      },
+      {
+        "screen": "Why they matter",
+        "say": "Pick them badly and a model can learn slowly, fail to learn, or memorise its training data instead of learning general patterns."
+      },
+      {
+        "screen": "Finding good ones",
+        "say": "So engineers often try many combinations on smaller runs and keep what works best. It's called hyperparameter tuning."
+      },
+      {
+        "screen": "Remember",
+        "say": "Parameters are learned, hyperparameters are chosen. Follow for more AI explained."
+      }
+    ]
+  },
+  {
+    "id": "168-what-is-top-p",
+    "pillar": "AI Explained",
+    "title": "What is top-p? The other randomness setting in AI #Shorts",
+    "description": "When a language model picks its next word, top-p limits the choice to the most likely words whose probabilities add up to a set amount, such as 90 percent. It works alongside temperature to control how predictable answers are. Narrated with an AI voice.\n\n#AI #LLM #AIexplained #Shorts",
+    "tags": [
+      "what is top p",
+      "nucleus sampling",
+      "top p vs temperature",
+      "LLM settings explained",
+      "how chatbots choose words",
+      "AI explained"
+    ],
+    "segments": [
+      {
+        "screen": "Picking the next word",
+        "say": "A chatbot writes one word, or token, at a time. For each one, it has a list of possible next words, each with a probability."
+      },
+      {
+        "screen": "Two dials",
+        "say": "Two settings control how it picks. You may know temperature. The other is called top-p, also known as nucleus sampling."
+      },
+      {
+        "screen": "How top-p works",
+        "say": "Top-p sorts the options from most to least likely, then keeps only the top ones whose probabilities add up to a set amount. At 0.9, it keeps the smallest group that covers 90 percent, and ignores the long tail of unlikely words."
+      },
+      {
+        "screen": "Why use it",
+        "say": "That cuts out the strangest choices while still allowing some variety. Lower top-p means safer, more predictable text."
+      },
+      {
+        "screen": "In practice",
+        "say": "Many apps hide these settings. Developers often adjust either temperature or top-p, rather than both at once."
+      },
+      {
+        "screen": "Remember",
+        "say": "Top-p trims the unlikely words. Follow for more AI explained."
+      }
+    ]
+  },
+  {
+    "id": "169-proofread-with-ai",
+    "pillar": "Practical AI",
+    "title": "Use AI to proofread without losing your voice #Shorts",
+    "description": "An AI chatbot can catch typos, grammar slips and unclear sentences. Ask it to list the problems instead of rewriting everything, so your writing still sounds like you, and check its suggestions before you accept them. Narrated with an AI voice.\n\n#AI #PracticalAI #WritingTips #Shorts",
+    "tags": [
+      "proofread with AI",
+      "AI grammar check",
+      "ChatGPT proofreading",
+      "AI writing tips",
+      "edit with AI",
+      "practical AI"
+    ],
+    "segments": [
+      {
+        "screen": "Typos happen",
+        "say": "Wrote something important? An AI chatbot can be a fast proofreader, if you ask the right way."
+      },
+      {
+        "screen": "Don't say improve",
+        "say": "If you just say improve this, many chatbots rewrite the whole thing in a polished, generic style that doesn't sound like you."
+      },
+      {
+        "screen": "Ask for a list",
+        "say": "Instead try: proofread this. List each spelling, grammar or punctuation mistake, and any sentence that's unclear. Don't rewrite anything else."
+      },
+      {
+        "screen": "You decide",
+        "say": "Then go through the list and fix what you agree with. AI sometimes flags things that are fine, or changes a meaning by accident, especially with names, numbers and technical terms."
+      },
+      {
+        "screen": "Keep it private",
+        "say": "For work documents, use a tool your employer allows, and leave out confidential details."
+      },
+      {
+        "screen": "Remember",
+        "say": "Ask for a list, not a rewrite. Follow for more practical AI."
+      }
+    ]
+  },
+  {
+    "id": "170-how-smart-replies-work",
+    "pillar": "AI in Everyday Life",
+    "title": "How your email suggests replies before you type #Shorts",
+    "description": "Smart reply suggestions use language models trained on huge amounts of text to predict short, likely responses to a message. Google introduced Smart Reply in 2015 and Smart Compose for Gmail in 2018. Narrated with an AI voice.\n\n#AI #Email #EverydayAI #Shorts",
+    "tags": [
+      "how smart reply works",
+      "Gmail Smart Compose",
+      "AI email suggestions",
+      "predictive text",
+      "language models",
+      "everyday AI"
+    ],
+    "segments": [
+      {
+        "screen": "Sounds good, thanks!",
+        "say": "Ever noticed your email offering little replies like sounds good, or thanks, I'll take a look? Here's how that works."
+      },
+      {
+        "screen": "Predicting replies",
+        "say": "Those suggestions come from a language model. It reads the incoming message and predicts short responses that people often send to similar messages."
+      },
+      {
+        "screen": "A short history",
+        "say": "Google introduced Smart Reply in 2015, first in its Inbox app. In 2018, Gmail added Smart Compose, which suggests the rest of your sentence as you type."
+      },
+      {
+        "screen": "Kept short and safe",
+        "say": "Suggestions are deliberately short and generic, and the systems are designed to filter out ones that could be inappropriate."
+      },
+      {
+        "screen": "Your choice",
+        "say": "They save time on quick replies, but they can make every message sound the same. Edit them when tone matters."
+      },
+      {
+        "screen": "Remember",
+        "say": "It's prediction, not reading your mind. Follow for more everyday AI."
+      }
+    ]
+  },
+  {
+    "id": "171-how-smart-thermostats-learn",
+    "pillar": "AI in Everyday Life",
+    "title": "How a smart thermostat learns your routine #Shorts",
+    "description": "Learning thermostats use your manual adjustments, the time of day and sometimes motion sensors to build a heating and cooling schedule. The Nest Learning Thermostat, launched in 2011, helped make the idea popular. Narrated with an AI voice.\n\n#AI #SmartHome #EverydayAI #Shorts",
+    "tags": [
+      "how smart thermostats work",
+      "learning thermostat",
+      "Nest thermostat",
+      "smart home AI",
+      "energy saving tech",
+      "everyday AI"
+    ],
+    "segments": [
+      {
+        "screen": "It turned itself down",
+        "say": "Some thermostats seem to know when you'll be home. They aren't magic. They're learning patterns."
+      },
+      {
+        "screen": "Watching your changes",
+        "say": "A learning thermostat records when you turn the heat up or down, and at what times. After a while, it builds a schedule from those habits."
+      },
+      {
+        "screen": "Are you home?",
+        "say": "Many also use motion sensors or your phone's location to guess when the house is empty, and switch to an energy-saving setting."
+      },
+      {
+        "screen": "A popular start",
+        "say": "The Nest Learning Thermostat, launched in 2011, helped make this idea mainstream. Many brands now offer something similar."
+      },
+      {
+        "screen": "Mixed results",
+        "say": "How much energy it saves depends on your home, your climate and your habits. And remember, these devices collect data about when you're in, so check the privacy settings."
+      },
+      {
+        "screen": "Remember",
+        "say": "It learns your routine from your changes. Follow for more everyday AI."
+      }
+    ]
+  },
+  {
+    "id": "172-what-was-the-logic-theorist",
+    "pillar": "AI History",
+    "title": "The 1956 program that proved maths theorems #Shorts",
+    "description": "The Logic Theorist, written by Allen Newell, Herbert Simon and Cliff Shaw, proved theorems from Whitehead and Russell's Principia Mathematica. It is often called one of the first AI programs. Narrated with an AI voice.\n\n#AI #AIhistory #ComputerScience #Shorts",
+    "tags": [
+      "Logic Theorist",
+      "Newell and Simon",
+      "first AI program",
+      "Principia Mathematica",
+      "history of AI",
+      "AI history"
+    ],
+    "segments": [
+      {
+        "screen": "A machine doing maths",
+        "say": "In 1956, a computer program proved mathematical theorems on its own. It's often called one of the very first AI programs."
+      },
+      {
+        "screen": "Who built it",
+        "say": "It was the Logic Theorist, created by Allen Newell, Herbert Simon and programmer Cliff Shaw, working with the RAND Corporation."
+      },
+      {
+        "screen": "What it did",
+        "say": "It took theorems from Principia Mathematica, the famous work by Whitehead and Russell, and searched for proofs, using rules of thumb to avoid trying every possibility."
+      },
+      {
+        "screen": "The results",
+        "say": "It proved 38 of the first 52 theorems in the book's second chapter, and found a proof for one that was neater than the original."
+      },
+      {
+        "screen": "Why it mattered",
+        "say": "Newell and Simon presented it around the time of the 1956 Dartmouth workshop. Searching with rules of thumb became a core idea in AI for decades."
+      },
+      {
+        "screen": "Remember",
+        "say": "AI began with logic and search. Follow for more AI history."
+      }
+    ]
+  },
+  {
+    "id": "173-what-is-an-lstm",
+    "pillar": "AI History",
+    "title": "LSTM: the 1997 idea that gave AI a memory #Shorts",
+    "description": "Long short-term memory networks, described by Sepp Hochreiter and Jürgen Schmidhuber in 1997, let neural networks remember information over longer sequences. They later powered speech recognition and translation before transformers took over. Narrated with an AI voice.\n\n#AI #AIhistory #DeepLearning #Shorts",
+    "tags": [
+      "what is an LSTM",
+      "long short-term memory",
+      "Hochreiter Schmidhuber",
+      "recurrent neural network",
+      "history of deep learning",
+      "AI history"
+    ],
+    "segments": [
+      {
+        "screen": "A memory problem",
+        "say": "Before today's chatbots, AI had a memory problem. Networks that read text or sound one step at a time kept forgetting what came earlier."
+      },
+      {
+        "screen": "Recurrent networks",
+        "say": "These were called recurrent neural networks. In theory they could remember, but in training, the signal from earlier steps faded away."
+      },
+      {
+        "screen": "The fix",
+        "say": "In 1997, Sepp Hochreiter and Jürgen Schmidhuber described long short-term memory, or LSTM. It added gates that decide what to keep, what to forget and what to pass on."
+      },
+      {
+        "screen": "Big impact",
+        "say": "Years later, with more data and faster chips, LSTMs helped power speech recognition, handwriting recognition and machine translation in widely used products."
+      },
+      {
+        "screen": "What came next",
+        "say": "From 2017, transformers began replacing them for many language tasks, because they can look at a whole sequence at once."
+      },
+      {
+        "screen": "Remember",
+        "say": "LSTM taught networks what to remember. Follow for more AI history."
+      }
+    ]
+  },
+  {
+    "id": "174-what-are-ai-guardrails",
+    "pillar": "AI Safety",
+    "title": "What are AI guardrails? #Shorts",
+    "description": "Guardrails are the rules, filters and checks that try to stop an AI system producing harmful, off-topic or risky output. They can be built into the model, added around it, or both, and none are perfect. Narrated with an AI voice.\n\n#AI #AISafety #AIexplained #Shorts",
+    "tags": [
+      "AI guardrails",
+      "AI safety filters",
+      "content moderation AI",
+      "responsible AI",
+      "AI jailbreak",
+      "AI safety"
+    ],
+    "segments": [
+      {
+        "screen": "Why it said no",
+        "say": "Ever had a chatbot refuse a request? That's usually a guardrail at work."
+      },
+      {
+        "screen": "What they are",
+        "say": "Guardrails are the rules and checks that try to keep an AI system safe and on task. They can block harmful content, protect private data, or keep a support bot talking only about its product."
+      },
+      {
+        "screen": "Inside the model",
+        "say": "Some are trained into the model itself, when it learns to decline certain requests."
+      },
+      {
+        "screen": "Around the model",
+        "say": "Others sit around it: filters that scan what you type and what the AI replies, and rules that limit which tools an AI agent can use."
+      },
+      {
+        "screen": "Not perfect",
+        "say": "Guardrails can be too strict, blocking harmless requests, or too weak, letting clever prompts slip through. That's why companies keep testing and updating them."
+      },
+      {
+        "screen": "Remember",
+        "say": "Guardrails reduce risk, they don't remove it. Follow for more on AI safety."
+      }
+    ]
+  },
+  {
+    "id": "175-practise-a-difficult-conversation-with-ai",
+    "pillar": "Practical AI",
+    "title": "Practise a difficult conversation with AI first #Shorts",
+    "description": "You can ask an AI chatbot to role-play a tricky conversation, like asking for a pay rise or giving feedback, so you can rehearse what to say. It's practice, not a prediction of how the real person will react. Narrated with an AI voice.\n\n#AI #PracticalAI #CommunicationSkills #Shorts",
+    "tags": [
+      "practise conversation with AI",
+      "AI role play",
+      "ChatGPT role play",
+      "ask for a raise",
+      "communication tips",
+      "practical AI"
+    ],
+    "segments": [
+      {
+        "screen": "Dreading a conversation?",
+        "say": "Asking for a pay rise, giving tough feedback, or setting a boundary? You can rehearse it with an AI chatbot first."
+      },
+      {
+        "screen": "Set the scene",
+        "say": "Try: role-play my manager. I'm asking for a pay rise. Be polite but sceptical, and push back once. Leave out real names and private details."
+      },
+      {
+        "screen": "Practise out loud",
+        "say": "Reply as you would in real life. Voice mode works well here, because saying the words out loud is the part most people skip."
+      },
+      {
+        "screen": "Ask for feedback",
+        "say": "Afterwards, ask: what did I do well, where was I unclear, and what's a calmer way to say my main point?"
+      },
+      {
+        "screen": "Keep it real",
+        "say": "The AI isn't the real person, so don't expect them to react the same way. Use it to get your words ready, not to script every line."
+      },
+      {
+        "screen": "Remember",
+        "say": "Rehearse first, then say it your way. Follow for more practical AI."
+      }
+    ]
+  },
+  {
+    "id": "176-what-is-llama-cpp",
+    "pillar": "Local AI",
+    "title": "What is llama.cpp? The engine behind local AI #Shorts",
+    "description": "llama.cpp is a free, open-source program for running language models on ordinary computers. Georgi Gerganov started it in March 2023, and many popular local AI apps build on it. Narrated with an AI voice.\n\n#AI #LocalAI #OpenSource #Shorts",
+    "tags": [
+      "what is llama.cpp",
+      "run LLM locally",
+      "Georgi Gerganov",
+      "GGUF models",
+      "local AI tools",
+      "local AI"
+    ],
+    "segments": [
+      {
+        "screen": "AI on a laptop",
+        "say": "Running a chatbot on your own laptop used to sound impossible. A small open-source project helped change that."
+      },
+      {
+        "screen": "What it is",
+        "say": "llama.cpp is free software for running language models on ordinary computers, even without a powerful graphics card. It's written in C and C plus plus for speed."
+      },
+      {
+        "screen": "How it started",
+        "say": "Developer Georgi Gerganov started it in March 2023, soon after Meta's LLaMA models appeared. It quickly drew a huge community of contributors."
+      },
+      {
+        "screen": "Why it's fast",
+        "say": "It relies heavily on quantisation, storing the model's numbers with fewer bits so it fits in less memory, usually in the GGUF file format."
+      },
+      {
+        "screen": "Behind the scenes",
+        "say": "Many local AI apps build on llama.cpp or its code, so you may have used it without knowing."
+      },
+      {
+        "screen": "Remember",
+        "say": "llama.cpp helped bring AI to everyday computers. Follow for more on running AI locally."
+      }
+    ]
+  }
+]

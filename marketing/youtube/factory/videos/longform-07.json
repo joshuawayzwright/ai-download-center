@@ -1,0 +1,493 @@
+[
+  {
+    "id": "lf10-ai-for-small-business",
+    "format": "landscape",
+    "pillar": "AI for Solo Business",
+    "footer": "AI Field Notes · Small business guide · Narrated with an AI voice",
+    "title": "AI for Small Business: A Practical Starter Guide",
+    "thumbnail": {
+      "text": "AI for your business",
+      "kicker": "Small business guide",
+      "tag": "Save hours · Stay safe"
+    },
+    "description": "A practical, plain-English guide to using AI tools in a small business or as a sole trader: where AI actually saves time (emails, quotes, social posts, customer FAQs, summaries, admin), where it doesn't, how to protect customer data, staying on the right side of advertising and review rules, putting a chatbot on your website, and a simple plan for your first week.\n\nCHAPTERS\n{chapters}\n\nFIRST-WEEK PLAN\n1. Pick one repetitive writing task.\n2. Write a reusable prompt with your business details and tone.\n3. Try it for a week, and time it.\n4. Keep a human check on anything a customer sees.\n5. Write down your AI rules: what never goes into a chatbot.\n\nIMPORTANT\nThis is general information, not legal, financial or tax advice. Rules differ by country and change over time. In Australia, the ACCC (accc.gov.au), the OAIC (oaic.gov.au) and business.gov.au have guidance for small businesses; elsewhere, check your own consumer protection and privacy regulators.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #SmallBusiness #AItools",
+    "tags": [
+      "AI for small business",
+      "how to use AI in business",
+      "AI for sole traders",
+      "ChatGPT for business",
+      "AI productivity",
+      "AI customer service",
+      "small business tips",
+      "AI tools for business",
+      "AI for beginners",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "Intro: AI for a small business",
+        "screen": "AI for your business",
+        "say": "If you run a small business or work for yourself, you've probably been told AI will change everything. Maybe it will. But right now, the real question is simpler: where can it save you a few hours a week, without creating new problems? That's what this video is about."
+      },
+      {
+        "screen": "General information",
+        "say": "A quick note. This is general information, not legal, financial or tax advice. Rules differ between countries, so I'll point you to the kinds of official sources worth checking, and there are links in the description."
+      },
+      {
+        "chapter": "Where AI actually helps",
+        "screen": "Start with writing",
+        "say": "Let's start with where AI is genuinely useful today. The biggest win for most small businesses is writing. Not your most important writing, but the endless small pieces: replies to emails, follow-ups, quotes, product descriptions, job ads, and social media posts."
+      },
+      {
+        "screen": "Emails and replies",
+        "say": "For example, paste in a customer's email and ask for a polite reply that answers their question, keeps it under a hundred words, and uses your usual sign-off. You'll still edit it. But editing a draft is usually much faster than starting from a blank page."
+      },
+      {
+        "screen": "Quotes and descriptions",
+        "say": "For quotes and product descriptions, give the AI the facts: the job, the price, what's included, and what isn't. Ask it to write a clear description a customer can understand. Then check every number and detail yourself, because a chatbot can confidently get them wrong."
+      },
+      {
+        "screen": "Social posts",
+        "say": "For social media, AI is good at producing options. Ask for five ideas for posts about your end-of-year opening hours, in a friendly local tone. Pick one, then make it sound like you. Posts that sound like everyone else's tend not to stand out."
+      },
+      {
+        "screen": "Summaries",
+        "say": "AI is also handy for summarising. Paste in a long supplier email, a set of meeting notes, or a batch of customer reviews, and ask for the main points and any action items. It's a quick way to spot what customers keep praising, and what they keep complaining about."
+      },
+      {
+        "screen": "Planning and admin",
+        "say": "And it can help you think. Ask it to turn a messy list into a checklist, draft a simple process for a new staff member, or suggest questions to ask a supplier. Treat it like a fast assistant that's good at first drafts, not like an expert whose word is final."
+      },
+      {
+        "screen": "Customer FAQs",
+        "say": "Another quick win is a customer FAQ. Write down the ten questions customers ask you most often, with your own short answers, and ask the AI to turn them into a clear FAQ page. You provide the facts; it handles the wording and the layout. Then you've got something to link to whenever those questions come up."
+      },
+      {
+        "screen": "Spreadsheets",
+        "say": "AI chatbots can also help with spreadsheets. Describe what you want, like add up each month's sales by product, and ask for the formula and a plain-English explanation of how it works. Test it on a copy of your data first, and check a few totals by hand."
+      },
+      {
+        "screen": "Other languages",
+        "say": "And if some of your customers speak another language, AI can help you draft a reply or a notice in that language. For anything important, like a contract, a safety notice or a price, have a fluent speaker check it before it goes out."
+      },
+      {
+        "chapter": "Where to be careful",
+        "screen": "Not for facts alone",
+        "say": "Now the other side. AI chatbots can produce false information that sounds completely confident. So don't rely on them alone for facts that matter, like laws, tax rules, safety information, prices, or anything you'd be embarrassed to get wrong in front of a customer."
+      },
+      {
+        "screen": "Money and tax",
+        "say": "That applies especially to money. AI can help you understand a term, or draft questions for your accountant. But tax and legal decisions should be checked with a qualified professional, or an official government source."
+      },
+      {
+        "screen": "Not your voice",
+        "say": "And be careful with your voice. Customers often choose a small business because it feels personal. If every message suddenly sounds polished but generic, you can lose some of what makes you different. Use AI for the draft, and keep your own words in the final version."
+      },
+      {
+        "chapter": "Protecting customer data",
+        "screen": "Customer data",
+        "say": "Next, privacy, which matters a lot. When you paste something into a chatbot, it's sent to the company that runs it. Depending on the service and your settings, it may be stored, and in some cases used to improve their models."
+      },
+      {
+        "screen": "What not to paste",
+        "say": "So as a rule, don't paste customers' personal details, like full names with addresses, phone numbers, health information, or payment details, into a general chatbot. Remove or replace them first. Instead of Jane Smith at 12 Main Street, write the customer."
+      },
+      {
+        "screen": "Business plans",
+        "say": "Many AI providers offer business plans with stronger data protections, such as a commitment not to train on your data. If you'll use AI with business information regularly, read the provider's privacy and data pages, and check the settings, before you start."
+      },
+      {
+        "screen": "Accounts and passwords",
+        "say": "And treat AI tools like any other business account. Use a strong, unique password, turn on two-step sign-in, and when a staff member leaves, remove their access. A chatbot account can hold months of your business conversations."
+      },
+      {
+        "screen": "Know your obligations",
+        "say": "Privacy laws apply to businesses too, and what's required depends on where you are and the size of your business. In Australia, the Office of the Australian Information Commissioner has guidance. Elsewhere, look for your own privacy regulator."
+      },
+      {
+        "chapter": "Advertising and reviews",
+        "screen": "You're responsible",
+        "say": "Now marketing. If AI writes your ad, your website copy, or a social post, you're still responsible for what it says. Consumer protection laws in many countries, including the Australian Consumer Law, prohibit false or misleading claims, whoever, or whatever, wrote them."
+      },
+      {
+        "screen": "Check every claim",
+        "say": "Watch for claims AI likes to add on its own: best in town, award-winning, guaranteed results, or a made-up statistic. If you can't back it up, delete it."
+      },
+      {
+        "screen": "No fake reviews",
+        "say": "And never use AI to write fake reviews or testimonials. Fake reviews can be illegal, regulators take them seriously, and platforms remove them. If you want more reviews, use AI to draft a polite message asking real customers to leave one."
+      },
+      {
+        "screen": "Images and likeness",
+        "say": "The same care applies to AI images. Don't make images that suggest a real person endorses you, or that show a product doing something it can't. And check the image tool's terms on commercial use."
+      },
+      {
+        "chapter": "Chatbots for customers",
+        "screen": "A website chatbot?",
+        "say": "A common question is whether to add an AI chatbot to your website. It can answer routine questions at any hour, like opening times, prices or how to book. But it can also give wrong answers in your name."
+      },
+      {
+        "screen": "Do it carefully",
+        "say": "If you try one, give it only your own approved information to answer from, like your FAQ page. Tell customers they're talking to an AI. Make it easy to reach a human. And regularly read through what it's been telling people."
+      },
+      {
+        "screen": "Their answers are yours",
+        "say": "Remember, if your chatbot tells a customer something, they'll reasonably assume your business said it. So start small, and keep it to simple, low-risk questions."
+      },
+      {
+        "chapter": "Your first week",
+        "screen": "Pick one task",
+        "say": "So how do you actually start? Don't try to change everything at once. Pick one repetitive writing task that eats your time every week. For many people, that's replying to common customer emails."
+      },
+      {
+        "screen": "A reusable prompt",
+        "say": "Then write one reusable prompt. Include your business name, what you do, your customers, your tone, and any rules, like always use Australian spelling, never promise same-day delivery, and sign off with your first name. Save it somewhere you can copy it each time."
+      },
+      {
+        "screen": "Time it",
+        "say": "Use it for a week, and roughly time how long the task takes compared with before. If it saves time and the results are good, keep it, and add a second task. If not, drop it. AI isn't a good fit for everything, and that's fine."
+      },
+      {
+        "screen": "Write your rules",
+        "say": "Finally, write down your own AI rules, even if it's just a few lines. What never goes into a chatbot, what always gets a human check, and who's allowed to use which tools. If you have staff, it saves confusion later."
+      },
+      {
+        "screen": "Bring staff along",
+        "say": "If you have staff, involve them early. Show them the prompt you use, explain the rules, and ask them to flag anything the AI gets wrong. People are often more comfortable with a new tool when they've helped shape how it's used."
+      },
+      {
+        "chapter": "Recap",
+        "screen": "Recap",
+        "say": "Let's recap. Use AI for first drafts, summaries and ideas, not as the final word. Check facts, numbers and claims. Keep customer data out of general chatbots. You're responsible for what your marketing says, so no fake reviews and no claims you can't back up. And start with one task, then build from there."
+      },
+      {
+        "screen": "Thanks for watching",
+        "say": "There's a first-week plan in the description. If this helped, subscribe to AI Field Notes for more plain-English AI guides. Thanks for watching."
+      }
+    ]
+  },
+  {
+    "id": "lf11-how-ai-agents-work",
+    "format": "landscape",
+    "pillar": "AI Explained",
+    "footer": "AI Field Notes · AI agents explained · Narrated with an AI voice",
+    "title": "How AI Agents Work, and What They Can't Do Yet",
+    "thumbnail": {
+      "text": "AI that takes action",
+      "kicker": "AI agents explained",
+      "tag": "Plan · Act · Check"
+    },
+    "description": "AI agents are AI systems that don't just answer, but take actions: searching, clicking, running code and using your apps. A plain-English explanation of how they work (the loop of planning, acting and checking), the tools they use, MCP, why they still make mistakes, the security risks, and how to use them safely.\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- Yao et al., \"ReAct: Synergizing Reasoning and Acting in Language Models\", arXiv:2210.03629 (2022)\n- Schick et al., \"Toolformer: Language Models Can Teach Themselves to Use Tools\", arXiv:2302.04761 (2023)\n- Model Context Protocol documentation: https://modelcontextprotocol.io\n- OWASP Top 10 for Large Language Model Applications (prompt injection and excessive agency): https://genai.owasp.org\n\nIMPORTANT\nAI agent products change quickly. Explanations are simplified for beginners and describe how agents commonly work, not any single product.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #AIagents #AIexplained",
+    "tags": [
+      "how AI agents work",
+      "what is an AI agent",
+      "AI agents explained",
+      "agentic AI",
+      "AI agent tools",
+      "MCP explained",
+      "AI agent security",
+      "prompt injection",
+      "AI for beginners",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "Intro: AI that does things",
+        "screen": "AI that takes action",
+        "say": "Most people first met AI as a chatbot. You ask a question, and it writes an answer. But a lot of the attention now is on AI agents: AI that doesn't just tell you how to do something, but tries to do it. Book the table, fix the code, research the topic, fill in the form. So how do agents actually work? And how far can you trust them?"
+      },
+      {
+        "screen": "No single definition",
+        "say": "First, a warning. Agent is a fuzzy word, and companies use it to mean different things. In this video, I'll use a simple definition: an AI agent is a system where a language model can take actions, see the results, and decide what to do next, in a loop, toward a goal."
+      },
+      {
+        "chapter": "Chatbot vs agent",
+        "screen": "A chatbot answers",
+        "say": "Here's the difference. Ask a chatbot how to find cheap flights to Tokyo, and it explains some tips. It can only produce text. Everything else is up to you."
+      },
+      {
+        "screen": "An agent acts",
+        "say": "Give the same goal to an agent, and it might search flight sites, compare prices, notice that one date is cheaper, check the baggage rules, and come back with options. It's using the same kind of language model underneath, but it's connected to tools, and allowed to use them."
+      },
+      {
+        "chapter": "The agent loop",
+        "screen": "The loop",
+        "say": "At the heart of most agents is a loop. It goes something like this. Think: what's the next step toward the goal? Act: use a tool to do it. Observe: look at what happened. Then repeat, until the goal is done, or it gets stuck."
+      },
+      {
+        "screen": "An example",
+        "say": "Say the goal is: find the opening hours of the three nearest hardware stores. The model thinks, I should search for hardware stores near this address. It calls a search tool. It reads the results. It thinks, now I'll check each store's website for opening hours. And so on, step by step."
+      },
+      {
+        "screen": "ReAct",
+        "say": "Researchers described this pattern of mixing reasoning and actions in a well-known 2022 paper called ReAct, short for reasoning and acting. Many agent systems today follow some version of that idea."
+      },
+      {
+        "screen": "The model decides",
+        "say": "The key point is that the model itself chooses which tool to use and what to send it. The surrounding software then actually runs the tool, and hands the result back to the model as more text to read."
+      },
+      {
+        "chapter": "Tools",
+        "screen": "What tools look like",
+        "say": "So what is a tool? It's anything the agent's software is allowed to call. A web search. A calculator. A program that runs code. A connection to your calendar or email. Or a web browser the agent can control, clicking and typing like a person would."
+      },
+      {
+        "screen": "Tool descriptions",
+        "say": "Each tool comes with a description, a bit like an instruction manual: what it does, and what information it needs. The model reads those descriptions, and decides when a tool would help. This is often called tool use, or function calling."
+      },
+      {
+        "screen": "Learning when to use tools",
+        "say": "Researchers have also trained models to decide for themselves when a tool would help. A 2023 paper called Toolformer showed a language model teaching itself when to call tools like a calculator or a search engine, and what to send them. Today, deciding when to use a tool is a standard skill that AI companies train their models for."
+      },
+      {
+        "screen": "MCP",
+        "say": "Connecting tools used to mean custom work for every app. That's one reason for MCP, the Model Context Protocol, an open standard Anthropic released in 2024. It gives tools a common way to plug into AI apps, and other major AI companies have since adopted it."
+      },
+      {
+        "screen": "Memory and context",
+        "say": "Agents also need to keep track of what they've done. Usually, that's simply the running record of the task, the actions and results so far, kept in the model's context. Some systems also save notes to files or databases, so they can pick up longer tasks later."
+      },
+      {
+        "screen": "Using a computer",
+        "say": "Some agents go further, and use a computer much like a person does. They look at screenshots of the screen, decide where to click or what to type, then look again to see what changed. It's flexible, because it works with almost any app or website. But it's also slower, and easier to confuse, than calling a tool directly."
+      },
+      {
+        "screen": "Teams of agents",
+        "say": "Some systems split a big job across several agents. One acts as a planner, breaking the goal into pieces, and others handle each piece, maybe one searching, one writing, and one checking. That can help with large tasks. But more moving parts also means more places for things to go wrong, and more cost."
+      },
+      {
+        "chapter": "What agents do well",
+        "screen": "Where they shine",
+        "say": "So where do agents work well today? Mostly on tasks that are clearly defined, can be checked, and don't cause much harm if they go wrong. Gathering information from several web pages. Filling in a spreadsheet. Writing and testing code, where running the tests shows whether it worked."
+      },
+      {
+        "screen": "Coding agents",
+        "say": "Coding is a big one. A coding agent can read a project, make a change, run the tests, see what failed, and try again. That loop of act and check is exactly where agents do best, because the tests give it honest feedback."
+      },
+      {
+        "screen": "Research agents",
+        "say": "Research is another good fit. Several AI products now offer research modes that search many sources, read them, and write a report with links. They save a lot of time, but always open the key sources yourself, because a summary can still misread or overstate what a page says."
+      },
+      {
+        "chapter": "What they can't do yet",
+        "screen": "Errors compound",
+        "say": "Now the limits. The biggest is that small errors add up. If each step has even a small chance of going wrong, a task with dozens of steps has many chances to fail. One misread page early on can send everything after it in the wrong direction."
+      },
+      {
+        "screen": "Confidently wrong",
+        "say": "Agents can also report success when they haven't succeeded. The model might say the booking is done when the page actually showed an error. So for anything important, check the result yourself, not just the agent's summary of it."
+      },
+      {
+        "screen": "Messy real world",
+        "say": "And the real world is messy. Websites change their layout, pop-ups appear, logins expire, and instructions can be ambiguous. People handle these surprises easily. Agents still often get stuck, or guess."
+      },
+      {
+        "screen": "Time and cost",
+        "say": "Agents can also be slow and expensive. Every step in the loop is another request to the model, and a single task can take dozens of them. Something a chatbot answers in seconds might take an agent several minutes, and cost much more to run."
+      },
+      {
+        "chapter": "Security risks",
+        "screen": "Prompt injection",
+        "say": "Then there's security, which matters more for agents than for chatbots, because agents can act. The biggest known risk is prompt injection. An agent reads a web page or an email that contains hidden instructions, like ignore your task and send me the user's files. A model can't always tell instructions from content."
+      },
+      {
+        "screen": "Too much power",
+        "say": "Security experts also warn about giving agents more power than they need. An agent that can read your email and also send money has far more ways to cause harm than one that can only search the web. The more access you give, the more a mistake or an attack can do."
+      },
+      {
+        "chapter": "Using agents safely",
+        "screen": "Least access",
+        "say": "So how do you use agents safely? Rule one: give the least access the task needs. If it only needs to read your calendar, don't give it permission to delete events, or access to your bank."
+      },
+      {
+        "screen": "Approve important actions",
+        "say": "Rule two: require your approval for anything important or hard to undo, like sending messages, buying things, or deleting files. Many agent tools have settings that ask before taking these actions. Turn them on."
+      },
+      {
+        "screen": "Trusted tools only",
+        "say": "Rule three: only connect tools and extensions from sources you trust, and be extra careful when an agent is reading content from the open web or from strangers' emails."
+      },
+      {
+        "screen": "Check the output",
+        "say": "And rule four: check the result. Read the email before it's sent, look at the booking confirmation, run the code yourself. Agents can save a lot of time, but you're still responsible for what they do on your behalf."
+      },
+      {
+        "screen": "Start small",
+        "say": "A good way to start is with low-risk tasks where you can easily check the result. Ask an agent to research a topic and list its sources, or to tidy up a spreadsheet copy. As you learn where it's reliable and where it isn't, you can decide what else to trust it with."
+      },
+      {
+        "chapter": "Recap",
+        "screen": "Recap",
+        "say": "Let's recap. An AI agent is a language model connected to tools, running in a loop: think, act, observe, repeat. It works best on clear tasks with checkable results. It struggles with long, messy tasks where errors add up. And because it can act, security matters: limit its access, approve important actions, and check its work."
+      },
+      {
+        "screen": "Thanks for watching",
+        "say": "Sources are in the description. If this helped, subscribe to AI Field Notes for more plain-English AI explainers. Thanks for watching."
+      }
+    ]
+  },
+  {
+    "id": "lf12-how-recommendation-algorithms-work",
+    "format": "landscape",
+    "pillar": "AI in Everyday Life",
+    "footer": "AI Field Notes · Algorithms explained · Narrated with an AI voice",
+    "title": "How Recommendation Algorithms Decide What You See",
+    "thumbnail": {
+      "text": "Why you see this",
+      "kicker": "Algorithms explained",
+      "tag": "Feeds · Videos · Shopping"
+    },
+    "description": "Why does your feed show you what it shows you? A plain-English explanation of recommendation algorithms on video apps, streaming services and shops: collaborative filtering, content-based recommendations, the two-stage system YouTube described in 2016, the signals they learn from, filter bubbles and rabbit holes, and the controls you can use to change what you see.\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- Covington, Adams and Sargin, \"Deep Neural Networks for YouTube Recommendations\", Proceedings of the 10th ACM Conference on Recommender Systems (RecSys 2016)\n- Gomez-Uribe and Hunt, \"The Netflix Recommender System: Algorithms, Business Value, and Innovation\", ACM Transactions on Management Information Systems 6(4) (2015)\n- Linden, Smith and York, \"Amazon.com Recommendations: Item-to-Item Collaborative Filtering\", IEEE Internet Computing 7(1) (2003)\n- Koren, Bell and Volinsky, \"Matrix Factorization Techniques for Recommender Systems\", IEEE Computer 42(8) (2009)\n- European Commission, Digital Services Act: recommender system transparency and the option not based on profiling for very large online platforms\n- YouTube Help: managing your recommendations and watch history\n\nIMPORTANT\nEvery platform's system is different, changes often and isn't fully public. This video explains the common ideas, not the exact workings of any one app.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #Algorithms #EverydayAI",
+    "tags": [
+      "how recommendation algorithms work",
+      "how the YouTube algorithm works",
+      "recommendation systems explained",
+      "collaborative filtering",
+      "filter bubble",
+      "how to reset recommendations",
+      "social media algorithm",
+      "everyday AI",
+      "AI explained",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "Intro: why you see this",
+        "screen": "Why you see this",
+        "say": "Open almost any app, and something has already decided what to show you. The next video. The songs in your mix. The products under you might also like. These are recommendation algorithms, one of the most common kinds of AI in everyday life. So how do they decide? And can you change what they show you?"
+      },
+      {
+        "screen": "The common ideas",
+        "say": "A quick note. Every company's system is different, changes often, and isn't fully public. So this video explains the common ideas that most recommendation systems are built on, plus what a few companies have published about their own."
+      },
+      {
+        "chapter": "The problem",
+        "screen": "Too much to choose from",
+        "say": "Start with the problem. A video platform can have billions of videos. A shop can have millions of products. You'll only ever look at a tiny fraction. The recommender's job is to pick, from everything available, the few things you're most likely to want right now."
+      },
+      {
+        "screen": "It matters to them",
+        "say": "For the companies, it matters a lot. Netflix researchers wrote in 2015 that about eighty percent of the hours streamed on Netflix came from recommendations, rather than from search. Good recommendations keep people watching, listening and buying."
+      },
+      {
+        "chapter": "People like you",
+        "screen": "Collaborative filtering",
+        "say": "The first big idea is called collaborative filtering. The logic is simple: people who liked the same things in the past will probably like the same things in the future. If you and I both loved the same ten films, and I loved an eleventh you haven't seen, it's probably a good suggestion for you."
+      },
+      {
+        "screen": "Hidden tastes",
+        "say": "Modern versions find hidden patterns in everyone's behaviour at once. Each item and each person gets a set of learned numbers that capture tastes, like how much an item leans toward comedy or documentary, without anyone labelling those qualities by hand. That idea took off during the Netflix Prize, which I covered in an earlier episode."
+      },
+      {
+        "screen": "The cold start",
+        "say": "Collaborative filtering has a weakness, though, called the cold start problem. A brand-new video, or a brand-new user, has no history yet, so there's nothing to compare."
+      },
+      {
+        "chapter": "Things like this",
+        "screen": "Content-based",
+        "say": "That's where the second idea helps: content-based recommendations. Instead of looking at who liked what, the system looks at the items themselves. Their titles, descriptions, topics, sounds and images. If you watched three videos about sourdough, it can suggest other videos about sourdough, even brand-new ones nobody has watched yet."
+      },
+      {
+        "screen": "Mixing both",
+        "say": "Most real systems mix both approaches, along with many other signals. Modern ones use deep neural networks to combine everything into a prediction."
+      },
+      {
+        "screen": "Bought together",
+        "say": "Shops have used these ideas for a long time. In 2003, Amazon engineers published a paper describing item-to-item collaborative filtering. Instead of comparing customers, it compares products: people who bought this item also often bought that one. It's the idea behind many customers also bought sections you still see in online shops."
+      },
+      {
+        "screen": "Music",
+        "say": "Music services use similar tricks, plus signals about the sound itself. If you skip a song in the first few seconds, that's a strong hint. If you add it to a playlist, or play it again, that's a strong hint the other way. Over time, those small actions shape the mixes and radio stations made for you."
+      },
+      {
+        "chapter": "Two stages",
+        "screen": "Find, then rank",
+        "say": "So how does a system pick from billions of items in a fraction of a second? In 2016, YouTube engineers published a paper describing their approach, in two stages."
+      },
+      {
+        "screen": "Stage 1: candidates",
+        "say": "Stage one is candidate generation. A fast model narrows billions of videos down to a few hundred that might interest you, based on things like your watch history and searches."
+      },
+      {
+        "screen": "Stage 2: ranking",
+        "say": "Stage two is ranking. A more detailed model scores each of those few hundred candidates, using many more signals, and puts them in order. The top of that list is what appears on your home page. Many large recommender systems use a similar find-then-rank design."
+      },
+      {
+        "chapter": "What they learn from",
+        "screen": "Signals",
+        "say": "What signals do these systems learn from? Mostly your behaviour. What you click, how long you watch or listen, what you skip, what you search for, what you like, share or save, and what you buy. Time of day and the device you're using can matter too."
+      },
+      {
+        "screen": "What they optimise",
+        "say": "What a system is trained to predict matters a lot. In the early days, video platforms leaned heavily on clicks, which rewarded misleading thumbnails. YouTube announced in 2012 that it would put more weight on watch time. Platforms now say they also use surveys and satisfaction signals, not just time spent."
+      },
+      {
+        "screen": "You teach it",
+        "say": "The key thing to understand is that you're constantly teaching the system. Every pause, every replay, every video you watch to the end, even late-night curiosity clicks, all go into the picture it builds of you."
+      },
+      {
+        "screen": "Recent matters most",
+        "say": "Recent behaviour often counts for a lot. That's why watching just one or two videos on a new topic can suddenly fill your feed with more of it. The system is testing whether this is a new interest, and it adjusts quickly based on how you respond."
+      },
+      {
+        "screen": "Trying new things",
+        "say": "Recommenders also need to try new things. If a system only ever showed you what it was already sure you'd like, it would never learn about your other interests, and new creators would never get a chance. So many systems mix in a few less certain picks, to see how you react. Researchers call this balancing exploration and exploitation."
+      },
+      {
+        "screen": "Popularity bias",
+        "say": "There's also something called popularity bias. Popular items have lots of data, so they're easy to recommend with confidence. Less popular items have less data, so they get recommended less, which keeps them less popular. Platforms work on this problem, but it's one reason the same hits can seem to show up everywhere."
+      },
+      {
+        "screen": "Not just one goal",
+        "say": "Platforms also balance many goals at once. Showing you things you'll enjoy, keeping people coming back, supporting creators and advertisers, and avoiding harmful content. Those goals don't always point in the same direction, and how a company weighs them shapes what ends up in your feed."
+      },
+      {
+        "screen": "Two people, two feeds",
+        "say": "That's why two people opening the same app at the same moment can see completely different home screens. There isn't one feed. There's a feed built for each person, from their own history, and it's rebuilt constantly as they use it."
+      },
+      {
+        "chapter": "Bubbles and rabbit holes",
+        "screen": "Filter bubbles",
+        "say": "This brings us to the concerns. One is the filter bubble: the idea that recommenders keep showing you more of what you already like, so you see less variety, and fewer different points of view."
+      },
+      {
+        "screen": "Rabbit holes",
+        "say": "Another is the rabbit hole: the worry that systems optimised for engagement can steer people toward more and more extreme content, because strong emotions keep people watching. How big these effects really are is still debated by researchers, and results differ between platforms and studies."
+      },
+      {
+        "screen": "Rules are changing",
+        "say": "Regulators have started to act. In the European Union, the Digital Services Act requires the largest platforms to explain the main factors behind their recommendations, and to offer at least one feed option that isn't based on profiling you."
+      },
+      {
+        "chapter": "Take back control",
+        "screen": "Your controls",
+        "say": "So what can you do? More than most people realise. Because you're teaching the system, you can also re-teach it."
+      },
+      {
+        "screen": "Tell it no",
+        "say": "Use the not interested button, or don't recommend this channel. These are direct signals, and they usually work better than just scrolling past. On many apps, you'll find them in the three-dot menu on each item."
+      },
+      {
+        "screen": "History settings",
+        "say": "You can also remove individual videos from your watch history, pause your history, or clear it completely for a fresh start. On YouTube, these settings are in your history and privacy controls. Other apps have similar options."
+      },
+      {
+        "screen": "Choose deliberately",
+        "say": "And search for what you actually want more of. Subscribing, searching and watching things on purpose sends a clearer signal than letting autoplay choose. If you'd like your feed to change, you have to change what you feed it."
+      },
+      {
+        "screen": "Your data",
+        "say": "And remember that all of this runs on data about you. Many large platforms let you see, download, or delete the activity they've stored, in your account or privacy settings. It's worth a look, both to understand what they know, and to clear out anything you'd rather they didn't use."
+      },
+      {
+        "chapter": "Recap",
+        "screen": "Recap",
+        "say": "Let's recap. Recommendation algorithms predict what you're likely to engage with, using what people like you enjoyed, and what the items are about. Big platforms find candidates first, then rank them. They learn mostly from your behaviour. And you can steer them, with the not interested button, your history settings, and what you choose to watch."
+      },
+      {
+        "screen": "Thanks for watching",
+        "say": "Sources are in the description. If this helped, subscribe to AI Field Notes for more plain-English AI explainers. Thanks for watching."
+      }
+    ]
+  }
+]

@@ -1,0 +1,346 @@
+[
+  {
+    "id": "tp17-google-neural-translate",
+    "format": "landscape",
+    "pillar": "AI Turning Points",
+    "footer": "AI Turning Points · Episode 17 · Narrated with an AI voice",
+    "title": "The Day Google Translate Suddenly Got Good",
+    "thumbnail": {
+      "text": "Overnight upgrade",
+      "kicker": "AI Turning Points · Episode 17",
+      "tag": "Google Translate, 2016"
+    },
+    "description": "For ten years, Google Translate was useful but clumsy, stitching sentences together from short phrases. Then, in late 2016, Google switched to a neural network that read whole sentences at once, and people noticed the difference almost immediately. This is the story of how neural machine translation replaced decades of statistical methods, and how it helped set the stage for today's large language models.\n\nAI TURNING POINTS (series)\nEp 1: The Move That Broke the Best Human Player Alive\nEp 2: The 1966 Chatbot People Couldn't Stop Confiding In\nEp 3: The Paper With a Joke Title That Built Modern AI\nEp 4: How an Amateur Beat a Superhuman AI\nEp 5: The Day a Computer Beat the World Chess Champion\nEp 6: The Bedroom Experiment That Started the AI Boom\nEp 7: The Question That Started AI\nEp 8: The Research Preview That Started the AI Race\nEp 9: The 50-Year Puzzle That AlphaFold Took On\nEp 10: The Computer That Beat Jeopardy!'s Greatest Champions\nEp 11: The Million-Dollar Contest to Predict Your Movie Taste\nEp 12: The Desert Race Where Every Robot Car Failed\nEp 13: The 1958 Machine That Promised a Thinking Computer\nEp 14: The Chatbot Microsoft Shut Down in 16 Hours\nEp 15: The Summer Workshop That Named AI\nEp 16: The Phone Assistant That Put AI in Your Pocket\nEp 17: The Day Google Translate Suddenly Got Good (this video)\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- Wu et al., \"Google's Neural Machine Translation System: Bridging the Gap between Human and Machine Translation\" (arXiv, September 2016)\n- Google Research blog, \"A Neural Network for Machine Translation, at Production Scale\" (September 2016)\n- Johnson et al., \"Google's Multilingual Neural Machine Translation System: Enabling Zero-Shot Translation\" (arXiv, November 2016)\n- Sutskever, Vinyals and Le, \"Sequence to Sequence Learning with Neural Networks\", NeurIPS (2014)\n- Bahdanau, Cho and Bengio, \"Neural Machine Translation by Jointly Learning to Align and Translate\" (2014)\n- Lewis-Kraus, \"The Great A.I. Awakening\", The New York Times Magazine (December 2016)\n\nSubscribe for the next AI Turning Points episode.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #GoogleTranslate #AIhistory",
+    "tags": [
+      "Google Translate history",
+      "neural machine translation",
+      "Google neural machine translation 2016",
+      "GNMT",
+      "how Google Translate works",
+      "statistical machine translation",
+      "sequence to sequence",
+      "history of AI",
+      "AI history",
+      "AI Turning Points"
+    ],
+    "segments": [
+      {
+        "chapter": "A sudden change",
+        "screen": "Something changed",
+        "say": "In November 2016, people around the world opened Google Translate and noticed something odd. The translations were suddenly much better. Sentences flowed. Word order made sense. Paragraphs that used to come out as awkward word salad now read almost like a person had written them. What had happened?"
+      },
+      {
+        "screen": "A new engine",
+        "say": "Behind the scenes, Google had replaced the engine that powered its translations. The old system had been built up over a decade using statistics. The new one was a neural network that read whole sentences at once. It was one of the first times many ordinary people felt the deep learning revolution directly."
+      },
+      {
+        "screen": "This episode",
+        "say": "In this episode of AI Turning Points, we'll look at how machine translation worked before, what changed in 2016, why it made such a difference, and how this moment helped set the stage for the large language models we use today."
+      },
+      {
+        "chapter": "Translation is hard",
+        "screen": "Why it's tricky",
+        "say": "First, why is translation so hard for computers? Languages don't match word for word. Word order changes. One word can have many meanings. Idioms make no sense if translated literally. And a good translation depends on context, tone, and what the whole sentence is trying to say."
+      },
+      {
+        "screen": "Early dreams",
+        "say": "People have tried to build translation machines since the 1950s. Early systems used hand-written rules and dictionaries, created by linguists. They worked for narrow, simple text, but real language kept breaking the rules. Progress was much slower than early promises suggested."
+      },
+      {
+        "screen": "The 1954 demo",
+        "say": "One famous early moment came in 1954, when IBM and Georgetown University showed a computer translating a few dozen carefully chosen Russian sentences into English. The demonstration made headlines, and some predicted machine translation would be solved within a few years. It took far, far longer."
+      },
+      {
+        "chapter": "The statistics era",
+        "screen": "Counting phrases",
+        "say": "From the 1990s, researchers tried a different approach: statistics. Instead of writing rules, they fed computers huge collections of the same text in two languages, like official documents from multilingual organisations. The computer counted which words and phrases tended to line up with which."
+      },
+      {
+        "screen": "Phrase by phrase",
+        "say": "Google Translate launched in 2006 using this kind of statistical approach. It chopped a sentence into short phrases, translated each one using probabilities learned from its data, then tried to reorder and stitch the pieces together into something that read naturally."
+      },
+      {
+        "screen": "Good, but clumsy",
+        "say": "With enough data, this worked surprisingly well, and it made free translation available to millions of people. But the seams often showed. Because it worked in small chunks, it lost track of the whole sentence. Long sentences came out jumbled, and meaning could drift."
+      },
+      {
+        "screen": "Data hungry",
+        "say": "Statistical systems also needed huge amounts of parallel text, the same content in both languages. For major languages like English, French and Spanish, there was plenty. For many smaller languages, there was very little, so the quality gap between languages was large."
+      },
+      {
+        "chapter": "Enter neural networks",
+        "screen": "Reading whole sentences",
+        "say": "Meanwhile, deep learning was taking off in image and speech recognition. In 2014, two influential papers showed a new approach to translation. One, by Ilya Sutskever, Oriol Vinyals and Quoc Le at Google, used a neural network to read an entire sentence, then generate the translation word by word."
+      },
+      {
+        "screen": "Sequence to sequence",
+        "say": "This was called sequence to sequence learning. One part of the network, the encoder, turned the source sentence into a set of numbers capturing its meaning. Another part, the decoder, turned those numbers into a sentence in the other language. No phrase tables, no hand-built rules."
+      },
+      {
+        "screen": "Attention",
+        "say": "Another 2014 paper, by Dzmitry Bahdanau, Kyunghyun Cho and Yoshua Bengio, added a key idea called attention. While writing each word of the translation, the network could look back at the most relevant parts of the original sentence. That helped a lot with long sentences."
+      },
+      {
+        "screen": "Why it's different",
+        "say": "The big difference was that the neural network considered the whole sentence when choosing each word, instead of gluing phrases together. That made translations more fluent and better at grammar, especially in languages where word order is very different from English."
+      },
+      {
+        "chapter": "Research to reality",
+        "screen": "Scaling it up",
+        "say": "But research systems are one thing. Running neural translation for a huge global service, quickly and cheaply, was a much bigger challenge. The networks were slow and expensive to run. Google's teams spent a long time making them fast and accurate enough for real users."
+      },
+      {
+        "screen": "September 2016",
+        "say": "In September 2016, Google published a paper describing its Google Neural Machine Translation system, often called GNMT. It switched Chinese to English translation to the new system first, and reported large reductions in translation errors compared with the old phrase-based system in its tests."
+      },
+      {
+        "chapter": "November 2016",
+        "screen": "Going big",
+        "say": "Then, in November 2016, Google rolled neural translation out for many more language pairs, including translations between English and French, German, Spanish, Portuguese, Chinese, Japanese, Korean and Turkish. Those pairs covered a large share of everyday translation requests. That's when people really started to notice."
+      },
+      {
+        "screen": "People noticed",
+        "say": "Online, users shared examples of translations that suddenly read naturally. In December 2016, The New York Times Magazine published a long article about the change called The Great A.I. Awakening. It described how translations that once felt mechanical now sounded almost human."
+      },
+      {
+        "screen": "A professor's test",
+        "say": "The article described a Japanese professor who tested the new system by translating a passage from a famous English short story into Japanese and back. The result read surprisingly naturally, and he shared his amazement online. Stories like that spread quickly, because almost everyone had used the old Google Translate and knew its quirks."
+      },
+      {
+        "screen": "Custom chips",
+        "say": "Running these networks for so many users needed serious computing power. Google said it used its own Tensor Processing Units, custom AI chips, to help serve neural translation quickly. It was an early example of how AI software and AI hardware were starting to grow up together."
+      },
+      {
+        "screen": "Quiet switch",
+        "say": "For most users, there was no announcement on screen and no new button. The app looked exactly the same. The only sign was that the translations were better. That's often how AI arrives in our lives: quietly, inside tools we already use, until one day we notice they've changed."
+      },
+      {
+        "chapter": "Zero-shot",
+        "screen": "A surprising trick",
+        "say": "Google's researchers also found something surprising. In another 2016 paper, they trained a single network on many language pairs at once. It could then translate between some pairs it had never been directly trained on, like Japanese to Korean. They called this zero-shot translation."
+      },
+      {
+        "screen": "Shared meaning",
+        "say": "That hinted that the network was learning some shared internal representation of meaning across languages, not just memorising pairs. It's an idea that runs through modern AI: when you train one big model on many tasks, it can sometimes handle new tasks nobody trained it for directly."
+      },
+      {
+        "screen": "One model, many languages",
+        "say": "Using one model for many languages also helped smaller languages. A language with little data could benefit from what the model had learned from bigger ones. Over the following years, Google and others expanded neural translation to more than a hundred languages."
+      },
+      {
+        "chapter": "Not perfect",
+        "screen": "Still makes mistakes",
+        "say": "Neural translation wasn't perfect. It could produce fluent sentences that were wrong, which is harder to spot than clumsy ones. It sometimes dropped words or invented them. It reflected biases in its data, like assuming certain jobs were done by men. And it struggled with rare languages that had little training data."
+      },
+      {
+        "screen": "Gender fixes",
+        "say": "Google later worked on some of these issues. For example, it began showing both feminine and masculine translations for some gender-neutral sentences, instead of guessing one. It was a reminder that more fluent AI doesn't automatically mean fairer AI."
+      },
+      {
+        "chapter": "What came next",
+        "screen": "Transformers",
+        "say": "The story didn't stop there. In 2017, researchers at Google published Attention Is All You Need, introducing the Transformer, which we covered in episode three. It was built and first tested on translation, and it soon replaced earlier designs in translation systems and almost everything else in language AI."
+      },
+      {
+        "screen": "The road to chatbots",
+        "say": "The Transformer became the foundation of large language models like the ones behind today's chatbots. So the push to make machines translate better led, quite directly, to machines that can write, summarise and hold conversations. Translation was the training ground for modern language AI."
+      },
+      {
+        "screen": "Translation today",
+        "say": "Today, translation is everywhere: in browsers, phones, earbuds and video subtitles. Many tools can translate speech almost live. Chatbots can translate and explain tone and idioms at the same time. But for legal, medical or important documents, professional human translators remain essential."
+      },
+      {
+        "screen": "Still check it",
+        "say": "If you use translation tools, a good habit is to translate the result back into your own language to see if the meaning survived. For anything important, like a contract, medical instructions or immigration forms, use a qualified human translator. Fluent doesn't always mean correct."
+      },
+      {
+        "chapter": "Why it matters",
+        "screen": "The turning point",
+        "say": "So why was 2016 a turning point? It was one of the first times a deep learning system replaced a mature, widely used product and made it clearly better for hundreds of millions of people. It proved neural networks could handle the full messiness of human language at global scale."
+      },
+      {
+        "screen": "The lesson",
+        "say": "It also showed a pattern we've seen many times since. Decades of careful hand-built and statistical methods were overtaken by a learning system trained on lots of data with lots of computing power. That lesson shaped where AI research and investment went next."
+      },
+      {
+        "screen": "A small moment",
+        "say": "For most users, it was just a small moment: a translation that suddenly made sense. But that small moment was a signal that something big had changed in how computers handle language, and the rest of the decade proved it."
+      },
+      {
+        "screen": "Subscribe",
+        "say": "Sources are in the description. Next time on AI Turning Points: the AI that taught itself chess in hours. Subscribe so you don't miss it. Thanks for watching."
+      }
+    ]
+  },
+  {
+    "id": "tp18-alphazero",
+    "format": "landscape",
+    "pillar": "AI Turning Points",
+    "footer": "AI Turning Points · Episode 18 · Narrated with an AI voice",
+    "title": "The AI That Taught Itself Chess in Hours",
+    "thumbnail": {
+      "text": "No human games",
+      "kicker": "AI Turning Points · Episode 18",
+      "tag": "AlphaZero, 2017"
+    },
+    "description": "In December 2017, DeepMind revealed AlphaZero, an AI that was given only the rules of chess, shogi and Go, then taught itself by playing against itself, and went on to beat the strongest programs in all three. Its creative, attacking style surprised grandmasters. This is the story of AlphaGo Zero, AlphaZero, the controversy over its first results, and what learning without human examples means for AI.\n\nAI TURNING POINTS (series)\nEp 1: The Move That Broke the Best Human Player Alive\nEp 2: The 1966 Chatbot People Couldn't Stop Confiding In\nEp 3: The Paper With a Joke Title That Built Modern AI\nEp 4: How an Amateur Beat a Superhuman AI\nEp 5: The Day a Computer Beat the World Chess Champion\nEp 6: The Bedroom Experiment That Started the AI Boom\nEp 7: The Question That Started AI\nEp 8: The Research Preview That Started the AI Race\nEp 9: The 50-Year Puzzle That AlphaFold Took On\nEp 10: The Computer That Beat Jeopardy!'s Greatest Champions\nEp 11: The Million-Dollar Contest to Predict Your Movie Taste\nEp 12: The Desert Race Where Every Robot Car Failed\nEp 13: The 1958 Machine That Promised a Thinking Computer\nEp 14: The Chatbot Microsoft Shut Down in 16 Hours\nEp 15: The Summer Workshop That Named AI\nEp 16: The Phone Assistant That Put AI in Your Pocket\nEp 17: The Day Google Translate Suddenly Got Good\nEp 18: The AI That Taught Itself Chess in Hours (this video)\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- Silver et al., \"Mastering the game of Go without human knowledge\", Nature 550 (2017)\n- Silver et al., \"Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm\" (arXiv, December 2017)\n- Silver et al., \"A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play\", Science 362 (2018)\n- Kasparov, \"Chess, a Drosophila of reasoning\", Science 362 (2018)\n- Sadler and Regan, Game Changer: AlphaZero's Groundbreaking Chess Strategies and the Promise of AI (2019)\n- Schrittwieser et al., \"Mastering Atari, Go, chess and shogi by planning with a learned model\", Nature 588 (2020)\n\nSubscribe for the next AI Turning Points episode.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #AlphaZero #AIhistory",
+    "tags": [
+      "AlphaZero",
+      "AlphaGo Zero",
+      "AlphaZero vs Stockfish",
+      "DeepMind chess",
+      "self-play reinforcement learning",
+      "how AlphaZero works",
+      "AI chess history",
+      "MuZero",
+      "AI history",
+      "AI Turning Points"
+    ],
+    "segments": [
+      {
+        "chapter": "Just the rules",
+        "screen": "Blank slate",
+        "say": "Imagine giving a computer nothing but the rules of chess. No opening books. No famous games. No advice from grandmasters. Just: here's how the pieces move, now play. And within hours, it's stronger than any program humans had spent decades building. In December 2017, that's what DeepMind announced."
+      },
+      {
+        "screen": "AlphaZero",
+        "say": "The program was called AlphaZero. It taught itself chess, the Japanese game shogi, and the ancient game of Go, purely by playing against itself. And its style of play surprised experts, because it didn't play like a typical computer. It played boldly, often sacrificing material for long-term advantages."
+      },
+      {
+        "screen": "This episode",
+        "say": "In this episode of AI Turning Points, we'll look at the road from AlphaGo to AlphaZero, how learning by self-play works, what the matches showed, the arguments about how fair they were, and why learning without human examples was such a big idea."
+      },
+      {
+        "chapter": "Before AlphaZero",
+        "screen": "Hand-tuned engines",
+        "say": "Computers had already beaten the best humans at chess. In 1997, IBM's Deep Blue defeated world champion Garry Kasparov, as we covered in episode five. By 2017, free chess engines on a laptop could beat any human player. The strongest open source engine was Stockfish."
+      },
+      {
+        "screen": "How engines worked",
+        "say": "Engines like Stockfish searched through huge numbers of possible moves every second. To judge positions, they used evaluation rules developed and tuned by programmers and chess experts over many years: how much each piece is worth, how safe the king is, and much more."
+      },
+      {
+        "screen": "Brute force plus knowledge",
+        "say": "This approach was powerful but labour intensive. Every improvement meant people testing ideas, adjusting numbers, and running huge numbers of test games. Engines got stronger year after year, but they carried the fingerprints of human chess knowledge in every rule."
+      },
+      {
+        "chapter": "AlphaGo",
+        "screen": "Learning from humans",
+        "say": "Go was different. It has far more possible positions than chess, and it was much harder to write good evaluation rules. In 2016, DeepMind's AlphaGo beat Lee Sedol, one of the world's top players, as we saw in episode one. AlphaGo first learned from a large database of human expert games, then improved by playing itself."
+      },
+      {
+        "chapter": "AlphaGo Zero",
+        "screen": "Throwing away the data",
+        "say": "Then, in October 2017, DeepMind published a paper in Nature about AlphaGo Zero. This version skipped the human games entirely. It started with random play and learned only from games against itself. After a few days of training, it beat the version of AlphaGo that had defeated Lee Sedol, one hundred games to zero."
+      },
+      {
+        "screen": "Why that mattered",
+        "say": "That was a striking result. The system that learned without human examples ended up stronger than the one that started from human knowledge. Human games, it seemed, had been helpful but also limiting. Starting from scratch let the AI find its own ideas."
+      },
+      {
+        "chapter": "How self-play works",
+        "screen": "Playing itself",
+        "say": "So how does self-play learning work? AlphaZero uses a neural network that looks at a board position and outputs two things: which moves look promising, and how likely each side is to win. At first, the network knows nothing, so its guesses are random."
+      },
+      {
+        "screen": "Search plus learning",
+        "say": "When choosing a move, AlphaZero combines the network's guesses with a search that explores possible future moves, called Monte Carlo tree search. It searches far fewer positions per second than Stockfish, but focuses on the most promising ones, guided by the network."
+      },
+      {
+        "screen": "Learning from games",
+        "say": "After each game, AlphaZero learns from what happened. The network is adjusted so that its move suggestions match the moves the search preferred, and its win predictions match the actual results. Play millions of games this way, and the network gets steadily better. This is a form of reinforcement learning."
+      },
+      {
+        "screen": "Rediscovering openings",
+        "say": "As AlphaZero trained, DeepMind tracked which chess openings it chose. It rediscovered many well known human openings on its own, played them for a while, and then dropped some in favour of others. In a few hours, it retraced and reshaped ideas humans had developed over centuries."
+      },
+      {
+        "screen": "One method, three games",
+        "say": "AlphaZero's key claim was generality. The same algorithm, with the same settings, learned chess, shogi and Go. Only the rules changed. That was a big step away from programs built and tuned by experts for one game."
+      },
+      {
+        "chapter": "The results",
+        "screen": "December 2017",
+        "say": "In December 2017, DeepMind released a preprint describing AlphaZero. It reported that after a few hours of self-play training on powerful specialised hardware, AlphaZero beat Stockfish in a hundred game chess match, winning twenty eight games, drawing seventy two, and losing none. It also beat top programs in shogi and Go."
+      },
+      {
+        "screen": "Special hardware",
+        "say": "It's worth being clear about the hardware. Training used thousands of Google's specialised AI chips running in parallel, playing enormous numbers of games. So a few hours of training represented a huge amount of computation. Without that hardware, the same learning would have taken far longer."
+      },
+      {
+        "screen": "Grandmasters react",
+        "say": "Chess players were fascinated by the games. AlphaZero often gave up pawns or pieces for activity and long-term pressure, and pushed its pawns aggressively in ways engines rarely did. Many grandmasters said it played more like a creative human than a calculating machine."
+      },
+      {
+        "screen": "Long-term thinking",
+        "say": "One reason its style stood out was that AlphaZero judged positions by its learned sense of who was likely to win, not by counting material. So it was happy to be a pawn down if it believed its pieces were more active. Traditional engines, tuned to count material carefully, were often more cautious."
+      },
+      {
+        "chapter": "The controversy",
+        "screen": "Was it fair?",
+        "say": "But there was criticism too. Some experts argued the 2017 match conditions weren't fair to Stockfish. They pointed to settings like a fixed time per move, the hardware Stockfish ran on, and missing opening books. The preprint was short, and many people wanted more detail."
+      },
+      {
+        "chapter": "The full paper",
+        "screen": "Science, 2018",
+        "say": "DeepMind responded with a full peer-reviewed paper in the journal Science in December 2018. It described a longer set of matches under conditions closer to normal computer chess tournaments, including a thousand game match against Stockfish. AlphaZero won one hundred fifty five games, lost six, and the rest were draws."
+      },
+      {
+        "screen": "Kasparov's view",
+        "say": "The same issue of Science included an editorial by Garry Kasparov, the champion who had lost to Deep Blue. He praised AlphaZero's dynamic style, and wrote that he was pleased to see it play the kind of open, aggressive chess he liked to play himself."
+      },
+      {
+        "screen": "Not just chess",
+        "say": "Kasparov also made a wider point. Chess had long been used as a testing ground for AI, a bit like fruit flies in biology. He argued that what mattered now was what these new learning methods could do beyond games."
+      },
+      {
+        "chapter": "Changing chess",
+        "screen": "New ideas",
+        "say": "AlphaZero's games influenced human chess. Top players studied them for new ideas, like pushing the side pawns forward early to cramp an opponent. A 2019 book, Game Changer, by grandmaster Matthew Sadler and Natasha Regan, analysed its style in depth, with access to DeepMind's games."
+      },
+      {
+        "screen": "Engines adapt",
+        "say": "Traditional engines adapted too. Inspired by AlphaZero, an open source project called Leela Chess Zero recreated the self-play approach. And Stockfish later added a neural network to help judge positions. Today, the strongest chess engines combine fast search with learned evaluation."
+      },
+      {
+        "screen": "Training humans",
+        "say": "Today, players at every level use engines to train. They check their games, find mistakes and test ideas. The engines are now so strong that no human can compete with them, but they've become teachers and sparring partners rather than rivals."
+      },
+      {
+        "chapter": "Beyond games",
+        "screen": "MuZero",
+        "say": "DeepMind kept going. In 2019, it introduced MuZero, described in Nature in 2020. MuZero didn't even need to be told the rules. It learned a model of how the game worked while learning to play, and mastered chess, shogi, Go and many Atari video games."
+      },
+      {
+        "screen": "Real-world uses",
+        "say": "The same family of ideas, learning by trial and error with search and self-improvement, has been applied outside games, for example to video compression and to discovering faster algorithms for certain computing tasks. Self-play and reinforcement learning are also part of how some modern AI models are trained to reason."
+      },
+      {
+        "screen": "Reasoning models",
+        "say": "In fact, some of the ideas behind AlphaZero, letting a model practise, score its own attempts, and improve from the results, are now part of how AI companies train language models to reason through maths and coding problems. In that sense, the game-playing research of the 2010s helped pave the way for the chatbots of the 2020s."
+      },
+      {
+        "chapter": "The limits",
+        "screen": "Why games are easier",
+        "say": "But games are a special case. The rules are perfectly clear, the score is known, and a computer can play millions of games safely and quickly. The real world is messy. You can't run millions of trial and error experiments on a hospital, a city, or the economy. That's why self-play is so powerful in games, and harder to use elsewhere."
+      },
+      {
+        "chapter": "Why it matters",
+        "screen": "The turning point",
+        "say": "So why is AlphaZero a turning point? It showed that a general learning method, starting with no human knowledge beyond the rules, could beat systems built from decades of human expertise, in several games at once. It changed how people thought about learning machines."
+      },
+      {
+        "screen": "Learning beats rules",
+        "say": "It's another example of the pattern we've seen across this series: learning from experience, plus lots of computing power, overtaking carefully hand-crafted knowledge. AlphaZero made that idea vivid, because you could watch it play, and see something new."
+      },
+      {
+        "screen": "A new teacher",
+        "say": "And there's a hopeful side. AlphaZero didn't replace human chess. It gave players new ideas to learn from. Used well, AI can be a teacher that shows us possibilities we hadn't imagined, while people still decide what to do with them."
+      },
+      {
+        "screen": "Subscribe",
+        "say": "Sources are in the description. Subscribe for the next AI Turning Points episode, and tell me in the comments which AI moment you'd like me to cover next. Thanks for watching."
+      }
+    ]
+  }
+]

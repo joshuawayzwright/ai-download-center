@@ -1,0 +1,336 @@
+[
+  {
+    "id": "tp11-netflix-prize",
+    "format": "landscape",
+    "pillar": "AI Turning Points",
+    "footer": "AI Turning Points · Episode 11 · Narrated with an AI voice",
+    "title": "The Million-Dollar Contest to Predict Your Movie Taste",
+    "thumbnail": {
+      "text": "$1,000,000 for 10%",
+      "kicker": "AI Turning Points · Episode 11",
+      "tag": "Netflix Prize, 2006–2009"
+    },
+    "description": "In 2006, Netflix offered one million dollars to anyone who could make its movie recommendations ten percent more accurate. Thousands of teams joined in. This is the story of the Netflix Prize: the blog post that changed the race, the twenty-minute finish, the winning algorithm Netflix never fully used, and the privacy problem that ended the sequel.\n\nAI TURNING POINTS (series)\nEp 1: The Move That Broke the Best Human Player Alive\nEp 2: The 1966 Chatbot People Couldn't Stop Confiding In\nEp 3: The Paper With a Joke Title That Built Modern AI\nEp 4: How an Amateur Beat a Superhuman AI\nEp 5: The Day a Computer Beat the World Chess Champion\nEp 6: The Bedroom Experiment That Started the AI Boom\nEp 7: The Question That Started AI\nEp 8: The Research Preview That Started the AI Race\nEp 9: The 50-Year Puzzle That AlphaFold Took On\nEp 10: The Computer That Beat Jeopardy!'s Greatest Champions\nEp 11: The Million-Dollar Contest to Predict Your Movie Taste (this video)\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- Bennett and Lanning, \"The Netflix Prize\", Proceedings of KDD Cup and Workshop (2007)\n- Koren, Bell and Volinsky, \"Matrix Factorization Techniques for Recommender Systems\", IEEE Computer 42(8) (2009)\n- Simon Funk, \"Netflix Update: Try This at Home\" (blog post, December 2006)\n- Netflix Technology Blog, \"Netflix Recommendations: Beyond the 5 stars (Part 1)\" (April 2012)\n- Narayanan and Shmatikov, \"Robust De-anonymization of Large Sparse Datasets\", IEEE Symposium on Security and Privacy (2008)\n- Coverage of the September 2009 award and the March 2010 cancellation of a second contest: The New York Times, Wired, Netflix company blog\n\nSubscribe for the next AI Turning Points episode.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #Netflix #AIhistory",
+    "tags": [
+      "Netflix Prize",
+      "Netflix Prize story",
+      "BellKor's Pragmatic Chaos",
+      "recommendation algorithm",
+      "matrix factorization",
+      "Netflix recommendations",
+      "AI history",
+      "machine learning history",
+      "data privacy",
+      "AI Turning Points"
+    ],
+    "segments": [
+      {
+        "chapter": "A million-dollar offer",
+        "screen": "A million-dollar offer",
+        "say": "In October 2006, Netflix was still mostly a company that mailed DVDs in red envelopes. And it made an unusual offer to the world. One million dollars, to anyone who could make its movie recommendations ten percent more accurate."
+      },
+      {
+        "screen": "Why recommendations mattered",
+        "say": "Recommendations mattered to Netflix. If it could guess which films you'd enjoy, you'd keep renting, and keep subscribing. Netflix already had its own system for this, called Cinematch. The challenge was simple to state: beat Cinematch by ten percent."
+      },
+      {
+        "screen": "Stars out of five",
+        "say": "The prediction task was this. Customers rated movies from one to five stars. Given someone's past ratings, could you predict the rating they'd give a movie they hadn't rated yet? Get those guesses closer to the truth, and you could recommend better films."
+      },
+      {
+        "chapter": "100 million ratings",
+        "screen": "100 million ratings",
+        "say": "To make that possible, Netflix released a huge dataset. Around one hundred million ratings, from roughly four hundred and eighty thousand customers, covering nearly eighteen thousand movies. Names were removed, and customers were identified only by numbers."
+      },
+      {
+        "screen": "A secret test",
+        "say": "Netflix kept a separate set of ratings hidden. Teams submitted predictions, and a public leaderboard showed how well they did on part of that hidden set. The rest was held back to decide the final winner, so teams couldn't simply tune their answers to the leaderboard."
+      },
+      {
+        "screen": "The scoring",
+        "say": "Accuracy was measured with a score called root mean squared error. You don't need the maths. Just know that lower is better, and that a ten percent improvement over Cinematch turned out to be very, very hard."
+      },
+      {
+        "screen": "Small gain, big scale",
+        "say": "Why fight so hard over ten percent? Because a recommendation system makes millions of guesses every day. A small improvement in each guess, multiplied across millions of customers and films, could mean a lot more people finding something they actually wanted to watch."
+      },
+      {
+        "screen": "Thousands join",
+        "say": "The response was enormous. Over the next few years, tens of thousands of people registered, from university researchers to students to hobbyists working in their spare time. For the first time, a world-class machine learning problem with real data was open to almost anyone."
+      },
+      {
+        "chapter": "The blog post that changed the race",
+        "screen": "Try this at home",
+        "say": "Only a couple of months in, something happened that shaped the whole contest. A programmer writing under the name Simon Funk published a blog post called Netflix Update: Try This at Home. He described his method in detail, and shared it openly with everyone else in the race."
+      },
+      {
+        "screen": "Hidden tastes",
+        "say": "His approach was a version of what's called matrix factorisation. The idea is beautiful. Imagine every movie has a few hidden qualities, like how serious it is, how much action it has, or how arty it is. And every person has hidden preferences for those same qualities."
+      },
+      {
+        "screen": "Learned, not labelled",
+        "say": "The key is that nobody labels these qualities by hand. The algorithm discovers them, purely from the pattern of ratings. If you and I loved the same ten films, we probably share some hidden tastes. Line up a person's tastes with a movie's qualities, and you get a predicted rating."
+      },
+      {
+        "screen": "Shared openly",
+        "say": "Because Funk shared his method openly, many teams built on it. That openness became a feature of the contest. Leading teams published papers and talked on forums, even while competing for a million dollars."
+      },
+      {
+        "chapter": "Progress prizes",
+        "screen": "BellKor",
+        "say": "One of the strongest teams came from AT&T Labs, a group of researchers including Yehuda Koren, Robert Bell and Chris Volinsky, known as BellKor. In 2007, they won the first fifty-thousand-dollar progress prize, with an improvement of about eight and a half percent."
+      },
+      {
+        "screen": "Blending models",
+        "say": "Their secret wasn't one brilliant model. It was many models, blended together. A matrix factorisation model, a model that looked at similar movies, a type of neural network called a restricted Boltzmann machine, and many more. Each made different mistakes, and averaging them cancelled some of those mistakes out."
+      },
+      {
+        "screen": "The last few percent",
+        "say": "But progress slowed. The first several percent came quickly. Each extra fraction of a percent after that took months. By 2008, the leaders were above nine percent, but ten still looked out of reach."
+      },
+      {
+        "screen": "The Napoleon Dynamite problem",
+        "say": "Some films were famously hard to predict. A 2008 New York Times Magazine article described the trouble with the quirky comedy Napoleon Dynamite. People tended to either love it or hate it, and their other ratings gave surprisingly few clues about which. Films like that kept the error stubbornly high."
+      },
+      {
+        "chapter": "Rivals join forces",
+        "screen": "Rivals join forces",
+        "say": "So rivals began to team up. BellKor joined forces with BigChaos, a team from Austria. Then they added Pragmatic Theory, two engineers from Canada. Together, they called themselves BellKor's Pragmatic Chaos."
+      },
+      {
+        "screen": "Ten percent!",
+        "say": "In June 2009, nearly three years after the contest began, BellKor's Pragmatic Chaos submitted a result that beat Cinematch by just over ten percent. Under the rules, that started a final thirty-day window for anyone else to make a last attempt."
+      },
+      {
+        "screen": "The Ensemble",
+        "say": "And the rest of the field responded the same way. Many of the other leading competitors merged into one giant team, called The Ensemble. In those final weeks, they also crossed the ten percent line."
+      },
+      {
+        "chapter": "The twenty-minute finish",
+        "screen": "A dead heat",
+        "say": "When the window closed, Netflix checked the final results on the hidden test set. The two teams were tied. Their scores were the same, to the precision Netflix reported."
+      },
+      {
+        "screen": "Twenty minutes",
+        "say": "So the tie-break rule applied: the earlier submission wins. BellKor's Pragmatic Chaos had submitted its final entry about twenty minutes before The Ensemble. After nearly three years of work, the million-dollar prize was decided by twenty minutes."
+      },
+      {
+        "screen": "September 2009",
+        "say": "Netflix presented the prize to BellKor's Pragmatic Chaos in September 2009. It was a triumph for the idea of open competition. And then the story took two unexpected turns."
+      },
+      {
+        "chapter": "The algorithm Netflix didn't use",
+        "screen": "Never fully used",
+        "say": "Twist number one. In 2012, Netflix engineers explained on the company's tech blog that they never put the full winning solution into production. They had adopted two of the methods from the 2007 progress prize, which delivered most of the benefit."
+      },
+      {
+        "screen": "Not worth the effort",
+        "say": "The final winning blend combined a huge number of models. Netflix said the extra accuracy didn't seem to justify the engineering work it would take to run all of that at scale. A lesson that's still true: the most accurate model isn't always the most useful one."
+      },
+      {
+        "screen": "Streaming changed things",
+        "say": "The business had also moved on. Netflix was shifting to streaming, where it could see what you actually watched, when you stopped, and what you binged. Star ratings were becoming just one signal among many."
+      },
+      {
+        "chapter": "The privacy problem",
+        "screen": "Anonymous?",
+        "say": "Twist number two was more serious. Remember that the data was anonymised, with names removed? Two researchers at the University of Texas, Arvind Narayanan and Vitaly Shmatikov, showed that wasn't enough."
+      },
+      {
+        "screen": "Matching patterns",
+        "say": "They showed that if you know just a little about someone's movie ratings, for example from reviews they posted publicly under their own name on a site like IMDb, you can often find their matching record in the Netflix data. And from there, see everything else they rated."
+      },
+      {
+        "screen": "Sensitive tastes",
+        "say": "That matters, because movie choices can hint at private things, like political views, religion or sexuality. A list of films isn't just a list of films."
+      },
+      {
+        "screen": "The sequel cancelled",
+        "say": "Netflix had planned a second contest. But a class-action lawsuit was filed over privacy, and the US Federal Trade Commission raised concerns. In March 2010, Netflix cancelled the sequel and settled the lawsuit."
+      },
+      {
+        "chapter": "What it changed",
+        "screen": "Lasting lessons",
+        "say": "So what did the Netflix Prize change? First, it put matrix factorisation and model blending at the centre of how recommendation systems were built. Ideas from the contest shaped recommenders across the industry for years."
+      },
+      {
+        "screen": "Open competitions",
+        "say": "Second, it showed the power of a public challenge with real data and a clear score. Platforms like Kaggle, founded in 2010, went on to run thousands of competitions in a similar spirit."
+      },
+      {
+        "screen": "Privacy lesson",
+        "say": "And third, it became one of the best-known lessons in data privacy. Removing names doesn't make data anonymous. Patterns in behaviour can be just as identifying as a name. Today, that lesson matters more than ever, as AI systems are trained on huge amounts of data about people."
+      },
+      {
+        "screen": "Your next watch",
+        "say": "The next time a streaming app suggests something you end up loving, remember the thousands of people who spent three years arguing over a fraction of a star."
+      },
+      {
+        "screen": "Subscribe",
+        "say": "That's AI Turning Points. If you enjoyed it, subscribe so you don't miss the next episode."
+      }
+    ]
+  },
+  {
+    "id": "tp12-darpa-grand-challenge",
+    "format": "landscape",
+    "pillar": "AI Turning Points",
+    "footer": "AI Turning Points · Episode 12 · Narrated with an AI voice",
+    "title": "The Desert Race Where Every Robot Car Failed",
+    "thumbnail": {
+      "text": "0 finishers",
+      "kicker": "AI Turning Points · Episode 12",
+      "tag": "DARPA Grand Challenge, 2004"
+    },
+    "description": "In 2004, the US military research agency DARPA offered one million dollars to any self-driving vehicle that could cross the Mojave Desert. Not one finished. Eighteen months later, five did. This is the story of the DARPA Grand Challenges, Stanford's Stanley, Carnegie Mellon's Boss, and how a desert race led to today's robotaxis.\n\nAI TURNING POINTS (series)\nEp 1: The Move That Broke the Best Human Player Alive\nEp 2: The 1966 Chatbot People Couldn't Stop Confiding In\nEp 3: The Paper With a Joke Title That Built Modern AI\nEp 4: How an Amateur Beat a Superhuman AI\nEp 5: The Day a Computer Beat the World Chess Champion\nEp 6: The Bedroom Experiment That Started the AI Boom\nEp 7: The Question That Started AI\nEp 8: The Research Preview That Started the AI Race\nEp 9: The 50-Year Puzzle That AlphaFold Took On\nEp 10: The Computer That Beat Jeopardy!'s Greatest Champions\nEp 11: The Million-Dollar Contest to Predict Your Movie Taste\nEp 12: The Desert Race Where Every Robot Car Failed (this video)\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- DARPA, \"The Grand Challenge\" (DARPA history pages on the 2004 and 2005 Grand Challenges and the 2007 Urban Challenge)\n- Thrun et al., \"Stanley: The Robot that Won the DARPA Grand Challenge\", Journal of Field Robotics 23(9) (2006)\n- Urmson et al., \"Autonomous Driving in Urban Environments: Boss and the Urban Challenge\", Journal of Field Robotics 25(8) (2008)\n- Smithsonian National Museum of American History, Stanley collection object record\n- Waymo, company history (Google self-driving car project, 2009; Waymo, 2016)\n- Coverage of the 2004, 2005 and 2007 events: Wired, The New York Times, Popular Science\n\nSubscribe for the next AI Turning Points episode.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #SelfDrivingCars #AIhistory",
+    "tags": [
+      "DARPA Grand Challenge",
+      "DARPA Grand Challenge 2004",
+      "Stanley robot car",
+      "DARPA Urban Challenge",
+      "history of self-driving cars",
+      "Sebastian Thrun",
+      "Waymo history",
+      "autonomous vehicles",
+      "AI history",
+      "AI Turning Points"
+    ],
+    "segments": [
+      {
+        "chapter": "A race with no drivers",
+        "screen": "No drivers",
+        "say": "On a March morning in 2004, a strange collection of vehicles lined up in the Mojave Desert in California. Pickup trucks, a modified Humvee, a dune buggy, even a motorbike. None of them had anyone inside. They were about to attempt something no machine had done: drive themselves across the desert, with a million dollars waiting at the finish."
+      },
+      {
+        "screen": "Who was DARPA?",
+        "say": "The race was run by DARPA, the Defense Advanced Research Projects Agency. It's the US military research agency whose earlier projects helped lead to the internet and GPS. Its job is to fund ambitious, risky ideas."
+      },
+      {
+        "screen": "Why a race?",
+        "say": "The US Congress had set a goal: by 2015, a third of the military's ground combat vehicles should be able to operate without a driver. Progress was slow. So DARPA tried something different. Instead of funding one company, it offered a prize, and let anyone try."
+      },
+      {
+        "chapter": "2004: the first challenge",
+        "screen": "The 2004 route",
+        "say": "The first Grand Challenge set a route of about a hundred and forty miles through the desert, from Barstow, California, to Primm, on the Nevada border. Vehicles got the exact route as a list of GPS points only shortly before the start. After that, they were on their own."
+      },
+      {
+        "screen": "Fifteen starters",
+        "say": "More than a hundred teams applied. After qualifying runs, fifteen vehicles made it to the starting line. Some were built by universities, some by companies, and some by enthusiasts in their garages."
+      },
+      {
+        "screen": "Things go wrong",
+        "say": "Then the race began, and things went wrong almost immediately. One vehicle flipped over. Others got stuck, veered off course, or simply stopped, sometimes treating harmless bushes as obstacles. The desert was full of things the programmers hadn't planned for."
+      },
+      {
+        "screen": "A robot motorbike",
+        "say": "One of the boldest entries was Ghostrider, a self-driving motorbike built by a team from Berkeley that included an engineer called Anthony Levandowski. Balancing a bike with no rider is hard enough. At the start, it toppled over and was out of the race."
+      },
+      {
+        "screen": "Sandstorm",
+        "say": "The vehicle that went furthest was Sandstorm, a converted Humvee from Carnegie Mellon University's Red Team, led by roboticist William Red Whittaker. It covered about seven and a half miles before it got caught on a rocky embankment and couldn't get free."
+      },
+      {
+        "screen": "Zero finishers",
+        "say": "About seven and a half miles, out of more than a hundred and forty. Nobody finished. Nobody won the million dollars. Plenty of headlines called it a failure, and it was easy to conclude that self-driving cars were decades away."
+      },
+      {
+        "chapter": "Failure as a starting line",
+        "screen": "Try again",
+        "say": "But DARPA saw it differently. Teams had built working robots in about a year, and they'd learned exactly where they fell short. So DARPA announced a second race for the following year, and doubled the prize to two million dollars."
+      },
+      {
+        "screen": "Seeing is the hard part",
+        "say": "The biggest lesson from 2004 was about perception. Following GPS points wasn't the problem. The problem was seeing the world: telling a road from a ditch, a shadow from a rock, a bush you can drive over from a boulder you can't."
+      },
+      {
+        "chapter": "2005: Stanley",
+        "screen": "Enter Stanford",
+        "say": "One of the new teams came from Stanford University, led by Sebastian Thrun, a professor who specialised in robots and probability. They converted a Volkswagen Touareg and named it Stanley."
+      },
+      {
+        "screen": "Stanley's senses",
+        "say": "On its roof, Stanley carried five laser rangefinders that measured the shape of the ground ahead, plus a colour camera, radar, and GPS. Several computers in the back turned all of that into a picture of the road, many times a second, and decided how to steer and how fast to go."
+      },
+      {
+        "screen": "A learning car",
+        "say": "Stanley leaned heavily on machine learning. Its lasers could see the ground clearly, but only a short distance ahead. Its camera could see much further, but cameras are easy to fool. So the team had Stanley use the patches of road its lasers had confirmed were safe to teach itself what drivable road looked like in the camera image."
+      },
+      {
+        "screen": "Seeing further",
+        "say": "That let Stanley spot safe road further ahead, and drive faster with confidence. The team also trained it on recordings of humans driving, so it learned how a careful driver behaves on rough terrain. Much of its skill came from data, not just hand-written rules."
+      },
+      {
+        "screen": "October 2005",
+        "say": "The second Grand Challenge took place in October 2005, on a course of about a hundred and thirty-two miles near the California and Nevada border. Twenty-three vehicles started. This time, the route included narrow tracks, tunnels, and a winding mountain pass with steep drops."
+      },
+      {
+        "screen": "Five finish",
+        "say": "And this time, it was completely different. Five vehicles completed the course. Stanley crossed the line first, in just under seven hours. Carnegie Mellon's two vehicles, Sandstorm and H1ghlander, came second and third."
+      },
+      {
+        "screen": "Beer Bottle Pass",
+        "say": "The final stretch was the hardest: a narrow, winding mountain track called Beer Bottle Pass, with a sheer drop on one side. In 2004, a robot would almost certainly have driven off it. In 2005, the leading robots picked their way through it carefully, one bend at a time."
+      },
+      {
+        "screen": "Against the odds",
+        "say": "One of the finishers had a remarkable story. The Gray Team from Louisiana, whose vehicle was called KAT-5, had been hit by Hurricane Katrina only weeks before the race. They finished fourth anyway."
+      },
+      {
+        "screen": "Zero to five",
+        "say": "In about eighteen months, the field had gone from no finishers to five. Stanley won the two million dollars, and today it's part of the collection at the Smithsonian's National Museum of American History."
+      },
+      {
+        "chapter": "2007: into the city",
+        "screen": "The Urban Challenge",
+        "say": "But a desert isn't a city. There's no traffic, no junctions, no other drivers. So in 2007, DARPA held the Urban Challenge, at a former air force base in Victorville, California, laid out like a small town."
+      },
+      {
+        "screen": "Rules of the road",
+        "say": "This time, robot vehicles had to follow traffic rules, handle intersections, merge, park, and share the road with other robot cars and human-driven vehicles. In some ways, it was the first real test of the kind of driving we do every day."
+      },
+      {
+        "screen": "Robots in traffic",
+        "say": "It wasn't perfect. There were slow, cautious moments, and at least one low-speed collision between two robot cars. But compared with the desert in 2004, the progress was remarkable."
+      },
+      {
+        "screen": "Boss wins",
+        "say": "Carnegie Mellon's team, called Tartan Racing, won with a Chevrolet Tahoe named Boss. Stanford's new car, Junior, came second, and Virginia Tech's Odin came third. Six vehicles finished, and robot cars had completed the course without a human at the wheel."
+      },
+      {
+        "chapter": "From desert to robotaxis",
+        "screen": "Google calls",
+        "say": "The challenges ended, but the people didn't go away. In 2009, Google started a secret self-driving car project, led by Sebastian Thrun. It recruited several Grand Challenge veterans, including Chris Urmson, who had helped lead Carnegie Mellon's efforts."
+      },
+      {
+        "screen": "Waymo",
+        "say": "In 2016, that project became a separate company called Waymo. Today Waymo operates fully driverless paid rides, with no one in the driver's seat, in several US cities. Many other self-driving companies were also founded or staffed by people who'd competed in these races."
+      },
+      {
+        "screen": "Veterans everywhere",
+        "say": "Chris Urmson later left Google and co-founded another self-driving company, Aurora, in 2017. Across the industry, engineers who'd cut their teeth in the desert races went on to lead self-driving teams at car makers, start-ups and tech companies."
+      },
+      {
+        "screen": "Harder than hoped",
+        "say": "But the story also has a warning. After 2007, many people predicted that self-driving cars would be common within a few years. It took far longer. The last few percent of reliability, handling rare and strange situations safely, turned out to be the hardest part. That's a pattern we see again and again in AI."
+      },
+      {
+        "chapter": "What the race proved",
+        "screen": "Why prizes work",
+        "say": "So what did the Grand Challenges prove? First, that a clear, public goal can move a field fast. A prize let hundreds of teams try different ideas at once, and failures were shared and learned from, in public."
+      },
+      {
+        "screen": "Learning beats rules",
+        "say": "Second, it showed the growing power of machine learning. The winning car didn't just follow hand-written rules about deserts. It learned from data what a road looks like. That shift, from rules to learning, is the story of modern AI."
+      },
+      {
+        "screen": "Failure first",
+        "say": "And third, it's a reminder that a spectacular failure can be the start of something. In 2004, every robot car failed. Nobody won a cent. But that failure set the starting line for everything that came next."
+      },
+      {
+        "screen": "Subscribe",
+        "say": "That's AI Turning Points. If you enjoyed it, subscribe so you don't miss the next episode. And tell me in the comments which moment in AI history you'd like me to cover next."
+      }
+    ]
+  }
+]

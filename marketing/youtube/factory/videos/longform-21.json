@@ -1,0 +1,445 @@
+[
+  {
+    "id": "lf31-ai-for-older-adults",
+    "format": "landscape",
+    "pillar": "Practical AI",
+    "footer": "AI Field Notes · Getting started with AI · Narrated with an AI voice",
+    "title": "AI for Beginners Over 60: A Friendly Getting-Started Guide",
+    "thumbnail": {
+      "text": "AI, made simple",
+      "kicker": "A friendly guide",
+      "tag": "Start · Use · Stay safe"
+    },
+    "description": "Never used an AI chatbot, or tried once and felt lost? This friendly, plain-English guide is for older adults and anyone new to AI. It covers what an AI assistant actually is, how to start with your voice or keyboard, everyday uses like explaining letters, planning trips and exploring hobbies, how AI can help with eyesight and hearing, how to ask good questions, what it gets wrong, how to protect yourself from AI scams, and keeping your information private.\n\nCHAPTERS\n{chapters}\n\nA SIMPLE START\n1. Try one free, well-known AI assistant, from its official website or app store.\n2. Ask it something small and useful, in your own words.\n3. If the answer isn't right, tell it what you meant and ask again.\n4. Check anything important, like health, money or legal matters, with a real person.\n5. Never share passwords, bank details or your full address with a chatbot.\n6. Agree a family safe word to protect against voice-cloning scams.\n\nIMPORTANT\nAI can be wrong. It is not a doctor, lawyer or financial adviser. If you think you've been scammed, contact your bank straight away and report it to your national scam or fraud service.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #Seniors #AIforBeginners",
+    "tags": [
+      "AI for seniors",
+      "AI for beginners",
+      "how to use ChatGPT",
+      "AI for older adults",
+      "AI explained simply",
+      "AI scams seniors",
+      "voice assistant help",
+      "AI accessibility",
+      "AI tips",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "Never too late",
+        "screen": "A friendly start",
+        "say": "Maybe your grandchildren keep talking about AI. Maybe you've seen it in the news and wondered what all the fuss is about. Or maybe you tried a chatbot once, didn't know what to type, and closed it. If any of that sounds familiar, this video is for you. No jargon, no rush, and no previous experience needed. Just a cup of tea and a bit of curiosity."
+      },
+      {
+        "screen": "What you'll learn",
+        "say": "We'll cover what an AI assistant actually is, how to get started using your voice or your keyboard, some genuinely useful everyday things you can do with it, how it can help with eyesight and hearing, how to ask good questions, what it gets wrong, and, importantly, how to stay safe from scams and protect your privacy."
+      },
+      {
+        "chapter": "What it is",
+        "screen": "A clever helper",
+        "say": "So what is an AI assistant? Think of it as a very well-read helper you can talk to in ordinary language. You type or say a question, and it answers in plain sentences, like a conversation. You might have heard names like ChatGPT, Gemini, Copilot or Claude. They all work in a broadly similar way."
+      },
+      {
+        "screen": "How it works",
+        "say": "These assistants have learned from enormous amounts of writing, so they're good at explaining things, summarising, suggesting ideas and helping with words. But they're not a person, they don't know you, and, as we'll see, they can sometimes get things wrong with complete confidence. It's a tool, a very useful one, not an oracle."
+      },
+      {
+        "screen": "Not so new",
+        "say": "You may already be using AI without realising it. If you've asked a smart speaker for the weather, used voice typing on your phone, or had your email filter out spam, that's AI too. Chat assistants are just a more conversational version."
+      },
+      {
+        "chapter": "Getting started",
+        "screen": "Pick one",
+        "say": "To get started, pick one well-known assistant. Many have free versions. You can use them on a computer through a web browser, or download the official app on a phone or tablet. Only download apps from your phone's official app store, and check the name carefully, because there are copycat apps."
+      },
+      {
+        "screen": "Type or talk",
+        "say": "You don't have to type if you'd rather not. Most assistants have a microphone button, so you can simply speak your question, and many can read their answers out loud. If small text is hard to read, you can usually make it bigger in your phone or browser settings."
+      },
+      {
+        "screen": "Just ask",
+        "say": "Then just ask something, in your own words, as if you were talking to a helpful neighbour. There's no special language to learn. If the answer isn't quite what you wanted, say so. That's not what I meant. Can you make it shorter? Explain that more simply. It won't mind, and it won't get impatient."
+      },
+      {
+        "screen": "Keep the chat going",
+        "say": "You can also keep a conversation going. If it suggests a recipe, you can follow up with: what can I use instead of cream? Or: how long will it keep in the fridge? It remembers what you said earlier in the same chat, so you don't have to explain everything again."
+      },
+      {
+        "chapter": "Everyday uses",
+        "screen": "Explaining things",
+        "say": "So what's it actually good for? One of the most useful things is explaining. Confusing letter from a company? Jargon in an insurance document? A word in the newspaper you've never seen? You can ask: explain this in plain English. Just leave out personal details like account numbers before you paste anything in."
+      },
+      {
+        "screen": "Planning",
+        "say": "It's also great for planning. Ask for ideas for a day trip near where you live, a packing list for a holiday, a weekly meal plan using what's in the cupboard, or simple exercises suitable for your fitness level. Always check opening times, prices and anything health-related yourself, because it can be out of date."
+      },
+      {
+        "screen": "Writing help",
+        "say": "Struggling to start a letter, a birthday message, a complaint to a company, or a speech for a family celebration? Tell the assistant what you want to say and who it's for, and ask for a draft. Then change it so it sounds like you. Many people find that's the easiest way in."
+      },
+      {
+        "screen": "Hobbies and learning",
+        "say": "It can be a patient companion for hobbies and learning too. Ask about your family history research, the plants in your garden, the rules of a card game, or the history of a place you visited. You can even practise a new language by chatting back and forth. There's no such thing as a silly question, and nobody else will see what you ask."
+      },
+      {
+        "screen": "Technology help",
+        "say": "And here's a lovely use: it can help with technology itself. How do I make the text bigger on my phone? How do I attach a photo to an email? What does this error message mean? Describe the problem and ask for step-by-step instructions, one step at a time."
+      },
+      {
+        "screen": "Photos and memories",
+        "say": "Some assistants can look at photos too. You could take a picture of a plant and ask what it is, photograph a menu in another language and ask for a translation, or ask for ideas on how to label and organise old family photos. Check important details, as it can get these wrong."
+      },
+      {
+        "chapter": "Accessibility",
+        "screen": "Eyesight and hearing",
+        "say": "AI can also be a real help with eyesight and hearing. Many phones can now read text aloud from a photo, describe what's in a picture, or show live captions during phone and video calls. Some apps, like Be My Eyes, have added AI that describes photos in detail, for people who are blind or have low vision."
+      },
+      {
+        "screen": "Hearing",
+        "say": "If you have trouble hearing, live captions and transcription apps can turn speech into text on your screen in real time. They're not perfect, especially with background noise or strong accents, but many people find them a big help in conversations and on calls."
+      },
+      {
+        "chapter": "Good questions",
+        "screen": "Give it details",
+        "say": "A few tips make a big difference. Give it details. Instead of asking for a recipe, try: a simple dinner for two, no fish, ready in thirty minutes, using a slow cooker. The more it knows about what you need, the better the answer."
+      },
+      {
+        "screen": "One step at a time",
+        "say": "If an answer is long and confusing, ask for it in short steps, or ask for just the first step. You can also ask it to use large headings, simple words, or a numbered list. It's your helper, so you set the pace."
+      },
+      {
+        "chapter": "What it gets wrong",
+        "screen": "It can be wrong",
+        "say": "Now, an important warning. AI assistants make mistakes. They can invent facts, get dates and prices wrong, and even make up quotes or website addresses that don't exist. They say all of this in the same confident tone. So for anything important, double check with a trusted website, a professional, or a real person."
+      },
+      {
+        "screen": "Health and money",
+        "say": "That's especially true for health, money and legal matters. AI can help you understand a term or prepare questions for your doctor, which can be really useful. But it can't examine you, and it doesn't know your full situation. Decisions about your health, your savings or your legal affairs should always involve a qualified person."
+      },
+      {
+        "screen": "A good test",
+        "say": "A good habit is to ask the same question in a slightly different way, or ask: how sure are you, and where could I check this? If the answer changes a lot, or it can't point to a reliable source, treat it as a starting point, not the final word."
+      },
+      {
+        "chapter": "Scams",
+        "screen": "AI and scams",
+        "say": "Unfortunately, scammers use AI too. They can copy someone's voice from a short recording, so a call might sound just like your grandson asking for money urgently. They can also write very convincing emails and text messages, without the spelling mistakes that used to give them away."
+      },
+      {
+        "screen": "Protect yourself",
+        "say": "A few simple habits protect you. Agree a secret family safe word, and ask for it if someone calls in a panic asking for money. Hang up, and call them back on a number you already know. Be very wary of anyone rushing you, asking for secrecy, or wanting payment by gift cards, cryptocurrency or bank transfer. And it's always fine to say: I'll call you back. A real friend, relative or company will understand."
+      },
+      {
+        "chapter": "Privacy",
+        "screen": "What not to share",
+        "say": "Finally, privacy. Treat a chatbot a bit like a public noticeboard. Don't share passwords, bank or card details, your full address, or your Medicare, social security or national insurance numbers. It's fine to ask about general things, but leave out details that could identify you or your family."
+      },
+      {
+        "screen": "Ask for help",
+        "say": "If you're unsure about any of this, ask a family member, a friend, or your local library. Many libraries and community centres run free sessions on technology for beginners. Learning alongside someone else can make it much more fun, and much less daunting."
+      },
+      {
+        "chapter": "Recap",
+        "screen": "The short version",
+        "say": "So, to recap. Pick one well-known assistant, from an official app store or website. Talk or type in your own words. Use it to explain, plan, write and learn. Give it details, and ask for simpler answers when you need them. Double check anything important. Protect yourself from scams, and keep personal details private."
+      },
+      {
+        "screen": "Your turn",
+        "say": "Have you tried an AI assistant yet? What's the most useful thing it's done for you, or what would you like to try? Tell me in the comments. And if this helped, subscribe to AI Field Notes, and share it with a friend who's curious about AI. Thanks for watching."
+      }
+    ]
+  },
+  {
+    "id": "lf32-what-happens-when-you-send-a-prompt",
+    "format": "landscape",
+    "pillar": "AI Explained",
+    "footer": "AI Field Notes · Inside a chatbot reply · Narrated with an AI voice",
+    "title": "What Happens in the Seconds After You Press Send to a Chatbot",
+    "thumbnail": {
+      "text": "You pressed send.",
+      "kicker": "AI explained",
+      "tag": "Tokens · GPUs · Streaming"
+    },
+    "description": "You type a question into a chatbot, press send, and a few seconds later an answer starts appearing. This plain-English explainer follows your message on its whole journey: across the internet to a data centre, the hidden instructions added to it, how it's broken into tokens, safety checks, how a language model on powerful chips predicts the reply one token at a time, how it picks each word, how tools like web search fit in, how the answer streams back to your screen, and what happens to your conversation afterwards.\n\nCHAPTERS\n{chapters}\n\nIMPORTANT\nEvery AI service works a little differently, and companies don't publish every detail. This video explains the general process that most large language model chatbots follow.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #LLM #AIexplained",
+    "tags": [
+      "how chatbots work",
+      "what happens when you use ChatGPT",
+      "how LLMs work",
+      "tokens explained",
+      "AI inference explained",
+      "system prompt",
+      "how AI generates text",
+      "AI data centres",
+      "AI explained",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "You pressed send",
+        "screen": "A few seconds",
+        "say": "You type a question into a chatbot. Maybe: what should I cook with chicken, rice and spinach? You press send. A second or two later, words start appearing on your screen, as if someone on the other end were typing. It feels instant and simple. But in those few seconds, your message goes on a remarkable journey."
+      },
+      {
+        "screen": "This video",
+        "say": "In this video, we'll follow that journey step by step: across the internet to a data centre, the hidden instructions added to your message, how it's chopped into pieces called tokens, safety checks, how the model predicts its reply on powerful chips, how it picks each word, how tools fit in, how the answer streams back, and what happens to your conversation afterwards."
+      },
+      {
+        "chapter": "Leaving your device",
+        "screen": "Across the internet",
+        "say": "First, unless you're running a model on your own computer, your message leaves your device. The app packages your text, along with some information like which conversation it belongs to, and sends it over an encrypted internet connection to the company's servers. Those servers are usually in large data centres, which may be in a different country from you."
+      },
+      {
+        "screen": "Who's asking",
+        "say": "When it arrives, the service checks who you are, whether you're signed in, which plan you're on, and whether you've reached any usage limits. Then it routes your request to a machine that can run the model, often choosing one that isn't too busy at that moment."
+      },
+      {
+        "screen": "Picking a model",
+        "say": "Many services offer more than one model. Some route simple questions to a smaller, faster model and harder ones to a bigger model. If you've chosen a specific model from a menu, your request goes to that one. Either way, the choice affects how fast and how good the answer is."
+      },
+      {
+        "chapter": "Hidden instructions",
+        "screen": "The system prompt",
+        "say": "Before the model sees your question, the service usually adds text you never see. This is called a system prompt. It might say which assistant the model is, today's date, how to format answers, and rules it should follow. Businesses that build on these models add their own instructions too, like: only answer questions about our products."
+      },
+      {
+        "screen": "The conversation so far",
+        "say": "The model also needs the conversation so far. Language models don't remember anything between requests on their own. So each time you send a message, the service sends the earlier messages back in as well, along with any saved memories or uploaded documents. All of that has to fit inside the model's context window, a limit on how much text it can consider at once."
+      },
+      {
+        "chapter": "Tokens",
+        "screen": "Chopped into pieces",
+        "say": "Next, all that text is broken into tokens. A token is often a whole common word, part of a longer word, a space, or a punctuation mark. The word chicken might be one token, while an unusual word could be split into three or four. Each token is then turned into a number from the model's vocabulary."
+      },
+      {
+        "screen": "Why tokens matter",
+        "say": "Tokens are how AI companies measure almost everything: how much text fits in the context window, how fast a model runs, and, for developers, how much they pay. It's also why chatbots sometimes struggle with tasks like counting letters in a word. They see tokens, not individual letters."
+      },
+      {
+        "chapter": "Safety checks",
+        "screen": "Before and after",
+        "say": "Many services also run safety checks. Separate, smaller systems may scan your message for things like requests for dangerous instructions or attempts to trick the model, sometimes called prompt injection. The main model has also been trained to decline certain requests. Similar checks may run again on the answer before you see it."
+      },
+      {
+        "chapter": "Inside the model",
+        "screen": "On powerful chips",
+        "say": "Now the main event. The model itself is a huge neural network, a set of mathematical layers containing billions of numbers called parameters, learned during training. It runs on powerful chips, usually graphics processors or specialised AI chips, often several working together because the model is too big for one."
+      },
+      {
+        "screen": "Reading everything at once",
+        "say": "First, the model processes all the tokens in your prompt together. Each token becomes a long list of numbers, and as these pass through the layers, a mechanism called attention lets every token take account of the others. Gradually, the numbers come to represent not just individual words, but what the whole message is about."
+      },
+      {
+        "screen": "Predicting the next token",
+        "say": "Then the model does the one thing it was trained to do: predict the next token. It produces a score for every token in its vocabulary, tens of thousands of options, saying how likely each one is to come next. For a recipe question, tokens like Here or Try might score highly. Something random would score very low."
+      },
+      {
+        "screen": "What it learned",
+        "say": "Those scores come from patterns learned during training, when the model read enormous amounts of text and was adjusted, billions of times, to get better at predicting the next token. It isn't looking up an answer. It's producing the kind of text that usually follows text like yours."
+      },
+      {
+        "chapter": "Picking a word",
+        "screen": "Choosing",
+        "say": "The service then picks one token, usually not always the single most likely, but chosen with a little randomness. Settings like temperature and top-p control how adventurous that choice is. More randomness gives more varied, creative answers. Less gives more predictable ones. That's why the same question can get slightly different answers each time."
+      },
+      {
+        "screen": "Again and again",
+        "say": "Then the chosen token is added to the end of the text, and the whole process repeats, to predict the next token, and the next. A typical answer might be hundreds of tokens long. The model doesn't plan the full answer in advance in a simple way. It builds it one piece at a time, with each choice shaping what comes after."
+      },
+      {
+        "screen": "Speed tricks",
+        "say": "Doing this efficiently is a big engineering challenge. Services store intermediate results so they don't have to recompute everything for each new token, and they process many people's requests together on the same chips. Even so, bigger models and longer answers take more time and energy."
+      },
+      {
+        "screen": "Thinking first",
+        "say": "Some newer models, often called reasoning models, are trained to work through a problem step by step before giving their final answer. They generate extra tokens of reasoning first, which you may see summarised or not at all. That can improve answers to harder questions, at the cost of taking longer."
+      },
+      {
+        "chapter": "Using tools",
+        "screen": "Search and more",
+        "say": "Sometimes the model can't answer well from what it learned in training, especially for recent events. If the service gives it tools, the model can output a special request instead of a normal answer, like: search the web for this. The service runs the search, passes the results back in, and the model continues, ideally citing its sources."
+      },
+      {
+        "screen": "Other tools",
+        "say": "Other tools work the same way: a calculator, a code runner, your calendar or files, if you've connected them. The model asks, the system acts, and the result comes back as more text for the model to read. This is the basic idea behind AI agents."
+      },
+      {
+        "chapter": "Back to you",
+        "screen": "Streaming",
+        "say": "As each token is generated, the service sends it back over the internet to your device, which turns the numbers back into text and shows it on screen. That's called streaming, and it's why answers appear a few words at a time rather than all at once. When the model produces a special end token, or hits a length limit, the answer stops."
+      },
+      {
+        "screen": "Formatting",
+        "say": "The text you see may also be formatted on the way. Models often write in a simple markup that your app turns into headings, bold text, bullet points and tables. That's why answers can appear neatly laid out, even though the model only ever produced a stream of tokens."
+      },
+      {
+        "chapter": "Afterwards",
+        "screen": "Your conversation",
+        "say": "So what happens to your conversation afterwards? It depends on the service and your settings. Many save your chats so you can come back to them. Some may use conversations to improve future models unless you opt out. Business and education versions often have stricter rules. It's worth checking the privacy settings of the tools you use."
+      },
+      {
+        "screen": "The cost",
+        "say": "Every reply uses electricity, computing time, and cooling in a data centre somewhere. A single answer uses a small amount, but billions of them add up. That's one reason AI companies are building huge new data centres, and why efficiency, making models faster and smaller without losing quality, is such a big focus."
+      },
+      {
+        "chapter": "The journey",
+        "screen": "Putting it together",
+        "say": "So here's the whole journey. Your message travels to a data centre. Hidden instructions and the conversation so far are added. Everything is chopped into tokens and checked. A huge neural network reads it all, then predicts a reply one token at a time, with a little randomness, using tools if it needs to. The answer streams back to you, and your conversation may be saved. All in a few seconds."
+      },
+      {
+        "screen": "Why it matters",
+        "say": "Knowing this helps explain a lot of AI's quirks: why it forgets things that have scrolled out of its context window, why it can be confidently wrong, why answers vary, and why it struggles with letters and some kinds of maths. It isn't looking things up in a giant database. It's predicting text, very, very well, one token at a time."
+      },
+      {
+        "screen": "Your turn",
+        "say": "What surprised you most about this journey? Tell me in the comments. And if this helped, subscribe to AI Field Notes for more plain-English explainers about how AI really works. Thanks for watching."
+      }
+    ]
+  },
+  {
+    "id": "lf33-how-robots-are-learning",
+    "format": "landscape",
+    "pillar": "AI Explained",
+    "footer": "AI Field Notes · How robots learn · Narrated with an AI voice",
+    "title": "Why Robots Are Suddenly Getting Smarter",
+    "thumbnail": {
+      "text": "Robots are learning",
+      "kicker": "AI explained",
+      "tag": "Hands · Brains · Limits"
+    },
+    "description": "Humanoid robots doing chores, warehouse robots picking orders, robot arms that follow spoken instructions: robotics is having a moment. This plain-English explainer covers why robots have been so hard to build, why easy things for people are hard for machines, how robots traditionally worked, how AI is changing robot learning through simulation, demonstrations and large AI models, where robots are actually used today, why humanoids are getting so much attention, and the big challenges that remain.\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- Moravec, \"Mind Children: The Future of Robot and Human Intelligence\" (1988)\n- Google DeepMind, \"RT-2: New model translates vision and language into action\" (July 2023)\n- Amazon, announcement of its acquisition of Kiva Systems (March 2012)\n- International Federation of Robotics, World Robotics reports\n\nIMPORTANT\nMany robot demonstrations are carefully prepared, sped up, or partly controlled by people. Look for details about how a demo was made before judging what a robot can do on its own.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #Robotics #AIexplained",
+    "tags": [
+      "how robots learn",
+      "AI robots explained",
+      "humanoid robots",
+      "robot learning",
+      "Moravec's paradox",
+      "robotics and AI",
+      "warehouse robots",
+      "robot foundation models",
+      "AI explained",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "The robot moment",
+        "screen": "Robots everywhere",
+        "say": "Scroll through tech news and you'll see robots everywhere. Humanoids folding laundry. Robot dogs climbing stairs. Robot arms sorting parcels at astonishing speed. Companies are raising enormous amounts of money to build robots that could one day work in factories, warehouses, and even our homes. So what's changed? Why now? And how much of it is real?"
+      },
+      {
+        "screen": "This video",
+        "say": "In this video, we'll look at why robots have been so hard to build, why easy things for people are hard for machines, how robots traditionally worked, how AI is changing the way they learn, where robots are actually used today, why humanoids are getting so much attention, and the challenges that still stand in the way."
+      },
+      {
+        "chapter": "Why robots are hard",
+        "screen": "The real world is messy",
+        "say": "Chatbots live in a world of text. Robots live in the physical world, which is messy, unpredictable, and unforgiving. Objects come in endless shapes, weights and textures. Lighting changes. Things slip, roll and break. A robot has to see, decide, and move, all in real time, and a mistake can damage something or hurt someone. There's no undo button in the real world."
+      },
+      {
+        "screen": "Moravec's paradox",
+        "say": "There's a famous idea about this called Moravec's paradox, after the roboticist Hans Moravec. It says that the things humans find hard, like chess or complex maths, are often relatively easy for computers. But the things we find effortless, like walking across a cluttered room or picking up an egg, are incredibly hard for machines."
+      },
+      {
+        "screen": "Why that is",
+        "say": "The reason is that evolution spent hundreds of millions of years refining our senses and movement. We do these things without thinking, so we don't notice how complex they are. A simple act like grabbing a mug involves seeing it, judging its distance, shaping your hand, and adjusting your grip as you feel its weight."
+      },
+      {
+        "screen": "Common sense",
+        "say": "Robots also lack common sense about the physical world. A person knows that a glass full of water should be carried upright, that a sleeping cat might move, and that a towel can be folded but a plate can't. Teaching a machine all of those everyday facts is a huge challenge."
+      },
+      {
+        "chapter": "How robots worked",
+        "screen": "Programmed step by step",
+        "say": "For decades, most robots were programmed by hand. In a car factory, a robot arm repeats the same precise movements thousands of times a day, welding or painting in exactly the same spot. That works brilliantly when everything is in the same place every time. But move a part slightly, and a traditional robot might miss it completely."
+      },
+      {
+        "screen": "Fenced off",
+        "say": "That's why many industrial robots work inside safety cages, away from people, in carefully controlled environments. They're strong, fast and precise, but not flexible. Teaching them a new task often meant weeks of reprogramming by specialists, which only made sense for very big production runs."
+      },
+      {
+        "screen": "Early mobile robots",
+        "say": "Robots that moved around on their own came later, and slowly. Early research robots in the 1960s and 70s could take hours to plan a route across a simple room. Over the decades, better sensors like lasers and cameras, and better mapping software, made robots like today's robot vacuums possible."
+      },
+      {
+        "chapter": "Enter AI",
+        "screen": "Learning instead of programming",
+        "say": "AI is changing this by letting robots learn from data, instead of following only hand-written instructions. The same deep learning that improved image recognition in the 2010s helped robots see objects better. Now, researchers are working on teaching robots how to move and act through learning too."
+      },
+      {
+        "screen": "Learning in simulation",
+        "say": "One approach is simulation. Researchers build a virtual world with realistic physics, and let a virtual robot practise millions of times, much faster than real time, using reinforcement learning, trial and error with rewards. The skills are then transferred to a real robot. This has worked well for things like walking and balancing."
+      },
+      {
+        "screen": "The reality gap",
+        "say": "But simulations are never perfect. Real floors are slippery in ways a simulation might not capture, and real objects bend and squash. That difference is called the reality gap. Researchers deal with it by randomly varying the simulation, things like friction and lighting, so the robot learns to cope with surprises."
+      },
+      {
+        "screen": "Learning from people",
+        "say": "Another approach is learning from demonstrations. A person guides the robot through a task, sometimes by physically moving its arm, sometimes by controlling it remotely with a headset and hand controllers. The robot records what it sees and how it moves, and learns to imitate. Collecting enough of this data is slow and expensive, which is a big bottleneck."
+      },
+      {
+        "screen": "Watching videos",
+        "say": "Some researchers are also trying to teach robots from ordinary videos of people doing tasks, like cooking or tidying up. There's a huge amount of that online. The challenge is that a video shows what happened, but not the forces and movements a robot needs to copy it."
+      },
+      {
+        "chapter": "Robot foundation models",
+        "screen": "Big models for robots",
+        "say": "The newest idea borrows from chatbots. Large AI models trained on huge amounts of internet text and images already know a lot about the world: what a banana looks like, that cups hold liquid, that you shouldn't put a phone in a sink. Could that knowledge help robots?"
+      },
+      {
+        "screen": "Vision, language, action",
+        "say": "In 2023, Google DeepMind described RT-2, a model that combined vision and language understanding with robot actions. Given an instruction like pick up the extinct animal, it could pick up a toy dinosaur, even though it hadn't been specifically trained on that exact request. Models like this are often called vision-language-action models."
+      },
+      {
+        "screen": "Generalising",
+        "say": "The big hope is generalisation: robots that can handle new objects, new places and new instructions without being retrained for each one. Many companies and research labs are now racing to build these robot foundation models, collecting data from many different robots to train them."
+      },
+      {
+        "screen": "Thinking and acting",
+        "say": "Some systems split the job in two. A large language model plans the steps, like: open the drawer, find the spoon, put it on the table. Then a separate, faster controller turns each step into precise movements. That combination of slow thinking and fast reflexes is a little like how people work."
+      },
+      {
+        "chapter": "Where robots work today",
+        "screen": "Warehouses and factories",
+        "say": "So where are robots actually working today? Warehouses are a big one. Amazon bought the robotics company Kiva Systems in 2012, and now uses large numbers of mobile robots that carry shelves of goods to human workers. Robot arms increasingly help pick and sort items, though handling every kind of product reliably is still hard."
+      },
+      {
+        "screen": "Other places",
+        "say": "Robots also work in farming, inspecting crops or milking cows. In hospitals, surgical robots help surgeons perform precise operations, though a human surgeon controls them. In homes, robot vacuums and lawnmowers are the most common robots most people own. And delivery robots trundle along footpaths in some cities and university campuses."
+      },
+      {
+        "chapter": "Humanoids",
+        "screen": "Why human-shaped?",
+        "say": "Then there are humanoid robots, built roughly in human shape. Several companies are developing them, and some have run trials in factories and warehouses. The argument for humanoids is that our world is built for human bodies: stairs, door handles, tools and shelves. A robot shaped like us could, in theory, work anywhere we do."
+      },
+      {
+        "screen": "The doubts",
+        "say": "Critics point out that human shape is complicated, expensive, and not always the best design. Wheels are more stable than legs, and two arms may not beat a specialised machine. Many humanoid demos are also carefully staged, sped up, or partly controlled by a person behind the scenes. It's worth checking how a demo was made before judging it."
+      },
+      {
+        "chapter": "The challenges",
+        "screen": "Hands, safety and cost",
+        "say": "Big challenges remain. Hands are one of the hardest problems. Human hands have remarkable touch and dexterity, and robot hands are still far behind. Batteries limit how long robots can work. Costs are high. And reliability matters enormously: a robot that succeeds most of the time may still not be good enough for a real job."
+      },
+      {
+        "screen": "Safety",
+        "say": "Safety is the biggest concern of all, especially for robots meant to work in homes. A chatbot that makes a mistake gives a wrong answer. A heavy robot that makes a mistake can hurt someone. Robots working near people need careful design, testing and standards, and that takes time."
+      },
+      {
+        "screen": "Jobs",
+        "say": "And as with all AI, there are questions about jobs. Robots may take on dangerous, dirty or repetitive work, which could be good for workers' safety. But they could also replace some roles, and the benefits won't automatically be shared fairly. These are decisions for people, businesses and governments, not just engineers."
+      },
+      {
+        "screen": "What to watch",
+        "say": "If you want to judge robot news for yourself, ask a few questions. Was the robot acting on its own, or controlled by a person? Was the video sped up? How many attempts did it take? And has it worked outside a lab, in a real home or workplace, for weeks at a time?"
+      },
+      {
+        "chapter": "The big idea",
+        "screen": "From programmed to learned",
+        "say": "Here's the big idea. Robots are shifting from being programmed step by step to learning from simulation, demonstrations and large AI models that already understand a lot about the world. That's making them more flexible. But the physical world is still much harder than text, so expect impressive progress, and plenty of hype, along the way."
+      },
+      {
+        "screen": "Your turn",
+        "say": "Would you want a robot helper in your home? What's the first chore you'd give it? Tell me in the comments. And if this helped, subscribe to AI Field Notes for more plain-English explainers. Thanks for watching."
+      }
+    ]
+  }
+]

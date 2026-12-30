@@ -1,0 +1,402 @@
+[
+  {
+    "id": "097-what-is-overfitting",
+    "pillar": "AI Explained",
+    "title": "Why AI can ace the test and fail in real life: overfitting #Shorts",
+    "description": "Overfitting is when an AI model learns its training examples too closely and then does badly on anything new. What it is, how builders catch it, and why a high score only counts on unseen data. Narrated with an AI voice.\n\n#AI #MachineLearning #AIexplained #Shorts",
+    "tags": [
+      "what is overfitting",
+      "overfitting explained",
+      "overfitting machine learning",
+      "training vs test data",
+      "machine learning basics",
+      "AI explained"
+    ],
+    "segments": [
+      {
+        "screen": "Ace the test, fail for real",
+        "say": "Imagine a student who memorises last year's exam answers. They'd ace that exact exam, and flunk a new one. AI can do the same thing. It's called overfitting."
+      },
+      {
+        "screen": "What overfitting is",
+        "say": "Overfitting is when a model learns its training examples too closely, including the noise and odd quirks, instead of the general pattern underneath."
+      },
+      {
+        "screen": "Great on old data",
+        "say": "The result? It scores brilliantly on data it has already seen, and badly on data it hasn't."
+      },
+      {
+        "screen": "How builders catch it",
+        "say": "To catch it, builders hold back some data the model never trains on, and test on that. If training scores keep rising while test scores fall, that's overfitting."
+      },
+      {
+        "screen": "The usual fixes",
+        "say": "Common fixes include more varied data, simpler models, and stopping training earlier."
+      },
+      {
+        "screen": "Unseen data counts",
+        "say": "So a high score only means something if it's on data the model hasn't seen before. Follow for more AI explained simply."
+      }
+    ]
+  },
+  {
+    "id": "098-what-is-attention-in-ai",
+    "pillar": "AI Explained",
+    "title": "What is attention in AI? How chatbots work out what words mean #Shorts",
+    "description": "Attention is the technique that lets AI models weigh which words in a sentence matter to each other. It's the core of the transformer, the T in GPT. Here's the idea in under a minute. Narrated with an AI voice.\n\n#AI #Transformers #LLM #Shorts",
+    "tags": [
+      "attention mechanism",
+      "what is attention in AI",
+      "transformer explained",
+      "attention is all you need",
+      "how LLMs work",
+      "what does GPT stand for"
+    ],
+    "segments": [
+      {
+        "screen": "What does it mean?",
+        "say": "Take this sentence: the trophy didn't fit in the suitcase because it was too big. What does it refer to? You know it's the trophy. AI needs a way to work that out."
+      },
+      {
+        "screen": "Meet attention",
+        "say": "That's the job of a technique called attention. For each word, the model scores how relevant every other word is to it."
+      },
+      {
+        "screen": "Weighing the context",
+        "say": "Words with high scores get more say in what that word means here. That's how it can be pulled toward trophy, not suitcase."
+      },
+      {
+        "screen": "The transformer, 2017",
+        "say": "In 2017, a Google paper called Attention Is All You Need built a whole model design around this idea. It's called the transformer."
+      },
+      {
+        "screen": "The T in GPT",
+        "say": "Transformers now power most large language models. In fact, the T in GPT stands for transformer."
+      },
+      {
+        "screen": "Follow for more",
+        "say": "So when a chatbot keeps track of what you mean, attention is doing a lot of the work. Follow for more AI explained."
+      }
+    ]
+  },
+  {
+    "id": "099-what-is-reinforcement-learning",
+    "pillar": "AI Explained",
+    "title": "What is reinforcement learning? AI that learns by reward #Shorts",
+    "description": "Reinforcement learning is how AI learns by trial and error, chasing a reward. It helped AlphaGo beat Lee Sedol in 2016 and is used to fine-tune chatbots. Plus the catch: it learns exactly what you reward. Narrated with an AI voice.\n\n#AI #ReinforcementLearning #AIexplained #Shorts",
+    "tags": [
+      "what is reinforcement learning",
+      "reinforcement learning explained",
+      "AlphaGo",
+      "RLHF",
+      "reward hacking",
+      "machine learning basics"
+    ],
+    "segments": [
+      {
+        "screen": "Learning by reward",
+        "say": "How do you teach a computer to play a game nobody explained to it? Let it try things, and reward it when things go well. That's reinforcement learning."
+      },
+      {
+        "screen": "Agent, action, reward",
+        "say": "There's an agent, like a game player. It takes actions, and gets a reward signal, like points, when it does well."
+      },
+      {
+        "screen": "Trial and error",
+        "say": "At first its moves are close to random. Over millions of tries, it learns which actions tend to lead to more reward."
+      },
+      {
+        "screen": "AlphaGo, 2016",
+        "say": "DeepMind used reinforcement learning, along with other techniques, in AlphaGo, which beat Go champion Lee Sedol in 2016."
+      },
+      {
+        "screen": "Chatbots too",
+        "say": "A version of it is also used to fine-tune chatbots, where the reward comes from human feedback. That's called RLHF."
+      },
+      {
+        "screen": "Careful what you reward",
+        "say": "The catch: it learns exactly what you reward, so a badly designed reward can teach strange shortcuts. Follow for more AI explained."
+      }
+    ]
+  },
+  {
+    "id": "100-what-is-mcp",
+    "pillar": "AI Explained",
+    "title": "What is MCP? How AI assistants connect to your apps #Shorts",
+    "description": "MCP, the Model Context Protocol, is an open standard that Anthropic released in November 2024 for connecting AI apps to tools and data. What it does, why it's like a universal plug, and one safety tip. Narrated with an AI voice.\n\n#AI #MCP #AIagents #Shorts",
+    "tags": [
+      "what is MCP",
+      "Model Context Protocol",
+      "MCP explained",
+      "MCP server",
+      "AI agents tools",
+      "connect AI to apps"
+    ],
+    "segments": [
+      {
+        "screen": "AI, meet your apps",
+        "say": "Chatbots are clever, but on their own they can't see your calendar, your files or your company's tools. MCP is one way to connect them."
+      },
+      {
+        "screen": "Model Context Protocol",
+        "say": "MCP stands for Model Context Protocol. Anthropic, the company behind Claude, released it as an open standard in November 2024."
+      },
+      {
+        "screen": "A universal plug",
+        "say": "Think of it as a universal plug. A tool builds one MCP server, and any AI app that supports MCP can connect to it."
+      },
+      {
+        "screen": "Tools and data",
+        "say": "A server can offer actions the AI can call, like search tickets or create an event, plus data for it to read."
+      },
+      {
+        "screen": "Widely adopted",
+        "say": "Since then, other big AI companies, including OpenAI and Google, have announced support for it."
+      },
+      {
+        "screen": "Connect with care",
+        "say": "One tip: only connect servers you trust, because they can act with your accounts. Follow for more AI explained."
+      }
+    ]
+  },
+  {
+    "id": "101-ai-benchmarks-explained",
+    "pillar": "AI Explained",
+    "title": "AI benchmark scores: what they measure and why they mislead #Shorts",
+    "description": "Every AI model launch comes with benchmark charts. What a benchmark is, plus three reasons scores can mislead: contamination, saturation, and tests that aren't your task. Narrated with an AI voice.\n\n#AI #LLM #AIexplained #Shorts",
+    "tags": [
+      "AI benchmarks explained",
+      "what is an AI benchmark",
+      "benchmark contamination",
+      "compare AI models",
+      "LLM leaderboard",
+      "AI explained"
+    ],
+    "segments": [
+      {
+        "screen": "Top score!",
+        "say": "Every new AI model launch comes with a chart of benchmark scores. But what are those numbers actually measuring?"
+      },
+      {
+        "screen": "A standard test",
+        "say": "A benchmark is a fixed set of test questions, like maths problems or coding tasks, so different models can sit the same exam."
+      },
+      {
+        "screen": "1. Leaked answers",
+        "say": "Problem one: contamination. If the test questions ended up in the training data, the model may have already seen the answers."
+      },
+      {
+        "screen": "2. Maxed-out tests",
+        "say": "Problem two: saturation. When top models all score close to a hundred percent, the test stops telling them apart."
+      },
+      {
+        "screen": "3. Not your task",
+        "say": "Problem three: a benchmark isn't your job. A model that wins at competition maths may not be the best at your emails."
+      },
+      {
+        "screen": "Test it yourself",
+        "say": "So treat scores as a hint, then try a few models on your own real tasks. Follow for more AI explained."
+      }
+    ]
+  },
+  {
+    "id": "102-how-phones-read-text-in-photos",
+    "pillar": "AI in Everyday Life",
+    "title": "How your phone reads text in photos #Shorts",
+    "description": "Copying text out of a photo uses optical character recognition, or OCR. How it finds and reads the text, where it still slips up, and why you should double-check numbers. Narrated with an AI voice.\n\n#AI #OCR #EverydayAI #Shorts",
+    "tags": [
+      "how OCR works",
+      "optical character recognition",
+      "copy text from photo",
+      "Google Lens",
+      "Live Text",
+      "everyday AI"
+    ],
+    "segments": [
+      {
+        "screen": "Text from a photo",
+        "say": "Point your phone at a sign or a receipt, and features like Google Lens or Apple's Live Text let you copy the words right out of the picture. How?"
+      },
+      {
+        "screen": "It's called OCR",
+        "say": "It's called optical character recognition, or OCR. The idea is decades old, but AI has made it far more accurate."
+      },
+      {
+        "screen": "1. Find the text",
+        "say": "First, the software finds where the text is in the image, and separates it from the background."
+      },
+      {
+        "screen": "2. Read the shapes",
+        "say": "Then a neural network turns those shapes into characters, often reading whole words or lines at once and using context to pick the likeliest letters."
+      },
+      {
+        "screen": "Where it slips",
+        "say": "It can still slip on messy handwriting, glare or curved pages, and mix up look-alikes like the letter O and zero."
+      },
+      {
+        "screen": "Check the numbers",
+        "say": "So when you copy a phone number or an amount, check it. Follow for more everyday AI."
+      }
+    ]
+  },
+  {
+    "id": "103-how-ai-photo-erasers-work",
+    "pillar": "AI in Everyday Life",
+    "title": "How AI photo erasers fill in the gap #Shorts",
+    "description": "Tap to remove a person from a photo and the background appears behind them. That's inpainting, and the new pixels are a guess, not a recovery. Here's how it works. Narrated with an AI voice.\n\n#AI #PhotoEditing #EverydayAI #Shorts",
+    "tags": [
+      "how AI photo eraser works",
+      "inpainting explained",
+      "Magic Eraser",
+      "remove object from photo",
+      "generative fill",
+      "everyday AI"
+    ],
+    "segments": [
+      {
+        "screen": "Gone in one tap",
+        "say": "Tap a stranger in your holiday photo with a tool like Google's Magic Eraser or Apple's Clean Up, and they vanish. So where does the background behind them come from?"
+      },
+      {
+        "screen": "It's a guess",
+        "say": "The honest answer: it's a guess. The technique is called inpainting."
+      },
+      {
+        "screen": "Mark and remove",
+        "say": "You mark the area to remove. The software deletes those pixels, leaving a hole."
+      },
+      {
+        "screen": "Fill from context",
+        "say": "Then an AI model, trained on huge numbers of images, paints in what would most likely be there, matching the colours, light and patterns around the hole."
+      },
+      {
+        "screen": "Invented, not recovered",
+        "say": "So the new pixels are invented, not recovered. Nobody can know what was really behind that person."
+      },
+      {
+        "screen": "Not a record",
+        "say": "That's fine for holiday snaps. But it's why an edited photo can't be treated as a record of what happened. Follow for more everyday AI."
+      }
+    ]
+  },
+  {
+    "id": "104-what-is-an-ai-watermark",
+    "pillar": "AI Safety",
+    "title": "What is an invisible AI watermark? #Shorts",
+    "description": "Some AI-generated content now carries a watermark you can't see, like Google DeepMind's SynthID. How it differs from Content Credentials, and why a missing watermark doesn't prove something is real. Narrated with an AI voice.\n\n#AI #AIwatermark #Deepfakes #Shorts",
+    "tags": [
+      "AI watermark",
+      "invisible watermark",
+      "SynthID",
+      "how to tell if AI generated",
+      "Content Credentials",
+      "AI safety"
+    ],
+    "segments": [
+      {
+        "screen": "A hidden label",
+        "say": "Some AI-generated images, audio and text now carry a label you can't see. It's called an invisible watermark."
+      },
+      {
+        "screen": "Woven into the content",
+        "say": "Instead of a visible logo, a subtle pattern is woven into the content itself. People can't notice it, but detection software can."
+      },
+      {
+        "screen": "Example: SynthID",
+        "say": "One example is SynthID, from Google DeepMind, which Google uses to watermark content made by its AI tools."
+      },
+      {
+        "screen": "Not just metadata",
+        "say": "That's different from labels stored in a file's metadata, like Content Credentials, which can be lost when a file is re-saved or screenshotted. A watermark lives in the pixels or the sound."
+      },
+      {
+        "screen": "Not foolproof",
+        "say": "But no watermark is perfect. Heavy edits can weaken it. And a missing watermark doesn't prove something is real, because many tools don't add one."
+      },
+      {
+        "screen": "One clue of many",
+        "say": "So treat it as one clue, alongside checking the source. Follow for more on staying safe with AI."
+      }
+    ]
+  },
+  {
+    "id": "105-what-is-moravecs-paradox",
+    "pillar": "AI History",
+    "title": "Why AI can win at chess but can't fold laundry: Moravec's paradox #Shorts",
+    "description": "Moravec's paradox: what's hard for humans, like chess, can be easy for computers, while what's easy for a toddler, like walking and grabbing things, is very hard. Where the idea came from and why it's still true. Narrated with an AI voice.\n\n#AI #Robotics #AIhistory #Shorts",
+    "tags": [
+      "Moravec's paradox",
+      "Hans Moravec",
+      "why robots struggle",
+      "AI and robotics",
+      "AI history",
+      "AI explained"
+    ],
+    "segments": [
+      {
+        "screen": "Chess yes, laundry no",
+        "say": "Why can AI beat world champions at chess, but struggle to fold your laundry? That puzzle has a name: Moravec's paradox."
+      },
+      {
+        "screen": "Hans Moravec, 1980s",
+        "say": "It's named after robotics researcher Hans Moravec, who wrote about it in the 1980s. Others, like Rodney Brooks and Marvin Minsky, made similar points."
+      },
+      {
+        "screen": "Hard is easy",
+        "say": "The idea: things we find hard, like chess or algebra, can be fairly easy for computers. Things a toddler finds easy, like seeing, walking and picking things up, are very hard."
+      },
+      {
+        "screen": "Why? Evolution",
+        "say": "Moravec's explanation was evolution. Our senses and movement were refined over hundreds of millions of years, so they feel effortless. Abstract reasoning is much newer, so it feels hard."
+      },
+      {
+        "screen": "Still true",
+        "say": "Robots have improved a lot, but everyday physical tasks are still among the toughest problems in AI."
+      },
+      {
+        "screen": "Follow for more",
+        "say": "So don't be surprised when an AI that writes essays can't tidy a room. Follow for more AI history."
+      }
+    ]
+  },
+  {
+    "id": "106-what-was-shakey-the-robot",
+    "pillar": "AI History",
+    "title": "Shakey: the 1960s robot that planned its own moves #Shorts",
+    "description": "Shakey was built at the Stanford Research Institute between 1966 and 1972, and is often called the first mobile robot that could reason about its own actions. The project gave us the A* search algorithm. Narrated with an AI voice.\n\n#AI #Robotics #AIhistory #Shorts",
+    "tags": [
+      "Shakey the robot",
+      "first AI robot",
+      "SRI Shakey",
+      "A star algorithm",
+      "history of robotics",
+      "AI history"
+    ],
+    "segments": [
+      {
+        "screen": "Meet Shakey",
+        "say": "In the late 1960s, a wobbly robot on wheels rolled around a lab in California. It was called Shakey, because it shook as it moved."
+      },
+      {
+        "screen": "SRI, 1966 to 1972",
+        "say": "Shakey was built at the Stanford Research Institute, now SRI International, between 1966 and 1972."
+      },
+      {
+        "screen": "It made plans",
+        "say": "What made it special? Given a goal like push the block off the platform, Shakey could break it into steps and plan a route. It's often called the first mobile robot that could reason about its own actions."
+      },
+      {
+        "screen": "A* search",
+        "say": "The project produced ideas still used today, like the A star search algorithm for finding short paths, used in route planning and video games."
+      },
+      {
+        "screen": "Slow but historic",
+        "say": "It was very slow by today's standards. Now it's on display at the Computer History Museum in California."
+      },
+      {
+        "screen": "Follow for more",
+        "say": "Not bad for a robot from the 1960s. Follow for more AI history."
+      }
+    ]
+  }
+]
