@@ -715,6 +715,26 @@ All 15 rendered with no failures, uploaded to vidIQ and drafted as public YouTub
 - **5 Jan:** 171–176, lf29, lf30, tp25 (plus the first batch 17 video, if batch 17 is approved by then)
 - **6 Jan:** tp26, plus batch 17 if it's approved by then
 
+
+## Catch-up day 3: published 1 Jan
+
+All 10 published 08:07–14:13 UTC (two YouTube rate-limit waits, two worker restarts resumed from the log). Tags verified intact.
+
+| ID | Title | YouTube |
+|---|---|---|
+| tp20 | The Day Anyone Could Make AI Images at Home | https://youtu.be/wSkr4U4-uSA |
+| 147 | What is a small language model? | https://youtu.be/g9sTS9i5CDM |
+| 148 | Who labels the data that trains AI? | https://youtu.be/IXh12zkPtTg |
+| 149 | Use AI to write a complaint that gets results | https://youtu.be/OPoqcYsT-Qk |
+| 150 | How cameras read car number plates | https://youtu.be/uF80WlZuBvs |
+| 151 | Why your Netflix thumbnails differ | https://youtu.be/XP2rRIKHmMQ |
+| 152 | The 1973 Lighthill report | https://youtu.be/FHfKeBMcuK0 |
+| 153 | The year AI won two Nobel Prizes | https://youtu.be/cmLLx5JbHkk |
+| 154 | What is AI interpretability? | https://youtu.be/RtdNB3-yZ-A |
+| lf22 | How to Write With AI Without Losing Your Own Voice | https://youtu.be/wj3I5xSmIg4 |
+
+**Standing instruction (1 Jan 2027):** the owner said "Stop asking permission just post". Batches are now written, rendered, uploaded and scheduled without waiting for approval. Batch 18 is rendering.
+
 ## Batch 17: drafted 29 Dec 2026, approved 1 Jan 2027, uploaded as drafts
 
 Rendered 1 Jan with no failures (Shorts 47.5–56.1 s; lf31 496.6 s, lf32 509.9, lf33 532.9, tp27 534.7, tp28 541.3). All 15 uploaded (ready), 5 thumbnails attached, drafts in `out/b17-drafts.txt`.
