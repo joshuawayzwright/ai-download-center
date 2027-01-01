@@ -625,6 +625,23 @@ The worker restarted three times during this run; each time it resumed from the 
 | 139 | Use AI to plan meals from what's already in your fridge | https://youtu.be/44AR4-WjSMU |
 | 140 | How your phone finds every photo of your dog | https://youtu.be/ZkoVE4KXlv0 |
 
+## Catch-up day 2: published 31 Dec (finished 1 Jan)
+
+141 went out at 08:05 UTC on 31 Dec. The worker then restarted and the run stalled until 00:13 UTC on 1 Jan. The other nine went out between 00:13 and 01:07 UTC, still inside the 31 Dec vidIQ window (it resets at 08:00 UTC). Each restart resumed from the progress log, so nothing was skipped or published twice. Tags are intact on all 10.
+
+| ID | Title | Link |
+|---|---|---|
+| 141 | How robot vacuums map your home | https://youtu.be/-EFjtpFwpUk |
+| 142 | The 1990s AI that taught itself backgammon | https://youtu.be/azuOT0s8-gA |
+| 143 | The 1969 book that cooled interest in neural networks | https://youtu.be/WwpXjwgKu1o |
+| 144 | What is reward hacking? When AI games the system | https://youtu.be/cQwUuTncw3o |
+| 145 | How to practise a new language with AI | https://youtu.be/QNnF1kGE8mE |
+| 146 | What is Ollama? Run AI models on your own computer | https://youtu.be/BoGemVqleTY |
+| lf20 | How AI Is Actually Used in Healthcare Today | https://youtu.be/1xdiqUtOvIY |
+| lf21 | Open Source AI Explained: Open Weights, Licences and Why It Matters | https://youtu.be/CnpIGpSelSo |
+| lf19 | How to Research With AI Without Getting Fooled | https://youtu.be/kMIPNo1nJ2Q |
+| tp19 | The AI Its Makers Said Was Too Dangerous to Release | https://youtu.be/JFYhLhmJciM |
+
 ## Batch 15: approved 29 Dec 2026, uploaded as drafts
 
 10 Shorts (157–166, `videos/batch-15.json`) and 5 long-form videos (`videos/longform-17.json`: lf25 learn to code with AI, lf26 how voice assistants work, lf27 how AI video generators work; `videos/longform-18.json`: tp23 word2vec, tp24 Libratus and poker AI). Shorts are 111–135 words. Long-form scripts are 1,475–1,509 words.
