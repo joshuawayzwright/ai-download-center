@@ -724,3 +724,13 @@ Proposed schedule, after batch 16, at 08:05 UTC:
 - **6 Jan** (with tp26): 177–185
 - **7 Jan:** 186, lf31, lf32, lf33, tp27
 - **8 Jan:** tp28, plus batch 18 if it's approved by then
+
+## Batch 18: drafted 1 Jan 2027, waiting for approval
+
+10 Shorts (187–196, `videos/batch-18.json`) and 5 long-form videos (`videos/longform-23.json`: lf34 using AI in a job search, lf35 AGI explained, lf36 how AI coding assistants work; `videos/longform-24.json`: tp29 Google Duplex, tp30 Codex and GitHub Copilot). Shorts are 113–135 words. Long-form scripts are 1,465–1,480 words. The AI Turning Points series list now runs to Ep 30, and tp29's outro previews Ep 30.
+
+Proposed schedule at 08:05 UTC, after batch 17:
+
+- **7 Jan** (with batch 17's long-form lf31–lf33, tp27, tp28): 187–191
+- **8 Jan:** 192–196, lf34, lf35, lf36, tp29
+- **9 Jan:** tp30, plus batch 19 if it's approved by then

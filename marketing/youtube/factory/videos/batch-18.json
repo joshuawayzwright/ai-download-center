@@ -1,0 +1,402 @@
+[
+  {
+    "id": "187-why-ai-is-priced-per-token",
+    "pillar": "AI Explained",
+    "title": "Why AI tools charge by the token #Shorts",
+    "description": "Many AI services price their APIs by the token, a small chunk of text, counting both what you send and what the model writes back. Longer prompts, long documents and long answers all cost more. Narrated with an AI voice.\n\n#AI #LLM #AIexplained #Shorts",
+    "tags": [
+      "AI pricing per token",
+      "what is a token",
+      "LLM API cost",
+      "input vs output tokens",
+      "AI costs explained",
+      "AI explained"
+    ],
+    "segments": [
+      {
+        "screen": "Per million tokens?",
+        "say": "AI price lists often quote a price per million tokens. What are you actually paying for?"
+      },
+      {
+        "screen": "Tokens",
+        "say": "A token is a small chunk of text, often a short word or part of a longer one. In English, a token averages roughly three quarters of a word."
+      },
+      {
+        "screen": "In and out",
+        "say": "Services usually count two things: input tokens, everything you send, including earlier messages and documents, and output tokens, what the model writes back. Output often costs more."
+      },
+      {
+        "screen": "Why tokens?",
+        "say": "The work a model does grows with the number of tokens it reads and writes, so tokens are a fair way to measure it."
+      },
+      {
+        "screen": "Save money",
+        "say": "Shorter prompts, fewer pasted documents and concise answers all cut costs. Monthly chat plans hide this, but the same maths runs underneath."
+      },
+      {
+        "screen": "Remember",
+        "say": "You pay for what goes in and what comes out. Follow for more AI explained."
+      }
+    ]
+  },
+  {
+    "id": "188-what-is-a-seed-in-ai-images",
+    "pillar": "AI Explained",
+    "title": "What is a seed in AI image generation? #Shorts",
+    "description": "Image generators start from random noise. The seed is the number that decides that starting noise, so the same prompt, settings and seed usually give the same image, which makes it easy to tweak one thing at a time. Narrated with an AI voice.\n\n#AI #AIart #AIexplained #Shorts",
+    "tags": [
+      "what is a seed AI art",
+      "AI image seed",
+      "Stable Diffusion seed",
+      "reproduce AI images",
+      "AI image settings",
+      "AI explained"
+    ],
+    "segments": [
+      {
+        "screen": "Same prompt, new picture",
+        "say": "Type the same prompt into an image generator twice and you usually get two different pictures. Why?"
+      },
+      {
+        "screen": "Starting from noise",
+        "say": "Many image generators begin with a canvas of random static, then gradually shape it into a picture that matches your words."
+      },
+      {
+        "screen": "The seed",
+        "say": "That static comes from a number called the seed. Change the seed and you get different static, so a different picture."
+      },
+      {
+        "screen": "Why it's useful",
+        "say": "Keep the seed the same, along with the prompt, model and settings, and you can usually recreate an image. Then change one word and see exactly what it does."
+      },
+      {
+        "screen": "Where to find it",
+        "say": "Tools that run models yourself, like Stable Diffusion apps, usually show the seed. Many chat-style image tools hide it."
+      },
+      {
+        "screen": "Remember",
+        "say": "Same seed, same starting point. Follow for more AI explained."
+      }
+    ]
+  },
+  {
+    "id": "189-turn-meeting-notes-into-actions-with-ai",
+    "pillar": "Practical AI",
+    "title": "Turn messy meeting notes into clear actions with AI #Shorts",
+    "description": "Paste rough meeting notes into an AI chatbot and ask for decisions, action items, owners and deadlines. Check the list against what was actually agreed, and leave out confidential details unless your workplace allows it. Narrated with an AI voice.\n\n#AI #Productivity #PracticalAI #Shorts",
+    "tags": [
+      "meeting notes with AI",
+      "AI action items",
+      "ChatGPT for meetings",
+      "productivity tips",
+      "AI at work",
+      "practical AI"
+    ],
+    "segments": [
+      {
+        "screen": "After the meeting",
+        "say": "You've got a page of scribbled meeting notes, and no one's sure who's doing what. AI can help."
+      },
+      {
+        "screen": "Paste and ask",
+        "say": "Paste your notes into a chatbot and ask: list the decisions made, then every action item with an owner and a deadline. Put anything unclear in a separate list of questions."
+      },
+      {
+        "screen": "Check it",
+        "say": "AI can invent owners or deadlines that were never agreed. Read the list against your notes and fix anything it guessed."
+      },
+      {
+        "screen": "Send it",
+        "say": "Then ask for a short, friendly follow-up message to the group with the actions. Edit it so it sounds like you."
+      },
+      {
+        "screen": "Be careful",
+        "say": "Don't paste confidential or personal information into a chatbot unless your workplace approves that tool."
+      },
+      {
+        "screen": "Remember",
+        "say": "Notes in, actions out, then you check. Follow for more practical AI."
+      }
+    ]
+  },
+  {
+    "id": "190-ask-ai-to-explain-it-simply",
+    "pillar": "Practical AI",
+    "title": "The easiest way to make AI explain anything simply #Shorts",
+    "description": "If an AI answer is too technical, tell it who you are and how you like to learn: explain it like I'm new to this, use an everyday example, then check my understanding with one question. Narrated with an AI voice.\n\n#AI #Learning #PracticalAI #Shorts",
+    "tags": [
+      "explain like I'm five",
+      "AI explain simply",
+      "learn with ChatGPT",
+      "AI study tips",
+      "prompt tips",
+      "practical AI"
+    ],
+    "segments": [
+      {
+        "screen": "Too much jargon?",
+        "say": "Asked an AI to explain something and got an answer full of jargon? Try this."
+      },
+      {
+        "screen": "Tell it who you are",
+        "say": "Start with: I'm new to this topic. Explain it in plain English, in under 150 words, with one everyday example. Giving it your starting point changes the whole answer."
+      },
+      {
+        "screen": "Build up",
+        "say": "Once that makes sense, ask: now explain the next level of detail. Step by step beats one giant answer, and you can stop whenever you've got what you need."
+      },
+      {
+        "screen": "Check yourself",
+        "say": "Then ask: give me one question to check I understood. Answering it shows what you really know."
+      },
+      {
+        "screen": "Stay sceptical",
+        "say": "Simple explanations can skip important details or get things wrong. For anything important, check a reliable source."
+      },
+      {
+        "screen": "Remember",
+        "say": "Say who you are, start simple, then build up. Follow for more practical AI."
+      }
+    ]
+  },
+  {
+    "id": "191-how-lane-keeping-assist-works",
+    "pillar": "AI in Everyday Life",
+    "title": "How your car's lane keeping assist sees the road #Shorts",
+    "description": "Lane keeping systems use a forward-facing camera and image recognition to find lane markings, then gently steer or warn you if the car drifts. They struggle with faded lines, glare, rain and roadworks, and they don't make a car self-driving. Narrated with an AI voice.\n\n#AI #Cars #EverydayAI #Shorts",
+    "tags": [
+      "how lane keeping assist works",
+      "lane departure warning",
+      "driver assist features",
+      "car cameras AI",
+      "ADAS explained",
+      "everyday AI"
+    ],
+    "segments": [
+      {
+        "screen": "The wheel nudged me",
+        "say": "Many newer cars gently steer you back if you drift out of your lane. How does the car know where the lane is?"
+      },
+      {
+        "screen": "A camera",
+        "say": "Most systems use a camera near the rear-view mirror, looking at the road ahead."
+      },
+      {
+        "screen": "Finding the lines",
+        "say": "Image recognition software picks out lane markings in each frame and works out where your car sits between them. If you start drifting without indicating, it warns you or steers a little."
+      },
+      {
+        "screen": "When it struggles",
+        "say": "Faded lines, glare, heavy rain, snow and roadworks can confuse it. That's why it may switch itself off, or tell you it can't see the lanes."
+      },
+      {
+        "screen": "Not self-driving",
+        "say": "It's driver assistance. Keep your hands on the wheel and your eyes on the road."
+      },
+      {
+        "screen": "Remember",
+        "say": "A camera finds the lines, you stay in charge. Follow for more everyday AI."
+      }
+    ]
+  },
+  {
+    "id": "192-how-smart-speakers-tell-voices-apart",
+    "pillar": "AI in Everyday Life",
+    "title": "How a smart speaker knows who's talking #Shorts",
+    "description": "Voice recognition features on smart speakers learn what your voice sounds like from a few sample phrases, then compare new requests with that voice profile to give personal results. It's convenient, but not strong security. Narrated with an AI voice.\n\n#AI #SmartHome #EverydayAI #Shorts",
+    "tags": [
+      "voice match explained",
+      "speaker recognition",
+      "smart speaker voice profile",
+      "how voice ID works",
+      "smart home AI",
+      "everyday AI"
+    ],
+    "segments": [
+      {
+        "screen": "It knew it was me",
+        "say": "Ask some smart speakers for your calendar and you get yours, not your partner's. How?"
+      },
+      {
+        "screen": "A voice profile",
+        "say": "When you set it up, you say a few phrases. The system turns them into a kind of voiceprint, a set of numbers that captures how you sound."
+      },
+      {
+        "screen": "Comparing",
+        "say": "When someone speaks, it compares their voice with the saved profiles and picks the closest match, if it's close enough."
+      },
+      {
+        "screen": "Who said what",
+        "say": "That's different from speech recognition, which works out what was said. This is about who said it."
+      },
+      {
+        "screen": "Not a lock",
+        "say": "Voices change with colds and noise, and similar voices or recordings can fool it. Don't rely on it to protect purchases or private information."
+      },
+      {
+        "screen": "Remember",
+        "say": "It's matching your voice, not guarding it. Follow for more everyday AI."
+      }
+    ]
+  },
+  {
+    "id": "193-what-was-the-stanford-cart",
+    "pillar": "AI History",
+    "title": "The robot that took hours to cross a room #Shorts",
+    "description": "The Stanford Cart was a research robot with a camera. In 1979, working with Hans Moravec, it crossed a room full of chairs on its own, taking about five hours, because every short move needed long calculations. Narrated with an AI voice.\n\n#AI #AIhistory #Robotics #Shorts",
+    "tags": [
+      "Stanford Cart",
+      "Hans Moravec",
+      "history of robotics",
+      "early self-driving robot",
+      "computer vision history",
+      "AI history"
+    ],
+    "segments": [
+      {
+        "screen": "Five hours",
+        "say": "In 1979, a robot crossed a room full of chairs without help. It took about five hours."
+      },
+      {
+        "screen": "The Stanford Cart",
+        "say": "The Stanford Cart was a simple wheeled cart with a TV camera, used by researchers at Stanford. Hans Moravec worked on it for his PhD."
+      },
+      {
+        "screen": "Look, think, move",
+        "say": "The cart took pictures from several positions, worked out where obstacles were, planned a path, moved about a metre, then stopped to do it all again."
+      },
+      {
+        "screen": "Why so slow",
+        "say": "Computers then were thousands of times slower than a phone today, and making sense of images was, and still is, hard."
+      },
+      {
+        "screen": "What it led to",
+        "say": "It was an early ancestor of today's robots and self-driving cars, which do the same look, think, move loop many times a second."
+      },
+      {
+        "screen": "Remember",
+        "say": "Slow, but it found its own way. Follow for more AI history."
+      }
+    ]
+  },
+  {
+    "id": "194-what-was-the-mechanical-turk",
+    "pillar": "AI History",
+    "title": "The 1770 chess machine that fooled Europe #Shorts",
+    "description": "The Mechanical Turk, built by Wolfgang von Kempelen in 1770, appeared to be a chess-playing machine, but a human player was hidden inside. It toured for decades, and Amazon later named its Mechanical Turk work platform after it. Narrated with an AI voice.\n\n#AI #AIhistory #History #Shorts",
+    "tags": [
+      "Mechanical Turk",
+      "chess automaton",
+      "Wolfgang von Kempelen",
+      "AI hoax history",
+      "Amazon Mechanical Turk",
+      "AI history"
+    ],
+    "segments": [
+      {
+        "screen": "A chess-playing machine",
+        "say": "In 1770, a machine dressed as a seated figure played chess against visitors, and often won."
+      },
+      {
+        "screen": "The Turk",
+        "say": "It was built by Wolfgang von Kempelen to impress the Austrian empress Maria Theresa. It toured Europe and later America for decades."
+      },
+      {
+        "screen": "The secret",
+        "say": "It wasn't a machine that thought. A skilled human chess player hid inside the cabinet, moving the pieces using magnets and levers."
+      },
+      {
+        "screen": "The end",
+        "say": "It was destroyed in a fire in Philadelphia in 1854. Its secret was revealed in detail after that."
+      },
+      {
+        "screen": "Its name lives on",
+        "say": "Amazon's Mechanical Turk platform, where people do small tasks like labelling data, is named after it. Humans behind the machine, again."
+      },
+      {
+        "screen": "Remember",
+        "say": "Sometimes the AI is a person in a box. Follow for more AI history."
+      }
+    ]
+  },
+  {
+    "id": "195-what-is-human-in-the-loop",
+    "pillar": "AI Safety",
+    "title": "What is human in the loop? #Shorts",
+    "description": "Human in the loop means a person reviews or approves an AI system's important decisions or actions before they take effect. It's a common safeguard for AI agents, medical tools and other high-stakes uses, but only works if the human has time and information to check properly. Narrated with an AI voice.\n\n#AI #AISafety #AIagents #Shorts",
+    "tags": [
+      "human in the loop",
+      "AI oversight",
+      "AI agents safety",
+      "responsible AI",
+      "AI approval",
+      "AI safety"
+    ],
+    "segments": [
+      {
+        "screen": "Who presses go?",
+        "say": "An AI agent can draft an email, book a flight or move money. Should it be allowed to do it without asking?"
+      },
+      {
+        "screen": "Human in the loop",
+        "say": "Human in the loop means a person checks and approves an AI's important actions or decisions before they happen."
+      },
+      {
+        "screen": "Where it's used",
+        "say": "It's common in high-stakes areas, like medical tools suggesting a diagnosis for a doctor to review, or agents that ask before spending money or sending messages."
+      },
+      {
+        "screen": "The catch",
+        "say": "It only works if the person has the time, information and confidence to say no. Clicking approve on hundreds of requests without reading them isn't oversight."
+      },
+      {
+        "screen": "In your tools",
+        "say": "If an AI tool asks for permission before acting, read what it's about to do. That pause is the safety feature."
+      },
+      {
+        "screen": "Remember",
+        "say": "A human only helps if they actually check. Follow for more on AI safety."
+      }
+    ]
+  },
+  {
+    "id": "196-what-is-lm-studio",
+    "pillar": "Local AI",
+    "title": "What is LM Studio? Local AI with no command line #Shorts",
+    "description": "LM Studio is a free desktop app for Mac, Windows and Linux that lets you search for, download and chat with open AI models on your own computer, without typing commands. Check each model's licence before using it for work. Narrated with an AI voice.\n\n#AI #LocalAI #OpenSource #Shorts",
+    "tags": [
+      "what is LM Studio",
+      "run AI locally",
+      "local LLM app",
+      "offline AI chatbot",
+      "open models",
+      "local AI"
+    ],
+    "segments": [
+      {
+        "screen": "No command line needed",
+        "say": "Want to run AI on your own computer but don't like typing commands? That's what LM Studio is for."
+      },
+      {
+        "screen": "What it is",
+        "say": "LM Studio is a free desktop app for Mac, Windows and Linux. It gives you a chat window, like the big AI apps, but the model runs on your machine."
+      },
+      {
+        "screen": "Finding models",
+        "say": "You can search for open models in the app and download one that fits your computer's memory."
+      },
+      {
+        "screen": "Offline and private",
+        "say": "Once a model is downloaded, your chats can stay on your computer, and it can work without the internet. It can also act as a local server for other apps."
+      },
+      {
+        "screen": "Things to know",
+        "say": "Local models are usually smaller and less capable than the biggest cloud ones, and each model has its own licence. Check it before using it for work."
+      },
+      {
+        "screen": "Remember",
+        "say": "Download a model, chat locally. Follow for more on running AI locally."
+      }
+    ]
+  }
+]
