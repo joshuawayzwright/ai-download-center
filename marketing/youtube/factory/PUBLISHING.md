@@ -715,7 +715,13 @@ All 15 rendered with no failures, uploaded to vidIQ and drafted as public YouTub
 - **5 Jan:** 171–176, lf29, lf30, tp25 (plus the first batch 17 video, if batch 17 is approved by then)
 - **6 Jan:** tp26, plus batch 17 if it's approved by then
 
-## Batch 17: drafted 29 Dec 2026, approved 1 Jan 2027 (rendering)
+## Batch 17: drafted 29 Dec 2026, approved 1 Jan 2027, uploaded as drafts
+
+Rendered 1 Jan with no failures (Shorts 47.5–56.1 s; lf31 496.6 s, lf32 509.9, lf33 532.9, tp27 534.7, tp28 541.3). All 15 uploaded (ready), 5 thumbnails attached, drafts in `out/b17-drafts.txt`.
+
+- **5 Jan:** 177 (with batch 16)
+- **6 Jan:** 178–186 (with tp26)
+- **7 Jan:** lf31, lf32, lf33, tp27, tp28, plus batch 18 Shorts 187–191 if approved
 
 10 Shorts (177–186, `videos/batch-17.json`) and 5 long-form videos (`videos/longform-21.json`: lf31 AI for beginners over 60, lf32 what happens after you press send, lf33 why robots are getting smarter; `videos/longform-22.json`: tp27 AlphaStar, tp28 the first fully driverless ride). Shorts are 123–138 words. Long-form scripts are 1,468–1,473 words. The AI Turning Points series list now runs to Ep 28, and tp27's outro previews Ep 28.
 
