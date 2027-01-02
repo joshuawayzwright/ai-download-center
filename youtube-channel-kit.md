@@ -15,7 +15,7 @@ Data in this kit comes from vidIQ, pulled 15 Nov 2026. Search figures are vidIQ 
 
 **Scope trade-off, noted:** a broad "all of AI" channel competes with very large channels on head terms. To stay distinctive, every video keeps the same promise (plain language, tested, sourced, no hype) and the same visual identity, and each topic still targets a specific, winnable question rather than "AI news" in general.
 
-**Editorial stance:** test workflows on real tasks; state tool versions, prices and dates; show limitations and mistakes; link primary sources; disclose sponsorships, affiliate links and your own products (SOLO AI, AI Download Center); keep what you observed separate from opinion.
+**Editorial stance:** test workflows on real tasks; state tool versions, prices and dates; show limitations and mistakes; link primary sources; disclose sponsorships, affiliate links and your own products (such as AI Download Center); keep what you observed separate from opinion.
 
 ### Why this angle
 
@@ -47,7 +47,7 @@ A breakout shows that a video did well. It doesn't prove why, or that the same t
 > Practical AI for people who run a business on their own. Every week I test an AI tool or workflow on a real task: proposals, marketing, admin, content and local/private AI. I show what worked, what it costs and where it breaks. No hype, sources linked, sponsorships always disclosed.
 
 **Banner text:** Tested AI tools & workflows for solo businesses · New video every [DAY]  
-**Links:** AI Download Center (https://joshuawayzwright.github.io/ai-download-center/), SOLO AI (https://thesoloserviceprovider.com.au/solo-ai.html), The Solo Service Provider (https://thesoloserviceprovider.com.au)
+**Links:** AI Download Center (https://joshuawayzwright.github.io/ai-download-center/)
 
 ## Content pillars (one playlist each)
 

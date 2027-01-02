@@ -12,7 +12,7 @@ A public directory for discovering major AI models, assistants, self-hosted tool
 
 ## Other work in this repository
 
-This repository also holds development source for [The Solo Service Provider](https://thesoloserviceprovider.com.au/), a separate business, including its SOLO AI app. Its release status is tracked in [master issue #31](https://github.com/joshuawayzwright/ai-download-center/issues/31). SOLO's data, payments and governance are kept separate from the directory and from WrightWayz, a not-for-profit association.
+This repository also holds archived development source for SOLO, a separate business that is no longer taking orders. SOLO's data, payments and governance are kept separate from the directory and from WrightWayz, a not-for-profit association.
 
 ## Features
 
