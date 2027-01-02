@@ -716,6 +716,19 @@ All 15 rendered with no failures, uploaded to vidIQ and drafted as public YouTub
 - **6 Jan:** tp26, plus batch 17 if it's approved by then
 
 
+## Catch-up day 4: published 2 Jan
+
+| ID | Title | YouTube |
+|---|---|---|
+| tp21 | The AI That Learned to Play Atari From the Screen | https://youtu.be/9eEVwN5pDtE |
+| 155 | Use AI to compare products before you buy | https://youtu.be/NuUGsISNC0w |
+| 156 | How to chat with your own documents, privately | https://youtu.be/gNQoeCKXDjE |
+| lf23 | How AI Is Changing the Way We Search the Internet | https://youtu.be/4Y6DPzR3ofo |
+| lf24 | How AI Understands Images: Computer Vision Explained | https://youtu.be/8Eh3S2MHXcM |
+| tp22 | The Google Computer That Found Cats on Its Own | https://youtu.be/Fat_wL2403I |
+
+Tags verified on all 6. Batches 11–14 are now complete. Batch 15 starts on 3 Jan.
+
 ## Catch-up day 3: published 1 Jan
 
 All 10 published 08:07–14:13 UTC (two YouTube rate-limit waits, two worker restarts resumed from the log). Tags verified intact.
