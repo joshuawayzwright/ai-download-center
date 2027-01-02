@@ -1,0 +1,325 @@
+[
+  {
+    "id": "tp29-google-duplex",
+    "format": "landscape",
+    "pillar": "AI Turning Points",
+    "footer": "AI Turning Points · Episode 29 · Narrated with an AI voice",
+    "title": "The AI Phone Call That Sounded Too Human",
+    "thumbnail": {
+      "text": "Um... mm-hmm.",
+      "kicker": "AI Turning Points · Episode 29",
+      "tag": "Google Duplex, 2018"
+    },
+    "description": "In May 2018, Google played a recording on stage of an AI calling a hair salon to book an appointment. It paused, said \"um\" and \"mm-hmm\", and the person on the other end seemed to have no idea they were talking to a machine. The audience cheered. Then came the backlash. This is the story of Google Duplex: how it worked, why it sounded so human, the ethical storm it started, what happened when it reached real phones, and why the question it raised, should AI tell you it's AI, matters more than ever.\n\nAI TURNING POINTS (series)\nEp 1: The Move That Broke the Best Human Player Alive\nEp 2: The 1966 Chatbot People Couldn't Stop Confiding In\nEp 3: The Paper With a Joke Title That Built Modern AI\nEp 4: How an Amateur Beat a Superhuman AI\nEp 5: The Day a Computer Beat the World Chess Champion\nEp 6: The Bedroom Experiment That Started the AI Boom\nEp 7: The Question That Started AI\nEp 8: The Research Preview That Started the AI Race\nEp 9: The 50-Year Puzzle That AlphaFold Took On\nEp 10: The Computer That Beat Jeopardy!'s Greatest Champions\nEp 11: The Million-Dollar Contest to Predict Your Movie Taste\nEp 12: The Desert Race Where Every Robot Car Failed\nEp 13: The 1958 Machine That Promised a Thinking Computer\nEp 14: The Chatbot Microsoft Shut Down in 16 Hours\nEp 15: The Summer Workshop That Named AI\nEp 16: The Phone Assistant That Put AI in Your Pocket\nEp 17: The Day Google Translate Suddenly Got Good\nEp 18: The AI That Taught Itself Chess in Hours\nEp 19: The AI Its Makers Said Was Too Dangerous to Release\nEp 20: The Day Anyone Could Make AI Images at Home\nEp 21: The AI That Learned to Play Atari From the Screen\nEp 22: The Google Computer That Found Cats on Its Own\nEp 23: The Trick That Turned Words Into Numbers\nEp 24: The AI That Beat Poker Pros at Their Own Game\nEp 25: The Giant Model That Learned From a Few Examples\nEp 26: The Avocado Armchair That Taught AI to Draw\nEp 27: The Video Game AI That Reached Grandmaster\nEp 28: The Blind Passenger Who Rode Alone in a Driverless Car\nEp 29: The AI Phone Call That Sounded Too Human (this video)\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- Leviathan and Matias, \"Google Duplex: An AI System for Accomplishing Real-World Tasks Over the Phone\", Google AI Blog (May 2018)\n- Google I/O 2018 keynote (8 May 2018)\n- van den Oord et al., \"WaveNet: A Generative Model for Raw Audio\" (DeepMind, 2016)\n- Shen et al., \"Natural TTS Synthesis by Conditioning WaveNet on Mel Spectrogram Predictions\" (Tacotron 2, 2017)\n- The New York Times, reporting on human involvement in Duplex calls (May 2019)\n\nSubscribe for the next AI Turning Points episode.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #GoogleDuplex #AIhistory",
+    "tags": [
+      "Google Duplex",
+      "Google Duplex demo",
+      "AI phone call",
+      "Google I/O 2018",
+      "AI disclosure",
+      "WaveNet",
+      "AI voice ethics",
+      "should AI say it is AI",
+      "AI history",
+      "AI Turning Points"
+    ],
+    "segments": [
+      {
+        "chapter": "A phone call",
+        "screen": "Booking a haircut",
+        "say": "On the eighth of May 2018, at Google's annual developer conference, chief executive Sundar Pichai played a recording of a phone call. A voice rang a hair salon and booked a women's haircut for a Tuesday morning. It paused naturally, said um, and replied mm-hmm when the receptionist spoke. The caller was an AI."
+      },
+      {
+        "screen": "The reaction",
+        "say": "The audience cheered and laughed. A second recording, calling a restaurant, handled a confusing conversation about whether a booking was needed. The receptionists on both calls seemed to have no idea they weren't talking to a person. Within hours, the demo was everywhere, and so was a big question."
+      },
+      {
+        "screen": "This episode",
+        "say": "In this episode of AI Turning Points, we'll look at what Google Duplex was, how it worked, why it sounded so human, the backlash that followed, what happened when it reached real phones, and why the question it raised matters even more today."
+      },
+      {
+        "chapter": "The idea",
+        "screen": "Calls nobody wants to make",
+        "say": "The idea behind Duplex was practical. Many small businesses, like hair salons and family restaurants, don't have online booking. You have to phone them. Google wanted its Assistant to make those calls for you, then add the appointment to your calendar."
+      },
+      {
+        "screen": "Narrow on purpose",
+        "say": "Crucially, Duplex was designed for a few narrow tasks: booking restaurant tables, making hair appointments, and checking opening hours. Google's engineers said it couldn't hold a general conversation. Its human-like skill only worked because the topics were so limited, and it had been trained deeply on that kind of call."
+      },
+      {
+        "screen": "Why phone calls",
+        "say": "Phone calls are a hard test for AI. There's no screen to fall back on, no buttons to press, and people speak quickly, with accents, background noise and half-finished sentences. If a system could handle a busy restaurant on a Friday night, it could handle a lot."
+      },
+      {
+        "chapter": "How it worked",
+        "screen": "Listening and deciding",
+        "say": "Google described the system in a research blog post. Duplex listened to the business's speech using automatic speech recognition, turning it into text. A neural network then decided what to say next, taking into account the conversation so far, the task, and details like the time and date being discussed."
+      },
+      {
+        "screen": "Handling surprises",
+        "say": "Real calls are messy. People interrupt, ask unexpected questions, talk over each other, or give information out of order. Duplex was trained on many examples of phone conversations so it could cope with things like: we don't take bookings for fewer than five people, just come in. That's what the restaurant demo showed."
+      },
+      {
+        "screen": "When it got stuck",
+        "say": "Google said that if Duplex got into a conversation it couldn't handle, it was designed to recognise that and hand the task to a human operator, or give up politely. That safety net mattered, because a confused AI on the phone could easily waste a busy receptionist's time."
+      },
+      {
+        "chapter": "The voice",
+        "screen": "Sounding human",
+        "say": "The voice was the part that stunned people. Google combined different speech synthesis methods, including technology based on DeepMind's WaveNet and Google's Tacotron research. These produced speech with natural rhythm and tone, much closer to a person than the robotic voices people were used to."
+      },
+      {
+        "screen": "Um and mm-hmm",
+        "say": "And then there were the disfluencies: the ums, ahs and mm-hmms. Google explained that people use these sounds to signal they're thinking, or to show they're listening. Adding them made conversations flow more smoothly. But it also made the AI much harder to recognise as an AI."
+      },
+      {
+        "screen": "Timing",
+        "say": "Timing mattered too. In conversation, people expect quick responses to simple things like hello, and accept a slightly longer pause before a more complex answer. Duplex adjusted its response time to match, another detail that made it feel human."
+      },
+      {
+        "screen": "Still a machine",
+        "say": "Underneath, it was still a machine following patterns. It didn't understand haircuts or restaurants the way people do. But within its narrow world, the combination of good listening, good decisions and a natural voice was enough to seem human to people who weren't expecting a machine."
+      },
+      {
+        "chapter": "The backlash",
+        "screen": "Deception?",
+        "say": "Within hours, the applause turned into criticism. Commentators, researchers and ethicists asked a simple question: shouldn't the person answering the phone be told they're talking to a machine? Some called the demo deceptive, arguing that designing an AI to sound indistinguishable from a person, without telling anyone, crossed a line."
+      },
+      {
+        "screen": "Consent",
+        "say": "There were practical concerns too. Some places have laws about recording phone calls without consent. And if AIs could easily impersonate people on the phone, what would that mean for scams, spam calls and trust in what we hear?"
+      },
+      {
+        "screen": "The uncanny feeling",
+        "say": "For many people, the discomfort was hard to put into words. It wasn't that the AI did anything harmful. It was the idea that you could be chatting politely, filling gaps with small talk, with something that was only pretending to be someone. It felt like a trick, even if nobody meant harm."
+      },
+      {
+        "screen": "Staged?",
+        "say": "Some journalists also raised doubts about the demo itself. They noted that the businesses weren't named and the background sounds were very quiet, and asked whether the recordings had been edited. Google said the calls were real, but acknowledged they had been chosen to show what the system could do."
+      },
+      {
+        "chapter": "Google responds",
+        "screen": "A promise",
+        "say": "Within days, Google said Duplex would identify itself at the start of calls. In later demonstrations to journalists, the AI began calls by saying it was Google's automated booking service, and that the call would be recorded. The company also said businesses could opt out of receiving calls."
+      },
+      {
+        "chapter": "Real world",
+        "screen": "Rolling out",
+        "say": "Later in 2018, Google began rolling out Duplex restaurant bookings to some Pixel phone users in a handful of US cities, then expanded it to more devices and places. In 2019, it announced a related feature that used similar ideas to fill in online forms on websites, such as booking a rental car."
+      },
+      {
+        "screen": "Humans behind it",
+        "say": "In 2019, The New York Times reported that a significant share of Duplex calls had been started by human operators, and that people stepped in on some automated calls when things went wrong. Google said human involvement was part of training and quality control. It was a reminder that impressive AI often has people working quietly behind it."
+      },
+      {
+        "screen": "Call screening",
+        "say": "The same technology also went the other way. Google added call screening to Pixel phones, where the Assistant answers unknown callers for you, asks who they are and why they're calling, and shows you a live transcript. It's a useful defence against spam calls, built on the same speech skills."
+      },
+      {
+        "screen": "Mixed success",
+        "say": "In practice, Duplex never became something most people used every day. Many users didn't know it existed, and more businesses moved to online booking, especially after 2020. Google later shut down the website version. But its technology and lessons flowed into other Google products."
+      },
+      {
+        "chapter": "What it led to",
+        "screen": "The disclosure question",
+        "say": "Duplex's biggest legacy wasn't the haircut bookings. It was the question it forced into the open: should AI have to tell you it's AI? In 2019, California passed a law requiring bots to disclose themselves in some situations, such as when trying to sell something or influence a vote. Other rules have followed elsewhere."
+      },
+      {
+        "screen": "Today",
+        "say": "The question matters more now than in 2018. Today's AI voices can sound even more natural, and voice cloning can copy a real person's voice from a short recording. Scammers use that to impersonate family members asking for money, which we covered in our video on AI scams. Disclosure and verification have become everyday safety issues."
+      },
+      {
+        "screen": "AI agents",
+        "say": "Meanwhile, the original idea of Duplex, an AI that makes calls and completes tasks for you, has come back in a bigger way. AI agents that can use the web, fill in forms and even make phone calls are now being built by many companies. The design choices Google faced in 2018 apply to all of them."
+      },
+      {
+        "chapter": "Good design",
+        "screen": "What good looks like",
+        "say": "Many people now argue for a few simple principles. An AI should say it's an AI when it starts a conversation with a person. It should be clear who it's acting for. And people should be able to ask for a human, or decline to talk to it. Those ideas trace directly back to the Duplex debate."
+      },
+      {
+        "screen": "The Turing test",
+        "say": "There's an irony here. For decades, the Turing test, which we covered in an earlier Short, treated fooling people into thinking a machine was human as a goal. Duplex showed that once machines could actually do it in everyday life, many people didn't want them to."
+      },
+      {
+        "chapter": "The turning point",
+        "screen": "Why it matters",
+        "say": "So why is Duplex a turning point? Because it was the moment many people first heard an AI that could pass as human in an everyday conversation, and realised how uncomfortable that felt. It showed that sounding human isn't just a technical achievement. It's an ethical choice."
+      },
+      {
+        "screen": "The lesson",
+        "say": "The lesson still applies. As AI becomes more human-like, in voice, in writing and in video, the question isn't only can it fool us. It's whether it should, and what rules we need so people always know who, or what, they're dealing with."
+      },
+      {
+        "screen": "Next time",
+        "say": "Next time on AI Turning Points, we look at the AI that learned to write code, and how a tool trained on millions of programs changed the way software gets built."
+      },
+      {
+        "screen": "Subscribe",
+        "say": "Sources are in the description. Subscribe so you don't miss the next episode, and tell me in the comments: should AI always have to say it's AI? Thanks for watching."
+      }
+    ]
+  },
+  {
+    "id": "tp30-codex-and-copilot",
+    "format": "landscape",
+    "pillar": "AI Turning Points",
+    "footer": "AI Turning Points · Episode 30 · Narrated with an AI voice",
+    "title": "The AI That Learned to Write Code",
+    "thumbnail": {
+      "text": "It finished my code.",
+      "kicker": "AI Turning Points · Episode 30",
+      "tag": "Codex & Copilot, 2021"
+    },
+    "description": "In June 2021, GitHub released a preview of Copilot, an AI pair programmer that could suggest whole functions as developers typed. It was powered by Codex, a model from OpenAI trained on large amounts of public code. Within a few years, AI coding assistants became some of the most widely used AI tools in the world. This is the story of how AI learned to write code: the early attempts, how Codex worked, the benchmark that measured it, the excitement and the lawsuit, and how coding assistants grew into agents.\n\nAI TURNING POINTS (series)\nEp 1: The Move That Broke the Best Human Player Alive\nEp 2: The 1966 Chatbot People Couldn't Stop Confiding In\nEp 3: The Paper With a Joke Title That Built Modern AI\nEp 4: How an Amateur Beat a Superhuman AI\nEp 5: The Day a Computer Beat the World Chess Champion\nEp 6: The Bedroom Experiment That Started the AI Boom\nEp 7: The Question That Started AI\nEp 8: The Research Preview That Started the AI Race\nEp 9: The 50-Year Puzzle That AlphaFold Took On\nEp 10: The Computer That Beat Jeopardy!'s Greatest Champions\nEp 11: The Million-Dollar Contest to Predict Your Movie Taste\nEp 12: The Desert Race Where Every Robot Car Failed\nEp 13: The 1958 Machine That Promised a Thinking Computer\nEp 14: The Chatbot Microsoft Shut Down in 16 Hours\nEp 15: The Summer Workshop That Named AI\nEp 16: The Phone Assistant That Put AI in Your Pocket\nEp 17: The Day Google Translate Suddenly Got Good\nEp 18: The AI That Taught Itself Chess in Hours\nEp 19: The AI Its Makers Said Was Too Dangerous to Release\nEp 20: The Day Anyone Could Make AI Images at Home\nEp 21: The AI That Learned to Play Atari From the Screen\nEp 22: The Google Computer That Found Cats on Its Own\nEp 23: The Trick That Turned Words Into Numbers\nEp 24: The AI That Beat Poker Pros at Their Own Game\nEp 25: The Giant Model That Learned From a Few Examples\nEp 26: The Avocado Armchair That Taught AI to Draw\nEp 27: The Video Game AI That Reached Grandmaster\nEp 28: The Blind Passenger Who Rode Alone in a Driverless Car\nEp 29: The AI Phone Call That Sounded Too Human\nEp 30: The AI That Learned to Write Code (this video)\n\nCHAPTERS\n{chapters}\n\nSOURCES\n- GitHub blog, \"Introducing GitHub Copilot: your AI pair programmer\" (June 2021)\n- Chen et al., \"Evaluating Large Language Models Trained on Code\" (OpenAI, arXiv, July 2021)\n- GitHub blog, announcement of GitHub Copilot general availability (June 2022)\n- Kalliamvakou, \"Research: quantifying GitHub Copilot's impact on developer productivity and happiness\", GitHub blog (September 2022)\n- Doe v. GitHub, Inc., class action complaint, US District Court for the Northern District of California (November 2022)\n\nSubscribe for the next AI Turning Points episode.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #GitHubCopilot #AIhistory",
+    "tags": [
+      "GitHub Copilot history",
+      "OpenAI Codex",
+      "AI pair programmer",
+      "HumanEval benchmark",
+      "AI coding assistant history",
+      "Copilot lawsuit",
+      "AI writes code",
+      "history of AI coding",
+      "AI history",
+      "AI Turning Points"
+    ],
+    "segments": [
+      {
+        "chapter": "The grey text",
+        "screen": "It finished my code",
+        "say": "In the summer of 2021, some programmers started seeing something strange in their code editors. They'd type a comment describing what they wanted, or the first line of a function, and grey text would appear, suggesting the whole thing. Often, it was right. The tool was called GitHub Copilot."
+      },
+      {
+        "screen": "A turning point",
+        "say": "Within a few years, AI coding assistants went from a curious preview to tools used by millions of developers, and programming became one of the areas where AI changed everyday work the fastest. It all grew from a simple idea: if language models can learn to write English, maybe they can learn to write code."
+      },
+      {
+        "screen": "This episode",
+        "say": "In this episode of AI Turning Points, we'll look at the early attempts at computers writing code, how OpenAI's Codex worked, the test used to measure it, Copilot's launch, the excitement and the pushback, the legal fight, and how coding assistants grew into agents."
+      },
+      {
+        "chapter": "Before Codex",
+        "screen": "An old dream",
+        "say": "The dream of computers writing their own programs is as old as computing. Researchers worked for decades on program synthesis: automatically creating programs from specifications. It worked for small, well-defined problems, but struggled with the messy, everyday code most programmers write."
+      },
+      {
+        "screen": "Autocomplete",
+        "say": "Meanwhile, code editors had simple autocomplete, suggesting the names of functions and variables. In the late 2010s, startups like Kite and Tabnine used machine learning to suggest longer snippets. They were useful, but mostly completed a line or two at a time."
+      },
+      {
+        "screen": "GPT-3 surprise",
+        "say": "Then came GPT-3, which we covered in episode twenty-five. It was trained mostly on text, but people noticed it could write simple code, because code appeared in its training data. That hinted at what a model trained specifically on code might do."
+      },
+      {
+        "screen": "Why code is special",
+        "say": "Code is a good fit for language models. It's written text, there's a huge amount of it online, and it follows strict rules. Unlike an essay, you can also check code automatically, by running it and seeing if it works. That makes it easier to measure whether a model is getting better."
+      },
+      {
+        "chapter": "Codex",
+        "screen": "Trained on code",
+        "say": "OpenAI built that model and called it Codex. It started from a GPT-3 style language model, then was trained further on a huge amount of public source code from GitHub, the website where millions of developers store and share their code. Microsoft had bought GitHub in 2018, and was also OpenAI's major partner."
+      },
+      {
+        "screen": "What it learned",
+        "say": "By predicting the next piece of code, over and over, Codex learned the patterns of programming: how functions are usually written, how common libraries are used, and how a comment describing a task often leads to particular code. It worked best in Python, but could write many languages."
+      },
+      {
+        "screen": "Comments to code",
+        "say": "One of Codex's most impressive tricks was turning plain English into code. A developer could write a comment like: fetch the weather for a city and return the temperature, and Codex would often write a working function. For many people, that was the first time a computer seemed to understand what they meant."
+      },
+      {
+        "chapter": "HumanEval",
+        "screen": "A test for code",
+        "say": "To measure Codex, OpenAI researchers created a benchmark called HumanEval, described in a July 2021 paper. It had 164 hand-written programming problems. Each gave a function's name and a description, and the model had to write the code. Hidden tests then checked whether the code actually worked."
+      },
+      {
+        "screen": "The results",
+        "say": "The results were striking. According to the paper, GPT-3 solved essentially none of the problems. The largest Codex model solved about 29 percent on its first try. And when it was allowed to generate 100 attempts, at least one passed the tests for about 70 percent of the problems. That showed the power of generating many options and checking them."
+      },
+      {
+        "screen": "Limits",
+        "say": "The paper was also honest about limits. Codex struggled with long, complicated instructions, made more mistakes as problems needed more steps, and sometimes wrote code that looked right but did the wrong thing. The researchers also discussed risks, like insecure code and effects on jobs and education."
+      },
+      {
+        "chapter": "Copilot",
+        "screen": "An AI pair programmer",
+        "say": "On the twenty-ninth of June 2021, GitHub announced a technical preview of Copilot, built with OpenAI and powered by Codex. It plugged into code editors like Visual Studio Code. As you typed, it suggested the next lines, or whole functions, which you could accept with a key press."
+      },
+      {
+        "screen": "Pair programming",
+        "say": "GitHub called it an AI pair programmer, after the practice where two developers work together at one computer, one writing and one reviewing. The name was deliberate: Copilot was meant to assist, not to fly the plane by itself."
+      },
+      {
+        "screen": "OpenAI's API",
+        "say": "OpenAI also offered Codex to other developers through its API, so they could build their own tools. Startups used it for things like turning English into database queries, or explaining code. OpenAI retired that Codex model in 2023, as newer general models became better at code."
+      },
+      {
+        "chapter": "The reaction",
+        "screen": "Amazed and uneasy",
+        "say": "Reactions were a mix of amazement and unease. Developers shared examples of Copilot writing tests, converting code between languages, and filling in boring, repetitive code. Others posted examples of it confidently producing bugs, outdated code, or code with security problems."
+      },
+      {
+        "screen": "Security",
+        "say": "Researchers tested it. One widely cited study from 2021 found that a substantial share of Copilot's suggestions in security-relevant situations contained vulnerabilities. The lesson was clear: AI code needed the same careful review as code from any person, and maybe more."
+      },
+      {
+        "screen": "Memorising",
+        "say": "There were also cases where Copilot reproduced chunks of existing code almost word for word, sometimes including comments from the original. GitHub said this was rare, and later added a setting to block suggestions matching public code. But it raised a bigger question."
+      },
+      {
+        "screen": "Beginners",
+        "say": "Teachers worried too. Many programming exercises used in courses could now be solved instantly by AI. Some educators changed how they taught and tested, putting more emphasis on explaining code, reading code, and building larger projects, rather than writing small functions from scratch."
+      },
+      {
+        "chapter": "The lawsuit",
+        "screen": "Whose code?",
+        "say": "Much of the code Codex learned from was open source, shared under licences that often require credit to the original authors, or that conditions be passed on. In November 2022, a group of programmers filed a class action lawsuit against GitHub, Microsoft and OpenAI, arguing that Copilot violated those licences."
+      },
+      {
+        "screen": "Still unsettled",
+        "say": "Parts of the case were dismissed by the court, while other parts continued. The broader question, whether training AI on publicly available code and content is allowed, and on what terms, became one of the biggest legal debates of the AI era, covering writing, images and music as well as code."
+      },
+      {
+        "screen": "Responses",
+        "say": "Tool makers responded in different ways. Some offered filters to avoid copying public code, some promised to defend business customers against copyright claims, and some trained models only on code with permissive licences. The debate pushed the industry to think harder about where training data comes from."
+      },
+      {
+        "chapter": "Going mainstream",
+        "screen": "A paid product",
+        "say": "Despite the controversy, Copilot grew fast. In June 2022, it became generally available as a paid product for individual developers, costing ten dollars a month, with free access for verified students and maintainers of popular open source projects. Later versions added business plans and chat."
+      },
+      {
+        "screen": "Productivity",
+        "say": "GitHub ran a controlled experiment in 2022, asking developers to write a simple web server in JavaScript. The group using Copilot finished the task about 55 percent faster on average. Later studies found smaller and more mixed effects in real workplaces, but the basic finding, that AI could speed up many coding tasks, held up."
+      },
+      {
+        "chapter": "Competition",
+        "screen": "Everyone joins in",
+        "say": "Soon, every major tech company had a coding assistant, and many startups built new AI-first code editors. After ChatGPT launched in late 2022, millions of people also began pasting code into chatbots to explain errors or write scripts, including people who had never programmed before."
+      },
+      {
+        "screen": "Chat in the editor",
+        "say": "In 2023, coding assistants gained chat. Instead of only suggesting code, you could ask questions about your project in plain English right inside your editor: why is this test failing, what does this function do, how do I add a login page? That made the tools much more useful for learning and debugging."
+      },
+      {
+        "chapter": "Agents",
+        "screen": "From suggestions to agents",
+        "say": "Coding assistants kept getting more capable. Instead of suggesting a few lines, newer tools could read a whole project, make changes across many files, run the tests, and fix their own mistakes. Coding became one of the first areas where AI agents were used widely for real work, as we explained in our video on how coding assistants work."
+      },
+      {
+        "screen": "New questions",
+        "say": "That raised new questions. How do beginners learn if AI writes the code for them? How do teams review huge amounts of AI-written code? And how will the work of programmers change? Those questions are still being worked out, in classrooms and companies around the world."
+      },
+      {
+        "chapter": "The turning point",
+        "screen": "Why it matters",
+        "say": "So why is Copilot a turning point? Because it was one of the first times a large language model became a daily working tool for millions of professionals, inside the software they already used. It showed that AI could be genuinely useful at real work, while also exposing the risks: bugs, security flaws and unresolved questions about who owns what."
+      },
+      {
+        "screen": "Subscribe",
+        "say": "Sources are in the description. Subscribe for the next AI Turning Points episode, and tell me in the comments: do you use AI to write code, and do you trust what it writes? Thanks for watching."
+      }
+    ]
+  }
+]

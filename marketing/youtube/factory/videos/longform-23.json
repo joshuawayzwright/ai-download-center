@@ -1,0 +1,495 @@
+[
+  {
+    "id": "lf34-ai-job-search-guide",
+    "format": "landscape",
+    "pillar": "Practical AI",
+    "footer": "AI Field Notes · AI in your job search · Narrated with an AI voice",
+    "title": "How to Use AI in Your Job Search (Without Sounding Like a Robot)",
+    "thumbnail": {
+      "text": "Job hunting with AI",
+      "kicker": "A practical guide",
+      "tag": "Search · Apply · Interview"
+    },
+    "description": "AI can save hours in a job search, or make your applications sound exactly like everyone else's. This practical guide covers using AI to work out what you want, understand job ads, tailor your CV and cover letters without inventing anything, prepare for interviews, research employers, negotiate an offer, and avoid the traps: made-up experience, generic writing, privacy risks and job scams. It also explains how employers use AI to screen applications.\n\nCHAPTERS\n{chapters}\n\nA SIMPLE ROUTINE\n1. Ask AI to break down each job ad into the skills and evidence it wants.\n2. Match those to real examples from your own experience.\n3. Tailor your CV and letter, then rewrite in your own voice.\n4. Never let AI add skills, results or jobs you don't have.\n5. Practise interview answers out loud, with AI asking follow-up questions.\n6. Check salary ranges and company facts from reliable sources.\n7. Leave your address, ID numbers and references out of chatbots.\n\nIMPORTANT\nEmployers' rules on AI use in applications differ. If an application says not to use AI, follow that instruction.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #JobSearch #CareerTips",
+    "tags": [
+      "AI job search",
+      "AI CV tips",
+      "AI cover letter",
+      "AI interview practice",
+      "ChatGPT for job search",
+      "applicant tracking system",
+      "job scams",
+      "career tips",
+      "AI tips",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "A new kind of job hunt",
+        "screen": "Hours saved, or lost",
+        "say": "Looking for a job is hard work. Reading ads, rewriting your CV, writing cover letters, preparing for interviews. AI tools can take a lot of that effort off your plate. But used badly, they can make your applications sound generic, or even get you into trouble by describing experience you don't have. The trick is knowing where AI helps, and where it quietly hurts your chances."
+      },
+      {
+        "screen": "This video",
+        "say": "In this video, we'll look at how to use AI at each stage of a job search: working out what you want, understanding job ads, tailoring your CV and cover letters, preparing for interviews, researching employers and negotiating. We'll also cover how employers use AI, and the traps to avoid."
+      },
+      {
+        "chapter": "Working out what you want",
+        "screen": "Start with you",
+        "say": "Before you apply anywhere, AI can help you think. Describe your experience, what you enjoyed and didn't, and what matters to you, like pay, location, flexibility or purpose. Then ask: what kinds of roles might suit me, and what would I need to learn for each?"
+      },
+      {
+        "screen": "Transferable skills",
+        "say": "This is especially useful if you're changing careers. A teacher might not realise how much their skills in planning, communication and managing groups apply to training or project roles. Ask AI to point out transferable skills, then check whether its suggestions actually match what you've done."
+      },
+      {
+        "screen": "Be realistic",
+        "say": "You can also ask AI to sanity check your plans. Describe a role you want and your current experience, and ask: what gaps would an employer see, and what is the quickest realistic way to close them? Its answer is a starting point for research, not a verdict on your chances."
+      },
+      {
+        "chapter": "Reading job ads",
+        "screen": "Decode the ad",
+        "say": "Job ads can be long and full of jargon. Paste one into a chatbot and ask: what are the must-have skills, what are the nice-to-haves, and what evidence would a hiring manager want to see? That gives you a checklist for your application."
+      },
+      {
+        "screen": "Spot the red flags",
+        "say": "You can also ask it to flag anything unclear, like vague responsibilities, no salary information, or a list of requirements that seems like two jobs rolled into one. Those are good questions to ask later, if you get an interview."
+      },
+      {
+        "screen": "Compare ads",
+        "say": "If you're looking at several similar jobs, paste in three or four ads and ask what they have in common. The skills that appear again and again are the ones to make obvious in your CV, and the ones worth learning if you don't have them yet."
+      },
+      {
+        "chapter": "Your CV",
+        "screen": "Tailor, don't invent",
+        "say": "Next, your CV. Give AI your current CV and the job ad, and ask it to suggest changes that highlight your most relevant experience, using the ad's key terms where they genuinely apply. It's very good at spotting what to move up, what to cut, and where you need a stronger example."
+      },
+      {
+        "screen": "Show results",
+        "say": "Ask it to help turn duties into achievements. Instead of: responsible for customer emails, try something like: answered around 60 customer emails a day and cut average response time. But only use numbers that are true. If you don't know the figure, leave it out or estimate honestly."
+      },
+      {
+        "screen": "The big rule",
+        "say": "Here's the most important rule. Never let AI add skills, qualifications, jobs or results you don't have. Chatbots sometimes invent details to make a CV sound stronger. If those end up in an application, it's dishonest, and it can cost you the job when it's discovered."
+      },
+      {
+        "screen": "Check the format",
+        "say": "Finally, ask it to check for consistency: the same date format throughout, no spelling mistakes, and no sentence that runs on too long. Then read the whole CV yourself, out loud if you can. It's amazing what you catch when you hear it."
+      },
+      {
+        "chapter": "Cover letters",
+        "screen": "Your voice matters",
+        "say": "AI can write a cover letter in seconds, which is exactly the problem. Hiring managers read many letters, and the ones that sound like a template stand out for the wrong reasons. Use AI for structure and ideas, then rewrite it in your own words."
+      },
+      {
+        "screen": "Make it specific",
+        "say": "The best letters say why this job, at this organisation, and give one or two concrete examples. Tell the AI what genuinely interests you about the role, and ask it to help you say that clearly. Then cut anything that sounds like it could be about any company."
+      },
+      {
+        "screen": "Short and clear",
+        "say": "Most cover letters are too long. Ask AI to help you cut yours to four short paragraphs: why you are applying, your most relevant experience, one specific example, and a simple close. Shorter letters are more likely to be read properly."
+      },
+      {
+        "chapter": "How employers use AI",
+        "screen": "Screening",
+        "say": "It helps to know what's on the other side. Many employers use applicant tracking systems to collect and sort applications. Some use AI to rank candidates, summarise CVs, or schedule interviews. Practices vary a lot between organisations and countries."
+      },
+      {
+        "screen": "What that means",
+        "say": "The practical lessons are simple. Use a clear, standard CV layout that software can read, avoid putting key information in images or unusual formatting, and make sure the skills the ad asks for appear in your CV, if you genuinely have them. Keyword stuffing rarely helps with the humans who read it next, and it can make your CV harder to read."
+      },
+      {
+        "screen": "Their AI rules",
+        "say": "Some employers ask applicants not to use AI, or to say if they did. Others are happy for you to use it to polish your writing. If an application has rules about AI, follow them."
+      },
+      {
+        "chapter": "Interview prep",
+        "screen": "Practise out loud",
+        "say": "Interview preparation is one of the best uses of AI. Give it the job ad and ask it to act as the interviewer, asking one question at a time, including tricky follow-ups. Then answer out loud, ideally using voice mode, rather than just typing."
+      },
+      {
+        "screen": "Feedback",
+        "say": "After each answer, ask for feedback: was it clear, did I give a specific example, was it too long? A common structure for answers is situation, task, action, result. AI can help you shape your real experiences into that structure, so you're not making things up on the spot."
+      },
+      {
+        "screen": "Your questions",
+        "say": "Ask it to suggest good questions for you to ask at the end of the interview, based on the role. Then pick the ones you genuinely care about. Asking thoughtful questions shows real interest."
+      },
+      {
+        "screen": "After the interview",
+        "say": "After an interview, AI can help you draft a short thank-you message, and help you reflect: which questions felt hard, and how could you answer them better next time? Writing that down while it's fresh makes every interview practice for the next one."
+      },
+      {
+        "chapter": "Research",
+        "screen": "Know the employer",
+        "say": "AI can help you research an organisation quickly: what it does, its recent news, and what the industry looks like. But check anything important on the organisation's own website and in recent news, because chatbots can be out of date or simply wrong about smaller companies."
+      },
+      {
+        "chapter": "Negotiating",
+        "screen": "The offer",
+        "say": "If you get an offer, AI can help you prepare to negotiate. Ask it to help you plan what to say, how to respond if they say no, and what else you could ask for besides salary, like flexibility, training or leave. For salary ranges, use real data from job sites, industry surveys or recruiters, not a chatbot's guess."
+      },
+      {
+        "chapter": "The traps",
+        "screen": "Privacy",
+        "say": "A few traps to avoid. First, privacy. Don't paste your full address, ID numbers, references' contact details or anything sensitive into a chatbot. You can remove them from your CV before asking for feedback, then add them back."
+      },
+      {
+        "screen": "Job scams",
+        "say": "Second, job scams. Scammers use AI too, to write convincing fake job ads and recruiter messages. Be wary of jobs that seem too good to be true, interviews only by text message, requests for money, or asking for bank details before you've signed a real contract."
+      },
+      {
+        "screen": "Over-reliance",
+        "say": "Third, over-relying on AI. If every word of your application came from a chatbot, you may struggle to talk about it in an interview. Use AI as a coach and an editor, not as a ghostwriter for a person who doesn't exist."
+      },
+      {
+        "screen": "Accessibility",
+        "say": "On the positive side, AI can make job hunting fairer for some people. If writing is hard for you because of dyslexia, a disability, or because English is not your first language, AI can help you present your real skills clearly. Just keep checking it says what you mean."
+      },
+      {
+        "chapter": "Keep going",
+        "screen": "Look after yourself",
+        "say": "Job hunting can be discouraging. AI can help with the workload, but it can't replace support from people: friends, former colleagues, mentors or employment services. Many jobs still come through people you know, so don't let AI replace reaching out."
+      },
+      {
+        "screen": "Stay organised",
+        "say": "AI can also help you stay organised. Ask it to set up a simple tracker with columns for the job, the date you applied, the contact person, the next step and any follow-up date. Keeping track stops good opportunities slipping through the cracks."
+      },
+      {
+        "chapter": "The routine",
+        "screen": "Putting it together",
+        "say": "Here's a simple routine. Ask AI to break down each ad. Match it to real examples from your experience. Tailor your CV and letter, then rewrite in your own voice. Never add anything untrue. Practise interviews out loud. Check facts and salaries from reliable sources. And keep personal details out of chatbots."
+      },
+      {
+        "screen": "Your turn",
+        "say": "Have you used AI in a job search? What helped, and what didn't? Tell me in the comments. And if this was useful, subscribe to AI Field Notes, and share it with someone who's job hunting right now. Good luck."
+      }
+    ]
+  },
+  {
+    "id": "lf35-agi-explained",
+    "format": "landscape",
+    "pillar": "AI Explained",
+    "footer": "AI Field Notes · What AGI means · Narrated with an AI voice",
+    "title": "AGI Explained: What It Means and Why Experts Disagree",
+    "thumbnail": {
+      "text": "What is AGI?",
+      "kicker": "AI explained",
+      "tag": "Definitions · Timelines · Risks"
+    },
+    "description": "Artificial general intelligence, or AGI, is one of the most talked-about and least agreed-on ideas in tech. This plain-English explainer covers where the term came from, why it's so hard to define, how today's AI compares, the arguments for and against AGI arriving soon, why some people worry about it and others think the worry is overblown, and how to read AGI headlines without getting swept up in hype or fear.\n\nCHAPTERS\n{chapters}\n\nIMPORTANT\nNobody knows when, or whether, AGI will be built, and experts disagree sharply. This video explains the main positions rather than predicting a date.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #AGI #AIexplained",
+    "tags": [
+      "what is AGI",
+      "artificial general intelligence",
+      "AGI explained",
+      "when will AGI arrive",
+      "narrow AI vs general AI",
+      "superintelligence",
+      "AI risk",
+      "AI debate",
+      "AI explained",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "The big question",
+        "screen": "Three letters",
+        "say": "Tech leaders talk about it constantly. Some say it's a few years away. Others say it's decades off, or that the idea doesn't even make sense. The three letters are AGI, artificial general intelligence. But what does it actually mean, and why do smart, well-informed people disagree so much about it? Let's untangle it, without the hype and without the doom."
+      },
+      {
+        "screen": "This video",
+        "say": "In this video, we'll look at where the idea of AGI came from, why it's so hard to define, how today's AI compares, the arguments about when it might arrive, why some people are worried and others aren't, and how to make sense of the headlines."
+      },
+      {
+        "chapter": "The idea",
+        "screen": "General, not narrow",
+        "say": "Most AI through history has been narrow: very good at one task, like playing chess, recognising faces or recommending videos, and useless at everything else. The idea of general intelligence is a system that can learn and do a wide range of tasks, adapting to new ones, the way people can."
+      },
+      {
+        "screen": "Where it came from",
+        "say": "The goal of human-level machine intelligence goes back to the start of the field. The 1956 Dartmouth workshop, which we covered in AI Turning Points, was based on the idea that every aspect of intelligence could in principle be described precisely enough for a machine to simulate it."
+      },
+      {
+        "screen": "The term",
+        "say": "The phrase artificial general intelligence became popular in the 2000s, used by researchers who felt the field had drifted into narrow applications and wanted to refocus on the original, bigger goal. Since then it has moved from a niche research term to a phrase used by major AI companies."
+      },
+      {
+        "screen": "Science fiction",
+        "say": "AGI also carries a lot of baggage from science fiction, from friendly robot companions to computers that turn against their makers. Those stories shape how people react to the word, but real AI systems look very different from movie robots, and it helps to keep the two separate."
+      },
+      {
+        "chapter": "Defining it",
+        "screen": "No agreed definition",
+        "say": "Here's the first problem: there's no single agreed definition. Some define AGI as AI that can do most tasks a human can do. Others focus on economically valuable work, like AI that can do most jobs done at a computer. Others say it means matching humans at learning new things quickly, not just knowing lots of things."
+      },
+      {
+        "screen": "Why definitions matter",
+        "say": "These definitions lead to very different conclusions. By one, you might argue today's systems are getting close. By another, they're still far away. So when someone says AGI is coming in a few years, the first question to ask is: what exactly do you mean by AGI?"
+      },
+      {
+        "screen": "Levels",
+        "say": "Some researchers have suggested thinking in levels instead of a single finish line, from systems that are competent at some tasks to ones that outperform almost all humans at almost everything. That framing treats general intelligence as a spectrum rather than a switch that flips one day."
+      },
+      {
+        "screen": "Tests",
+        "say": "People have proposed tests for general intelligence, from the Turing test, which we covered in an earlier Short, to practical challenges, like an AI that could walk into an unfamiliar home and make a cup of coffee. Each test captures something, but none is universally accepted."
+      },
+      {
+        "chapter": "Today's AI",
+        "screen": "Impressively broad",
+        "say": "So how do today's large language models compare? They're much broader than older AI. The same model can write, summarise, translate, code, explain science and pass difficult exams. That breadth is why the AGI conversation has become so loud in recent years."
+      },
+      {
+        "screen": "But uneven",
+        "say": "But they're also uneven. They can make simple reasoning errors, invent facts confidently, struggle with long tasks that need planning, and learn nothing new from a conversation once it's over unless they're given tools or memory. And they mostly work with text, images and sound, not the physical world."
+      },
+      {
+        "screen": "Jagged",
+        "say": "Some people describe today's AI as jagged: superhuman at some things, surprisingly weak at others, with the edges in unexpected places. That makes it hard to say whether it's close to general intelligence, because it doesn't fail the way a person would."
+      },
+      {
+        "screen": "Agents",
+        "say": "One reason the debate has heated up is AI agents: systems that can take actions, use tools and work on tasks for longer without a person guiding every step. If agents become reliable at long, open-ended work, many people would see that as a big step towards general intelligence."
+      },
+      {
+        "chapter": "When?",
+        "screen": "The case for soon",
+        "say": "Now, timelines. Those who think AGI could come soon point to the speed of progress. Each new generation of models has been more capable, often on tasks people thought were years away. They argue that more computing power, more data and better methods could keep that trend going."
+      },
+      {
+        "screen": "The case for later",
+        "say": "Skeptics argue that current methods may hit limits. Scaling up has got more expensive, high-quality training data is not unlimited, and some abilities, like reliable reasoning, long-term planning and learning efficiently from a few examples, might need new ideas rather than just bigger models."
+      },
+      {
+        "screen": "Surveys",
+        "say": "Surveys of AI researchers have produced a wide range of answers, and the average predicted dates have moved earlier in recent years. But forecasts about technology are notoriously unreliable, and the researchers themselves often disagree about what they're even predicting."
+      },
+      {
+        "screen": "Incentives",
+        "say": "It's also worth noticing incentives. Companies raising money or hiring staff may benefit from bold predictions. Critics may benefit from bold skepticism. That doesn't make anyone wrong, but it's a reason to look at the evidence rather than the confidence of the speaker."
+      },
+      {
+        "screen": "Gradual or sudden",
+        "say": "Another debate is whether AGI would arrive suddenly, in one dramatic breakthrough, or gradually, as systems slowly get better at more and more tasks. Many researchers now expect the gradual version, which means there may never be a single day everyone agrees AGI has arrived."
+      },
+      {
+        "chapter": "Why people worry",
+        "screen": "Powerful and hard to control",
+        "say": "Why do some people worry about AGI? The main concern is that a system much more capable than people, in many areas at once, could be very hard to control if its goals didn't match ours. Some prominent researchers have argued this could be one of the most serious risks humanity faces."
+      },
+      {
+        "screen": "Nearer worries",
+        "say": "Others think focusing on far-future risks distracts from problems AI causes right now: bias, misinformation, privacy, job disruption and concentration of power in a few companies. Many people care about both, and argue that good safety and governance work helps with present and future risks alike."
+      },
+      {
+        "screen": "Safety research",
+        "say": "This has led to a whole field of AI safety research, working on things like understanding what happens inside models, testing them for dangerous abilities before release, and making sure they follow the instructions and values people intend. Governments have also started setting up AI safety institutes."
+      },
+      {
+        "chapter": "Benefits",
+        "screen": "The hopes",
+        "say": "On the other side are big hopes. Supporters imagine AGI speeding up science and medicine, helping tackle climate change, and making expert help available to anyone. Whether those benefits arrive, and who gets them, depends a lot on decisions made by people, not just on the technology."
+      },
+      {
+        "chapter": "Superintelligence",
+        "screen": "Beyond human",
+        "say": "You'll also hear the term superintelligence, meaning AI that greatly exceeds human abilities in almost every area. Some think AGI could lead quickly to superintelligence, if AI systems help design better AI. Others think that's speculative, and that progress would face real-world limits like hardware, energy and data."
+      },
+      {
+        "screen": "Consciousness",
+        "say": "People sometimes mix up AGI with consciousness. But a system could, in principle, be very capable without having any feelings or experiences at all. Whether machines could ever be conscious is a separate, deeply debated question, and capability alone doesn't answer it."
+      },
+      {
+        "chapter": "Reading headlines",
+        "screen": "A checklist",
+        "say": "So how should you read AGI headlines? Ask a few questions. What definition are they using? What evidence supports the claim, beyond impressive demos? Who is making it, and what might they gain? And is the claim about what AI can do today, or a prediction about the future?"
+      },
+      {
+        "screen": "Demos",
+        "say": "Be especially careful with demos and benchmark scores. A system that aces a test may still fail at the everyday version of the task, and a carefully chosen demo may not reflect typical performance. Real-world use over time tells you much more."
+      },
+      {
+        "screen": "Moving goalposts",
+        "say": "There's an old joke that AI is whatever computers can't do yet. Chess, translation and image recognition all once seemed to need real intelligence, until machines could do them. That pattern is worth remembering in both directions: past skeptics were often wrong, but so were past predictions of imminent human-level AI."
+      },
+      {
+        "chapter": "What it means for you",
+        "screen": "Right now",
+        "say": "For most people, the practical question isn't when AGI arrives, but how to use today's AI well. Learn what it's good at and where it fails, keep checking important facts, and stay informed about how AI is changing your field. Those skills will help whichever way the debate goes."
+      },
+      {
+        "chapter": "The big idea",
+        "screen": "Summing up",
+        "say": "So, AGI means AI that is general, able to learn and do a wide range of tasks like people can. There's no agreed definition, today's AI is impressively broad but uneven, and experts disagree sharply about when, or whether, AGI will arrive. The honest answer is that nobody knows, and anyone who claims certainty deserves extra scrutiny."
+      },
+      {
+        "screen": "Your turn",
+        "say": "Do you think AGI is coming soon, far off, or never? And what would convince you either way? Tell me in the comments. If this helped, subscribe to AI Field Notes for more plain-English explainers. Thanks for watching."
+      }
+    ]
+  },
+  {
+    "id": "lf36-how-ai-coding-assistants-work",
+    "format": "landscape",
+    "pillar": "AI Explained",
+    "footer": "AI Field Notes · How coding assistants work · Narrated with an AI voice",
+    "title": "How AI Coding Assistants Actually Work",
+    "thumbnail": {
+      "text": "AI that writes code",
+      "kicker": "AI explained",
+      "tag": "Autocomplete · Chat · Agents"
+    },
+    "description": "AI coding assistants can finish your line of code, explain an error, or build a whole feature from a description. This plain-English explainer covers how they work: how models learn to code from public code, how autocomplete predicts the next lines, how the assistant gathers context from your project, how chat and agent modes run code and tests, where they go wrong, the security and licence questions, and how to use them well whether you're a beginner or a professional.\n\nCHAPTERS\n{chapters}\n\nTIPS\n1. Read and understand code before you use it.\n2. Run tests, or write them first.\n3. Give the assistant clear context: files, error messages and what you expect.\n4. Keep secrets like API keys out of prompts and code.\n5. Check suggested packages really exist and are trustworthy.\n6. Review what an agent changed before you accept it.\n\nNarrated with an AI voice. Visuals are animated text and graphics. Spotted an error? Tell me in the comments and I'll pin the correction.\n\n#AI #Coding #AIexplained",
+    "tags": [
+      "how AI coding assistants work",
+      "AI code completion",
+      "GitHub Copilot explained",
+      "AI coding agents",
+      "AI pair programmer",
+      "AI generated code security",
+      "learn to code with AI",
+      "vibe coding",
+      "AI explained",
+      "AI Field Notes"
+    ],
+    "segments": [
+      {
+        "chapter": "Code that writes itself",
+        "screen": "A new way to program",
+        "say": "Start typing a line of code, and grey text appears, finishing it for you. Describe a feature in plain English, and an AI writes the code, runs it and fixes its own mistakes. AI coding assistants have changed how many people program in just a few years. But how do they actually work, and how much should you trust the code they write? Let's take a look under the bonnet."
+      },
+      {
+        "screen": "This video",
+        "say": "In this video, we'll look at how AI learns to code, how autocomplete works, how assistants understand your project, how chat and agent modes go further, where they go wrong, the security and licence questions, and how to use them well."
+      },
+      {
+        "chapter": "Learning to code",
+        "screen": "Trained on code",
+        "say": "Coding assistants are built on large language models, the same kind of AI behind chatbots. During training, these models read enormous amounts of text, including large amounts of publicly available source code, along with documentation, tutorials and discussions between programmers."
+      },
+      {
+        "screen": "Patterns",
+        "say": "Code is full of patterns. The same kinds of loops, functions and fixes appear again and again, in many languages. By learning to predict the next piece of code, a model picks up those patterns: how a function is usually written, which library does what, and how people typically fix a particular error."
+      },
+      {
+        "screen": "Tuned for coding",
+        "say": "Many models are then specially trained further for coding, with extra examples of good code, explanations, and sometimes feedback based on whether the code actually runs and passes tests. That last kind of training rewards the model for producing code that works, not just code that looks right."
+      },
+      {
+        "screen": "Benchmarks",
+        "say": "Researchers measure coding ability with benchmarks: sets of programming problems with tests that check whether the answer works. Scores have climbed quickly. But benchmarks are simpler than real projects, and some problems may have leaked into training data, so real-world performance can be lower."
+      },
+      {
+        "chapter": "Autocomplete",
+        "screen": "Predicting the next lines",
+        "say": "The simplest kind of help is autocomplete. As you type, the assistant sends the code around your cursor to a model, which predicts what's likely to come next: the rest of the line, or a whole block. You press a key to accept it, or keep typing to ignore it."
+      },
+      {
+        "screen": "Speed matters",
+        "say": "Because this has to feel instant, autocomplete often uses smaller, faster models, and only sends the most relevant nearby code. It's like the autocomplete on your phone keyboard, but trained on programs and much better at following structure."
+      },
+      {
+        "screen": "Fill in the middle",
+        "say": "Some autocomplete models are trained to fill in the middle: they look at the code before and after your cursor, not just before it. That helps when you're adding a line in the middle of an existing function, which is a lot of real programming."
+      },
+      {
+        "chapter": "Context",
+        "screen": "Understanding your project",
+        "say": "The big challenge is context. A real project can have thousands of files, far too much to send to a model at once. So assistants try to pick the most relevant pieces: the file you're in, files you recently opened, related functions, and sometimes results from searching your codebase."
+      },
+      {
+        "screen": "Search and embeddings",
+        "say": "Some tools build an index of your project, often using embeddings, lists of numbers that capture what a piece of code is about. When you ask a question, the tool finds the most relevant snippets and includes them in the prompt. Better context usually means much better, more relevant suggestions."
+      },
+      {
+        "screen": "Project rules",
+        "say": "Many tools also let you write a short instructions file for your project: which libraries you use, how you like code formatted, how to run the tests. The assistant reads it each time, a bit like a system prompt for your codebase. It's one of the easiest ways to get better results."
+      },
+      {
+        "chapter": "Chat",
+        "screen": "Ask questions in plain English",
+        "say": "Chat mode lets you talk to the assistant. You can paste an error message and ask what's wrong, ask it to explain a confusing function, or ask for a new piece of code. This is especially helpful for beginners, because you can ask follow-up questions without feeling silly."
+      },
+      {
+        "screen": "Explaining",
+        "say": "Many people find explaining code is as valuable as writing it. Opening an unfamiliar project and asking, what does this file do, and where is the login handled, can save hours. But explanations can be wrong too, so check them against the code."
+      },
+      {
+        "screen": "Debugging",
+        "say": "Debugging is another strong use. Give the assistant the full error message, what you expected, and the relevant code, and it can often spot the problem quickly. If it can't, ask it to add logging or suggest experiments to narrow the problem down, rather than guessing fixes one after another."
+      },
+      {
+        "chapter": "Agents",
+        "screen": "From suggestions to actions",
+        "say": "The newest tools work as agents. Instead of just suggesting code, they can read files, make changes across a project, run commands, run the tests, read the results, and try again. You describe the goal, and the agent works through it step by step."
+      },
+      {
+        "screen": "How agents work",
+        "say": "Under the hood, it's the same tool-use idea we've covered before. The model is given tools, like read a file, edit a file, or run a command. It decides which to use, the system runs them, and the results go back to the model. This loop repeats until the task is done, or the agent gets stuck."
+      },
+      {
+        "screen": "Permission",
+        "say": "Because agents can change files and run commands, good tools ask for permission before risky actions, or run inside a sandbox, a separate environment where mistakes can't damage your real system. Always check what an agent is about to do, and what it changed afterwards."
+      },
+      {
+        "screen": "Reviewing changes",
+        "say": "When an agent finishes, look at exactly what changed, line by line, just as you would review a colleague's work. Version control tools like Git make this easier, because you can see the differences and undo them if needed."
+      },
+      {
+        "chapter": "Where it goes wrong",
+        "screen": "Confident mistakes",
+        "say": "AI-written code can look perfect and still be wrong. It can miss edge cases, use a function incorrectly, or solve a slightly different problem from the one you meant. And because it sounds confident, it's easy to accept without checking."
+      },
+      {
+        "screen": "Made-up packages",
+        "say": "Models sometimes suggest functions or whole packages that don't exist. That can even be a security risk: attackers have registered package names that AI models tend to invent, hoping someone installs them. Check that any package you add is real, well known and trustworthy."
+      },
+      {
+        "screen": "Outdated",
+        "say": "Models also learn from code written in the past, so they may suggest old versions of libraries or outdated ways of doing things. Giving the assistant the current documentation, or checking it yourself, helps."
+      },
+      {
+        "screen": "Long projects",
+        "say": "Assistants can also lose track in big, long tasks, forgetting earlier decisions or undoing their own fixes. Breaking work into smaller steps, and keeping notes the agent can read, helps a lot."
+      },
+      {
+        "chapter": "Security",
+        "screen": "Secure by default?",
+        "say": "Studies have found that AI assistants can suggest code with security problems, like not checking user input properly. Treat AI code like code from a helpful but junior colleague: review it, test it, and use security scanning tools. And never paste secrets like passwords or API keys into prompts."
+      },
+      {
+        "chapter": "Licences",
+        "screen": "Who owns the code?",
+        "say": "There are also legal questions. Models are trained on public code that comes with many different licences, and there have been lawsuits over whether that training is allowed. Some tools can flag suggestions that closely match public code. If you're working for a company, check its policy on AI coding tools."
+      },
+      {
+        "chapter": "Beginners",
+        "screen": "Learning with AI",
+        "say": "For beginners, AI can be a patient tutor, or a crutch. If it writes everything for you, you may not learn why the code works, which makes fixing it hard later. A good approach is to try first, then ask the AI to explain, review your attempt, or give you a hint rather than the full answer. You'll learn faster, and you'll understand the code you end up with."
+      },
+      {
+        "chapter": "Professionals",
+        "screen": "Working with AI",
+        "say": "For experienced developers, the skill is shifting towards describing problems clearly, breaking work into small steps, reviewing code carefully and writing good tests. Many find AI speeds up routine work, while the hard parts, like design decisions and understanding what users need, still need people."
+      },
+      {
+        "screen": "Non-programmers",
+        "say": "AI has also let many people who never learned to code build small tools and websites by describing what they want, sometimes called vibe coding. That's exciting, but the same rules apply. Anything that handles money, personal data or passwords needs careful review by someone who understands it."
+      },
+      {
+        "chapter": "Tips",
+        "screen": "Using it well",
+        "say": "A few tips. Give clear context: the relevant files, the exact error, and what you expect to happen. Ask for small changes rather than huge ones. Run the code and the tests. Read what it wrote before you accept it. And if something seems off, ask it to explain its reasoning."
+      },
+      {
+        "chapter": "The big idea",
+        "screen": "Summing up",
+        "say": "So, AI coding assistants are language models trained on huge amounts of code. They predict what comes next, gather context from your project, chat in plain English, and, as agents, can edit and test code themselves. They're powerful helpers, but the responsibility for the code, and for understanding it, is still yours."
+      },
+      {
+        "screen": "Your turn",
+        "say": "Do you use an AI coding assistant, or are you thinking about trying one? What's it been good or bad at for you? Tell me in the comments. And if this helped, subscribe to AI Field Notes for more plain-English explainers. Thanks for watching."
+      }
+    ]
+  }
+]

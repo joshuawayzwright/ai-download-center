@@ -608,6 +608,40 @@ Scheduled publishing (one at a time, tags checked after):
 - 26 Dec 08:05 UTC: 147–154, lf22, tp21
 - 27 Dec 08:05 UTC: 155, 156, lf23, lf24, tp22
 
+## Catch-up day 1: published 30 Dec
+
+The worker restarted three times during this run; each time it resumed from the progress log, so nothing was skipped or published twice. 134 waited a few minutes on a YouTube rate limit. Tags are intact on all 10.
+
+| ID | Title | Link |
+|---|---|---|
+| 134 | What is a model card? The nutrition label for AI | https://youtu.be/WrRmvhQ38HE |
+| 135 | How to make AI write in your own style | https://youtu.be/7AZpmZYsbFc |
+| 136 | How much memory do you need to run AI at home? | https://youtu.be/yWsol76zaho |
+| lf17 | How Self-Driving Cars Actually Work | https://youtu.be/5S5ONN5Y0DA |
+| lf18 | What AI Still Can't Do: The Honest Limits | https://youtu.be/dhWhmsQtHYY |
+| tp18 | The AI That Taught Itself Chess in Hours | https://youtu.be/pc4tb8C8AZo |
+| 137 | What is a learning rate? | https://youtu.be/spX75E-JZ9c |
+| 138 | Why some AI test scores can't be trusted | https://youtu.be/eVQNxo7HPBY |
+| 139 | Use AI to plan meals from what's already in your fridge | https://youtu.be/44AR4-WjSMU |
+| 140 | How your phone finds every photo of your dog | https://youtu.be/ZkoVE4KXlv0 |
+
+## Catch-up day 2: published 31 Dec (finished 1 Jan)
+
+141 went out at 08:05 UTC on 31 Dec. The worker then restarted and the run stalled until 00:13 UTC on 1 Jan. The other nine went out between 00:13 and 01:07 UTC, still inside the 31 Dec vidIQ window (it resets at 08:00 UTC). Each restart resumed from the progress log, so nothing was skipped or published twice. Tags are intact on all 10.
+
+| ID | Title | Link |
+|---|---|---|
+| 141 | How robot vacuums map your home | https://youtu.be/-EFjtpFwpUk |
+| 142 | The 1990s AI that taught itself backgammon | https://youtu.be/azuOT0s8-gA |
+| 143 | The 1969 book that cooled interest in neural networks | https://youtu.be/WwpXjwgKu1o |
+| 144 | What is reward hacking? When AI games the system | https://youtu.be/cQwUuTncw3o |
+| 145 | How to practise a new language with AI | https://youtu.be/QNnF1kGE8mE |
+| 146 | What is Ollama? Run AI models on your own computer | https://youtu.be/BoGemVqleTY |
+| lf20 | How AI Is Actually Used in Healthcare Today | https://youtu.be/1xdiqUtOvIY |
+| lf21 | Open Source AI Explained: Open Weights, Licences and Why It Matters | https://youtu.be/CnpIGpSelSo |
+| lf19 | How to Research With AI Without Getting Fooled | https://youtu.be/kMIPNo1nJ2Q |
+| tp19 | The AI Its Makers Said Was Too Dangerous to Release | https://youtu.be/JFYhLhmJciM |
+
 ## Batch 15: approved 29 Dec 2026, uploaded as drafts
 
 10 Shorts (157–166, `videos/batch-15.json`) and 5 long-form videos (`videos/longform-17.json`: lf25 learn to code with AI, lf26 how voice assistants work, lf27 how AI video generators work; `videos/longform-18.json`: tp23 word2vec, tp24 Libratus and poker AI). Shorts are 111–135 words. Long-form scripts are 1,475–1,509 words.
@@ -681,7 +715,46 @@ All 15 rendered with no failures, uploaded to vidIQ and drafted as public YouTub
 - **5 Jan:** 171–176, lf29, lf30, tp25 (plus the first batch 17 video, if batch 17 is approved by then)
 - **6 Jan:** tp26, plus batch 17 if it's approved by then
 
-## Batch 17: drafted 29 Dec 2026, waiting for approval
+
+## Catch-up day 4: published 2 Jan
+
+| ID | Title | YouTube |
+|---|---|---|
+| tp21 | The AI That Learned to Play Atari From the Screen | https://youtu.be/9eEVwN5pDtE |
+| 155 | Use AI to compare products before you buy | https://youtu.be/NuUGsISNC0w |
+| 156 | How to chat with your own documents, privately | https://youtu.be/gNQoeCKXDjE |
+| lf23 | How AI Is Changing the Way We Search the Internet | https://youtu.be/4Y6DPzR3ofo |
+| lf24 | How AI Understands Images: Computer Vision Explained | https://youtu.be/8Eh3S2MHXcM |
+| tp22 | The Google Computer That Found Cats on Its Own | https://youtu.be/Fat_wL2403I |
+
+Tags verified on all 6. Batches 11–14 are now complete. Batch 15 starts on 3 Jan.
+
+## Catch-up day 3: published 1 Jan
+
+All 10 published 08:07–14:13 UTC (two YouTube rate-limit waits, two worker restarts resumed from the log). Tags verified intact.
+
+| ID | Title | YouTube |
+|---|---|---|
+| tp20 | The Day Anyone Could Make AI Images at Home | https://youtu.be/wSkr4U4-uSA |
+| 147 | What is a small language model? | https://youtu.be/g9sTS9i5CDM |
+| 148 | Who labels the data that trains AI? | https://youtu.be/IXh12zkPtTg |
+| 149 | Use AI to write a complaint that gets results | https://youtu.be/OPoqcYsT-Qk |
+| 150 | How cameras read car number plates | https://youtu.be/uF80WlZuBvs |
+| 151 | Why your Netflix thumbnails differ | https://youtu.be/XP2rRIKHmMQ |
+| 152 | The 1973 Lighthill report | https://youtu.be/FHfKeBMcuK0 |
+| 153 | The year AI won two Nobel Prizes | https://youtu.be/cmLLx5JbHkk |
+| 154 | What is AI interpretability? | https://youtu.be/RtdNB3-yZ-A |
+| lf22 | How to Write With AI Without Losing Your Own Voice | https://youtu.be/wj3I5xSmIg4 |
+
+**Standing instruction (1 Jan 2027):** the owner said "Stop asking permission just post". Batches are now written, rendered, uploaded and scheduled without waiting for approval. Batch 18 is uploaded and scheduled (see below).
+
+## Batch 17: drafted 29 Dec 2026, approved 1 Jan 2027, uploaded as drafts
+
+Rendered 1 Jan with no failures (Shorts 47.5–56.1 s; lf31 496.6 s, lf32 509.9, lf33 532.9, tp27 534.7, tp28 541.3). All 15 uploaded (ready), 5 thumbnails attached, drafts in `out/b17-drafts.txt`.
+
+- **5 Jan:** 177 (with batch 16)
+- **6 Jan:** 178–186 (with tp26)
+- **7 Jan:** lf31, lf32, lf33, tp27, tp28, plus batch 18 Shorts 187–191 if approved
 
 10 Shorts (177–186, `videos/batch-17.json`) and 5 long-form videos (`videos/longform-21.json`: lf31 AI for beginners over 60, lf32 what happens after you press send, lf33 why robots are getting smarter; `videos/longform-22.json`: tp27 AlphaStar, tp28 the first fully driverless ride). Shorts are 123–138 words. Long-form scripts are 1,468–1,473 words. The AI Turning Points series list now runs to Ep 28, and tp27's outro previews Ep 28.
 
@@ -690,3 +763,15 @@ Proposed schedule, after batch 16, at 08:05 UTC:
 - **6 Jan** (with tp26): 177–185
 - **7 Jan:** 186, lf31, lf32, lf33, tp27
 - **8 Jan:** tp28, plus batch 18 if it's approved by then
+
+## Batch 18: uploaded as drafts 1 Jan 2027, scheduled
+
+10 Shorts (187–196, `videos/batch-18.json`) and 5 long-form videos (`videos/longform-23.json`: lf34 using AI in a job search, lf35 AGI explained, lf36 how AI coding assistants work; `videos/longform-24.json`: tp29 Google Duplex, tp30 Codex and GitHub Copilot). Shorts are 113–135 words. Long-form scripts are 1,465–1,480 words. The AI Turning Points series list now runs to Ep 30, and tp29's outro previews Ep 30.
+
+Rendered with no failures. Shorts run 41.0–48.1 s. Long-form: lf34 8:29, lf35 8:50, lf36 8:32, tp29 8:39, tp30 9:10. All 15 are uploaded to vidIQ ("ready") and saved as public YouTube drafts (category 28, tags set, custom thumbnails on the long-form). Post IDs and revisions are in `out/b18-drafts.txt`.
+
+Scheduled at 08:05 UTC:
+
+- **7 Jan** (with batch 17's long-form lf31–lf33, tp27, tp28): 187–191
+- **8 Jan:** 192–196, lf34, lf35, lf36, tp29
+- **9 Jan:** tp30, plus batch 19 (written and uploaded that day if not already done)
