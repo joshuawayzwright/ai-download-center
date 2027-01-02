@@ -112,7 +112,7 @@ test('directory upgrade, slow input, external requests and responsive layout', a
   }
   for (const width of [1280, 412, 360, 320]) {
     await page.setViewportSize({ width, height: 850 });
-    for (const [name, selector] of [['index.html', '.hero-art img'], ['creator-studio.html', '.studio-visual img']]) {
+    for (const [name, selector] of [['index.html', '.brand-mark'], ['creator-studio.html', '.studio-visual img']]) {
       await page.goto(origin + '/' + name);
       const metrics = await page.locator(selector).evaluate((img) => ({
         fit: getComputedStyle(img).objectFit,
